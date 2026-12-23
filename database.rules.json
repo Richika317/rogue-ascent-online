@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "roster": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && $id.beginsWith(auth.uid + '_')",
+        "$k": { ".validate": "newData.isNumber() || (newData.isString() && newData.val().length < 8000)" }
+      }
+    },
+    "live": {
+      "$room": {
+        ".read": "auth != null",
+        "$id": {
+          ".write": "auth != null && $id.beginsWith(auth.uid + '_')",
+          "$k": { ".validate": "newData.isNumber() || (newData.isString() && newData.val().length < 8000)" }
+        }
+      }
+    }
+  }
+}

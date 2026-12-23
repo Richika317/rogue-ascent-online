@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v103</div>
+<div id="ver">v104</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v103';
+const VER='v104';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1762,7 +1762,7 @@ function kill(m,remote){
  if(TRIAL){m.dying=1;m.dT=0;killFx(m);return}
  m.dying=1;m.dT=0;
  if(remote&&m.d.boss&&m.mine)remote=0;
- if(remote){killFx(m);if(m.mine){const diff=P.lv-m.d.lv,k=diff>10?Math.max(.1,1-(diff-10)*.1):1;gainExp(Math.max(1,Math.round(m.d.exp*k*.7)));questKill(m.type)}return}killFx(m);
+ if(remote){killFx(m);if(m.mine){const diff=P.lv-m.d.lv,k=diff>10?Math.max(.1,1-(diff-10)*.1):1;gainExp(Math.max(1,Math.round(m.d.exp*k*.7)));questKill(m.type)}else if(m.ptHit){const diff=P.lv-m.d.lv,k=diff>10?Math.max(.1,1-(diff-10)*.1):1;gainExp(Math.max(1,Math.round(m.d.exp*k*.1)))}return}killFx(m);
  const g=Math.round((m.d.g[0]+Math.floor(Math.random()*(m.d.g[1]-m.d.g[0]+1)))*(m.d.boss?(m.d.room?20:12)+m.d.lv/8:1)),n=m.d.boss?20:1;
  if(m.d.boss)slog(`${m.d.name} が ${g.toLocaleString()} G を落とした！`,'g');
  for(let i=0;i<n;i++)coins.push({x:m.x+(Math.random()-.5)*m.d.w,y:m.y-20,vy:-380-Math.random()*200,vx:(Math.random()-.5)*160,v:Math.max(1,Math.round(g/n)),t:0,ground:false});
@@ -1894,7 +1894,7 @@ function applyRemoteHits(o,r){
  o.hx=hx;if(r.m!==mapId||!playing)return;
  let last=o.lastSeq||0;
  for(let i=0;i+2<hx.length;i+=3){const seq=+hx[i]||0,uid=+hx[i+1],d=Math.max(0,Math.min(1e9,+hx[i+2]||0));if(seq<=last)continue;last=Math.max(last,seq);
-  const m=mobs[uid];if(!m||m.dead||m.dying||m.d.room)continue;m.hp-=d;m.hitT=.12;m.aggro=Math.max(m.aggro,4);popDmg(m.x,m.y-m.d.h-8,d,'o');if(m.hp<=0)kill(m,1)}
+  const m=mobs[uid];if(!m||m.dead||m.dying||m.d.room)continue;if(myParty&&o.pty===myParty)m.ptHit=1;m.hp-=d;m.hitT=.12;m.aggro=Math.max(m.aggro,4);popDmg(m.x,m.y-m.d.h-8,d,'o');if(m.hp<=0)kill(m,1)}
  o.lastSeq=last;
 }
 function roomMates(){if(!myBoss||!myParty)return[];return[...others.values()].filter(o=>o.m===mapId&&o.pty===myParty)}
@@ -1926,7 +1926,7 @@ function bossInvites(peer,o){
 }
 function updateMobs(dt){
  for(const m of mobs){
-  if(m.dead){m.resp-=dt;if(m.resp<=0){Object.assign(m,spawnMob(m.type,m.pi));m.mine=0;m.born=.5}continue}
+  if(m.dead){m.resp-=dt;if(m.resp<=0){Object.assign(m,spawnMob(m.type,m.pi));m.mine=0;m.ptHit=0;m.born=.5}continue}
   if(m.dying){m.dT+=dt;if(m.dT>(m.d.boss?2.4:.9)){m.dead=1;m.dying=0;m.resp=m.d.resp||7}continue}
   m.hitT=Math.max(0,m.hitT-dt);m.bob+=dt;m.frz=Math.max(0,m.frz-dt);
   if(m.poison>0){m.poison-=dt;m.ptk+=dt;if(m.ptk>=1){m.ptk=0;const d=Math.max(1,Math.round(P.atk*.3));m.hp-=d;if(m.d.room)myBD+=d;else shareHit(m,d);m.mine=1;popText(m.x,m.y-m.d.h-6,String(d),'#b45cff',18);sfx('psn',.4);if(m.hp<=0){kill(m);continue}}}
@@ -5071,7 +5071,7 @@ function renderParty(){
  const w=WIN.ptw.body,mem=partyOf(),away=ptAway(),ld=P.party?P.party.ld[0]:'',L=isLead(),lost=away.some(m=>m.u===ld);
  const bt=(a,u,t,c='')=>`<button class="chip" data-pa="${a}" data-pu="${esc(u)}" style="padding:3px 10px;font-size:12px;${c}">${t}</button>`;
  const row=(u,n,lv,job,sub,hp,me)=>`<div data-pr="${esc(u)}" style="padding:7px 9px;border:1px solid #33435c;border-radius:10px;background:#0f1828;margin-bottom:5px${hp==null?';opacity:.75':''}"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1;min-width:0"><b style="color:${me?'#ffe08a':'#bfe0ff'}">${u===ld?'♛ ':''}${esc(n)}</b> <small>Lv.${lv} ${JOBS[job].name}${u===ld?'・リーダー':''}</small><br><small data-ps="${esc(u)}">${esc(sub)}</small></div>${hp==null?'':`<div style="width:90px" class="bar" data-ph="${esc(u)}"><i style="width:${Math.min(100,hp)}%;background:linear-gradient(#ff7a6a,#e0504a)"></i><span>${Math.round(hp)}%</span></div>`}</div>${L&&!me?`<div style="display:flex;gap:6px;justify-content:flex-end;margin-top:5px">${bt('lead',u,'リーダーにする')}${bt('kick',u,'退出させる','background:#8a2f3a;color:#fff')}</div>`:''}</div>`;
- w.innerHTML=`<div style="width:min(360px,90vw)">${mem.length||away.length?`<p style="margin:0 0 6px"><b>${mem.length+away.length+1} / ${PT_MAX}人</b></p>`+row(P.uid,P.name,P.lv,P.job,MAPS[mapId]?.name||'',P.hp/P.mhp*100,1)+mem.map(o=>row(o.u,o.name,o.lv,o.job,MAPS[o.m]?.name||'',o.hp,0)).join('')+away.map(m=>row(m.u,m.n,m.lv,m.j,ptWhere(m),null,0)).join('')+`<div style="display:flex;gap:6px;margin-top:8px">${bt('leave','','パーティーを抜ける')}${lost&&!L?bt('take','','リーダーを代わる'):''}</div><p style="margin:8px 0 0"><small>同じマップにいるメンバー1人につき、もらえる経験値が10%増えます。ログアウトしても、パーティーは続きます。右クリック（スマホは長押し）でもメニューが出ます。</small></p>`:`<p style="margin:0"><small>${myParty?'招待した人が参加するのを待っています。':'パーティーに入っていません。'}<br>ほかのプレイヤーを右クリック（スマホは長押し）して「パーティーに誘う」を選びます。</small></p>${myParty?bt('leave','','やめる'):''}`}</div>`;
+ w.innerHTML=`<div style="width:min(360px,90vw)">${mem.length||away.length?`<p style="margin:0 0 6px"><b>${mem.length+away.length+1} / ${PT_MAX}人</b></p>`+row(P.uid,P.name,P.lv,P.job,MAPS[mapId]?.name||'',P.hp/P.mhp*100,1)+mem.map(o=>row(o.u,o.name,o.lv,o.job,MAPS[o.m]?.name||'',o.hp,0)).join('')+away.map(m=>row(m.u,m.n,m.lv,m.j,ptWhere(m),null,0)).join('')+`<div style="display:flex;gap:6px;margin-top:8px">${bt('leave','','パーティーを抜ける')}${lost&&!L?bt('take','','リーダーを代わる'):''}</div><p style="margin:8px 0 0"><small>同じマップにいるメンバー1人につき、もらえる経験値が10%増えます。自分が攻撃していない敵も、同じマップの仲間が倒せば、経験値が10%入ります。ログアウトしても、パーティーは続きます。右クリック（スマホは長押し）でもメニューが出ます。</small></p>`:`<p style="margin:0"><small>${myParty?'招待した人が参加するのを待っています。':'パーティーに入っていません。'}<br>ほかのプレイヤーを右クリック（スマホは長押し）して「パーティーに誘う」を選びます。</small></p>${myParty?bt('leave','','やめる'):''}`}</div>`;
  w.querySelectorAll('[data-pa]').forEach(b=>b.addEventListener('click',()=>ptDo(b.dataset.pa,b.dataset.pu)))}
 let ptT=0,ptSig='';
 $('pthud').innerHTML='<div class="ph"><b></b><button id="ptman">管理</button></div><div class="ptl"></div>';$('ptman').addEventListener('click',()=>openWin('ptw'));

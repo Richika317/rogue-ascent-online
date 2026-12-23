@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v104</div>
+<div id="ver">v105</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v104';
+const VER='v105';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2034,8 +2034,7 @@ function collect(c,quiet){
 let DRP=[],drpN=0,myReq=null,myReqs=[],myGv=[],drpT=0;const DRP_MAX=10,DRP_LIFE=180;
 function landSpot(c){const q={...c,ground:false};for(let i=0;i<240&&!q.ground;i++)fall(q,1/60);return[Math.round(q.x),Math.round(q.y)]}
 function placeDrop(c,it,gold){
- if(DRP.length>=DRP_MAX){const o=DRP.shift();for(const k of [...drops,...coins])if(k.own===o.i)k.own=null}const [x,y]=landSpot(c),d={i:Date.now().toString(36)+(++drpN),ch:myCh,m:mapId,x,y,it,gold,t:Date.now()};DRP.push(d);c.own=d.i;sendPresence(true)}
-const dropFull=()=>{if(DRP.length<DRP_MAX)return false;toast(`一度に置けるのは${DRP_MAX}個までです`);return true};
+ if(DRP.length>=DRP_MAX){const o=DRP.shift();for(const k of [...drops,...coins])if(k.own===o.i)k.done=1}const [x,y]=landSpot(c),d={i:Date.now().toString(36)+(++drpN),ch:myCh,m:mapId,x,y,it,gold,t:Date.now()};DRP.push(d);c.own=d.i;sendPresence(true)}
 const dropsOut=()=>DRP.filter(d=>d.ch===myCh).map(d=>[d.i,d.m,d.x,d.y,d.gold?{g:d.gold}:slim(d.it)]);
 const reqOut=()=>myReq&&Date.now()-myReq.t<5000?[myReq.p,myReq.i,myReq.t]:null;
 const gvOut=()=>{myGv=myGv.filter(g=>Date.now()-g[3]<20000);return myGv.length?myGv.map(g=>g.slice(0,3)):null};
@@ -4559,8 +4558,8 @@ function buy(g,qty){
  if(!addItem(it)){const left=it.cat==='eq'?1:it.n;if(left>=before){toast(TABN[it.cat]+'欄がいっぱい');return}P.gold-=g.price*(before-left);toast('入りきらない分は買えませんでした');return}
  sfx('buy');P.gold-=cost;toast((g.eq?it.name:USE[g.id].name)+(qty>1?' ×'+qty:'')+' を買った');
 }
-function dropGold(n){n=Math.floor(n);if(!(n>0)||TRIAL||dropFull())return;if(n>P.gold){toast('お金が足りない');return}P.gold-=n;{const c={x:P.x+P.dir*20,y:P.y-30,vy:-320,vx:P.dir*70,v:n,t:0,ground:false};coins.push(c);placeDrop(c,null,n)}sfx('coin',.5);toast(n.toLocaleString()+' G を落とした');uiDirty()}
-function dropToGround(tab,i){if(TRIAL||dropFull())return;const it=P.pouch[tab][i];if(!it)return;P.pouch[tab][i]=null;{const c={x:P.x+P.dir*20,y:P.y-30,vy:-300,vx:P.dir*80,it,t:0,ground:false};drops.push(c);placeDrop(c,it)}toast(itName(it)+' を置いた')}
+function dropGold(n){n=Math.floor(n);if(!(n>0)||TRIAL)return;if(n>P.gold){toast('お金が足りない');return}P.gold-=n;{const c={x:P.x+P.dir*20,y:P.y-30,vy:-320,vx:P.dir*70,v:n,t:0,ground:false};coins.push(c);placeDrop(c,null,n)}sfx('coin',.5);toast(n.toLocaleString()+' G を落とした');uiDirty()}
+function dropToGround(tab,i){if(TRIAL)return;const it=P.pouch[tab][i];if(!it)return;P.pouch[tab][i]=null;{const c={x:P.x+P.dir*20,y:P.y-30,vy:-300,vx:P.dir*80,it,t:0,ground:false};drops.push(c);placeDrop(c,it)}toast(itName(it)+' を置いた')}
 
 /* ===== 各ウィンドウの中身 ===== */
 const STN={str:['力','物理攻撃が上がる'],dex:['技','攻撃とクリティカル・回避が少し上がる'],int:['魔力','魔法攻撃とMPが上がる'],vit:['体力','HPと防御が上がる']};

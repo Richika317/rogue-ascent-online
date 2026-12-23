@@ -39,7 +39,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #menu button{background:linear-gradient(#1f4450,#10262e)!important;border:1px solid var(--rim)!important;color:var(--rim2)}
 #menu button:hover{background:linear-gradient(#2a5a68,#16343e)!important}
 #map .mmh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 2px 3px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:3px}#map .mmh span{font-weight:800;color:#fff}#map .mmh small{color:#9fd8ff;font-weight:700}#mm{display:block;background:rgba(0,0,0,.25);border-radius:4px}#map .mml{display:flex;gap:3px;align-items:center;font-size:9.5px;color:#c8d4e0;margin-top:3px}#map .mml i{width:7px;height:7px;border-radius:50%;margin-left:4px;display:inline-block}
-#pthud{position:absolute;left:10px;top:180px;width:172px;display:none;z-index:3;pointer-events:auto;cursor:move;touch-action:none;user-select:none;background:rgba(10,28,34,.72);border:1px solid #c9a25a;border-radius:8px;padding:5px 7px;font-size:11px;color:#eef4f6}#map{cursor:move;touch-action:none;user-select:none;pointer-events:auto}#pthud .pm+.pm{margin-top:5px}#pthud .pn{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}#pthud .pn b{color:#bfe0ff;overflow:hidden;text-overflow:ellipsis}#pthud .pn b.me{color:#ffe08a}#pthud .pn small{color:#c8d4d8;font-size:10px}#pthud .pb{position:relative;height:13px;margin-top:2px;background:#1a1620;border:1px solid #e8dcc0;border-radius:4px;overflow:hidden}#pthud .pb i{position:absolute;left:0;top:0;bottom:0;transition:width .15s}#pthud .pb span{position:absolute;inset:0;text-align:center;font-size:9.5px;line-height:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap}#pthud .far{opacity:.6}#pthud .ko .pb span{color:#ff9a8a}
+#updbar{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:8px;width:max-content;max-width:96vw;box-sizing:border-box;padding:7px 10px 7px 16px;border:2px solid #ffe9a8;border-radius:12px;background:linear-gradient(#e8a83a,#b8701c);color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 2px #5a3000;box-shadow:0 4px 16px #000a;pointer-events:auto}#updbar button{flex:none;min-height:32px;border:0;border-radius:8px;padding:0 14px;background:#fff6dc;color:#6a3a00;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}#updbar #updx{background:none;color:#fff;padding:0 6px;font-size:18px}#pthud{position:absolute;left:10px;top:180px;width:172px;display:none;z-index:3;pointer-events:auto;cursor:move;touch-action:none;user-select:none;background:rgba(10,28,34,.72);border:1px solid #c9a25a;border-radius:8px;padding:5px 7px;font-size:11px;color:#eef4f6}#map{cursor:move;touch-action:none;user-select:none;pointer-events:auto}#pthud .pm+.pm{margin-top:5px}#pthud .pn{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}#pthud .pn b{color:#bfe0ff;overflow:hidden;text-overflow:ellipsis}#pthud .pn b.me{color:#ffe08a}#pthud .pn small{color:#c8d4d8;font-size:10px}#pthud .pb{position:relative;height:13px;margin-top:2px;background:#1a1620;border:1px solid #e8dcc0;border-radius:4px;overflow:hidden}#pthud .pb i{position:absolute;left:0;top:0;bottom:0;transition:width .15s}#pthud .pb span{position:absolute;inset:0;text-align:center;font-size:9.5px;line-height:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap}#pthud .far{opacity:.6}#pthud .ko .pb span{color:#ff9a8a}
 #online,#map{background:rgba(10,28,34,.82)!important;border-color:var(--rim)!important}
 #chat{background:rgba(8,24,30,.82)!important;border-color:var(--rim)!important}
 #chh{background:linear-gradient(#1f4450,#10262e)!important;color:var(--rim2)!important}
@@ -110,7 +110,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
  </div>
  <canvas id="face" width="92" height="92" hidden></canvas><div id="gold" hidden></div><div id="hot" hidden></div>
 </div>
-<div id="toast"></div><div id="bufs"></div><div id="pthud"></div>
+<div id="toast"></div><div id="updbar"><span>新しい版があります。更新してください</span><button id="updgo">更新する</button><button id="updx" aria-label="あとで">×</button></div><div id="bufs"></div><div id="pthud"></div>
 
 <style>
 #pad{position:absolute;inset:0;pointer-events:none;display:none}
@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v095</div>
+<div id="ver">v096</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v095';
+const VER='v096';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -4957,6 +4957,18 @@ function renderPt(){
  const row=(nm,lv,job,m,hp,me)=>{const h=Math.max(0,Math.min(100,+hp||0)),far=m!==mapId;return`<div class="pm${far?' far':''}${h<=0?' ko':''}"><div class="pn"><b class="${me?'me':''}">${esc(nm)}</b><small>Lv.${lv} ${JOBS[job].name}</small></div><div class="pb"><i style="width:${h}%;background:${h<=25?'linear-gradient(#ff9a5a,#d8502a)':'linear-gradient(#ff8a80,#d83a44)'}"></i><span>${h<=0?'たおれている':far?esc(MAPS[m]?.name||'べつの場所')+'　'+Math.ceil(h)+'%':'HP '+Math.ceil(h)+'%'}</span></div></div>`};
  const s=row(P.name,P.lv,P.job,mapId,P.hp/P.mhp*100,1)+mem.slice(0,7).map(o=>row(o.name,o.lv,o.job,o.m,o.hp,0)).join('');if(e._s!==s){e._s=s;e.innerHTML=s}
 }
+/* ===== v096 新しい版のお知らせ ===== 
+   ①置き場の version.json を1分ごとに調べる ②同じ部屋に新しい版の人がいたら気づく */
+let updV='',updHide=0;const verN=v=>/^v\d{3,4}$/.test(v)?+v.slice(1):0;
+function updShow(v){if(verN(v)<=verN(VER))return;if(verN(v)>verN(updV))updV=v;if(Date.now()<updHide)return;const b=$('updbar');if(b.style.display==='flex')return;b.style.display='flex'}
+async function updCheck(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();updShow(String(j&&j.v||''))}}catch(e){}if(updV)updShow(updV)}
+let updPeerT=0;function updPeer(v){if(!(verN(v)>verN(VER)))return;if(/\.github\.io$/.test(location.hostname)){if(Date.now()-updPeerT>15000){updPeerT=Date.now();updCheck()}}else updShow(v)}
+function updGo(){
+ $('updgo').disabled=true;$('updgo').textContent='読み込み中…';
+ try{if(playing&&P&&!TRIAL){if(TR.st)tradeEnd('');for(const d of DRP.splice(0)){if(d.gold)P.gold+=d.gold;else addItem(d.it)}sendPresence(true);persist()}}catch(e){}
+ setTimeout(()=>{if(/\.github\.io$/.test(location.hostname))location.replace(location.pathname+'?v='+encodeURIComponent(updV||Date.now()));else location.reload()},400)}
+$('updgo').addEventListener('click',updGo);$('updx').addEventListener('click',()=>{updHide=Date.now()+300000;$('updbar').style.display='none'});
+setTimeout(updCheck,5000);setInterval(updCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
 function minimap(){
  const c=$('mm'),x=c.getContext('2d');
  const H=Math.round(Math.max(56,Math.min(110,230*M.h/M.w*1.6)));if(c.height!==H)c.height=H;
@@ -4976,13 +4988,14 @@ function drawFace(){const f=$('face');swapCtx(f.getContext('2d'),()=>{const x=cx
 let myCast=null,myCh=1,myParty='',myInv=null,seenInv=new Set(),room=null,others=new Map(),lastSend=0,seenMsg=new Map(),myMsg='',myMsgT=0;
 function sendPresence(force){
  if(!room||!P)return;const now=performance.now();if(!force&&now-lastSend<90)return;lastSend=now;
- room.presence({ra:{ch:myCh,n:P.name.slice(0,10),j:P.job,h:HAIRS.indexOf(P.look.hair),c:CLOTHS.indexOf(P.look.col),lk:{w:P.look.cs|0,s:P.look.hs|0,f:P.look.fc|0,k:Math.max(0,SKINS.indexOf(P.look.skin)),e:eqVis(P.eq)},m:TRIAL?'trial_'+myPeer():mapId,x:Math.round(P.x),y:Math.round(P.y),d:P.dir,p:P.pose,lv:P.lv,pt:PET.on||'',hp:Math.round(P.hp/P.mhp*100),pty:myParty,inv:myInv,tr:TR.pub(),pc:myCast,bd:BROOMS[mapId]?Math.round(myBD):0,hx:hitsOut(),cs:castsOut(),dr:TRIAL?[]:dropsOut(),gr:reqOut(),gv:gvOut(),rv:myRv&&performance.now()-myRv[2]<4000?myRv.slice(0,2):null,bp:BROOMS[mapId]&&myBoss?Math.floor(bossT/30):0,msg:myMsg,mt:myMsgT,mp:myMsgP}}).catch(()=>{});
+ room.presence({ra:{ch:myCh,n:P.name.slice(0,10),j:P.job,h:HAIRS.indexOf(P.look.hair),c:CLOTHS.indexOf(P.look.col),lk:{w:P.look.cs|0,s:P.look.hs|0,f:P.look.fc|0,k:Math.max(0,SKINS.indexOf(P.look.skin)),e:eqVis(P.eq)},m:TRIAL?'trial_'+myPeer():mapId,x:Math.round(P.x),y:Math.round(P.y),d:P.dir,p:P.pose,lv:P.lv,pt:PET.on||'',hp:Math.round(P.hp/P.mhp*100),pty:myParty,inv:myInv,tr:TR.pub(),pc:myCast,bd:BROOMS[mapId]?Math.round(myBD):0,v:VER,hx:hitsOut(),cs:castsOut(),dr:TRIAL?[]:dropsOut(),gr:reqOut(),gv:gvOut(),rv:myRv&&performance.now()-myRv[2]<4000?myRv.slice(0,2):null,bp:BROOMS[mapId]&&myBoss?Math.floor(bossT/30):0,msg:myMsg,mt:myMsgT,mp:myMsgP}}).catch(()=>{});
 }
 function onPeersChange(ch){
  const seen=new Set();{const me=ch.peers.find(p=>p.sameTab);if(me)myPeerId=me.peer}
  for(const pe of ch.peers){
   if(pe.sameTab||pe.kind!=='viewer')continue;
   const r=pe.presence&&pe.presence.ra;if(!r||typeof r!=='object')continue;
+  if(r.v)updPeer(String(r.v));
   if((+r.ch||1)!==myCh)continue;
   seen.add(pe.peer);let o=others.get(pe.peer);
   if(!o){o={x:+r.x||0,y:+r.y||0,walkT:0,msgT:0};others.set(pe.peer,o)}o.peer=pe.peer;

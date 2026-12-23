@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v096</div>
+<div id="ver">v097</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v096';
+const VER='v097';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1046,6 +1046,7 @@ const NPCL={
  salon:{name:'ミラ',role:'美容室',hair:'#e86aa8',col:'#f4e8f0',cape:'#5a3a5a',wpn:'fist',hi:'いらっしゃい。髪型も、顔の雰囲気も、肌の色も、ぜんぶ変えられるわよ。'},
  petshop:{name:'モモ',role:'ペット屋',hair:'#f2a8c0',col:'#f0e6d0',cape:'#c87a9a',wpn:'fist',hi:'この土地の子たちだよ。遠くの地域ほど、すごい子がいるんだ。'},
  shop:{name:'ルル',role:'道具屋',hair:'#e8a04a',col:'#5a8a4a',cape:'#3a2a1a',wpn:'fist',hi:'いらっしゃい！ 回復薬なら任せてね。いらない物も買い取るよ。'},
+ ware:{name:'ネム',role:'倉庫番',hair:'#8ab4d8',col:'#6a5a8a',cape:'#3a3a5a',wpn:'fist',hi:'大事な物、あずかるよ。'},
  gatew:{name:'バルド',role:'闘技場の番人',hair:'#5a3a2a',col:'#8a3a3a',cape:'#3a2a22',wpn:'hammer',hi:'鋼の闘技場には、一度も負けたことのない闘士がいる。腕に自信があるなら行ってみな。'},
  gatem:{name:'ノエル',role:'鏡の間の案内人',hair:'#c8d8ff',col:'#4a4a8a',cape:'#2a2a5a',wpn:'staff',hi:'塔の奥に、鏡の間があります。映った自分と戦う覚悟はありますか。'},
  gatea:{name:'ハヤテ',role:'嵐の巣の見張り',hair:'#6aa86a',col:'#3a6a4a',cape:'#2a4a3a',wpn:'bow',hi:'天の上の嵐の巣に、雷の竜が棲みついた。風に飛ばされないようにな。'},
@@ -1165,14 +1166,14 @@ const MAPS={
   ropes:[{x:720,t:670,b:820},{x:2620,t:670,b:820},{x:1700,t:540,b:820}],
   portals:[{x:70,to:'warrior_town',tx:1840,label:'← 鋼の砦（戦士の地）'},{x:3330,to:'mage_town',tx:160,label:'星見の塔（魔法使いの地） →'},{x:1000,to:'archer_town',tx:160,label:'↑ 風鳴りの村（弓使いの地）'},{x:2400,to:'thief_town',tx:160,label:'↓ 霧の街（盗賊の地）'},{x:1700,to:'field1',tx:160,label:'風の草原（Lv.1〜）'}],
   houses:[{x:200,w:220,h:150,c:'#9e3a3a'},{x:1180,w:200,h:140,c:'#5a8a4a'},{x:2000,w:220,h:150,c:'#6a5a3a'},{x:2900,w:220,h:150,c:'#3e5fc8'}],
-  npcs:[['shop',1350],['salon',2700],['petshop',2050]],spawns:[]},
- warrior_town:townMap('鋼の砦',{sky:['#e8b888','#7a8ab0'],hill:'#7a6a5a',grass:'#8a8a5a',dirt:'#5a4a3a'},[['astral',500],['gra',900],['val',1250],['petshop',1480],['gatew',1600]],
+  npcs:[['shop',1350],['salon',2700],['petshop',2050],['ware',1540]],spawns:[]},
+ warrior_town:townMap('鋼の砦',{sky:['#e8b888','#7a8ab0'],hill:'#7a6a5a',grass:'#8a8a5a',dirt:'#5a4a3a'},[['ware',330],['astral',500],['gra',900],['val',1250],['petshop',1480],['gatew',1600]],
   [{x:280,to:'thief_town',tx:1720,label:'← 霧の街（盗賊の地）'},{x:1720,to:'archer_town',tx:280,label:'風鳴りの村（弓使いの地） →'},{x:70,to:'canyon',tx:2640,label:'← 鉄の峡谷（Lv.14〜）'},{x:1930,to:'town',tx:160,label:'ルミナの町へ →'}],[{x:300,w:260,h:170,c:'#7a3a3a'},{x:1000,w:300,h:180,c:'#6a6a7a'}]),
- mage_town:townMap('星見の塔',{sky:['#b8a8e8','#2a2a5a'],hill:'#4a4a7a',grass:'#6a8a8a',dirt:'#3a3a4a'},[['elfin',600],['iya',1000],['petshop',1450],['gatem',1250]],
+ mage_town:townMap('星見の塔',{sky:['#b8a8e8','#2a2a5a'],hill:'#4a4a7a',grass:'#6a8a8a',dirt:'#3a3a4a'},[['ware',330],['elfin',600],['iya',1000],['petshop',1450],['gatem',1250]],
   [{x:280,to:'archer_town',tx:1720,label:'← 風鳴りの村（弓使いの地）'},{x:1720,to:'thief_town',tx:280,label:'霧の街（盗賊の地） →'},{x:70,to:'town',tx:3240,label:'← ルミナの町へ'},{x:1930,to:'lakeside',tx:160,label:'星降る湖畔（Lv.20〜） →'}],[{x:300,w:220,h:260,c:'#4a4a8a'},{x:1300,w:240,h:160,c:'#8a6ab8'}]),
- archer_town:townMap('風鳴りの村',{sky:['#f2e8b0','#8ac8e8'],hill:'#7aa870',grass:'#8ac060',dirt:'#6a5030'},[['sera',800],['petshop',1450],['gatea',1150]],
+ archer_town:townMap('風鳴りの村',{sky:['#f2e8b0','#8ac8e8'],hill:'#7aa870',grass:'#8ac060',dirt:'#6a5030'},[['ware',330],['sera',800],['petshop',1450],['gatea',1150]],
   [{x:280,to:'warrior_town',tx:1720,label:'← 鋼の砦（戦士の地）'},{x:1720,to:'mage_town',tx:280,label:'星見の塔（魔法使いの地） →'},{x:70,to:'town',tx:1000,label:'← ルミナの町へ'},{x:1930,to:'field2',tx:160,label:'草原の奥地（Lv.18〜） →'}],[{x:300,w:240,h:150,c:'#5a8a4a'},{x:1300,w:220,h:150,c:'#8a6a3a'}]),
- thief_town:townMap('霧の街',{sky:['#8a8a9a','#3a3a4a'],hill:'#4a4a5a',grass:'#5a5a5a',dirt:'#3a3230',dark:.18},[['zev',600],['gori',1000],['petshop',1450],['gatet',1250]],
+ thief_town:townMap('霧の街',{sky:['#8a8a9a','#3a3a4a'],hill:'#4a4a5a',grass:'#5a5a5a',dirt:'#3a3230',dark:.18},[['ware',330],['zev',600],['gori',1000],['petshop',1450],['gatet',1250]],
   [{x:280,to:'mage_town',tx:1720,label:'← 星見の塔（魔法使いの地）'},{x:1720,to:'warrior_town',tx:280,label:'鋼の砦（戦士の地） →'},{x:70,to:'town',tx:2400,label:'← ルミナの町へ'},{x:1930,to:'alley',tx:160,label:'霧の旧市街（Lv.16〜） →'}],[{x:250,w:260,h:180,c:'#3a3440'},{x:1250,w:300,h:170,c:'#5a4a4a'}]),
  canyon:field('鉄の峡谷',2800,11,{sky:['#f0c890','#9a8ab0'],hill:'#9a7a5a',grass:'#b89a6a',dirt:'#6a4a30'},['rockling','scorpion','ironbeetle','cragboar'],
   [{x:70,to:'quarry',tx:2840,label:'← 灼熱の採石場（Lv.32〜）'},{x:2730,to:'warrior_town',tx:160,label:'鋼の砦へ →'}]),
@@ -1249,7 +1250,7 @@ const R={resp:1e9,room:1,hpm:33};B('melvia','海竜メルヴィア',240,240,190,
 const L=['aurora',...F4.map(f=>f[0])],W0={aurora:2000},nm={aurora:'暁の都アウロラ'},min={};F4.forEach(f=>{W0[f[0]]=f[2];nm[f[0]]=f[1];min[f[0]]=f[4][0][2]});
 F4.forEach(([id,n,w,seed,ms],i)=>{const pv=L[i],nx=L[i+2];MAPS[id]=field(n,w,seed,{hill:'#6a6aa0'},ms.map(m=>m[0]),[{x:70,to:pv,tx:W0[pv]-160,label:'← '+nm[pv]+'へ'},nx?{x:w-70,to:nx,tx:160,label:`${nm[nx]}（Lv.${min[nx]}〜） →`}:{x:w-70,to:'aurora',tx:1000,label:'暁の都アウロラへ →'}])});
 for(const [m,b] of [['clockcity','chronoa'],['starabyss','valgas'],['thunderfield','zephard'],['genesis','ende']])MAPS[m].spawns.push([b,-3,1]);
-MAPS.aurora=townMap('暁の都アウロラ',{hill:'#c89ab0'},[['shop',420],['petshop',620],['noa',850],['orvo',1060],['gatev',1250],['gatef',1420],['gatex',1590],['salon',250]],[{x:70,to:'town',tx:1700,label:'← ルミナの町へ'},{x:1930,to:'moonshore',tx:160,label:'月虹の海辺（Lv.200〜） →'},{x:1690,to:'starabyss',tx:160,label:'↑ 星炎の深淵（Lv.275〜）'}],[{x:260,w:240,h:210,c:'#c86a8a'},{x:760,w:280,h:250,c:'#e0a050'},{x:1300,w:240,h:220,c:'#6a7ac8'}]);
+MAPS.aurora=townMap('暁の都アウロラ',{hill:'#c89ab0'},[['shop',420],['petshop',620],['noa',850],['orvo',1060],['gatev',1250],['gatef',1420],['gatex',1590],['salon',250],['ware',1810]],[{x:70,to:'town',tx:1700,label:'← ルミナの町へ'},{x:1930,to:'moonshore',tx:160,label:'月虹の海辺（Lv.200〜） →'},{x:1690,to:'starabyss',tx:160,label:'↑ 星炎の深淵（Lv.275〜）'}],[{x:260,w:240,h:210,c:'#c86a8a'},{x:760,w:280,h:250,c:'#e0a050'},{x:1300,w:240,h:220,c:'#6a7ac8'}]);
 for(const [m,x,l] of [['volcano',160,1],['astraltower',3240,0],['skypeak',3240,0],['abyss',3240,0]])MAPS[m].portals.push({x:l?70:3330,to:'aurora',tx:1000,label:l?'← 暁の都アウロラ（Lv.200〜）':'暁の都アウロラ（Lv.200〜） →'});
 MAPS.town.portals.push({x:2720,to:'aurora',tx:1000,label:'↑ 暁の都アウロラ（Lv.200〜）'});
 const room=(id,name,b,x)=>MAPS[id]={name,w:1700,h:900,ground:820,sky:['#446','#113'],hill:'#4a4a8a',grass:'#8a9ad8',dirt:'#2a2a4a',bossRoom:1,plats:[{x:180,y:660,w:300},{x:1220,y:660,w:300}],ropes:[{x:330,t:660,b:820},{x:1370,t:660,b:820}],portals:[{x:70,to:'aurora',tx:x,label:'出口'}],spawns:[[b,-4,1]]};
@@ -1575,7 +1576,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const a=actOf(codeOf(e));if(a)keys[a]=0;if(playing&&ALLKEYS.has(e.code)&&!typing())e.preventDefault()});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 // ゲーム内では右クリックメニュー・戻る/進むボタンを出さない
-document.addEventListener('contextmenu',e=>{if(!typing())e.preventDefault();const c=e.target.closest&&e.target.closest('#winv [data-dg="inv"]');if(c&&playing&&isOpen('shop')){sellAsk(c.dataset.tab,+c.dataset.i);return}if(c&&playing){const it=P.pouch[c.dataset.tab][+c.dataset.i];if(it&&it.cat==='eq'){equipFrom(+c.dataset.i);refreshWins();persist();return}itemMenu(e,c.dataset.tab,+c.dataset.i);return}const q=e.target.closest&&e.target.closest('[data-dg="eq"]');if(q&&playing){unequip(q.dataset.slot);refreshWins();persist()}});
+document.addEventListener('contextmenu',e=>{if(!typing())e.preventDefault();const c=e.target.closest&&e.target.closest('#winv [data-dg="inv"]');if(c&&playing&&isOpen('shop')){sellAsk(c.dataset.tab,+c.dataset.i);return}if(c&&playing&&isOpen('whw')){whIn(c.dataset.tab,+c.dataset.i);return}{const g=e.target.closest&&e.target.closest('[data-dg="wh"]');if(g&&playing){whOut(g.dataset.tab,+g.dataset.i);return}}if(c&&playing){const it=P.pouch[c.dataset.tab][+c.dataset.i];if(it&&it.cat==='eq'){equipFrom(+c.dataset.i);refreshWins();persist();return}itemMenu(e,c.dataset.tab,+c.dataset.i);return}const q=e.target.closest&&e.target.closest('[data-dg="eq"]');if(q&&playing){unequip(q.dataset.slot);refreshWins();persist()}});
 for(const t of['mousedown','mouseup','auxclick'])addEventListener(t,e=>{if(e.button===3||e.button===4){e.preventDefault();e.stopPropagation()}},true);
 function bindPad(b){const a=b.dataset.a;
  const on=e=>{e.preventDefault();if(!keys[a])pressed[a]=1;keys[a]=1;b.classList.add('on')};
@@ -1657,10 +1658,11 @@ function updatePlayer(dt){
  updateRevive(dt);
  if(p.ground){
   p.vx=((R?1:0)-(L?1:0))*SPD*(1+pbv('spd'))*(acting||p.crouch?0:1);
+  if(p.slide){const v=p.slide,w=p.vx;if(p.rope||w*v<0||Math.abs(v)<Math.max(25,w*v>0?Math.abs(w):0))p.slide=0;else{p.vx=v;p.slide=v*Math.max(0,1-dt*10);if(Math.random()<dt*30)PTC.emit({x:p.x-Math.sign(v)*6,y:p.y-2,n:1,c:'#e8dcc8',v:[10,40],l:.35,g:-20,ty:0})}}
   if(!acting){if(R)p.dir=1;if(L)p.dir=-1}
-  if(pressed.jump){const s=onSurf(p.x,p.y);if(keys.down&&s&&s!=='g'){p.drop=.25;p.ground=false;p.vy=40}else{p.vy=-JUMP;p.ground=false;p.vx=((R?1:0)-(L?1:0))*SPD;sfx('jump',.6)}}
- }else{if(!acting){if(R&&!L)p.dir=1;if(L&&!R)p.dir=-1}if(p.airT>0){p.airT-=dt;if((R&&p.vx<0)||(L&&p.vx>0))p.vx*=Math.max(0,1-dt*5)}else{const want=((R?1:0)-(L?1:0))*SPD;if(Math.abs(p.vx)>SPD&&want*p.vx>=0)p.vx*=Math.max(0,1-dt*.1);else if(want)p.vx+=(want-p.vx)*Math.min(1,dt*5)}}
- if(!p.ground){const yp=p.y;p.vy=Math.min(p.vy+GRAV*(p.dj===2&&Math.abs(p.vx)>SPD?.68:1)*dt,1100);p.y+=p.vy*dt;if(p.vy>0){const ly=landY(p.x,yp,p.y,p.drop<=0);if(ly!==null){p.y=ly;p.vy=0;p.ground=true;p.dj=0;p.airT=0}}}
+  if(pressed.jump){const s=onSurf(p.x,p.y);if(keys.down&&s&&s!=='g'){p.drop=.25;p.ground=false;p.vy=40}else{p.vy=-JUMP;p.ground=false;p.slide=0;p.vx=((R?1:0)-(L?1:0))*SPD;sfx('jump',.6)}}
+ }else{if(!acting){if(R&&!L)p.dir=1;if(L&&!R)p.dir=-1}if(p.airT>0){p.airT-=dt;if((R&&p.vx<0)||(L&&p.vx>0))p.vx*=Math.max(0,1-dt*5)}else{const want=((R?1:0)-(L?1:0))*SPD;if(p.dj===2&&Math.abs(p.vx)>SPD&&want*p.vx>=0)p.vx*=Math.max(0,1-dt*2);else if(want)p.vx+=(want-p.vx)*Math.min(1,dt*5)}}
+ if(!p.ground){const yp=p.y;p.vy=Math.min(p.vy+GRAV*dt,1100);p.y+=p.vy*dt;if(p.vy>0){const ly=landY(p.x,yp,p.y,p.drop<=0);if(ly!==null){p.y=ly;p.vy=0;p.ground=true;if(p.dj===2)p.slide=p.vx;p.dj=0;p.airT=0}}}
  p.x+=p.vx*dt;
  if(p.knock){p.x+=p.knock*dt;p.knock*=.86;if(Math.abs(p.knock)<10)p.knock=0}
  p.x=Math.max(20,Math.min(M.w-20,p.x));
@@ -1713,7 +1715,7 @@ function airStep(){
  const p=P;if(isMageLine(p.job)||p.dj||p.rope||!(p.sk.airstep>0)||p.hp<=0)return;
  if(p.mp<2){popText(p.x,p.y-90,'MPが足りない','#9fc4ff',13);return}
  sfx('air');p.mp-=2;const lv=p.sk.airstep,d=keys.right?1:keys.left?-1:p.dir;p.dir=d;
- p.vx=d*(460+lv*40);p.vy=Math.min(p.vy,-270);p.dj=2;p.airT=.12;
+ p.vx=d*(520+lv*40);p.vy=Math.min(p.vy,-190);p.dj=2;p.airT=.4;
  fx.push({k:'after',x:p.x,y:p.y,dir:d,t:0,life:.35});pushEv('!air');
 }
 function teleport(lv){
@@ -3990,6 +3992,7 @@ let SHOPK='item';
 function talk(n){
  if(roomOfGate(n.id)){bossGate(n);return}
  if(n.id==='salon'){openWin('salw');toast('美容室ミラ');return}
+ if(n.id==='ware'){if(TRIAL){toast('体験中は使えません');return}if(isOpen('shop'))closeWin('shop');whTab=WIN.invw.body.dataset.tab||'eq';openWin('whw');openWin('invw');toast('倉庫番ネム');return}
  if(n.id==='petshop'){SHOPK='pet';openWin('shop');openWin('invw');toast('ペット屋モモ');return}
  if(n.id==='shop')SHOPK='item';
  if(n.id==='shop'&&!npcQuestMark('shop')){openWin('shop');openWin('invw');toast('道具屋ルル');return}
@@ -4027,6 +4030,7 @@ const WIN={
  invw:{id:'winv',t:'持ち物',x:.66,y:.1,r:()=>renderInv()},
  keyw:{id:'wkeys',t:'キー設定',x:.5,y:.98,c:1,r:()=>renderKeys()},
  shop:{id:'wshop',t:'道具屋',x:.03,y:.08,r:()=>renderShop()},
+ whw:{id:'wware',t:'倉庫',x:.03,y:.08,r:()=>renderWh()},
  petw:{id:'wpet',t:'ペット',x:.36,y:.12,r:()=>renderPet()},
  optw:{id:'wopt',t:'設定',x:.3,y:.1,r:()=>renderOpt()},
  ptw:{id:'wparty',t:'パーティー',x:.03,y:.3,r:()=>renderParty()},
@@ -4728,6 +4732,41 @@ function askNum(title,max,cb,def,info){
 }
 const SHOP=[{id:'pot'},{id:'mpot'},{id:'opot'},{id:'ret'},{id:'tstone'},{id:'chair'}];
 function shopGoods(){const wp=JOBS[P.job].wpn;if(SHOPK==='pet')return Object.keys(PETS).filter(id=>PETS[id].at===mapId).map(id=>({pet:id,price:PETS[id].price,own:PET.s.owned.includes(id)}));return[...SHOP.map(g=>({...g,price:USE[g.id].price})),{eq:1,lv:1,price:120,name:'見習いの'+WNAME[wp]},{eq:1,lv:8,price:900,name:'鉄の'+WNAME[wp]},{eq:1,lv:15,price:2600,name:'鋼の'+WNAME[wp]}]}
+/* ===== v096 倉庫：この端末の全キャラで共有（ra_wh）。1回ごとに読んで書くので、別のタブで開いていてもずれない ===== */
+const WH_N=96;let whTab='eq';
+function whGet(){let w=null;try{w=JSON.parse(localStorage.getItem('ra_wh')||'null')}catch(e){}w=w&&typeof w==='object'?w:{};const o={gold:Math.max(0,Math.floor(+w.gold||0))};for(const t of['eq','use','etc'])o[t]=Array.from({length:WH_N},(_,i)=>{const it=Array.isArray(w[t])?w[t][i]:null;return it&&it.cat===t?it:null});return o}
+function whClean(w){const n=P;if(!P)P={iid:1};try{const o={gold:Math.max(0,Math.min(1e15,Math.floor(+w.gold||0)))};for(const t of['eq','use','etc'])o[t]=Array.from({length:WH_N},(_,i)=>{const x=Array.isArray(w[t])?w[t][i]:null;return x&&x.cat===t?unslim(slim(x)):null});return o}finally{P=n}}
+function whSet(w){try{localStorage.setItem('ra_wh',JSON.stringify(w));return true}catch(e){toast('倉庫に保存できませんでした');return false}}
+const whEmpty=w=>!w.gold&&['eq','use','etc'].every(t=>!w[t].some(Boolean));
+/* 入る数だけ入れて、入った数を返す */
+function whPut(arr,it,n){if(it.cat==='eq'){const i=arr.indexOf(null);if(i<0)return 0;arr[i]=it;return 1}
+ const mx=stackMax(it.cat,it.id);let k=n;for(const s of arr)if(k&&s&&s.id===it.id&&s.n<mx){const a=Math.min(k,mx-s.n);s.n+=a;k-=a}
+ while(k>0){const i=arr.indexOf(null);if(i<0)break;const a=Math.min(k,mx);arr[i]={cat:it.cat,id:it.id,n:a};k-=a}return n-k}
+function whDone(){sfx('item',.5);hideTip();persist();refreshWins()}
+function whIn(tab,i){
+ if(TRIAL)return;const it=P.pouch[tab][i];if(!it)return;
+ const go=n=>{if(!isOpen('whw')||P.pouch[tab][i]!==it)return;const w=whGet(),k=whPut(w[tab],it,Math.min(n,it.n||1));if(!k){toast('倉庫の'+TABN[tab]+'欄がいっぱいです');return}if(!whSet(w))return;if(it.cat==='eq'||k>=it.n)P.pouch[tab][i]=null;else it.n-=k;whTab=tab;whDone()};
+ if(it.cat!=='eq'&&it.n>1)askNum(`${itName(it)} をいくつ預けますか？`,it.n,go,it.n);else go(1)}
+function whOut(tab,i){
+ if(TRIAL)return;const it=whGet()[tab][i];if(!it)return;const key=JSON.stringify(it);
+ const go=n=>{if(!isOpen('whw'))return;const w=whGet(),x=w[tab][i];if(JSON.stringify(x)!==key){toast('倉庫の中身が変わりました');renderWh();return}
+  const k=it.cat==='eq'?whPut(P.pouch.eq,{...x,id:P.iid++},1):whPut(P.pouch[tab],x,Math.min(n,x.n));if(!k){toast(TABN[tab]+'欄がいっぱいです');return}
+  if(x.cat==='eq'||k>=x.n)w[tab][i]=null;else x.n-=k;whSet(w);WIN.invw.body.dataset.tab=tab;whDone()};
+ if(it.cat!=='eq'&&it.n>1)askNum(`${itName(it)} をいくつ取り出しますか？`,it.n,go,it.n);else go(1)}
+function whSort(){const w=whGet(),t=whTab,a=w[t].filter(Boolean),b=Array(WH_N).fill(null);if(t==='eq')a.sort((x,y)=>String(x.slot).localeCompare(String(y.slot))||y.lv-x.lv||y.r-x.r);else a.sort((x,y)=>String(x.id).localeCompare(String(y.id)));for(const it of a)whPut(b,it,it.n||1);w[t]=b;whSet(w);renderWh()}
+function renderWh(){
+ const w=whGet(),b=WIN.whw.body,t=whTab,a=w[t],st=b.querySelector('.whg')?.scrollTop||0;
+ b.innerHTML=`<div style="width:min(366px,90vw)"><div class="tabs">${Object.keys(TABN).map(k=>`<button data-wt="${k}" class="${k===t?'on':''}">${TABN[k]}</button>`).join('')}</div>
+ <div class="grid whg" data-drop="wh" style="grid-template-columns:repeat(6,minmax(0,1fr));height:280px;overflow-y:scroll">${a.map((it,i)=>`<div class="cell ${it&&it.cat==='eq'?'r'+it.r:''}" data-drop="wh" ${it?`data-dg="wh" data-tab="${t}" data-i="${i}" data-tip="wh:${t}:${i}"`:''}>${icon(it,it&&it.n>1?`<em>${it.n}</em>`:'')}</div>`).join('')}</div>
+ <div class="slotadd"><button class="chip" id="whsort" style="padding:2px 12px;font-size:12px">整理</button><small>枠 ${a.filter(Boolean).length} / ${WH_N}</small></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0"><b style="color:#ffe08a">倉庫 ${w.gold.toLocaleString()} G</b><span><button class="chip" id="whgi" style="padding:2px 10px;font-size:12px">お金を預ける</button> <button class="chip" id="whgo" style="padding:2px 10px;font-size:12px">引き出す</button></span></div>
+ <small class="ivh">ドラッグかダブルクリックで、預ける・取り出す。ここに入れた物とお金は、この端末のほかのキャラでも取り出せます。</small></div>`;
+ b.querySelector('.whg').scrollTop=st;
+ b.querySelectorAll('[data-wt]').forEach(x=>x.addEventListener('click',()=>{whTab=x.dataset.wt;WIN.invw.body.dataset.tab=whTab;hideTip();renderWh();if(isOpen('invw'))renderInv()}));
+ $('whsort').addEventListener('click',()=>{whSort();sfx('btn')});
+ $('whgi').addEventListener('click',()=>{if(P.gold<1){toast('お金がありません');return}askNum('預けるお金',Math.floor(P.gold),n=>{n=Math.min(n,Math.floor(P.gold));if(!(n>0)||!isOpen('whw'))return;const w=whGet();w.gold+=n;if(!whSet(w))return;P.gold-=n;whDone()},Math.floor(P.gold))});
+ $('whgo').addEventListener('click',()=>{const g=whGet().gold;if(g<1){toast('倉庫にお金がありません');return}askNum('引き出すお金',g,n=>{const w=whGet();n=Math.min(n,w.gold);if(!(n>0)||!isOpen('whw'))return;w.gold-=n;if(!whSet(w))return;P.gold+=n;whDone()},g)});
+}
 function renderShop(){
  const w=WIN.shop.body,gs=shopGoods();
  w.innerHTML=`<div class="shop">${gs.map((g,i)=>g.pet?`<div class="gd" data-tip="pet:${g.pet}">${petIcon(g.pet)}<div class="tx"><b>ペット：${PETS[g.pet].name}</b><small>${PETS[g.pet].tip}アイテムを拾い、薬で回復してくれる。　<span style="color:#ffe08a">${g.price.toLocaleString()} G</span></small></div>${g.own?'<button disabled>なかま</button>':`<button data-b="${i}" data-q="1">買う</button>`}</div>`:`<div class="gd" ${g.eq?'':`data-tip="use:${g.id}"`}>${g.eq?icon({cat:'eq',slot:'wpn',r:0}):icon({cat:'use',id:g.id})}<div class="tx"><b>${g.eq?g.name:USE[g.id].name}</b><small>${g.eq?'Lv.'+g.lv+'〜 '+JOBS[P.job].name+'用の武器':USE[g.id].tip}　<span style="color:#ffe08a">${g.price.toLocaleString()} G</span></small></div>${g.eq?`<button data-b="${i}" data-q="1">買う</button>`:`<button data-b="${i}" data-q="ask">買う</button>`}</div>`).join('')}
@@ -4858,19 +4897,22 @@ function dbl(src){
  if(src.dg==='inv'){
   const it=P.pouch[src.tab][+src.i];if(!it)return;
   if(isOpen('shop')){sellAsk(src.tab,+src.i);return}
+  if(isOpen('whw')){whIn(src.tab,+src.i);return}
   else if(it.cat==='eq')equipFrom(+src.i);
   else if(it.cat==='use')useItemId(it.id);
- }else if(src.dg==='eq')unequip(src.slot);
+ }else if(src.dg==='wh'){whOut(src.tab,+src.i);return}else if(src.dg==='eq')unequip(src.slot);
  refreshWins();persist();
 }
 function dropOn(src,t,overWin){
  const dz=t&&t.drop;
+ if(src.dg==='wh'){if(dz==='inv'||dz==='invpg')whOut(src.tab,+src.i);return}
  if(src.dg==='inv'){
   const tab=src.tab,i=+src.i,it=P.pouch[tab][i];if(!it)return;
   if(dz==='inv'&&t.tab===tab){const j=+t.i;const a=P.pouch[tab];if(it.cat!=='eq'&&a[j]&&a[j].id===it.id&&i!==j){const mx=stackMax(it.cat,it.id),m=Math.min(it.n,mx-a[j].n);a[j].n+=m;it.n-=m;if(!it.n)a[i]=null}else[a[i],a[j]]=[a[j],a[i]]}
   else if(dz==='eq'){if(it.cat==='eq')equipFrom(i,t.slot);else toast('装備できるのは装備アイテムだけです')}
   else if(dz==='key'){if(it.cat==='use'){P.keys[t.code]='it:'+it.id;toast(USE[it.id].name+' を '+KLAB(t.code)+' に置いた')}else toast('キーに置けるのは消費アイテムとスキルです')}
   else if(dz==='shop'){sellAsk(tab,i);return}
+  else if(dz==='wh'){whIn(tab,i);return}
   else if(dz==='trade')tradeAdd(tab,i);
   else if(dz==='invpg')invToPage(tab,i,+t.pg);
   else if(dz==='enh')enhPut(it);
@@ -4918,7 +4960,7 @@ function useTip(id,extra){const u=USE[id];if(!u)return'';const eff=[u.hp?(u.hp>=
 function tipHTML(s){
  const [k,a,b]=s.split(':');let it=null;
  if(k==='enh'){const c=enhItem(),n=c&&(a==='next'?enhNext(c):c);return n?eqBox(n,a==='next'?((c.enh||0)<10?'強化した後':'上限解放した後'):'いまの装備'):''}
- if(k==='inv')it=P.pouch[a][+b];else if(k==='eq')it=P.eq[a];else if(k==='trm'||k==='trt'){it=(k==='trm'?TR.items:TRT)[+a];if(!it)return'';if(it.cat==='eq')return eqCompare(it);const n=`<small>交換に出ている数：${it.n.toLocaleString()}個</small>`;return it.cat==='use'?useTip(it.id,n):isStone(it)?stoneTip(it).replace(/<small>[^<]*個持っている<\/small>/,n):`<b>${esc(itName(it))}</b><br><span class="tk">素材</span><br>分解すると、装備を強くする石になる。<br>${n}`}
+ if(k==='inv')it=P.pouch[a][+b];else if(k==='wh'){it=whGet()[a][+b];if(it&&it.cat==='eq')return eqCompare(it)}else if(k==='eq')it=P.eq[a];else if(k==='trm'||k==='trt'){it=(k==='trm'?TR.items:TRT)[+a];if(!it)return'';if(it.cat==='eq')return eqCompare(it);const n=`<small>交換に出ている数：${it.n.toLocaleString()}個</small>`;return it.cat==='use'?useTip(it.id,n):isStone(it)?stoneTip(it).replace(/<small>[^<]*個持っている<\/small>/,n):`<b>${esc(itName(it))}</b><br><span class="tk">素材</span><br>分解すると、装備を強くする石になる。<br>${n}`}
  if(it){
   if(it.cat==='eq')return k==='inv'?eqCompare(it):eqBox(it);
   if(it.cat==='use')return useTip(it.id,`<small>${it.n}個持っている　売値 ${sellPrice(it)} G</small>`);
@@ -4967,7 +5009,7 @@ function updGo(){
  $('updgo').disabled=true;$('updgo').textContent='読み込み中…';
  try{if(playing&&P&&!TRIAL){if(TR.st)tradeEnd('');for(const d of DRP.splice(0)){if(d.gold)P.gold+=d.gold;else addItem(d.it)}sendPresence(true);persist()}}catch(e){}
  setTimeout(()=>{if(/\.github\.io$/.test(location.hostname))location.replace(location.pathname+'?v='+encodeURIComponent(updV||Date.now()));else location.reload()},400)}
-$('updgo').addEventListener('click',updGo);$('updx').addEventListener('click',()=>{updHide=Date.now()+300000;$('updbar').style.display='none'});
+document.body.append($('updbar'));for(const k of['pointerdown','click','mousedown','touchstart'])$('updbar').addEventListener(k,e=>e.stopPropagation());$('updgo').addEventListener('click',updGo);$('updx').addEventListener('click',()=>{updHide=Date.now()+300000;$('updbar').style.display='none'});
 setTimeout(updCheck,5000);setInterval(updCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
 function minimap(){
  const c=$('mm'),x=c.getContext('2d');
@@ -5151,6 +5193,7 @@ function frame(now){
   for(const o of others.values()){if(o.pet){const tx=o.x-o.dir*42;o.px=(o.px??tx)+(tx-(o.px??tx))*Math.min(1,dt*4)}o.x+=(o.tx-o.x)*Math.min(1,dt*10);o.y+=(o.ty-o.y)*Math.min(1,dt*10);if(o.pose==='walk'||o.pose==='climb')o.walkT+=dt;o.msgT=Math.max(0,(o.msgT||0)-dt)}
   if(P.msgT)P.msgT=Math.max(0,P.msgT-dt);
   if(isOpen('shop')){const sn=npcs.find(n=>n.id===(SHOPK==='pet'?'petshop':'shop'));if(!sn||Math.abs(sn.x-P.x)>320)closeWin('shop')}
+  if(isOpen('whw')){const sn=npcs.find(n=>n.id==='ware');if(!sn||Math.abs(sn.x-P.x)>320)closeWin('whw')}
   if(frameN%30===0&&OPT.bgm){const want=bossNear()?'boss':mapId;if(bgmKey!==want)bgm(want)}
   uiT+=dt;if(uiD&&uiT>.3){uiD=0;uiT=0;badges();refreshWins();persist()}
   sendPresence();saveT+=dt;if(saveT>5){saveT=0;persist()}
@@ -5224,18 +5267,19 @@ $('sgo').addEventListener('click',enterGame);
 $('snew').addEventListener('click',()=>scr('M'));
 /* v093 セーブの引っ越し：キャラ全部を1つの文字列にして、別の場所へ持っていく */
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function packSave(){const d=new TextEncoder().encode(JSON.stringify({list:CH.list}));if(!window.CompressionStream)return'RA0:'+b64(d);return'RA1:'+b64(new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()))}
+async function packSave(){const d=new TextEncoder().encode(JSON.stringify({list:CH.list,wh:whGet()}));if(!window.CompressionStream)return'RA0:'+b64(d);return'RA1:'+b64(new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()))}
 async function unpackSave(t){t=t.replace(/\s+/g,'');const k=t.slice(0,4),d=unb64(t.slice(4));if(k==='RA0:')return JSON.parse(new TextDecoder().decode(d));if(k!=='RA1:')throw 0;
  const rd=new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>8e6)throw 0;a.push(value)}return JSON.parse(await new Blob(a).text())}
 const okChar=c=>c&&typeof c==='object'&&typeof c.name==='string'&&JOBS[c.job]&&c.look&&typeof c.look==='object'&&c.st&&c.sk&&c.keys&&(c.v===2||c.v===3)&&['lv','exp','gold','bhp','bmp'].every(k=>Number.isFinite(c[k]))&&c.lv>=1&&c.lv<=MAX_LV;
-$('smove').addEventListener('click',()=>{$('xmsg').textContent='';$('xtx').value='';$('xout').disabled=!CH.list.length;scr('X')});
+$('smove').addEventListener('click',()=>{$('xmsg').textContent='';$('xtx').value='';$('xout').disabled=!CH.list.length&&whEmpty(whGet());scr('X')});
 $('xout').addEventListener('click',async()=>{try{const t=await packSave();$('xtx').value=t;try{await navigator.clipboard.writeText(t);$('xmsg').textContent=`${CH.list.length}人分をコピーしました。引っ越し先で貼ってください。`}catch(e){$('xtx').focus();$('xtx').select();$('xmsg').textContent='下の枠に文字を出しました。全部選んでコピーしてください。'}}catch(e){$('xmsg').textContent='書き出せませんでした。'}});
 $('xin').addEventListener('click',async()=>{const m=$('xmsg');let d;try{d=await unpackSave($('xtx').value)}catch(e){m.textContent='読み込めませんでした。文字が全部入っているか確かめてください。';return}
+ let whm='';if(d&&d.wh&&typeof d.wh==='object'){const c=o=>{try{return whClean(o)}catch(e){return null}},n=c(d.wh);if(n&&!whEmpty(n)){if(whEmpty(whGet())){if(whSet(n))whm='倉庫の中身も入りました。'}else whm='倉庫は、こちらに中身があるので読み込みませんでした。'}}
  const all=Array.isArray(d&&d.list)?d.list.slice(0,6):[],L=[];for(const c of all)if(okChar(c)){try{L.push(migrate(c))}catch(e){}}
- if(!L.length){m.textContent='読み込めるキャラが入っていませんでした。';return}
+ if(!L.length){m.textContent='読み込めるキャラが入っていませんでした。'+whm;return}
  const have=new Set(CH.list.map(c=>JSON.stringify(c))),nw=L.filter(c=>!have.has(JSON.stringify(c))),room=6-CH.list.length,add=nw.slice(0,room);
- if(!nw.length){m.textContent='同じキャラがもう入っています。';return}if(!add.length){m.textContent='キャラがいっぱいです（6人まで）。';return}
- CH.list.push(...add);saveChars();$('xout').disabled=false;$('xtx').value='';m.textContent=`${add.length}人を読み込みました。`+(nw.length>add.length?`（${nw.length-add.length}人は、いっぱいで入りませんでした）`:'')});
+ if(!nw.length){m.textContent='同じキャラがもう入っています。'+whm;return}if(!add.length){m.textContent='キャラがいっぱいです（6人まで）。'+whm;return}
+ CH.list.push(...add);saveChars();$('xout').disabled=false;$('xtx').value='';m.textContent=`${add.length}人を読み込みました。`+whm+(nw.length>add.length?`（${nw.length-add.length}人は、いっぱいで入りませんでした）`:'')});
 
 $('sdel').addEventListener('click',()=>{if(!CH.list[selSlot])return;if(!delArm){delArm=1;renderSlots();return}delArm=0;const n=CH.list[selSlot].name;CH.list.splice(selSlot,1);saveChars();toast(n+' を消しました');renderSlots()});
 function enterGame(){const c=CH.list[selSlot];if(!c)return;CH.cur=selSlot;saveChars();save=c;begin(c)}

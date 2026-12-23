@@ -44,6 +44,7 @@ div.wmb{flex-wrap:wrap;overflow:visible}
 .skc .kd.kb{color:#c2401c!important;opacity:1;font-weight:900}.skc .kd.ka{color:#1f7a45!important;opacity:1;font-weight:900}
 #scrK .mvb button{margin:4px 6px 0 0}
 div.trw .trr{row-gap:3px}
+#winv .slotadd{flex-wrap:wrap;row-gap:5px;height:auto!important;max-height:none!important;flex:none!important}.slotadd .chip{flex:none;white-space:nowrap}.slb{flex-wrap:wrap;gap:6px}
 .skc .ups{display:flex;flex-direction:column;gap:3px}.skc .ups .up{width:34px;height:19px;font-size:10px;line-height:1}#pthud .pm+.pm{margin-top:5px}#pthud .pn{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}#pthud .pn b{color:#bfe0ff;overflow:hidden;text-overflow:ellipsis}#pthud .pn b.me{color:#ffe08a}#pthud .pn small{color:#c8d4d8;font-size:10px}#pthud .pb{position:relative;height:13px;margin-top:2px;background:#1a1620;border:1px solid #e8dcc0;border-radius:4px;overflow:hidden}#pthud .pb i{position:absolute;left:0;top:0;bottom:0;transition:width .15s}#pthud .pb span{position:absolute;inset:0;text-align:center;font-size:9.5px;line-height:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap}#pthud .far{opacity:.6}#pthud .ko .pb span{color:#ff9a8a}
 #online,#map{background:rgba(10,28,34,.82)!important;border-color:var(--rim)!important}
 #chat{background:rgba(8,24,30,.82)!important;border-color:var(--rim)!important}
@@ -287,7 +288,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v129</div>
+<div id="ver">v130</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -582,7 +583,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v129';
+const VER='v130';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1660,7 +1661,7 @@ const MAXS={use:9999,etc:9999,chair:1};
 for(const k in MOBS){const m=MOBS[k],avg=Math.round((m.g[0]+m.g[1])/2);USE['gbag_'+k]={name:`${m.name}のゴールド袋`,bag:k,price:avg*2,c:'#e8b830',tip:`${m.name}が落とすお金の1倍〜1000倍が、ランダムで入っている袋。高い倍率ほど出にくい。ダブルクリックで開ける。`}}
 /* なくなった薬は、近い薬に替える */
 const POT_OLD={hp1:'pot',hp2:'pot',hp3:'pot',mp1:'mpot',mp2:'mpot',expot:'pot',infpot:'pot',mexpot:'mpot',minfpot:'mpot',xpot:'opot'};
-const stackMax=(cat,id)=>cat==='use'&&USE[id]&&USE[id].uniq?1:MAXS[cat];
+const stackMax=(cat,id)=>cat==='etc'&&id==='estone'?999999:cat==='use'&&USE[id]&&USE[id].uniq?1:MAXS[cat];
 const TABN={eq:'装備',use:'消費',etc:'その他',chair:'椅子'};
 /* ===== 経験値/* ===== 経験値（Lv.1000まで通る式） ===== */
 const lvKills=lv=>5+lv*2;
@@ -1944,8 +1945,8 @@ function learned(){return lineage(P.job).flatMap(j=>JOBS[j].skills).filter(id=>(
 
 /* ===== マップ ===== */
 function spawnPlus(m){const L=m.bossRoom||m.safe||m===MAPS.trial?[]:(m.spawns||[]).filter(s=>MOBS[s[0]]&&!MOBS[s[0]].boss&&s[0]!=='dummy'),lv=Math.max(0,...L.map(s=>MOBS[s[0]].lv));return{k:L.length,n:lv>=400?(Math.floor(lv/100)-3)*10:0}}
-/* 400以降の雑魚のHP：そのレベルの狩り用の技で、ふつうの装備なら2〜3回、鍛えた装備なら1〜2回くらい */
-function HP400(l){const T=[[402, 2.428], [430, 2.239], [460, 1.895], [495, 1.804], [500, 2.666], [550, 2.346], [595, 2.187], [600, 3.04], [650, 2.884], [695, 2.515], [700, 3.854], [750, 3.398], [795, 3.16], [800, 4.602], [850, 4.249], [895, 3.955]];let i=1;while(i<T.length-1&&T[i][0]<l)i++;const[a,x]=T[i-1],[b,y]=T[i],u=Math.max(0,Math.min(1,(l-a)/(b-a)));return x*Math.pow(y/x,u)}
+/* 400以降の雑魚のHP：そのレベルの狩り用の技で、ふつうの装備なら6回、強化10の装備なら3回くらい */
+function HP400(l){const T=[[402, 4.39], [430, 4.299], [460, 3.866], [495, 3.933], [500, 5.865], [550, 5.161], [595, 4.811], [600, 6.688], [650, 6.345], [695, 5.533], [700, 8.479], [750, 7.476], [795, 6.952], [800, 10.124], [850, 9.348], [895, 8.701]];let i=1;while(i<T.length-1&&T[i][0]<l)i++;const[a,x]=T[i-1],[b,y]=T[i],u=Math.max(0,Math.min(1,(l-a)/(b-a)));return x*Math.pow(y/x,u)}
 let mapIn=0;
 function enterMap(id,x){
  if(playing&&mapId!==id)sfx('door');
@@ -2101,9 +2102,9 @@ for(const j in JOBS)for(const k of JOBS[j].skills){const S=SK[k];if([4,7,10].inc
 /* v129 スキルのクリティカル・回避：系統ごとに、9次まで全部覚えた時の合計が決めた値を超えないようにする */
 for(const[L,c,e]of[['warrior',.25,.12],['mage',.25,.1],['archer',.38,.1],['thief',.3,.18]]){const E=Object.keys(JOBS).filter(j=>lineage(j)[1]===L&&!Object.values(JOBS).some(q=>q.from===j)),ids=new Set(E.flatMap(j=>lineage(j).flatMap(q=>JOBS[q].skills)));
  for(const[k,m]of[['cri',c],['eva',e]]){const mx=Math.max(...E.map(j=>lineage(j).flatMap(q=>JOBS[q].skills).reduce((a,i)=>a+(SK[i].t==='pas'&&SK[i].p[k]||0)*SK[i].max,0)));if(mx>m)for(const i of ids)if(SK[i].t==='pas'&&SK[i].p[k])SK[i].p[k]=+(SK[i].p[k]*m/mx).toFixed(5)}}
-/* 装備の「クリティカル率・回避率」は割合なので、ほかの能力のようには増やさない。1つ0.6〜2%くらい、強化で最大1.5倍。装備全部の合計にも上限がある */
-const PCK=k=>k==='cri'||k==='eva',EQCAP={cri:35,eva:20},EVA_MAX=.45,CRI_MAX=1;
-const optV=(o,it)=>PCK(o.k)?Math.round((.5+1.3*o.v/(o.v+12))*(1+.03*Math.min(10,it.enh||0)+.02*Math.min(10,it.lim||0))*10)/10:fmtV(o.v,eqMul(it));
+/* 装備の「クリティカル率・回避率」は割合なので、ほかの能力のようには増やさない。1つ0.6〜3%くらい、強化で最大1.5倍。+10・上限解放10の装備19か所に「クリティカル率」が2つずつ付けば、どの職業でも100%に届く。回避は装備の合計20%まで */
+const PCK=k=>k==='cri'||k==='eva',EQCAP={cri:100,eva:20},EVA_MAX=.45,CRI_MAX=1;
+const optV=(o,it)=>PCK(o.k)?Math.round((o.k==='cri'?.6+2*o.v/(o.v+12):.5+1.3*o.v/(o.v+12))*(1+.03*Math.min(10,it.enh||0)+.02*Math.min(10,it.lim||0))*10)/10:fmtV(o.v,eqMul(it));
 /* ===== 戦闘 ===== */
 function skillDef(id){if(id==='basic')return basicOf(P.job);return skUp(id)}
 function useSkill(id){
@@ -2206,7 +2207,7 @@ function kill(m,remote){
  if(Math.random()<(m.d.boss?1:.45))dropAt(m.x,m.y,{cat:'etc',id:m.type,n:m.d.boss?3:1});
  if(m.d.boss||Math.random()<.05)dropAt(m.x+18,m.y,{cat:'etc',id:'fdice',n:bossDice(m.d)});
  if(Math.random()<.001)dropAt(m.x-20,m.y,{cat:'use',id:'gbag_'+m.type,n:1});
- if(m.d.boss)dropAt(m.x+30,m.y,{cat:'etc',id:'lstone',n:Math.ceil((1+Math.floor(m.d.lv/50))*1.5)});
+ if(m.d.room)dropAt(m.x+30,m.y,{cat:'etc',id:'lstone',n:Math.ceil((1+Math.floor(m.d.lv/50))*1.5)});
  if(Math.random()<.05)dropAt(m.x,m.y,{cat:'use',id:'pot',n:1});
  if(Math.random()<.04)dropAt(m.x,m.y,{cat:'use',id:'mpot',n:1});
  if(m.d.lv>=90&&Math.random()<.01)dropAt(m.x,m.y,{cat:'use',id:'opot',n:1});
@@ -5278,7 +5279,7 @@ function openWin(a){
    w.el.style.left=Math.max(4,Math.min(innerWidth-r.width-4,x))+'px';w.el.style.top=Math.max(4,Math.min(innerHeight-r.height-4,y))+'px'}}
  front(w.el);
 }
-function closeWin(a){if(a==='wmapw')WMS.fresh=1;if(a==='salw')salLook=null;WIN[a].el.style.display='none';if(a==='shop'&&isOpen('invw'))renderInv();if(a==='keyw')selItem=null;if(a==='invw')lockMode=0;if(a==='shop'||a==='invw')selClear()}
+function closeWin(a){if(a==='wmapw')WMS.fresh=1;if(a==='salw')salLook=null;WIN[a].el.style.display='none';if(a==='shop'&&isOpen('invw'))renderInv();if(a==='keyw')selItem=null;if(a==='invw')lockMode=disMode=0;if(a==='shop'||a==='invw')selClear()}
 function toggleWin(a){isOpen(a)?closeWin(a):openWin(a)}
 addEventListener('pointerdown',e=>{const m=$('ctx');if(m.style.display==='block'&&!m.contains(e.target))m.style.display='none'},{capture:true});
 function closeAll(){Object.keys(WIN).forEach(closeWin);$('ctx').style.display='none';$('dlg').style.display='none';hideTip()}
@@ -5407,7 +5408,7 @@ function eqPrice(it){return isFinite(it.price)&&it.price>0?it.price:Math.round((
 const STONES={
  fdice:{tag:'装備の追加能力を変えるサイコロ',use:'メニューの「運命のサイコロ」に装備を置いて1個使うと、緑の追加能力が、種類も数値もランダムに変わる。',get:'敵が落とす（5%）。ボスは「ボスのレベルの4分の1」個落とす'},
  estone:{tag:'装備強化に使う石',use:'メニューの「装備強化」で装備を強くするのに使う。1回ごとに能力が5%ずつ上がり、+10まで必ず成功する。',get:'敵の素材を右クリック →「分解する」'},
- lstone:{tag:'上限解放に使う石（貴重）',use:'強化が+10になった装備の上限を解放するのに使う。1回ごとに能力が10%ずつ上がり、+10まで。上がるほど失敗しやすくなり、失敗しても使った石は戻らない。',get:'ボスを倒す、またはボスの素材を分解する'}};
+ lstone:{tag:'上限解放に使う石（貴重）',use:'強化が+10になった装備の上限を解放するのに使う。1回ごとに能力が10%ずつ上がり、+10まで。上がるほど失敗しやすくなり、失敗しても使った石は戻らない。',get:'ボス部屋のグループボスを倒す、またはその素材を分解する（狩場のボスからは出ない）'}};
 const isStone=it=>!!(it&&it.cat==='etc'&&STONES[it.id]);
 function stoneTip(it){const s=STONES[it.id];return`<b style="color:${ETCC[it.id]}">${esc(itName(it))}</b><br><span class="tk">${s.tag}</span><br><b style="font-size:inherit;color:#9fe0b0">使い道：</b>${s.use}<br><b style="font-size:inherit;color:#9fe0b0">手に入れ方：</b>${s.get}<br><span style="color:#ffd86a">売り物ではありません（店では売れません）</span><br><small>${it.n.toLocaleString()}個持っている</small>`}
 function sellPrice(it){return it.cat==='chair'?Math.round(CHAIRS[it.id].price*.5):it.cat==='eq'?Math.round(eqPrice(it)*.5):it.cat==='use'?Math.round(USE[it.id].price*.5):Math.round(MOBS[it.id]?MOBS[it.id].lv*4+2:5)}
@@ -5916,7 +5917,7 @@ function renderStat(){
   ${Object.keys(STN).map(k=>`<div><span title="${STN[k][1]}">${STN[k][0]}</span><b>${p.st[k]}${g(b[k])}</b></div>`).join('')}</div>
  <div class="sec"><div><span>物理攻撃</span><b>${base('atk')}${g(b.atk)}</b></div><div><span>魔法攻撃</span><b>${base('mag')}${g(b.mag)}</b></div>
   <div><span>防御</span><b>${base('def')}${g(b.def)}</b></div><div><span>クリティカル率</span><b>${Math.min(100,p.cri*100).toFixed(1)}%</b></div>
-  <div><span>回避率</span><b>${(p.eva*100).toFixed(1)}%</b></div><p style="grid-column:1/-1;margin:2px 0"><small>クリティカル率は最大100%、回避率は最大45%。装備でふやせるのは、合計でクリティカル35%・回避20%まで。</small></p><div><span>最大レベル</span><b>${MAX_LV}</b></div></div>
+  <div><span>回避率</span><b>${(p.eva*100).toFixed(1)}%</b></div><p style="grid-column:1/-1;margin:2px 0"><small>クリティカル率は最大100%、回避率は最大45%。装備に「クリティカル率」をたくさん付けて鍛えると、どの職業でも100%に届きます。装備の回避率は合計20%まで。</small></p><div><span>最大レベル</span><b>${MAX_LV}</b></div></div>
  <p style="margin:6px 0 0"><small><span style="color:#9af0a0">緑の数字</span>は装備で上がっている分です。</small></p></div>`;
  const x=$('cimg').getContext('2d');swapCtx(x,()=>{x.save();x.translate(96,190);x.scale(2,2);drawChibi(0,0,1,'stand',0,myLook(),1,'ch_'+p.job);x.restore()});
 }
@@ -5964,22 +5965,23 @@ function renderEquip(){
 const INV_PG=24;let invPg={eq:0,use:0,etc:0,chair:0};
 function invCols(n){const h=innerHeight-290,z=Math.max(28,Math.min(42,Math.floor(h/12)-5)),mh=Math.max(4,Math.min(12,Math.floor(h/(z+5)))),mw=Math.max(6,Math.floor((innerWidth*.94-60)/(z+5))),c=Math.min(mw,Math.max(6,Math.ceil(n/12))),r=Math.ceil(n/c);return[c,Math.min(mh,r),r>mh,z]}
 function renderInv(){
- const p=P,w=WIN.invw.body,shopOn=isOpen('shop');if(!w.dataset.tab)w.dataset.tab='eq';const full=OPT.invFull!==0,tab=w.dataset.tab,arr=p.pouch[tab],og=w.querySelector('.grid'),st=og&&og.dataset.g===tab?og.scrollTop:0;
+ const p=P,w=WIN.invw.body;if(disMode&&w.dataset.tab!=='etc'){disMode=0;selIt.clear()}const shopOn=isOpen('shop')&&!disMode,selM=selOn();if(!w.dataset.tab)w.dataset.tab='eq';const full=OPT.invFull!==0,tab=w.dataset.tab,arr=p.pouch[tab],og=w.querySelector('.grid'),st=og&&og.dataset.g===tab?og.scrollTop:0;
  const pages=Math.ceil(arr.length/INV_PG),pg=invPg[tab]=Math.min(invPg[tab]||0,pages-1),from=full?0:pg*INV_PG,list=full?arr:arr.slice(from,from+INV_PG),[cols,rows,scr,cz]=full?invCols(arr.length):[6,4,false,52];
- const cell=(it,i)=>`<div class="cell ${it&&it.cat==='eq'?'r'+it.r+(p.lv<it.lv?' lo':'')+(canWear(it)?'':' nojob'):''}" data-drop="inv" data-tab="${tab}" data-i="${i}" ${it&&shopOn&&selIt.has(it)?'data-sx="1"':''} ${it?`data-dg="inv" data-tip="inv:${tab}:${i}"`:''}>${icon(it,(it&&it.n>1?`<em>${it.n}</em>`:'')+(it&&it.lk?'<i class="lkm"></i>':'')+(it&&shopOn?`<b class="pr">${isStone(it)?'強化用':sellPrice(it).toLocaleString()}</b>`:''))}</div>`;
+ const cell=(it,i)=>`<div class="cell ${it&&it.cat==='eq'?'r'+it.r+(p.lv<it.lv?' lo':'')+(canWear(it)?'':' nojob'):''}" data-drop="inv" data-tab="${tab}" data-i="${i}" ${it&&selM&&selIt.has(it)?'data-sx="1"':''} ${it?`data-dg="inv" data-tip="inv:${tab}:${i}"`:''}>${icon(it,(it&&it.n>1?`<em>${it.n>=1e5?Math.floor(it.n/1e3)/10+'万':it.n}</em>`:'')+(it&&it.lk?'<i class="lkm"></i>':'')+(it&&shopOn?`<b class="pr">${isStone(it)?'強化用':sellPrice(it).toLocaleString()}</b>`:it&&disMode?`<b class="pr">${canDis(it)?(v=>v>=1e4?Math.floor(v/1e4)+'万':v)(disYield(it.id,it.n).e):'—'}</b>`:''))}</div>`;
  w.innerHTML=`<div class="ivw ${full?'full':''}" ${full?`style="width:${Math.max(366,cols*(cz+5)-5+(scr?12:0))}px"`:''}><div class="ivm"><div class="tabs">${Object.keys(TABN).map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TABN[t]}</button>`).join('')}</div><button class="chip" id="invmode" style="padding:2px 10px;font-size:12px">${full?'ページ分けにする':'全部表示にする'}</button></div>
  <div class="grid" data-g="${tab}" style="grid-template-columns:repeat(${cols},${full?cz+'px':'minmax(0,1fr)'});--cz:${cz}px;height:${rows*(cz+5)-5}px;overflow-y:${scr?'scroll':'hidden'}">${list.map((it,i)=>cell(it,from+i)).join('')}</div>
  ${full?'':`<div class="ivp">${Array.from({length:pages},(_,k)=>`<button data-pg="${k}" data-drop="invpg" class="${k===pg?'on':''}">${k+1}</button>`).join('')}</div>`}
- <div class="slotadd"><span style="display:flex;gap:6px"><button class="chip" id="invsort" style="padding:2px 12px;font-size:12px">整理</button><button class="chip" id="invlock" style="padding:2px 12px;font-size:12px;${lockMode?'background:#c8602a!important;color:#fff!important':''}">${lockMode?'ロック終了':'ロック'}</button></span><small>枠 ${arr.filter(Boolean).length} / ${arr.length}（最大${SLOT_MAX}）</small>${arr.length<SLOT_MAX?`<button class="chip" id="slotplus" style="padding:2px 8px;font-size:12px">＋6枠　${slotCost(tab).toLocaleString()} G</button>`:'<small style="color:#9af0a0">枠はMAX</small>'}</div>
+ <div class="slotadd"><span style="display:flex;gap:6px"><button class="chip" id="invsort" style="padding:2px 12px;font-size:12px">整理</button><button class="chip" id="invlock" style="padding:2px 12px;font-size:12px;${lockMode?'background:#c8602a!important;color:#fff!important':''}">${lockMode?'ロック終了':'ロック'}</button>${tab==='etc'?`<button class="chip" id="invdis" style="padding:2px 12px;font-size:12px;${disMode?'background:#3a7ad8!important;color:#fff!important':''}">${disMode?'分解をやめる':'まとめて分解'}</button>`:''}</span><small>枠 ${arr.filter(Boolean).length} / ${arr.length}（最大${SLOT_MAX}）</small>${arr.length<SLOT_MAX?`<button class="chip" id="slotplus" style="padding:2px 8px;font-size:12px">＋6枠　${slotCost(tab).toLocaleString()} G</button>`:'<small style="color:#9af0a0">枠はMAX</small>'}</div>
  ${shopOn&&tab==='eq'?`<div class="rsl"><small>まとめて売る</small>${RAR.slice(0,4).map((x,k)=>`<button class="chip" data-rs="${k}" ${rarList(k).length?'':'disabled'} style="color:${x.c}!important">${x.n}${k?'以下':''}<em>${rarList(k).length}</em></button>`).join('')}</div>`:''}
  <div class="ivg"><b style="color:#ffe08a">${p.gold.toLocaleString()} G</b><button class="chip" id="gdrop" style="padding:2px 8px;font-size:12px">落とす</button></div>
- ${shopOn&&selIt.size?`<div class="slb"><span><b>${selIt.size}枠</b>　合計 <b style="color:#ffe08a">${selVal().toLocaleString()} G</b></span><span><button class="chip" id="selgo" style="background:#c8602a!important;color:#fff!important;font-weight:800">まとめて売る</button> <button class="chip" id="selno">やめる</button></span></div>`:''}<small class="ivh" ${shopOn&&selIt.size?'hidden':''} ${lockMode?'style="color:#ffc890"':''}>${lockMode?'アイテムを押すと、ロックする・外す。ロックした物は、捨てる・売る・交換・分解・整理ができません。':shopOn?'右クリック・ダブルクリックで売る（数字は売値）。空き枠からドラッグ、またはアイテムを長押し→ドラッグで、まとめて選べます。':'ダブルクリックで使う・装備。消費アイテムは「キー設定」のキーに置けます。窓の外へドラッグすると地面に置きます。'}</small></div>`;
+ ${disMode?`<div class="slb"><span><b>${selIt.size}枠</b>　<b style="color:#8ac8ff">強化石 ×${selDis().e.toLocaleString()}</b>${selDis().l?` <b style="color:#ff9ab0">リミットストーン ×${selDis().l.toLocaleString()}</b>`:''}</span><span><button class="chip" id="disall">全部選ぶ</button> <button class="chip" id="disgo" ${selIt.size?'':'disabled'} style="background:#3a7ad8!important;color:#fff!important;font-weight:800">分解する</button></span></div>`:''}${shopOn&&selIt.size?`<div class="slb"><span><b>${selIt.size}枠</b>　合計 <b style="color:#ffe08a">${selVal().toLocaleString()} G</b></span><span><button class="chip" id="selgo" style="background:#c8602a!important;color:#fff!important;font-weight:800">まとめて売る</button> <button class="chip" id="selno">やめる</button></span></div>`:''}<small class="ivh" ${shopOn&&selIt.size?'hidden':''} ${lockMode?'style="color:#ffc890"':''}>${lockMode?'アイテムを押すと、ロックする・外す。ロックした物は、捨てる・売る・交換・分解・整理ができません。':disMode?'押す、または空き枠からドラッグ（アイテムは長押し→ドラッグ）で、まとめて選べます。ロックした物は選ばれません。':shopOn?'右クリック・ダブルクリックで売る（数字は売値）。空き枠からドラッグ、またはアイテムを長押し→ドラッグで、まとめて選べます。':'ダブルクリックで使う・装備。消費アイテムは「キー設定」のキーに置けます。窓の外へドラッグすると地面に置きます。'}</small></div>`;
  if(st)w.querySelector('.grid').scrollTop=st;
  w.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{selIt.clear();w.dataset.tab=b.dataset.tab;renderInv();invFit()}));
  w.querySelectorAll('[data-pg]').forEach(b=>b.addEventListener('click',()=>{invPg[tab]=+b.dataset.pg;hideTip();renderInv()}));
  {const g=$('selgo');if(g){g.addEventListener('click',selSell);$('selno').addEventListener('click',selClear)}}
  w.querySelectorAll('[data-rs]').forEach(b=>b.addEventListener('click',()=>rarSell(+b.dataset.rs)));
- $('invlock').addEventListener('click',()=>{lockMode=lockMode?0:1;sfx('btn');hideTip();renderInv()});
+ $('invlock').addEventListener('click',()=>{lockMode=lockMode?0:1;if(disMode){disMode=0;selIt.clear()}sfx('btn');hideTip();renderInv()});
+ {const b=$('invdis');if(b)b.addEventListener('click',()=>{disMode=disMode?0:1;lockMode=0;selIt.clear();sfx('btn');hideTip();renderInv();invFit()});if(disMode){$('disall').addEventListener('click',()=>{const L=P.pouch.etc.filter(canDis),all=L.length&&L.every(x=>selIt.has(x));selIt=new Set(all?[]:L);sfx('btn');renderInv()});$('disgo').addEventListener('click',disSel)}}
  $('invsort').addEventListener('click',()=>{sortInv(tab);sfx('btn')});
  $('gdrop').addEventListener('click',()=>askNum('落とすお金',P.gold,n=>dropGold(n)));
  const sp=$('slotplus');if(sp)sp.addEventListener('click',()=>slotAsk(tab));
@@ -5991,7 +5993,7 @@ function invFit(){const e=WIN.invw.el,r=e.getBoundingClientRect();e.style.left=M
 function invToPage(tab,i,k){const a=P.pouch[tab],s=k*INV_PG;for(let j=s;j<Math.min(a.length,s+INV_PG);j++)if(!a[j]){a[j]=a[i];a[i]=null;return}toast((k+1)+'ページは空きがありません')}
 /* 整理：同じ物をまとめ、空きを詰めて、種類→レベルの順に並べる */
 /* ロック：捨てる・売る・交換・分解・整理・クエストの納品の対象から外す。つかんで動かす、使う、装備する、倉庫に入れるのはできる */
-let lockMode=0;const lkNo=it=>{if(!it||!it.lk)return false;toast(`${itName(it)} はロックしています`);return true};
+let lockMode=0,disMode=0;const canDis=it=>!!(it&&it.cat==='etc'&&MOBS[it.id]&&!it.lk),selOn=()=>isOpen('shop')||disMode;const lkNo=it=>{if(!it||!it.lk)return false;toast(`${itName(it)} はロックしています`);return true};
 function lkSet(tab,i){const it=P.pouch[tab][i];if(!it)return;if(it.lk)delete it.lk;else it.lk=1;sfx('btn',.6);hideTip();renderInv();persist()}
 function sortInv(tab){
  const a=P.pouch[tab],L=a.filter(x=>x&&!x.lk),out=[];$('dlg').style.display='none';$('ctx').style.display='none';
@@ -6013,7 +6015,7 @@ function slotAsk(tab){
  const no=document.createElement('button');no.textContent='やめる';no.addEventListener('click',()=>d.style.display='none');bs.append(ok,no);d.style.display='block';
 }
 function mobLvOf(id){return MOBS[id]?MOBS[id].lv:0}
-function disYield(id,n){const lv=mobLvOf(id),boss=MOBS[id]&&MOBS[id].boss;const e=Math.floor(n*(.4+lv*.08)*(boss?3:1)),l=boss?Math.floor(n*(.3+lv/200)):0;return{e,l}}
+function disYield(id,n){const lv=mobLvOf(id),boss=MOBS[id]&&MOBS[id].boss;const e=Math.floor(n*(.4+lv*.08)*(boss?3:1)),l=boss&&MOBS[id].room?Math.floor(n*(.3+lv/200)):0;return{e,l}}
 function itemMenu(e,tab,i){
  const it=tab==='@eq'?P.eq[i]:P.pouch[tab][i];if(!it)return;const lk=it.lk;const m=$('ctx');let h=`<b>${esc(itName(it))}${it.cat==='eq'?eqTag(it):''}</b>`;
  if(it.cat==='etc'&&MOBS[it.id]&&!lk)h+=`<button data-c="dis">分解する</button>`;if(tab!=='@eq')h+=`<button data-c="lk">${lk?'ロックを外す':'ロックする'}</button>`;if(it.id==='fdice'&&it.cat==='etc')h+=`<button data-c="odice">サイコロの窓を開く</button>`;else if(isStone(it))h+=`<button data-c="oenh">装備強化を開く</button>`;if(it.cat==='eq'&&it.opt&&it.opt.length)h+=`<button data-c="dice">運命のサイコロを使う</button>`;
@@ -6022,12 +6024,19 @@ function itemMenu(e,tab,i){
  m.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{m.style.display='none';const c=b.dataset.c;
   if(c==='lk'){lkSet(tab,i);return}if(P.pouch[tab]&&P.pouch[tab][i]!==it)return;if(c==='dis')disAsk(tab,i);else if(c==='oenh')openWin('enhw');else if(c==='odice')openWin('dicew');else if(c==='dice'){openWin('dicew');dicePut(it)}else if(c==='enh'){enhSel=tab==='@eq'?{eq:i}:{tab,i,id:it.id};openWin('enhw');renderEnh()}else if(c==='drop'){if(it.cat==='eq'){P.pouch[tab][i]=null}else{P.pouch[tab][i]=null}uiDirty();persist()}}));
 }
+/* 選んだ素材をまとめて分解。同じ素材は数を合わせてから計算する */
+function selDis(){const c={};for(const it of selIt)if(canDis(it))c[it.id]=(c[it.id]||0)+it.n;let e=0,l=0,b=0;for(const k in c){const y=disYield(k,c[k]);e+=y.e;l+=y.l;if(MOBS[k].boss)b++}return{e,l,b,k:Object.keys(c).length}}
+function disSel(){const L=[...selIt].filter(it=>canDis(it)&&P.pouch.etc.includes(it));if(!L.length)return;const y0=selDis(),need=new Set(QUESTS.filter(q=>q.get&&qState(q)&&qState(q).st==='on').flatMap(q=>Object.keys(q.get))),qn=L.filter(it=>need.has(it.id));
+ if(!y0.e&&!y0.l){toast('この数では何も出ません。もう少し多く選んでください');return}
+ ptAsk(`${L.length}枠ぶんの素材を分解しますか？\nもらえるもの：強化石 ×${y0.e.toLocaleString()}${y0.l?` ／ リミットストーン ×${y0.l.toLocaleString()}`:''}${qn.length?`\n受けているクエストで使う素材が入っています：${[...new Set(qn.map(itName))].join('、')}`:''}`,()=>{
+  const ok=L.filter(it=>canDis(it)&&P.pouch.etc.includes(it));if(!ok.length)return;selIt=new Set(ok);const y=selDis();P.pouch.etc.forEach((it,i)=>{if(it&&ok.includes(it))P.pouch.etc[i]=null});selIt.clear();
+  if(y.e)addItem({cat:'etc',id:'estone',n:y.e});if(y.l)addItem({cat:'etc',id:'lstone',n:y.l});sfx('item');const t=`まとめて分解：強化石 ×${y.e.toLocaleString()}${y.l?` と リミットストーン ×${y.l.toLocaleString()}`:''}`;toast(t);slog(t,'it');uiDirty();refreshWins();persist()},'分解する')}
 function disAsk(tab,i){
  const it=P.pouch[tab][i];if(!it||it.cat!=='etc'||lkNo(it))return;const max=it.n,lv=mobLvOf(it.id),boss=MOBS[it.id].boss;
  const d=$('dlg'),bs=d.querySelector('.bs');bs.innerHTML='';d.querySelector('h3').textContent=`${itName(it)} を分解する（Lv.${lv}の敵の素材${boss?'・ボス':''}）`;
  d.querySelector('p').innerHTML=`いくつ分解しますか？（最大 ${max}個）<br><input id="numin" type="number" min="1" max="${max}" value="${max}" style="width:100%;padding:8px;font-size:18px;margin:6px 0;color:#fff;background:#2a313b;border:1px solid #5a6676;border-radius:6px"><br><input id="numrg" type="range" min="1" max="${max}" value="${max}" style="width:100%"><br><b id="disout" style="font-size:16px"></b><br><small>敵のレベルが高い素材ほど、たくさんもらえます。</small>`;
  d.querySelector('canvas').getContext('2d').clearRect(0,0,200,200);
- const upd=()=>{let v=Math.max(1,Math.min(max,Math.floor(+$('numin').value||1)));const y=disYield(it.id,v);$('disout').innerHTML=`もらえるもの：<span style="color:#3a7ad8">強化石 ×${y.e}</span>${boss?`　<span style="color:#d83a5a">リミットストーン ×${y.l}</span>`:''}`};
+ const upd=()=>{let v=Math.max(1,Math.min(max,Math.floor(+$('numin').value||1)));const y=disYield(it.id,v);$('disout').innerHTML=`もらえるもの：<span style="color:#3a7ad8">強化石 ×${y.e}</span>${y.l?`　<span style="color:#d83a5a">リミットストーン ×${y.l}</span>`:''}`};
  $('numin').addEventListener('input',()=>{$('numrg').value=$('numin').value;upd()});$('numrg').addEventListener('input',()=>{$('numin').value=$('numrg').value;upd()});
  $('numin').addEventListener('keydown',e=>e.stopPropagation());upd();
  const go=()=>{const v=Math.max(1,Math.min(max,Math.floor(+$('numin').value||1)));const y=disYield(it.id,v);
@@ -6090,7 +6099,7 @@ function renderEnh(){
   <div class="enn">${it?`<b style="color:${RAR[it.r].c}">${esc(it.name)}${eqTag(it)}</b><small>${worn?'装備中　':''}Lv.${it.lv} ${SLOTS[it.slot]}</small>`:'<b>装備を置いてください</b><small>持ち物や装備の窓から、つかんで上の枠へ</small>'}</div>
   <div class="enr">${rows}</div>${bar(e,'#3a9aff','強化')}${bar(l,l>=10?'#c06aff':'#ff4a4a','上限解放')}
   <div class="end">${need}</div><div class="eng">${btn}${it?'<button class="chip" id="enhoff">はずす</button>':''}</div>
-  <p class="enp"><small>${it&&e>=10&&l<10?'失敗しても上限は下がりませんが、使ったリミットストーンとお金はなくなります。':'強化石は、敵の素材を右クリック→「分解する」で手に入ります。リミットストーンはボスが落とします。'}</small></p></div>`;
+  <p class="enp"><small>${it&&e>=10&&l<10?'失敗しても上限は下がりませんが、使ったリミットストーンとお金はなくなります。':'強化石は、敵の素材を右クリック→「分解する」で手に入ります。リミットストーンは、ボス部屋のグループボスが落とします。'}</small></p></div>`;
  const off=$('enhoff');if(off)off.addEventListener('click',()=>{enhSel=null;enhLast=null;hideTip();renderEnh()});
  const keep=()=>{enhLast={id:it.id,v:enhVals(it)}};
  const de=$('doenh');if(de)de.addEventListener('click',()=>{if(countEtc('estone')<cost.st||P.gold<cost.g)return;keep();takeEtc('estone',cost.st);P.gold-=cost.g;it.enh=(it.enh||0)+1;afterEnh(it,`${it.name} を +${it.enh} に強化した！`)});
@@ -6306,7 +6315,7 @@ addEventListener('pointerup',e=>{
 function tapOn(src){
  if(isOpen('macw')&&src.dg==='mac'){P.mac[+src.n][+src.k]=null;hideTip();refreshWins();persist();return}
  if(isOpen('macw')&&src.dg==='skill'){const k=P.mac[macTab].indexOf(null);if(k<0)toast('マクロがいっぱいです');else macSet(macTab,k,src.id);return}
- if(selIt.size&&src.dg==='inv'&&isOpen('shop')){const it=P.pouch[src.tab][+src.i];if(selIt.has(it))selIt.delete(it);else if(mqOk(it))selIt.add(it);renderInv();return}
+ if((selIt.size&&isOpen('shop')||disMode)&&src.dg==='inv'){const it=P.pouch[src.tab][+src.i];if(selIt.has(it))selIt.delete(it);else if(mqOk(it))selIt.add(it);renderInv();return}
  if(lockMode&&src.dg==='inv'&&isOpen('invw')){lkSet(src.tab,+src.i);return}
  const k=JSON.stringify(src),now=performance.now();
  if(lastTap.k===k&&now-lastTap.t<380){lastTap={k:'',t:0};dbl(src);return}
@@ -6398,7 +6407,7 @@ function tipHTML(s){
   if(it.cat==='chair')return chairTip(it.id)+(k==='inv'?'<small>ダブルクリックで座る・立つ</small>':'');
   if(it.cat==='use')return useTip(it.id,`<small>${it.n}個持っている　売値 ${sellPrice(it)} G</small>`);
   if(isStone(it))return stoneTip(it);
-  {const src=Object.keys(MOBS).find(k=>it.id===k||itName(it)===ETCN[k]);return`<b>${esc(itName(it))}</b><br><span class="tk">素材</span>${src?`<br>落とす敵：${MOBS[src].name}（Lv.${MOBS[src].lv}）`:''}<br>${src?`右クリック →「分解する」で、装備を強くする<b style="font-size:inherit">強化石</b>${MOBS[src].boss?'と<b style="font-size:inherit">リミットストーン</b>':''}になる。<br>`:''}クエストに使ったり、道具屋で売ったりもできる。<br><small>${it.n}個持っている　売値 ${sellPrice(it)} G</small>`}
+  {const src=Object.keys(MOBS).find(k=>it.id===k||itName(it)===ETCN[k]);return`<b>${esc(itName(it))}</b><br><span class="tk">素材</span>${src?`<br>落とす敵：${MOBS[src].name}（Lv.${MOBS[src].lv}）`:''}<br>${src?`右クリック →「分解する」で、装備を強くする<b style="font-size:inherit">強化石</b>${MOBS[src].room?'と<b style="font-size:inherit">リミットストーン</b>':''}になる。<br>`:''}クエストに使ったり、道具屋で売ったりもできる。<br><small>${it.n}個持っている　売値 ${sellPrice(it)} G</small>`}
  }
  if(k==='skill')return skillTip(a);
  if(k==='pet'){const d=PETS[a];if(!d)return'';return`<b>${d.name}</b><br><span class="tk">ペット</span><br>${d.tip}<div class="tsec">拾う範囲：${d.range||150}${d.magnet?'（磁石のように一度に何個も引き寄せる）':''}<br>売っている場所：${MAPS[d.at]?MAPS[d.at].name:''}</div><small>${d.price.toLocaleString()} G</small>`}
@@ -6597,7 +6606,7 @@ function unslim(o){
  if(o.c==='eq'){if(!SLOTS[o.slot])return null;const it={id:P.iid++,cat:'eq',slot:o.slot,lv:n(o.lv,LV_CAP_FINAL)||1,r:n(o.r,5),name:String(o.name||'装備').slice(0,30),price:n(o.price,1e7)};if(o.w&&WNAME[o.w])it.w=o.w;if(o.enh)it.enh=n(o.enh,10);if(o.lim&&it.enh===10)it.lim=n(o.lim,10);for(const k of['atk','mag','def','hp','mp'])if(o[k])it[k]=n(o[k],99999);if(JOBS[o.cls]&&JOBS[o.cls].tier>0&&JOBS[o.cls].tier<3){it.cls=o.cls;if(Array.isArray(o.cb))it.cb=o.cb.slice(0,3).filter(x=>x&&OPT_N[x.k]).map(x=>({k:x.k,v:Math.max(.1,Math.min(9999,+x.v||1))}))}if(Array.isArray(o.opt))it.opt=o.opt.slice(0,[5,5,5,5,7,10][it.r]).filter(x=>x&&OPT_N[x.k]).map(x=>({k:x.k,v:n(x.v,9999)||1}));return it}
  if(o.c==='use'&&POT_OLD[o.id])o={...o,id:POT_OLD[o.id]};if(o.c==='use'&&USE[o.id])return{cat:'use',id:o.id,n:n(o.n,stackMax('use',o.id))||1};
  if(o.c==='chair'&&CHAIRS[o.id])return{cat:'chair',id:o.id,n:1};
- if(o.c==='etc'&&ETCN[o.id])return{cat:'etc',id:o.id,n:n(o.n,MAXS.etc)||1};
+ if(o.c==='etc'&&ETCN[o.id])return{cat:'etc',id:o.id,n:n(o.n,stackMax('etc',o.id))||1};
  return null;
 }
 function partner(){return others.get(TR.with)}
@@ -6794,7 +6803,7 @@ function renderInfo(late){
  const x=$('infcv').getContext('2d');swapCtx(x,()=>{x.save();x.translate(96,262);x.scale(2.4,2.4);drawChibi(0,0,1,'stand',0,me?myLook():lookOf(o.job,o.look,o.ev),1,'ch_'+job);x.restore()})}
 /* ===== v109 範囲選択でまとめて売る：お店を開いて、持ち物の空いた所からドラッグ。アイテムの上からは長押ししてドラッグ ===== */
 let selIt=new Set(),mq=null,mqT=0;
-const mqOk=it=>it&&!it.lk&&!isStone(it),mqGrid=()=>document.querySelector('#winv .grid');
+const mqOk=it=>it&&!it.lk&&!isStone(it)&&(!disMode||canDis(it)),mqGrid=()=>document.querySelector('#winv .grid');
 const selVal=()=>[...selIt].reduce((a,it)=>a+sellPrice(it)*(it.cat==='eq'?1:it.n),0);
 function selClear(){if(selIt.size){selIt.clear();if(isOpen('invw'))renderInv()}}
 function mqStart(e,x,y,add){clearTimeout(mqT);const g=mqGrid();if(!g)return;if(typeof drag!=='undefined'&&drag){if(drag.ghost)drag.ghost.remove();drag=null}hideTip();if(!add)selIt.clear();
@@ -6803,7 +6812,7 @@ function mqDraw(){const g=mqGrid();if(!mq||!g)return;const r=g.getBoundingClient
  const T=Math.max(t,r.top),B2=Math.min(B,r.bottom);Object.assign(mq.b.style,{left:l+'px',top:T+'px',width:R-l+'px',height:Math.max(0,B2-T)+'px'});selIt=new Set(mq.base);
  for(const c of g.children){const q=c.getBoundingClientRect(),it=a[+c.dataset.i];if(mqOk(it)&&q.left<R&&q.right>l&&q.top<B&&q.bottom>t)selIt.add(it);c.classList.toggle('slx',selIt.has(it))}}
 document.addEventListener('pointerdown',e=>{
- if(mq||e.button!==0||!playing||lockMode||!isOpen('shop')||!isOpen('invw'))return;const g=e.target.closest&&e.target.closest('#winv .grid');if(!g)return;const r=g.getBoundingClientRect();if(e.clientX>r.left+g.clientWidth)return;
+ if(mq||e.button!==0||!playing||lockMode||!selOn()||!isOpen('invw'))return;const g=e.target.closest&&e.target.closest('#winv .grid');if(!g)return;const r=g.getBoundingClientRect();if(e.clientX>r.left+g.clientWidth)return;
  const add=e.ctrlKey||e.shiftKey||e.metaKey,on=e.target.closest('[data-dg]'),x=e.clientX,y=e.clientY;
  if(!on&&e.pointerType!=='touch'||add&&on){e.preventDefault();e.stopPropagation();mqStart(e,x,y,add);return}
  mqT=setTimeout(()=>{mqStart(e,x,y,add)},300);const mv=q=>{if(Math.hypot(q.clientX-x,q.clientY-y)>6)end()},end=()=>{clearTimeout(mqT);removeEventListener('pointermove',mv,true);removeEventListener('pointerup',end,true)};addEventListener('pointermove',mv,true);addEventListener('pointerup',end,true)},true);

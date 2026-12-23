@@ -288,7 +288,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v130</div>
+<div id="ver">v131</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -583,7 +583,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v130';
+const VER='v131';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2066,7 +2066,7 @@ function updatePlayer(dt){
  }
  // 話しかける・ポータル・ロープ
 
- if(keys.up&&!p.portT&&p.ground&&!(p.mvL>0))for(const pt of M.portals)if(Math.abs(p.x-pt.x)<72){p.portT=.6;enterMap(pt.to,pt.tx);return}
+ if(!keys.up)p.upH=0;if(keys.up&&!p.portT&&p.ground&&!(p.mvL>0))for(const pt of M.portals)if(Math.abs(p.x-pt.x)<72){if(M.bossRoom){if(!p.upH&&!leaveD)leaveAsk(pt);p.upH=1;break}p.portT=.6;enterMap(pt.to,pt.tx);return}
  if(keys.up&&!(p.mvL>0)){const r=ropeNear(p.x,p.y,true);if(r){p.rope=r;p.x=r.x;p.y=Math.min(p.y-2,r.b);return}}
  if(keys.down&&p.ground&&!pressed.jump){const r=ropeNear(p.x,p.y,false);if(r){p.rope=r;p.x=r.x;p.y=r.t+4;return}}
  if(!p.ground&&pressed.jump)airStep();
@@ -2253,6 +2253,10 @@ function hurt(m,sx){
  popDmg(p.x,p.y-96,d,'t');sfx('hurt',.8);
  if(p.hp<=0){sfx('dead',.9);p.pose='hit';grave={x:p.x,y:p.y-420,vy:0,land:p.y,done:0};setTimeout(()=>{if(P.hp<=0)$('dead').style.display='flex'},900)}
 }
+/* ボス部屋から出る前に確かめる。Esc・いいえで取り消し */
+let leaveD=0;
+function leaveAsk(pt){const mp=mapId;ptAsk(bossClear?'ボス部屋から出ますか？':'ボス部屋から出ますか？ 戦いの途中で出ると、この戦いにはもどれません。',()=>{leaveD=0;if(mapId!==mp||P.hp<=0)return;P.portT=.6;enterMap(pt.to,pt.tx)},'出ますか？');const d=$('dlg'),t=d.querySelector('h3').textContent;leaveD=1;const b=d.querySelectorAll('.bs button');b[b.length-1].textContent='いいえ';
+ const iv=setInterval(()=>{if(d.style.display!=='block'||d.querySelector('h3').textContent!==t){leaveD=0;clearInterval(iv)}else if(mapId!==mp||P.hp<=0){d.style.display='none';leaveD=0;clearInterval(iv)}},80)}
 function reviveSpot(){
  if(TRIAL)return['trial',700,'修練場'];
  if(BROOMS[mapId]){const e=BROOMS[mapId].exit;return[e[0],e[1],'ボス部屋の外']}

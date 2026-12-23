@@ -5,7 +5,7 @@
 (()=>{
 const cfg=window.FB_CONFIG;
 if(!cfg||!cfg.databaseURL||!window.firebase)return;
-const LIVE=['x','y','d','p','hx','cs','bd','bp','hp','px'],SEND=120,BEAT=60000,OLD=170000;
+const LIVE=['x','y','d','p','hx','cs','bd','bp','hp','px','bz'],SEND=120,BEAT=60000,OLD=170000;
 const safe=s=>String(s).replace(/[.#$\[\]\/\s]/g,'_').slice(0,80);
 async function open(){
  const app=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);

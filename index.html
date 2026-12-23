@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v115</div>
+<div id="ver">v116</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v115';
+const VER='v116';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1778,8 +1778,8 @@ function damage(m,sk,mult,idx){
  popDmg(m.x+Math.floor(idx/8)*34,m.y-m.d.h-12-idx%8*24,d,cr?'c':'n');sfx(cr?'crit':'hit',cr?.55:.4);if(OPT.fxMe>0&&(!idx||fx.length<150))hitFx(m,cr,sk);
  if(m.hp<=0)kill(m);
 }
-/* サイコロの数：雑魚1・野外ボス3〜5・ボス部屋8〜12 */
-const bossDice=d=>!d.boss?1:d.room?8+Math.floor(Math.random()*5):3+Math.floor(Math.random()*3);
+/* サイコロの数：雑魚1・ボスはレベルの4分の1 */
+const bossDice=d=>!d.boss?1:Math.max(1,Math.round(d.lv/4));
 function kill(m,remote){
  if(TRIAL){m.dying=1;m.dT=0;killFx(m);return}
  m.dying=1;m.dT=0;
@@ -4391,7 +4391,7 @@ function itColor(it){return it.cat==='chair'?'#ffd86a':it.cat==='eq'?RAR[it.r].c
 function eqPrice(it){return isFinite(it.price)&&it.price>0?it.price:Math.round(((+it.lv||1)*14+20)*(1+(+it.r||0)*.8))}
 /* 強化に使う石：説明と、店で売れないようにする印 */
 const STONES={
- fdice:{tag:'装備の追加能力を変えるサイコロ',use:'メニューの「運命のサイコロ」に装備を置いて1個使うと、緑の追加能力が、種類も数値もランダムに変わる。',get:'敵が落とす（5%）。ボスは何個も落とす'},
+ fdice:{tag:'装備の追加能力を変えるサイコロ',use:'メニューの「運命のサイコロ」に装備を置いて1個使うと、緑の追加能力が、種類も数値もランダムに変わる。',get:'敵が落とす（5%）。ボスは「ボスのレベルの4分の1」個落とす'},
  estone:{tag:'装備強化に使う石',use:'メニューの「装備強化」で装備を強くするのに使う。1回ごとに能力が5%ずつ上がり、+10まで必ず成功する。',get:'敵の素材を右クリック →「分解する」'},
  lstone:{tag:'上限解放に使う石（貴重）',use:'強化が+10になった装備の上限を解放するのに使う。1回ごとに能力が10%ずつ上がり、+10まで。上がるほど失敗しやすくなり、失敗しても使った石は戻らない。',get:'ボスを倒す、またはボスの素材を分解する'}};
 const isStone=it=>!!(it&&it.cat==='etc'&&STONES[it.id]);

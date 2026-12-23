@@ -43,6 +43,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 div.wmb{flex-wrap:wrap;overflow:visible}
 .skc .kd.kb{color:#c2401c!important;opacity:1;font-weight:900}.skc .kd.ka{color:#1f7a45!important;opacity:1;font-weight:900}
 #scrK .mvb button{margin:4px 6px 0 0}
+.qse{margin-top:8px}.qsh{display:flex;gap:6px;flex-wrap:wrap}.qsg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:5px;max-width:560px}.qsg button{height:32px;min-width:0;padding:0;border-radius:6px;border:1px solid #6a86a8;background:#22364e;color:#eaf4ff;font-size:11px;font-weight:800;overflow:hidden}.qsg button.on{background:#ffd24a;color:#3a2400;border-color:#fff}
 div.trw .trr{row-gap:3px}
 #winv .slotadd{flex-wrap:wrap;row-gap:5px;height:auto!important;max-height:none!important;flex:none!important}.slotadd .chip{flex:none;white-space:nowrap}.slb{flex-wrap:wrap;gap:6px}
 .skc .ups{display:flex;flex-direction:column;gap:3px}.skc .ups .up{width:34px;height:19px;font-size:10px;line-height:1}#pthud .pm+.pm{margin-top:5px}#pthud .pn{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}#pthud .pn b{color:#bfe0ff;overflow:hidden;text-overflow:ellipsis}#pthud .pn b.me{color:#ffe08a}#pthud .pn small{color:#c8d4d8;font-size:10px}#pthud .pb{position:relative;height:13px;margin-top:2px;background:#1a1620;border:1px solid #e8dcc0;border-radius:4px;overflow:hidden}#pthud .pb i{position:absolute;left:0;top:0;bottom:0;transition:width .15s}#pthud .pb span{position:absolute;inset:0;text-align:center;font-size:9.5px;line-height:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap}#pthud .far{opacity:.6}#pthud .ko .pb span{color:#ff9a8a}
@@ -288,7 +289,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v131</div>
+<div id="ver">v132</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -583,7 +584,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v131';
+const VER='v132';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1968,7 +1969,8 @@ function surf(pi){
 for(const k in MOBS){const d=MOBS[k];if(d.lv>=400&&d.exp>0){if(!d.boss){d.hp=Math.round(d.hp*HP400(d.lv));d.atk=Math.round(d.atk*1.7)}d.exp=Math.round(d.exp*.25)}}
 const EXP_X=1.95; // 敵からもらう経験値（倍）
 const RBHP={golem:11.65e6,champion:40.9e6,goldguard:50.5e6,volt:51.1e6,sylvia:51.2e6,melvia:249.7e6,fiore:302e6,vaisu:442e6,yustia:1417e6,lucied:1621e6,silfiria:3274e6,ignid:3504e6,velgr:6044e6,noxlia:6121e6,glaciera:10250e6,seraphiel:10840e6,eterna:16940e6,ordia:17441e6};for(const k in RBHP)MOBS[k].hp=RBHP[k];
-for(const k in MOBS)if(MOBS[k].exp>1)MOBS[k].exp=Math.round(MOBS[k].exp*EXP_X*(MOBS[k].room?3:1)); // みんなで戦うボスは3倍
+for(const k in MOBS)if(MOBS[k].exp>1)MOBS[k].exp=Math.round(MOBS[k].exp*EXP_X*(MOBS[k].room?3:1));
+for(const k in MOBS){const d=MOBS[k];if(d.boss&&d.exp>1)d.exp=Math.max(d.exp,Math.min(d.exp*10,Math.round(expNeed(d.lv)*15)))} // みんなで戦うボスは3倍
 const MOB_X=2; // 雑魚の湧く数（倍）
 function spawnMob(type,pi){const d=MOBS[type],s=surf(pi);return{type,d,pi,x:s.x??s.x0+Math.random()*(s.x1-s.x0),bT:3,bs:'',y:s.y,x0:s.x0,x1:s.x1,dir:Math.random()<.5?-1:1,hp:d.hp,aggro:0,hitT:0,kb:0,dying:0,dead:0,resp:0,think:Math.random()*2,poison:0,ptk:0,frz:0,bob:Math.random()*6}}
 
@@ -2540,7 +2542,7 @@ function bossAI(m,dt){
  bPull(m,dt);
  const A=[P,...bossPart()].filter(o=>o.hp>0&&(m.d.room||Math.abs(o.x-m.x)<1300)),uid=o=>o===P?P.uid:o.u;if(!A.length)return true;m.fr=m.fr||{};
  for(const o of A){const u=uid(o),f=Math.abs(tgY(o)-m.y)>70||Math.abs(o.x-m.x)>520;m.fr[u]=f?(m.fr[u]||0)+dt:Math.max(0,(m.fr[u]||0)-dt*2)}
- if(m.cast>0){m.cast-=dt;return true}
+ if(m.cast>20)m.cast=.4;if(m.cast>0){m.cast-=dt;return true}
  m.bT-=dt;if(m.bT>0){const n=A.reduce((a,o)=>Math.abs(o.x-m.x)<Math.abs(a.x-m.x)?o:a);m.nx=n.x;return false}
  const S0=BSET[m.type]||['slam','charge'],S=m.d.room?S0:[...new Set([...S0.filter(k=>k!=='safe'),'blink'])],rage=bHp(m)<.5,q=(m.d.lv<100?1.2:1)*(rage?.88:1);
  const camp=A.filter(o=>m.fr[uid(o)]>3)[0],T=camp||A[Math.floor(Math.random()*A.length)],ty=tgY(T);
@@ -5283,7 +5285,7 @@ function openWin(a){
    w.el.style.left=Math.max(4,Math.min(innerWidth-r.width-4,x))+'px';w.el.style.top=Math.max(4,Math.min(innerHeight-r.height-4,y))+'px'}}
  front(w.el);
 }
-function closeWin(a){if(a==='wmapw')WMS.fresh=1;if(a==='salw')salLook=null;WIN[a].el.style.display='none';if(a==='shop'&&isOpen('invw'))renderInv();if(a==='keyw')selItem=null;if(a==='invw')lockMode=disMode=0;if(a==='shop'||a==='invw')selClear()}
+function closeWin(a){if(a==='wmapw')WMS.fresh=1;if(a==='salw')salLook=null;WIN[a].el.style.display='none';if(a==='shop'&&isOpen('invw'))renderInv();if(a==='keyw'){selItem=null;qsEd=0;qsSel=-1}if(a==='invw')lockMode=disMode=0;if(a==='shop'||a==='invw')selClear()}
 function toggleWin(a){isOpen(a)?closeWin(a):openWin(a)}
 addEventListener('pointerdown',e=>{const m=$('ctx');if(m.style.display==='block'&&!m.contains(e.target))m.style.display='none'},{capture:true});
 function closeAll(){Object.keys(WIN).forEach(closeWin);$('ctx').style.display='none';$('dlg').style.display='none';hideTip()}
@@ -5328,9 +5330,10 @@ function renderQal(){
  el.style.display=qon&&on.length?'block':'none';
  $('qalb').innerHTML=on.slice(0,6).map(q=>`<div class="qq"><b style="${qReady(q)?'color:#9fe0ff':''}">${q.name}${qReady(q)?'　<small>達成！</small>':''}</b>${qGoals(q).map(g=>`<div><span>${g.t}</span><span style="${g.c>=g.n?'color:#9fe0b0':''}">${Math.min(g.c,g.n)} / ${g.n}</span></div>`).join('')}</div>`).join('');
 }
-const QS=[['ShiftLeft','Insert','Home','PageUp','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6'],['ControlLeft','Delete','End','PageDown','KeyA','KeyS','KeyD','KeyF','KeyG','KeyH']];
-const NPS=()=>KB.num.flat().map(k=>k[0]).filter(c=>c&&P.keys[c]);
-function qsCell(c){const a=P.keys[c]||'';let inner='',cls='';
+const QS0=[['ShiftLeft','Insert','Home','PageUp','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6'],['ControlLeft','Delete','End','PageDown','KeyA','KeyS','KeyD','KeyF','KeyG','KeyH']];
+const qsk=()=>Array.isArray(OPT.qsk)&&OPT.qsk.length===20?OPT.qsk:QS0.flat();let qsEd=0,qsSel=-1;
+const NPS=()=>KB.num.flat().map(k=>k[0]).filter(c=>c&&P.keys[c]&&!qsk().includes(c));
+function qsCell(c){if(!c)return'<div class="q"></div>';const a=P.keys[c]||'';let inner='',cls='';
  if(a.startsWith('sk:')&&SK[a.slice(3)]&&P.sk[a.slice(3)]>0){const d=SK[a.slice(3)];inner=`${skIcon(a.slice(3))}<i class="cd" data-cd="${a.slice(3)}"></i>`}
  else if(a.startsWith('it:')&&USE[a.slice(3)])inner=icon({cat:'use',id:a.slice(3)},`<em>${countItem(a.slice(3))}</em>`)+(USE[a.slice(3)].hp||USE[a.slice(3)].mp?`<i class="cd" data-pcd="${a.slice(3)}"></i>`:'');
  else if(a.startsWith('mc:'))inner=macIc(+a.slice(3));
@@ -6270,7 +6273,17 @@ function renderMac(){
  <button class="chip" id="macclr" style="margin-top:6px">このマクロを空にする</button></div>`;
  w.querySelectorAll('[data-mt5]').forEach(b=>b.addEventListener('click',()=>{macTab=+b.dataset.mt5;hideTip();renderMac()}));
  $('macsk').addEventListener('click',()=>openWin('skw'));$('mackey').addEventListener('click',()=>openWin('keyw'));$('macclr').addEventListener('click',()=>{P.mac[macTab]=Array(MAC_K).fill(null);sfx('btn');refreshWins();persist()})}
-function renderKeys(){
+/* 右下に出すキーを選ぶ：枠を押してから、出したいキーを押す（画面のキーボードを押してもいい） */
+function qsPut(c){if(qsSel<0)return;if(c&&(NOASSIGN.has(c)||FIXED[c])){toast('このキーは選べません');return}const L=[...qsk()],j=c?L.indexOf(c):-1;if(j>=0&&j!==qsSel)L[j]=L[qsSel];L[qsSel]=c;qsSave(L);qsSel=c&&qsSel<19?qsSel+1:-1;sfx('btn');renderKeys()}
+function qsSave(L){OPT.qsk=L;try{localStorage.setItem('ra_opt',JSON.stringify(OPT))}catch(x){}$('qs').dataset.sig=''}
+function renderKeys(){renderKeys0();const w=WIN.keyw.body,b=document.createElement('div');b.className='qse';
+ b.innerHTML=`<div class="qsh"><button class="chip" id="qsed" ${qsEd?'style="background:#3a7ad8!important;color:#fff!important"':''}>${qsEd?'終わる':'右下に出すキーを変える'}</button>${qsEd?`<button class="chip" id="qsem" ${qsSel<0?'disabled':''}>この枠を空にする</button><button class="chip" id="qsdf">最初にもどす</button>`:''}</div>${qsEd?`<small>${qsSel<0?'変えたい枠を押してください。':'出したいキーを押してください（上のキーボードを押してもOK）。'}</small><div class="qsg">${qsk().map((c,i)=>`<button data-qi="${i}" class="${i===qsSel?'on':''}">${c?esc((c.startsWith('Num')?'N':'')+KLAB(c)):'—'}</button>`).join('')}</div>`:''}`;w.append(b);
+ $('qsed').addEventListener('click',()=>{qsEd=qsEd?0:1;qsSel=-1;selItem=null;sfx('btn');renderKeys()});if(!qsEd)return;
+ $('qsem').addEventListener('click',()=>qsPut(''));$('qsdf').addEventListener('click',()=>{qsSave(QS0.flat());qsSel=-1;sfx('btn');renderKeys()});
+ b.querySelectorAll('[data-qi]').forEach(e=>e.addEventListener('click',()=>{qsSel=qsSel===+e.dataset.qi?-1:+e.dataset.qi;selItem=null;renderKeys()}))}
+addEventListener('keydown',e=>{if(!qsEd||qsSel<0||!isOpen('keyw')||typing())return;e.preventDefault();e.stopPropagation();if(e.code==='Escape'){qsSel=-1;renderKeys();return}qsPut(codeOf(e))},{capture:true});
+document.addEventListener('pointerdown',e=>{if(!qsEd||qsSel<0||!isOpen('keyw'))return;const k=e.target.closest&&e.target.closest('.ky[data-code]');if(!k||!WIN.keyw.body.contains(k))return;e.preventDefault();e.stopPropagation();qsPut(k.dataset.code)},{capture:true});
+function renderKeys0(){
  const w=WIN.keyw.body,used=new Set(Object.values(P.keys));
  const pal=[...Object.keys(ACTS).filter(a=>!used.has(a)).map(a=>`<div class="ky a" data-dg="act" data-a="${a}">${ACTS[a]}</div>`),...[0,1,2,3,4].filter(n=>!used.has('mc:'+n)).map(n=>`<div class="ky s" data-dg="macro" data-n="${n}">${macIc(n)}</div>`)];
  w.innerHTML=`<div style="position:relative"><small>下の枠からつかんでキーに置きます。スキルはスキル窓から、消費アイテムは持ち物の「消費」から、直接つかんでキーに置けます。キーの外にドラッグすると外れます。</small>
@@ -6431,8 +6444,8 @@ function hud(){
  const n=expNeed(p.lv),xe=$('exb');xe.querySelector('i').style.width=(p.lv>=MAX_LV?100:Math.min(100,p.exp/n*100))+'%';
  xe.querySelector('span').textContent=p.lv>=MAX_LV?'MAX':`${Math.floor(p.exp).toLocaleString()} / ${n.toLocaleString()}　[${(Math.floor(p.exp/n*10000)/100).toFixed(2)}%]`;
  $('hn').textContent=p.name;$('hl').textContent='Lv.'+p.lv;
- const np=NPS(),sig=[...np,...QS.flat()].map(c=>{const a=P.keys[c]||'';return c+'='+a+(a.startsWith('it:')?countItem(a.slice(3)):'')+(a.startsWith('sk:')?(p.sk[a.slice(3)]>0?1:0):'')}).join('|');
- const q=$('qs');if(q.dataset.sig!==sig){q.dataset.sig=sig;q.innerHTML=np.map(qsCell).join('')+(np.length%10?`<i style="grid-column:span ${10-np.length%10}"></i>`:'')+QS.flat().map(qsCell).join('')}
+ const np=NPS(),sig=[...np,...qsk()].map(c=>{const a=P.keys[c]||'';return c+'='+a+(a.startsWith('it:')?countItem(a.slice(3)):'')+(a.startsWith('sk:')?(p.sk[a.slice(3)]>0?1:0):'')}).join('|');
+ const q=$('qs');if(q.dataset.sig!==sig){q.dataset.sig=sig;q.innerHTML=np.map(qsCell).join('')+(np.length%10?`<i style="grid-column:span ${10-np.length%10}"></i>`:'')+qsk().map(qsCell).join('')}
  q.querySelectorAll('[data-pcd]').forEach(d=>d.style.height=potWait(d.dataset.pcd)/POTCD*100+'%');
  q.querySelectorAll('[data-cd]').forEach(d=>{const s=d.dataset.cd,cd=p.cd[s]||0;d.style.height=(cd>0?cd/SK[s].cd*100:0)+'%'});
  questAuto();renderQal();renderPt();

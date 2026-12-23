@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v119</div>
+<div id="ver">v120</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v119';
+const VER='v120';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1569,6 +1569,7 @@ function surf(pi){
  const p=M.plats[pi];return{x0:p.x+10,x1:p.x+p.w-10,y:p.y};
 }
 const EXP_X=1.95; // 敵からもらう経験値（倍）
+const RBHP={golem:11.65e6,champion:40.9e6,goldguard:50.5e6,volt:51.1e6,sylvia:51.2e6,melvia:249.7e6,fiore:302e6,vaisu:442e6};for(const k in RBHP)MOBS[k].hp=RBHP[k];
 for(const k in MOBS)if(MOBS[k].exp>1)MOBS[k].exp=Math.round(MOBS[k].exp*EXP_X*(MOBS[k].room?3:1)); // みんなで戦うボスは3倍
 const MOB_X=2; // 雑魚の湧く数（倍）
 function spawnMob(type,pi){const d=MOBS[type],s=surf(pi);return{type,d,pi,x:s.x??s.x0+Math.random()*(s.x1-s.x0),bT:3,bs:'',y:s.y,x0:s.x0,x1:s.x1,dir:Math.random()<.5?-1:1,hp:d.hp,aggro:0,hitT:0,kb:0,dying:0,dead:0,resp:0,think:Math.random()*2,poison:0,ptk:0,frz:0,bob:Math.random()*6}}

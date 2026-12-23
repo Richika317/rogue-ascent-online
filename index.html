@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v106</div>
+<div id="ver">v107</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v106';
+const VER='v107';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1450,6 +1450,8 @@ function persist(){
 }
 
 /* ===== プレイヤー ===== */
+/* v107 同じ効果の味方バフは、次数が上がるほど強くする（いちばん強い1つだけが効くため） */
+SK.blessing.v=.24/SK.blessing.max;SK.divineshield.v=.3/SK.divineshield.max;SK.sacredveil.v=.36/SK.sacredveil.max;SK.blessing.tip='自分と近くのパーティーの受けるダメージが減る。';SK.divineshield.tip='自分と近くのパーティーの受けるダメージが大きく減る。';SK.sacredveil.tip='自分と近くのパーティーの受けるダメージがとても大きく減る。';
 /* v087 職業ごとの火力の偏りを直す：その職業で覚える技の威力に掛ける（bal3.py で計算） */
 const JOBF={"warrior":0.84,"mage":1.42,"archer":0.76,"thief":1.09,"hoshiyomi":0.86,"spiritarcher":1.21,"paladin":0.76,"shoukan":0.84,"karakuri":1.33,"makyu":0.88,"bastion":0.62,"tensohime":0.78,"kengo":0.82,"daikenja":0.68,"seishuku":1.36,"takame":1.39,"shinra":1.51,"manager":0.92,"kikou":1.09,"daikaitou":1.06,"gekkou":1.36,"seiten":1.6,"tenki":1.12,"kaitouou":1.18,"tenjun":0.6,"sekijo":0.66,"musou":1.21,"bansho":1.21,"tenkyu":1.33,"gyoukou":0.9,"hasha":1.12,"seireiou":0.9,"tokoyami":1.09,"yukyu":1.54};
 for(const j in JOBF)for(const k of JOBS[j].skills)if(SK[k].m)SK[k].m=+(SK[k].m*JOBF[j]).toFixed(4);

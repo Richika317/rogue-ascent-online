@@ -275,7 +275,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v093</div>
+<div id="ver">v094</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -570,7 +570,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v093';
+const VER='v094';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1299,14 +1299,9 @@ const KLAB=c=>KNAMES[c]||(c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c
 
 /* ===== アイテム ===== */
 const USE={
- pot:{name:'ポーション',hp:30,price:100,c:'#e8504a',tip:'HPを最大HPの30%回復する。'},
- expot:{name:'エクスポーション',hp:50,price:1500,c:'#ff8a3a',tip:'HPを最大HPの50%回復する。'},
- infpot:{name:'インフィポーション',hp:100,price:6000,c:'#ffb0c0',tip:'HPを全回復する。'},
- mpot:{name:'マナポーション',mp:30,price:100,c:'#4a8de0',tip:'MPを最大MPの30%回復する。'},
- mexpot:{name:'マナエクスポーション',mp:50,price:1500,c:'#6a7aff',tip:'MPを最大MPの50%回復する。'},
- minfpot:{name:'マナインフィポーション',mp:100,price:6000,c:'#b08aff',tip:'MPを全回復する。'},
- xpot:{name:'エクストリームポーション',hp:50,mp:50,price:3500,c:'#e86ad8',tip:'HPとMPを最大値の50%回復する。'},
- opot:{name:'オーバーポーション',hp:100,mp:100,price:12000,c:'#ffd24a',tip:'HPとMPを全回復する。'},
+ pot:{name:'ポーション',hp:100,price:10,c:'#e8504a',tip:'HPを全回復する。'},
+ mpot:{name:'マナポーション',mp:100,price:10,c:'#4a8de0',tip:'MPを全回復する。'},
+ opot:{name:'オーバーポーション',hp:100,mp:100,price:100,c:'#ffd24a',tip:'HPとMPを全回復する。'},
  ret:{name:'帰還の羽',ret:1,price:150,c:'#f2e6b0',tip:'ルミナの町に帰る。'},
  chair:{name:'木の椅子',chair:1,uniq:1,price:5000,c:'#a8743a',tip:'持っていると、座るキー（最初はA）か、ダブルクリックで座れる。座っている間はHPとMPの回復が早くなる。使ってもなくならない。'},
  tstone:{name:'転移の石',warp:1,price:30000,c:'#8ad8ff',tip:'ワールドマップで行きたい場所をダブルクリックすると、そこへ飛べる。1回で1個使う。'},
@@ -1315,7 +1310,8 @@ const ETCN={tideslime:'潮のしずく',moonrabbit:'月うさぎの毛',pearlcra
 const ETCC={tideslime:'#6ac8f0',moonrabbit:'#f0ecff',pearlcrab:'#fff0f4',tidesinger:'#8ae0e0',gearbug:'#d8b05a',clockowl:'#c8a070',brassguard:'#c89a5a',timethief:'#8ae8ff',icefox:'#d8f0ff',yeti:'#ffffff',frostbat:'#8ac8f0',iceknight:'#a8d8f8',starhound:'#ff8a5a',flamecaster:'#e0603a',magmadrake:'#c8503a',stardoll:'#ffb06a',mirrorslime:'#c8d8ff',glassdeer:'#b8e8f8',twinshade:'#8a7ac0',oldbloom:'#e8a8d8',thunderplume:'#ffe04a',cloudram:'#ffe8a8',stormserpent:'#6a7ae0',thunderguard:'#8a8ae0',voidbloom:'#a07ae0',hollowhound:'#c8a8ff',gravelamp:'#a0ffd0',lostknight:'#7a7090',starling:'#ffe04a',cosmoserpent:'#8a8aff',seraphling:'#fff4d8',primogiant:'#a0a8ff',chronoa:'#ffe08a',valgas:'#ff7a3a',zephard:'#ffe04a',ende:'#c8a8ff',melvia:'#5ae0ff',fiore:'#d8f4ff',vaisu:'#8a5ae0',golem:'#f08a4a',estone:'#6ab4ff',lstone:'#ff5a7a',champion:'#c8503a',sylvia:'#c8e0ff',volt:'#f2e870',goldguard:'#ffd24a',wardog:'#8a6a4a',rustknight:'#a8784a',ironbat:'#8a8a9a',siegegolem:'#c8a050',flamesprite:'#ff8a3a',lavaturtle:'#a8482a',cinderimp:'#8a7a7a',firedrake:'#d8502a',volga:'#ff6a2a',cloudsheep:'#ffffff',windfairy:'#bff0e0',gardenmage:'#a8b8d8',skybloom:'#f2b8e0',starshard:'#ffe9a0',voidwisp:'#7a6aff',astralknight:'#6a6ab8',nebula:'#8a5ab8',lilith:'#c85aff',tallgrass:'#c8d878',hawk:'#a8784a',ramhorn:'#e8e0c8',windgolem:'#a8b8b0',thunderbird:'#f2e870',cloudgiant:'#e8f0ff',skyserpent:'#6ab8c8',galeknight:'#5a8aa8',roc:'#a8b8d8',ghoul:'#8a8a7a',cavespider:'#e8e8e8',oldguard:'#8a8a7a',mudcroc:'#5a6a3a',blackcat:'#ffd24a',smuggler:'#c8a878',abyssslime:'#5a3a8a',nightstalker:'#4a3a5a',shadowking:'#8a5ab8',rockling:'#9a948a',scorpion:'#d89a4a',ironbeetle:'#5a5a6a',cragboar:'#8a8478',magmaslime:'#e8603a',stonegob:'#8a7a5a',emberwolf:'#c8503a',gargo:'#6a6a72',pixie:'#f2e88a',mooncat:'#8a7ab8',crystalbug:'#8ad8e8',lakeimp:'#c8d8e8',starjelly:'#a8b8ff',harpychick:'#f0e0d0',cliffgoat:'#e8e2d0',galebird:'#9ad0e8',stormgob:'#5a7a9a',rat:'#c8a8a0',bat:'#5a4a6a',shade:'#3a3448',cutthroat:'#a8a8b0',sludge:'#6a7a4a',crocling:'#4a7a4a',sewerking:'#c8a050',mimic:'#a8743a',leafslime:'#7cc860',bug:'#a8c040',weed:'#4e9a3a',boar:'#e8dcc0',dandelion:'#f2e8a0',goblin:'#d8b040',thorn:'#3e7a3a',deer:'#c89a68',grassboar:'#8aa050',blossom:'#f29ac0',horn:'#efe2c0',fslime:'#3aa87a',fwolf:'#8a9a8a',mandra:'#c8a46a',barkgob:'#7a5a3a',vine:'#2e8a4a',treant:'#8a6a3a',elder:'#e8e0d0'};
 const MAXS={use:9999,etc:9999};
 for(const k in MOBS){const m=MOBS[k],avg=Math.round((m.g[0]+m.g[1])/2);USE['gbag_'+k]={name:`${m.name}のゴールド袋`,bag:k,price:avg*2,c:'#e8b830',tip:`${m.name}が落とすお金の1倍〜1000倍が、ランダムで入っている袋。ダブルクリックで開ける。`}}
-const POT_OLD={hp1:'pot',hp2:'pot',hp3:'expot',mp1:'mpot',mp2:'mexpot'};
+/* なくなった薬は、近い薬に替える */
+const POT_OLD={hp1:'pot',hp2:'pot',hp3:'pot',mp1:'mpot',mp2:'mpot',expot:'pot',infpot:'pot',mexpot:'mpot',minfpot:'mpot',xpot:'opot'};
 const stackMax=(cat,id)=>cat==='use'&&USE[id]&&USE[id].uniq?1:MAXS[cat];
 const TABN={eq:'装備',use:'消費',etc:'その他'};
 /* ===== 経験値/* ===== 経験値（Lv.1000まで通る式） ===== */
@@ -1543,6 +1539,8 @@ function surf(pi){
  if(pi===-4)return{x0:300,x1:M.w-200,y:M.ground,x:M.w*.7};
  const p=M.plats[pi];return{x0:p.x+10,x1:p.x+p.w-10,y:p.y};
 }
+const EXP_X=2; // 敵からもらう経験値（倍）
+for(const k in MOBS)if(MOBS[k].exp>1)MOBS[k].exp*=EXP_X;
 const MOB_X=2; // 雑魚の湧く数（倍）
 function spawnMob(type,pi){const d=MOBS[type],s=surf(pi);return{type,d,pi,x:s.x??s.x0+Math.random()*(s.x1-s.x0),bT:3,bs:'',y:s.y,x0:s.x0,x1:s.x1,dir:Math.random()<.5?-1:1,hp:d.hp,aggro:0,hitT:0,kb:0,dying:0,dead:0,resp:0,think:Math.random()*2,poison:0,ptk:0,frz:0,bob:Math.random()*6}}
 
@@ -1652,8 +1650,8 @@ function updatePlayer(dt){
   p.vx=((R?1:0)-(L?1:0))*SPD*(1+pbv('spd'))*(acting||p.crouch?0:1);
   if(!acting){if(R)p.dir=1;if(L)p.dir=-1}
   if(pressed.jump){const s=onSurf(p.x,p.y);if(keys.down&&s&&s!=='g'){p.drop=.25;p.ground=false;p.vy=40}else{p.vy=-JUMP;p.ground=false;p.vx=((R?1:0)-(L?1:0))*SPD;sfx('jump',.6)}}
- }else{if(!acting){if(R&&!L)p.dir=1;if(L&&!R)p.dir=-1}if(p.airT>0){p.airT-=dt;if((R&&p.vx<0)||(L&&p.vx>0))p.vx*=Math.max(0,1-dt*5)}else{const want=((R?1:0)-(L?1:0))*SPD;if(want)p.vx+=(want-p.vx)*Math.min(1,dt*5)}}
- if(!p.ground){const yp=p.y;p.vy=Math.min(p.vy+GRAV*dt,1100);p.y+=p.vy*dt;if(p.vy>0){const ly=landY(p.x,yp,p.y,p.drop<=0);if(ly!==null){p.y=ly;p.vy=0;p.ground=true;p.dj=0;p.airT=0}}}
+ }else{if(!acting){if(R&&!L)p.dir=1;if(L&&!R)p.dir=-1}if(p.airT>0){p.airT-=dt;if((R&&p.vx<0)||(L&&p.vx>0))p.vx*=Math.max(0,1-dt*5)}else{const want=((R?1:0)-(L?1:0))*SPD;if(Math.abs(p.vx)>SPD&&want*p.vx>=0)p.vx*=Math.max(0,1-dt*.1);else if(want)p.vx+=(want-p.vx)*Math.min(1,dt*5)}}
+ if(!p.ground){const yp=p.y;p.vy=Math.min(p.vy+GRAV*(p.dj===2&&Math.abs(p.vx)>SPD?.68:1)*dt,1100);p.y+=p.vy*dt;if(p.vy>0){const ly=landY(p.x,yp,p.y,p.drop<=0);if(ly!==null){p.y=ly;p.vy=0;p.ground=true;p.dj=0;p.airT=0}}}
  p.x+=p.vx*dt;
  if(p.knock){p.x+=p.knock*dt;p.knock*=.86;if(Math.abs(p.knock)<10)p.knock=0}
  p.x=Math.max(20,Math.min(M.w-20,p.x));
@@ -1706,7 +1704,7 @@ function airStep(){
  const p=P;if(isMageLine(p.job)||p.dj||p.rope||!(p.sk.airstep>0)||p.hp<=0)return;
  if(p.mp<2){popText(p.x,p.y-90,'MPが足りない','#9fc4ff',13);return}
  sfx('air');p.mp-=2;const lv=p.sk.airstep,d=keys.right?1:keys.left?-1:p.dir;p.dir=d;
- p.vx=d*(520+lv*40);p.vy=Math.min(p.vy,-190);p.dj=1;p.airT=.4;
+ p.vx=d*(460+lv*40);p.vy=Math.min(p.vy,-270);p.dj=2;p.airT=.12;
  fx.push({k:'after',x:p.x,y:p.y,dir:d,t:0,life:.35});
 }
 function teleport(lv){
@@ -1719,7 +1717,9 @@ function teleport(lv){
 }
 function power(sk){const p=P,ps=p.pas||passives();let b=sk.mag?p.mag*(1+ps.magP+pbv('mag')):p.atk*(1+ps.atkP+pbv('atk'));return b}
 /* 当たる範囲。sk.bk＝背中側に出ているエフェクトの分。突進技は出た場所から着く場所まで全部 */
-function hitBox(sk,x0){const p=P,X=x0??p.x,x1=X+p.dir*(x0!=null?sk.dist+sk.r*.5:sk.r),xb=X-p.dir*(sk.bk||0);return{l:Math.min(xb,x1)-10,r:Math.max(xb,x1)+10,t:p.y-sk.h,b:p.y+6}}
+/* 範囲技だけ：空中にいる時、下の足場まで（最大170）当たりをのばす。地上では変わらない */
+function zDn(sk,x,y){if(sk.t!=='zone')return 0;let b=1e9;for(const v of [M.ground,...M.plats.filter(q=>x>=q.x-30&&x<=q.x+q.w+30).map(q=>q.y)])if(v>=y-2&&v<b)b=v;const d=b-y;return d<=2?0:Math.min(170,d)}
+function hitBox(sk,x0){const p=P,X=x0??p.x,x1=X+p.dir*(x0!=null?sk.dist+sk.r*.5:sk.r),xb=X-p.dir*(sk.bk||0);return{l:Math.min(xb,x1)-10,r:Math.max(xb,x1)+10,t:p.y-sk.h,b:p.y+6+zDn(sk,p.x,p.y)}}
 function mobsIn(b){return mobs.filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>b.l&&m.x-m.d.w/2<b.r&&m.y>b.t&&m.y-m.d.h<b.b).sort((a,c)=>Math.abs(a.x-P.x)-Math.abs(c.x-P.x))}
 const isLine=j=>lineage(P.job).includes(j);
 function doMelee(sk,x0){
@@ -1759,9 +1759,9 @@ function kill(m,remote){
  if(Math.random()<(m.d.boss?1:.45))dropAt(m.x,m.y,{cat:'etc',id:m.type,n:m.d.boss?3:1});
  if(Math.random()<.001)dropAt(m.x-20,m.y,{cat:'use',id:'gbag_'+m.type,n:1});
  if(m.d.boss)dropAt(m.x+30,m.y,{cat:'etc',id:'lstone',n:Math.ceil((1+Math.floor(m.d.lv/50))*1.5)});
- if(Math.random()<.05)dropAt(m.x,m.y,{cat:'use',id:m.d.lv>=120?'infpot':m.d.lv>=60?'expot':'pot',n:1});
- if(Math.random()<.04)dropAt(m.x,m.y,{cat:'use',id:m.d.lv>=120?'minfpot':m.d.lv>=60?'mexpot':'mpot',n:1});
- if(m.d.lv>=90&&Math.random()<.01)dropAt(m.x,m.y,{cat:'use',id:m.d.lv>=150?'opot':'xpot',n:1});
+ if(Math.random()<.05)dropAt(m.x,m.y,{cat:'use',id:'pot',n:1});
+ if(Math.random()<.04)dropAt(m.x,m.y,{cat:'use',id:'mpot',n:1});
+ if(m.d.lv>=90&&Math.random()<.01)dropAt(m.x,m.y,{cat:'use',id:'opot',n:1});
  // レベル差で経験値を調整
  const diff=P.lv-m.d.lv,k=diff>10?Math.max(.1,1-(diff-10)*.1):1;
  const pb=1+partyOf().filter(o=>o.m===mapId).length*.1;
@@ -2051,14 +2051,22 @@ const PETS={
  puchi:{name:'ぷちドラ',price:500000,range:225,at:'forest',magnet:1,body:'#7ac8a8',ear:'#f2e6a0',eye:'#2a2028',sh:'dragon',tip:'小さな翼でふわふわ飛ぶ竜。まわりのお金とアイテムを磁石のように引き寄せる。'},
 };
 
-Object.assign(PETS,PETS_NEW);
+Object.assign(PETS,PETS_NEW,{koromaru:{name:'ころまる',price:0,range:55,roam:1,body:'#f6e2c0',ear:'#c98a5a',eye:'#2a2028',sh:'bear',tip:'冒険のはじめからいっしょの相棒。足元をうろちょろして、近くの落とし物を拾ってくれる。'}});for(const k in PETS)PETS[k].price=Math.round(PETS[k].price/400)*100;
+/* 足元をうろちょろする：近くに落とし物があれば取りに行き、なければ気ままに歩く */
+function petRoam(dt){const p=P,q=PET,s=p.ground?onSurf(p.x,p.y):null;if(p.ground||q.gy==null||Math.abs(p.y-q.gy)>170)q.gy=p.y;
+ if(Math.abs(p.x-q.x)>420||Math.abs(q.gy-q.y)>420){q.x=p.x-p.dir*40;q.y=q.gy}
+ let it=null,bd=1e9;if(q.s.pick)for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||Math.abs(c.x-p.x)>150||Math.abs(c.y-q.gy)>60)continue;const d=Math.abs(c.x-q.x);if(d<bd){bd=d;it=c}}
+ q.rt=(q.rt||0)-dt;if(q.rt<=0){q.rt=.7+Math.random()*1.6;q.rx=Math.random()<.3?null:(Math.random()*2-1)*85}
+ let tx=it?it.x:q.rx==null?q.x:p.x+q.rx;if(Math.abs(tx-p.x)>150)tx=p.x-p.dir*30;if(s&&typeof s==='object')tx=Math.max(s.x+8,Math.min(s.x+s.w-8,tx));
+ const far=Math.abs(p.x-q.x),v=it?300:far>110?Math.max(260,far*3):95,dx=tx-q.x;if(Math.abs(dx)>4){q.x+=Math.sign(dx)*Math.min(Math.abs(dx),v*dt);q.dir=dx>0?1:-1}
+ q.y+=(q.gy-q.y)*Math.min(1,dt*9)}
 const PET={s:null,on:null,x:0,y:0,dir:1,t:0,pk:0,warn:0};
-function petLoad(){PET.s=Object.assign({owned:[],active:null,hp:null,mp:null,hpTh:50,mpTh:30,pick:1,heal:1},save&&save.pet||{});if(POT_OLD[PET.s.hp])PET.s.hp=POT_OLD[PET.s.hp];if(POT_OLD[PET.s.mp])PET.s.mp=POT_OLD[PET.s.mp];PET.on=PET.s.active;PET.x=P.x-40;PET.y=P.y}
+function petLoad(){PET.s=Object.assign({owned:[],active:null,hp:null,mp:null,hpTh:50,mpTh:30,pick:1,heal:1},save&&save.pet||{});if(POT_OLD[PET.s.hp])PET.s.hp=POT_OLD[PET.s.hp];if(POT_OLD[PET.s.mp])PET.s.mp=POT_OLD[PET.s.mp];/* 最初の1体：まだもらっていない人に1回だけ */if(!PET.s.gift){PET.s.gift=1;if(!PET.s.owned.includes('koromaru'))PET.s.owned.unshift('koromaru');if(!PET.s.active)PET.s.active='koromaru'}PET.on=PET.s.active;PET.gy=null;PET.x=P.x-40;PET.y=P.y}
 function summon(id){PET.s.active=id;PET.on=id;PET.x=P.x-P.dir*40;PET.y=P.y;fx.push({k:'tele',x:PET.x,y:PET.y,t:0,life:.35});persist();sendPresence(true)}
 function updatePet(dt){
- if(!PET.on||!P)return;const p=P;PET.t+=dt;
+ if(!PET.on||!P)return;const p=P;PET.t+=dt;const rm=PETS[PET.on]&&PETS[PET.on].roam;if(rm)petRoam(dt);else{
  const tx=p.x-p.dir*42;PET.x+=(tx-PET.x)*Math.min(1,dt*(Math.abs(tx-PET.x)>400?12:4));PET.y+=(p.y-PET.y)*Math.min(1,dt*6);
- if(Math.abs(tx-PET.x)>3)PET.dir=tx>PET.x?1:-1;else PET.dir=p.dir;
+ if(Math.abs(tx-PET.x)>3)PET.dir=tx>PET.x?1:-1;else PET.dir=p.dir}
  // 自動で拾う
  PET.pk-=dt;
  const pd=PETS[PET.on]||{};
@@ -3298,8 +3306,8 @@ const SFXD={
  b_mage:C=>C.s('zap',.6),b_archer:C=>C.s('bow',.6),b_sniper:C=>C.s('bow',.7,.85),b_takame:C=>C.s('bowH',.6,1.2)
 };
 /* 技の範囲内の敵（いなければ前方の3か所）に向けて再生 */
-function skFx(id,x,y,d,sk,rem){if((rem?OPT.fxOther:1)<=0)return;const r=sk.r||110,h=sk.h||80;let T=[];
- if(sk.t==='zone'){const xb=x-d*(sk.bk||0),l=Math.min(xb,x+d*r)-10,q=Math.max(xb,x+d*r)+10;T=mobs.filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>l&&m.x-m.d.w/2<q&&m.y>y-h&&m.y-m.d.h<y+6).sort((a,c)=>Math.abs(a.x-x)-Math.abs(c.x-x)).slice(0,sk.n||6).map(m=>({x:m.x,y:m.y,h:Math.min(150,m.d.h)}));if(!T.length)T=(sk.ult?[-.8,-.5,-.22,.22,.5,.8]:[.32,.6,.88]).map(k=>({x:x+d*r*k,y,h:46}))}
+function skFx(id,x,y,d,sk,rem){if((rem?OPT.fxOther:1)<=0)return;const r=sk.r||110,h=sk.h||80;let T=[];const dn=zDn(sk,x,y);
+ if(sk.t==='zone'){const xb=x-d*(sk.bk||0),l=Math.min(xb,x+d*r)-10,q=Math.max(xb,x+d*r)+10;T=mobs.filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>l&&m.x-m.d.w/2<q&&m.y>y-h&&m.y-m.d.h<y+6+dn).sort((a,c)=>Math.abs(a.x-x)-Math.abs(c.x-x)).slice(0,sk.n||6).map(m=>({x:m.x,y:m.y,h:Math.min(150,m.d.h)}));if(!T.length)T=(sk.ult?[-.8,-.5,-.22,.22,.5,.8]:[.32,.6,.88]).map(k=>({x:x+d*r*k,y,h:46}))}
  const C=stage(x,y,d,{r:r/(sk.fz||1),h,T,rem,z:sk.fz}),f=SFXD[id];
  if(f)f(C);else if(sk.t==='melee'||sk.t==='dash')C.sw(sk.ic||'#fff',[0]).s('slash');else if(sk.t==='zone')C.each(t=>C.pil(t.x,t.y,50,260,sk.fx||sk.ic)).s('magic');else if(sk.t==='heal')SFXD.groupheal(C);else if(/buff/.test(sk.t)){aura(C,sk.ic,'spark');C.s('buffA')}else if(sk.t==='proj')C.s('zap')}
 const FALLS=/^(meteor|starfall|arrowrain|starrain|skylance|spiritrain|barrage|meteorlance|supernova|heavengate)$/;
@@ -3740,7 +3748,7 @@ const QUESTS=[
   say:'タンポポンの綿毛でね、まくらを作りたいの〜。15個、お願いできる？',done:'ふかふか〜！ ありがとう、今夜はよく眠れそう〜。'},
  {id:'q4',npc:'zev',lv:6,name:'ボア退治',kill:{boar:15},rw:{exp:250,gold:500,eq:{slot:'shoes',lv:10}},
   say:'ワイルドボアが畑を荒らしてるの。15体、片づけてきなさいよ。……べ、別に頼りにしてるわけじゃないから。',done:'ふん、やるじゃない。……これ、あげる。足が速くなる靴よ。'},
- {id:'q5',npc:'iya',lv:15,name:'ゴブリンの落とし物',get:{goblin:10},rw:{exp:900,gold:800,it:[['expot',5]]},
+ {id:'q5',npc:'iya',lv:15,name:'ゴブリンの落とし物',get:{goblin:10},rw:{exp:900,gold:800,it:[['pot',5]]},
   say:'草原ゴブリンの耳飾り、きらきらしてて好きなの。10個集めてきてくれたら……ひみつのお礼、あげる。',done:'わぁい！ はい、ひみつのお礼。みんなにはないしょね。'},
  {id:'q6',npc:'gra',lv:40,name:'奥地の大角',kill:{horn:1},rw:{exp:6000,gold:5000},
   say:'草原の奥地に、グランドホーンという大きな獣がいる。腕に覚えがあるなら、倒してきてほしい。',done:'見事だ。その強さ、誰かを守るために使いなさい。'},
@@ -3748,7 +3756,7 @@ const QUESTS=[
   say:'迷いの森で、オオカミの群れが道をふさいでいるの。20頭、追い払ってきてくれるかしら。',done:'ありがとう。森の道が開けたわ。これを身につけていきなさい。'},
  {id:'q8',npc:'gori',lv:60,name:'マンドラゴラの根',get:{mandra:20},rw:{exp:12000,gold:9000},
   say:'マンドラゴラの根、20本ほしいんだよね。何に使うかって？ 俺のほうが詳しいから説明してもわかんないと思う。',done:'おー、サンキュ。まあ、俺ならもっと早く集められたけどな。報酬はちゃんと払うよ。'},
- {id:'q9',npc:'gra',lv:85,name:'トレント討伐',kill:{treant:20},rw:{exp:20000,gold:15000,it:[['xpot',10]]},
+ {id:'q9',npc:'gra',lv:85,name:'トレント討伐',kill:{treant:20},rw:{exp:20000,gold:15000,it:[['opot',10]]},
   say:'森の奥でトレントが暴れている。20体、鎮めてきてくれ。',done:'よくやった。森も静かになるだろう。'},
 ];
 QUESTS.push(
@@ -3758,7 +3766,7 @@ QUESTS.push(
  {id:'q23',npc:'noa',lv:275,name:'星炎のたいまつ',kill:{flamecaster:80},rw:{exp:1,gold:400000,it:[['opot',30]]},say:'星炎の深淵で、炎術師たちが儀式をしています。80人、止めてください。',done:'儀式は止まりました。……でも、奥の王は目を覚ましてしまったようです。'},
  {id:'q24',npc:'orvo',lv:325,name:'雷の羽根ペン',get:{thunderplume:50},rw:{exp:1,gold:520000,eq:{slot:'neck',lv:320}},say:'雷羽鳥の羽根でなければ、終わりの星図は書けぬ。50本、頼めるかの。',done:'これで書ける。この世界の、いちばん最後のページがな。'},
  {id:'q25',npc:'noa',lv:385,name:'世界のはじまりへ',kill:{ende:1},rw:{exp:1,gold:3000000,eq:{slot:'head',lv:380}},say:'始まりの星域に、終焉の星神エンデがいます。……この世界を終わらせないために、力を貸してください。',done:'朝が、来ました。あなたが守ってくれた朝です。'},
- {id:'q26',npc:'asutera',lv:60,name:'アステラのとっくん',kill:{fwolf:30},rw:{exp:1,gold:12000,it:[['xpot',10]]},say:'お姉ちゃんにほめてもらえるように、とっくんしたいんです！ わたしのかわりに……じゃなくて、いっしょに、オオカミを30頭、お願いします！',done:'すごいです！ わたしも、もっとがんばらなくちゃ！'});
+ {id:'q26',npc:'asutera',lv:60,name:'アステラのとっくん',kill:{fwolf:30},rw:{exp:1,gold:12000,it:[['opot',10]]},say:'お姉ちゃんにほめてもらえるように、とっくんしたいんです！ わたしのかわりに……じゃなくて、いっしょに、オオカミを30頭、お願いします！',done:'すごいです！ わたしも、もっとがんばらなくちゃ！'});
 const QB=Object.fromEntries(QUESTS.map(q=>[q.id,q]));
 function qState(q){return P.qs[q.id]||null}
 function qAvail(q){return !qState(q)&&P.lv>=q.lv}
@@ -4580,7 +4588,7 @@ function sortInv(tab){
  for(let i=0;i<a.length;i++)a[i]=out[i]||null;
  renderInv();uiDirty();persist()}
 const SLOT_BASE=24,SLOT_MAX=180;
-function slotCost(tab){const k=Math.max(0,(P.pouch[tab].length-SLOT_BASE)/6);return Math.round(20000*Math.pow(1.45,k)/1000)*1000}
+function slotCost(tab){const k=Math.max(0,(P.pouch[tab].length-SLOT_BASE)/6);/* 500Gから。前の方はゆるやか、後ろほど急に上がる */const c=500*Math.exp(.18*k+.01134*k*k),u=c<1e4?100:c<1e5?500:c<1e6?5000:50000;return Math.round(c/u)*u}
 function slotAsk(tab){
  const a=P.pouch[tab];if(a.length>=SLOT_MAX)return;const c=slotCost(tab),d=$('dlg'),bs=d.querySelector('.bs');bs.innerHTML='';
  d.querySelector('h3').textContent=`持ち物（${TABN[tab]}）の枠を増やす`;
@@ -4667,7 +4675,7 @@ function askNum(title,max,cb,def,info){
  const ok=document.createElement('button');ok.className='pri';ok.textContent='決定';const go=()=>{const v=Math.min(max,Math.floor(+$('numin').value||0));d.style.display='none';if(v>0)cb(v)};ok.addEventListener('click',go);
  const no=document.createElement('button');no.textContent='やめる';no.addEventListener('click',()=>d.style.display='none');bs.append(ok,no);d.style.display='block';const i=$('numin');i.focus();i.select();i.addEventListener('keydown',e=>{e.stopPropagation()});
 }
-const SHOP=[{id:'pot'},{id:'expot'},{id:'infpot'},{id:'mpot'},{id:'mexpot'},{id:'minfpot'},{id:'xpot'},{id:'opot'},{id:'ret'},{id:'tstone'},{id:'chair'}];
+const SHOP=[{id:'pot'},{id:'mpot'},{id:'opot'},{id:'ret'},{id:'tstone'},{id:'chair'}];
 function shopGoods(){const wp=JOBS[P.job].wpn;if(SHOPK==='pet')return Object.keys(PETS).filter(id=>PETS[id].at===mapId).map(id=>({pet:id,price:PETS[id].price,own:PET.s.owned.includes(id)}));return[...SHOP.map(g=>({...g,price:USE[g.id].price})),{eq:1,lv:1,price:120,name:'見習いの'+WNAME[wp]},{eq:1,lv:8,price:900,name:'鉄の'+WNAME[wp]},{eq:1,lv:15,price:2600,name:'鋼の'+WNAME[wp]}]}
 function renderShop(){
  const w=WIN.shop.body,gs=shopGoods();
@@ -4960,7 +4968,7 @@ function slim(it){const o={c:it.cat};if(it.cat==='eq'){for(const k of['slot','lv
 function unslim(o){
  if(!o||typeof o!=='object')return null;const n=(v,mx)=>Math.max(0,Math.min(mx,Math.floor(+v||0)));
  if(o.c==='eq'){if(!SLOTS[o.slot])return null;const it={id:P.iid++,cat:'eq',slot:o.slot,lv:n(o.lv,LV_CAP_FINAL)||1,r:n(o.r,3),name:String(o.name||'装備').slice(0,30),price:n(o.price,1e7)};if(o.w&&WNAME[o.w])it.w=o.w;if(o.enh)it.enh=n(o.enh,10);if(o.lim&&it.enh===10)it.lim=n(o.lim,10);for(const k of['atk','mag','def','hp','mp'])if(o[k])it[k]=n(o[k],99999);if(JOBS[o.cls]&&JOBS[o.cls].tier>0&&JOBS[o.cls].tier<3){it.cls=o.cls;if(Array.isArray(o.cb))it.cb=o.cb.slice(0,3).filter(x=>x&&OPT_N[x.k]).map(x=>({k:x.k,v:Math.max(.1,Math.min(9999,+x.v||1))}))}if(Array.isArray(o.opt))it.opt=o.opt.slice(0,5).filter(x=>x&&OPT_N[x.k]).map(x=>({k:x.k,v:n(x.v,9999)||1}));return it}
- if(o.c==='use'&&USE[o.id])return{cat:'use',id:o.id,n:n(o.n,stackMax('use',o.id))||1};
+ if(o.c==='use'&&POT_OLD[o.id])o={...o,id:POT_OLD[o.id]};if(o.c==='use'&&USE[o.id])return{cat:'use',id:o.id,n:n(o.n,stackMax('use',o.id))||1};
  if(o.c==='etc'&&ETCN[o.id])return{cat:'etc',id:o.id,n:n(o.n,MAXS.etc)||1};
  return null;
 }

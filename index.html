@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v105</div>
+<div id="ver">v106</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v105';
+const VER='v106';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1311,7 +1311,7 @@ const USE={
 const ETCN={tideslime:'潮のしずく',moonrabbit:'月うさぎの毛',pearlcrab:'大きな真珠',tidesinger:'歌う貝がら',gearbug:'小さな歯車',clockowl:'時計の針',brassguard:'真鍮の板',timethief:'盗まれた時間',icefox:'氷晶の尾',yeti:'溶けない雪',frostbat:'氷の羽',iceknight:'氷冠の紋章',starhound:'星炎の毛皮',flamecaster:'燃える書',magmadrake:'マグマのうろこ',stardoll:'人形の瞳',mirrorslime:'鏡のかけら',glassdeer:'硝子の角',twinshade:'双子の仮面',oldbloom:'古樹の花びら',thunderplume:'雷の羽根',cloudram:'雲の巻き角',stormserpent:'嵐のうろこ',thunderguard:'雷鳴の兜',voidbloom:'虚無の種',hollowhound:'虚ろな牙',gravelamp:'墓灯の火',lostknight:'忘れられた剣章',starling:'星のかけ玉',cosmoserpent:'宙のうろこ',seraphling:'熾天の羽',primogiant:'始原の石',chronoa:'止まった懐中時計',valgas:'星炎の核',zephard:'天雷の角',ende:'終焉の星冠',melvia:'海竜の逆鱗',fiore:'女王の涙',vaisu:'虚無の王冠',golem:'ゴーレムの核',estone:'強化石',lstone:'リミットストーン',champion:'闘士の籠手',sylvia:'割れた鏡',volt:'雷竜の角',goldguard:'黄金のかけら',wardog:'番犬の首輪',rustknight:'錆びた鎧片',ironbat:'鉄の羽',siegegolem:'歯車',flamesprite:'火の粉の結晶',lavaturtle:'溶岩の甲羅',cinderimp:'灰の角',firedrake:'火トカゲのうろこ',volga:'巨人の炎核',cloudsheep:'雲の毛',windfairy:'風のしずく',gardenmage:'魔導のねじ',skybloom:'空花の種',starshard:'星のかけら',voidwisp:'虚ろの灯火',astralknight:'星界の紋章',nebula:'星雲の毛皮',lilith:'星喰いの瞳',tallgrass:'風草の穂',hawk:'鷹の羽',ramhorn:'大角',windgolem:'風の石',thunderbird:'雷の羽',cloudgiant:'雲の芯',skyserpent:'大蛇のうろこ',galeknight:'疾風の紋章',roc:'巨鳥の大羽',ghoul:'古びた布',cavespider:'クモの糸',oldguard:'衛兵の兜',mudcroc:'泥ワニの牙',blackcat:'黒猫の鈴',smuggler:'密売の帳簿',abyssslime:'奈落のゼリー',nightstalker:'夜の仮面',shadowking:'影の王冠',rockling:'丸い小石',scorpion:'サソリのハサミ',ironbeetle:'鉄の甲羅',cragboar:'岩のかけら',magmaslime:'冷えた溶岩',stonegob:'石のつるはし',emberwolf:'火の粉の毛皮',gargo:'ガーゴの翼',pixie:'ほたるの光',mooncat:'月色のひげ',crystalbug:'小さな水晶',lakeimp:'湖の貝がら',starjelly:'星くらげの雫',harpychick:'やわらかい羽根',cliffgoat:'ヤギの角',galebird:'疾風の羽根',stormgob:'嵐の耳飾り',rat:'ネズミのしっぽ',bat:'コウモリの羽',shade:'影のかけら',cutthroat:'古びたナイフ',sludge:'ヘドロの塊',crocling:'ワニのうろこ',sewerking:'錆びた王冠',mimic:'宝箱のちょうつがい',leafslime:'若葉のかけら',bug:'クサムシの羽',weed:'ウィードンの根',boar:'ボアの牙',dandelion:'ふわふわ綿毛',goblin:'ゴブリンの耳飾り',thorn:'トゲのつる',deer:'シカの小角',grassboar:'草まじりの毛皮',blossom:'ブロッサムの花びら',horn:'グランドホーンの大角',fslime:'森のしずく',fwolf:'オオカミの毛',mandra:'マンドラゴラの根',barkgob:'樹皮のかけら',vine:'からみ草',treant:'古木の枝',elder:'エルダーの牙'};
 const ETCC={tideslime:'#6ac8f0',moonrabbit:'#f0ecff',pearlcrab:'#fff0f4',tidesinger:'#8ae0e0',gearbug:'#d8b05a',clockowl:'#c8a070',brassguard:'#c89a5a',timethief:'#8ae8ff',icefox:'#d8f0ff',yeti:'#ffffff',frostbat:'#8ac8f0',iceknight:'#a8d8f8',starhound:'#ff8a5a',flamecaster:'#e0603a',magmadrake:'#c8503a',stardoll:'#ffb06a',mirrorslime:'#c8d8ff',glassdeer:'#b8e8f8',twinshade:'#8a7ac0',oldbloom:'#e8a8d8',thunderplume:'#ffe04a',cloudram:'#ffe8a8',stormserpent:'#6a7ae0',thunderguard:'#8a8ae0',voidbloom:'#a07ae0',hollowhound:'#c8a8ff',gravelamp:'#a0ffd0',lostknight:'#7a7090',starling:'#ffe04a',cosmoserpent:'#8a8aff',seraphling:'#fff4d8',primogiant:'#a0a8ff',chronoa:'#ffe08a',valgas:'#ff7a3a',zephard:'#ffe04a',ende:'#c8a8ff',melvia:'#5ae0ff',fiore:'#d8f4ff',vaisu:'#8a5ae0',golem:'#f08a4a',estone:'#6ab4ff',lstone:'#ff5a7a',champion:'#c8503a',sylvia:'#c8e0ff',volt:'#f2e870',goldguard:'#ffd24a',wardog:'#8a6a4a',rustknight:'#a8784a',ironbat:'#8a8a9a',siegegolem:'#c8a050',flamesprite:'#ff8a3a',lavaturtle:'#a8482a',cinderimp:'#8a7a7a',firedrake:'#d8502a',volga:'#ff6a2a',cloudsheep:'#ffffff',windfairy:'#bff0e0',gardenmage:'#a8b8d8',skybloom:'#f2b8e0',starshard:'#ffe9a0',voidwisp:'#7a6aff',astralknight:'#6a6ab8',nebula:'#8a5ab8',lilith:'#c85aff',tallgrass:'#c8d878',hawk:'#a8784a',ramhorn:'#e8e0c8',windgolem:'#a8b8b0',thunderbird:'#f2e870',cloudgiant:'#e8f0ff',skyserpent:'#6ab8c8',galeknight:'#5a8aa8',roc:'#a8b8d8',ghoul:'#8a8a7a',cavespider:'#e8e8e8',oldguard:'#8a8a7a',mudcroc:'#5a6a3a',blackcat:'#ffd24a',smuggler:'#c8a878',abyssslime:'#5a3a8a',nightstalker:'#4a3a5a',shadowking:'#8a5ab8',rockling:'#9a948a',scorpion:'#d89a4a',ironbeetle:'#5a5a6a',cragboar:'#8a8478',magmaslime:'#e8603a',stonegob:'#8a7a5a',emberwolf:'#c8503a',gargo:'#6a6a72',pixie:'#f2e88a',mooncat:'#8a7ab8',crystalbug:'#8ad8e8',lakeimp:'#c8d8e8',starjelly:'#a8b8ff',harpychick:'#f0e0d0',cliffgoat:'#e8e2d0',galebird:'#9ad0e8',stormgob:'#5a7a9a',rat:'#c8a8a0',bat:'#5a4a6a',shade:'#3a3448',cutthroat:'#a8a8b0',sludge:'#6a7a4a',crocling:'#4a7a4a',sewerking:'#c8a050',mimic:'#a8743a',leafslime:'#7cc860',bug:'#a8c040',weed:'#4e9a3a',boar:'#e8dcc0',dandelion:'#f2e8a0',goblin:'#d8b040',thorn:'#3e7a3a',deer:'#c89a68',grassboar:'#8aa050',blossom:'#f29ac0',horn:'#efe2c0',fslime:'#3aa87a',fwolf:'#8a9a8a',mandra:'#c8a46a',barkgob:'#7a5a3a',vine:'#2e8a4a',treant:'#8a6a3a',elder:'#e8e0d0'};
 const MAXS={use:9999,etc:9999};
-for(const k in MOBS){const m=MOBS[k],avg=Math.round((m.g[0]+m.g[1])/2);USE['gbag_'+k]={name:`${m.name}のゴールド袋`,bag:k,price:avg*2,c:'#e8b830',tip:`${m.name}が落とすお金の1倍〜1000倍が、ランダムで入っている袋。ダブルクリックで開ける。`}}
+for(const k in MOBS){const m=MOBS[k],avg=Math.round((m.g[0]+m.g[1])/2);USE['gbag_'+k]={name:`${m.name}のゴールド袋`,bag:k,price:avg*2,c:'#e8b830',tip:`${m.name}が落とすお金の1倍〜1000倍が、ランダムで入っている袋。高い倍率ほど出にくい。ダブルクリックで開ける。`}}
 /* なくなった薬は、近い薬に替える */
 const POT_OLD={hp1:'pot',hp2:'pot',hp3:'pot',mp1:'mpot',mp2:'mpot',expot:'pot',infpot:'pot',mexpot:'mpot',minfpot:'mpot',xpot:'opot'};
 const stackMax=(cat,id)=>cat==='use'&&USE[id]&&USE[id].uniq?1:MAXS[cat];
@@ -4517,12 +4517,13 @@ function addItem(it){
 function countItem(id){return P.pouch.use.reduce((s,x)=>s+(x&&x.id===id?x.n:0),0)}
 function takeItem(id,n){const t=P.pouch.use;for(let i=t.length-1;i>=0&&n>0;i--){const x=t[i];if(x&&x.id===id){const a=Math.min(n,x.n);x.n-=a;n-=a;if(!x.n)t[i]=null}}}
 function toggleSit(){const p=P;if(!p||p.hp<=0)return;if(p.sit){p.sit=false;return}if(!countItem('chair')){toast('椅子を持っていないので座れません（道具屋で買えます）');return}if(!p.ground||p.rope)return;p.sit=true;p.sitT=0;slog('椅子に座りました。HPとMPの回復が早くなります','it')}
+const bagMul=()=>Math.max(1,Math.min(1000,Math.floor(Math.pow(1001,Math.random()))));
 function useItemId(id){
  const p=P,d=USE[id];if(!d||p.hp<=0||p.potT>0)return;
  const pot=d.hp||d.mp,bossF=pot&&(M.bossRoom&&!bossClear||bossNear());if(pot&&potWait(id)>0){if(pressed['it:'+id])popText(p.x,p.y-90,`薬はあと${Math.ceil(potWait(id))}秒`,'#ffd8a8',13);return}
  if(!countItem(id)){if(pressed['it:'+id])popText(p.x,p.y-90,d.name+'がない','#ff9a8a',13);return}
  if(d.chair){toggleSit();return}
- if(d.bag){const m=MOBS[d.bag];takeItem(id,1);const base=m.g[0]+Math.floor(Math.random()*(m.g[1]-m.g[0]+1)),mul=1+Math.floor(Math.random()*1000),g=base*mul;P.gold+=g;sfx('coin');popText(p.x,p.y-96,`+${g.toLocaleString()} G`,'#ffd24a',mul>=500?26:20);fx.push({k:'ring',x:p.x,y:p.y-30,t:0,life:.5,c:'#ffd24a'});const t=`${d.name}を開けた！ ${g.toLocaleString()} G（${mul}倍）`;slog(t,'g');if(mul>=500)toast(t);uiDirty();persist();return}
+ if(d.bag){const m=MOBS[d.bag];takeItem(id,1);const base=m.g[0]+Math.floor(Math.random()*(m.g[1]-m.g[0]+1)),mul=bagMul(),g=base*mul;P.gold+=g;sfx('coin');popText(p.x,p.y-96,`+${g.toLocaleString()} G`,'#ffd24a',mul>=500?26:20);fx.push({k:'ring',x:p.x,y:p.y-30,t:0,life:.5,c:'#ffd24a'});const t=`${d.name}を開けた！ ${g.toLocaleString()} G（${mul}倍）`;slog(t,'g');if(mul>=500)toast(t);uiDirty();persist();return}
  p.potT=.3;if(bossF){if(d.hp)p.potCd=POTCD;if(d.mp)p.potCdM=POTCD}takeItem(id,1);
  sfx('drink',.8);if(d.hp){heal(Math.ceil(p.mhp*d.hp/100));spr('heal',p.x,p.y-30,130,65,.5);fx.push({k:'ring',x:p.x,y:p.y-30,t:0,life:.4,c:'#ff8a8a'})}
  if(d.mp){const b=p.mp;p.mp=Math.min(p.mmp,p.mp+Math.ceil(p.mmp*d.mp/100));popText(p.x,p.y-96,String(Math.round(p.mp-b)),'#6ab4ff',20);fx.push({k:'ring',x:p.x,y:p.y-30,t:0,life:.4,c:'#8ab4ff'})}

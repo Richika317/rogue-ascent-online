@@ -6,7 +6,9 @@
       ".read": "auth != null",
       "$id": {
         ".write": "auth != null && $id.beginsWith(auth.uid + '_')",
-        "$k": { ".validate": "newData.isNumber() || (newData.isString() && newData.val().length < 8000)" }
+        "$k": {
+          ".validate": "newData.isNumber() || (newData.isString() && newData.val().length < 8000)"
+        }
       }
     },
     "live": {
@@ -14,7 +16,34 @@
         ".read": "auth != null",
         "$id": {
           ".write": "auth != null && $id.beginsWith(auth.uid + '_')",
-          "$k": { ".validate": "newData.isNumber() || (newData.isString() && newData.val().length < 8000)" }
+          "$k": {
+            ".validate": "newData.isNumber() || (newData.isString() && newData.val().length < 8000)"
+          }
+        }
+      }
+    },
+    "saves": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && newData.exists() && (!data.exists() || newData.child('force').val() === true || newData.child('prev').val() === data.child('at').val())",
+        ".validate": "newData.hasChildren(['at','data'])",
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "prev": {
+          ".validate": "newData.isNumber()"
+        },
+        "force": {
+          ".validate": "newData.isBoolean()"
+        },
+        "info": {
+          ".validate": "newData.isString() && newData.val().length < 400"
+        },
+        "data": {
+          ".validate": "newData.isString() && newData.val().length < 1000000"
+        },
+        "$other": {
+          ".validate": false
         }
       }
     }

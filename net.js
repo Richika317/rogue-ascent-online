@@ -6,11 +6,14 @@
 const cfg=window.FB_CONFIG;
 if(!cfg||!cfg.databaseURL||!window.firebase)return;
 const LIVE=['x','y','d','p','hx','cs','bd','bp','hp','px','bz'],SEND=120,BEAT=60000,OLD=170000;
+const APP=()=>firebase.apps.length?firebase.app():firebase.initializeApp(cfg);
+/* 前に使ったログインが残っていれば、それを使う */
+const first=window.FB_USER?Promise.resolve(window.FB_USER):new Promise(r=>{try{const un=APP().auth().onAuthStateChanged(u=>{un();r(u)},()=>r(null))}catch(e){r(null)}});
 const safe=s=>String(s).replace(/[.#$\[\]\/\s]/g,'_').slice(0,80);
 async function open(){
- const app=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);
+ const app=APP();
  const db=app.database();if(window.FB_EMU)db.useEmulator(...window.FB_EMU);
- const user=window.FB_USER||(await app.auth().signInAnonymously()).user;
+ const user=await first||(await app.auth().signInAnonymously()).user;
  const id=user.uid+'_'+Math.random().toString(36).slice(2,8),me={peer:id,sameTab:true,kind:'viewer',presence:{}};
  const roster=new Map(),live=new Map(),cbs=[];let cur=null,room='',liveRef=null,sentR={},sentL={},tm=0,last=0,on=false,skew=0,hpAt=0,fireT=0;
  const parse=v=>{const o={};for(const k in v||{}){const x=v[k];if(k==='at'){o.at=x;continue}try{o[k]=JSON.parse(x)}catch(e){}}return o};
@@ -34,6 +37,14 @@ async function open(){
  return{presence:async p=>{cur=JSON.parse(JSON.stringify(p.ra||{}));me.presence={ra:cur};if(!tm)tm=setTimeout(flush,Math.max(0,SEND-(performance.now()-last)))},
   peers,onPeers:f=>{cbs.push(f);f({peers:peers()});return()=>{const i=cbs.indexOf(f);if(i>=0)cbs.splice(i,1)}}};
 }
+/* クラウド保存：Googleでログインした人だけ。saves/<自分> は本人しか読み書きできない（database.rules.json） */
+const lim=(p,ms=15000)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('timeout')),ms))]);
+window.CLOUD={
+ user:async()=>{const u=await first;return u&&!u.isAnonymous?{uid:u.uid,name:u.displayName||u.email||'Google'}:null},
+ login:()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return APP().auth().signInWithPopup(p)},
+ logout:()=>APP().auth().signOut(),
+ load:async uid=>(await lim(APP().database().ref('saves/'+uid).once('value'))).val(),
+ save:(uid,v)=>lim(APP().database().ref('saves/'+uid).set(v))};
 let P0=null;
 window.claude={use:async k=>k==='room'?(P0=P0||open().catch(e=>{console.warn('オンラインにつながりませんでした',e.code||e.message);return null})):null};
 })();

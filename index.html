@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v109</div>
+<div id="ver">v110</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v109';
+const VER='v110';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1275,6 +1275,8 @@ for(const k in MOBS)if(MOBS[k].boss){MOBS[k].hp=Math.round(MOBS[k].hp*3.2);MOBS[
 /* v073 ボスのHPの基準：推奨レベル・全部位に専用装備・強化10・上限解放7の人が、1人で約5分（技の回し方の平均×85%）。部屋のボスは人数ぶん×0.8されるので割り増し。計算は boss8.py */
 const BOSSHP={horn:3080000,golem:14400000,volga:61400000,lilith:70600000,roc:66200000,shadowking:66200000,champion:49200000,sylvia:63100000,volt:65600000,goldguard:60500000,elder:38900000,chronoa:245000000,valgas:296000000,zephard:354000000,ende:413000000,melvia:289000000,fiore:378000000,vaisu:514000000};for(const k in BOSSHP){const b=MOBS[k];b.hp=BOSSHP[k];b.atk=Math.round(b.atk*(b.lv<115?1.3:1.7));b.exp=Math.round(b.exp*3);b.g=b.g.map(v=>v*3)}
 for(const k in MOBS){const d=MOBS[k];if(!d.boss&&!/^(sm_|dummy)/.test(k)&&d.hp<1e8)d.hp=Math.max(1,Math.round(d.hp*.5))}/* v082 雑魚のHPを半分に */
+/* v110 狩場を歩いているボス：そのレベルの装備を全部+10にした人が、1人で約60秒（bs.py で計算）。ボス部屋のボスは5分のまま */
+const FBHP={horn:231000,elder:3090000,volga:5140000,lilith:5790000,roc:5190000,shadowking:5190000,chronoa:20700000,valgas:23800000,zephard:27800000,ende:34900000};for(const k in FBHP)MOBS[k].hp=FBHP[k];
 
 for(const [m,b] of [['volcano','volga'],['astraltower','lilith'],['skypeak','roc'],['abyss','shadowking']])MAPS[m].spawns.push([b,-3,1]);
 /* ===== キー設定（フル配列） ===== */

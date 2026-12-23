@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v118</div>
+<div id="ver">v119</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v118';
+const VER='v119';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -4970,9 +4970,9 @@ function disAsk(tab,i){
 }
 // ===== 装備強化 =====
 let enhSel=null;
-function enhCost(it){const e=it.enh||0;return{st:Math.ceil((2+it.lv/8)*(1+e*.35)),g:Math.max(1,Math.round((200+it.lv*60)*(1+e*.5)/20))}}
+function enhCost(it){const e=it.enh||0;return{st:Math.ceil((2+it.lv/8)*(1+e*.35)),g:Math.max(1,Math.round((200+it.lv*60)*(1+e*.5)/20)*10)}}
 function limRate(it){return Math.max(.1,1-(it.lim||0)*.1)}
-function limCost(it){const l=it.lim||0;return{st:1+Math.floor(l/4),g:Math.max(1,Math.round((1000+it.lv*120)*(1+l*.25)/100)*10)}}
+function limCost(it){const l=it.lim||0;return{st:1+Math.floor(l/4),g:Math.max(1,Math.round((1000+it.lv*120)*(1+l*.25)/100)*100)}}
 /* ===== 装備強化：枠に装備を置いて強化する ===== */
 let enhLast=null;
 /* ===== v114 運命のサイコロ：装備の追加能力（緑の文字）を、行数はそのままで種類も数値も引き直す ===== */

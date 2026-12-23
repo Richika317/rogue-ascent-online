@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v099</div>
+<div id="ver">v100</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v099';
+const VER='v100';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2130,10 +2130,17 @@ function updatePet(dt){
   if(PET.s.hp&&p.hp<p.mhp*PET.s.hpTh/100&&!(potWait(PET.s.hp)>0)){if(countItem(PET.s.hp))useItemId(PET.s.hp);else petWarn('HP')}
   else if(PET.s.mp&&p.mp<p.mmp*PET.s.mpTh/100&&!(potWait(PET.s.mp)>0)){if(countItem(PET.s.mp))useItemId(PET.s.mp);else petWarn('MP')}
  }
+ petBuff(dt);
  PET.warn=Math.max(0,PET.warn-dt);
 }
 /* ボス戦の薬：HPの薬とMPの薬は、それぞれ別に5秒待つ */
 const POTCD=5,potWait=id=>{const d=USE[id]||{};return Math.max(d.hp?P.potCd||0:0,d.mp?P.potCdM||0:0)};
+/* 覚えている味方バフが切れたら、かけ直す。同じ効果の技がいくつもある時は、いちばん強い1つだけ */
+function petBuff(dt){
+ const p=P;PET.bt=(PET.bt||0)-dt;if(PET.bt>0)return;PET.bt=.3;
+ if(PET.s.buff===0||TRIAL||M.safe||p.hp<=0||p.rope||p.pull||p.sit||p.actT>0)return;
+ const best={};for(const id in p.sk){const s=SK[id],l=p.sk[id];if(!(l>0)||!s||s.t!=='pbuff')continue;const v=s.v*l;if(!best[s.buf]||v>best[s.buf].v)best[s.buf]={id,v,mp:Math.round(s.mp*(1+.01*(l-1)))}}
+ for(const k in best){const b=best[k],n=PB[k],left=n?n.until-performance.now():0;if(left>600&&n.v>=b.v-1e-9)continue;if((p.cd[b.id]||0)>0||p.mp<b.mp)continue;useSkill(b.id);PET.bt=.7;return}}
 function petWarn(k){if(PET.warn>0)return;PET.warn=8;popText(PET.x,PET.y-50,k+'の薬がもうないよ','#ffd8a8',13,1.6)}
 /* ===== 文字・演出 ===== */
 function popText(x,y,s,c,size,dur,big){if(!OPT.dmg&&/^\d+$/.test(s))return;texts.push({x,y,s,c,size,t:0,life:dur||.9,big})}
@@ -4783,6 +4790,8 @@ function renderPet(){
  ${s.owned.length?`<div class="skl">${s.owned.map(id=>`<div>${petIcon(id)}<div class="tx"><b>${PETS[id].name}</b><small>${PETS[id].tip}</small></div><button class="pl" style="width:auto;padding:0 12px" data-pet="${id}">${s.active===id?'戻す':'呼ぶ'}</button></div>`).join('')}</div>`:'<p><small>ペットはまだいません。ペット屋モモ（ルミナの町など）で買えます。</small></p>'}
  <h3 style="margin:14px 0 6px;font:800 15px 'Shippori Mincho B1',serif;color:var(--gold)">自動で拾う</h3>
  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ppick" ${s.pick?'checked':''} style="width:20px;height:20px"> 近くのお金とアイテムを拾う</label>
+ <h3 style="margin:14px 0 6px;font:800 15px 'Shippori Mincho B1',serif;color:var(--gold)">自動でバフ</h3>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pbuff" ${s.buff===0?'':'checked'} style="width:20px;height:20px"> 味方にかけるバフが切れたら、かけ直す</label><p style="margin:4px 0 0;font-size:12px;opacity:.8">覚えているバフを、町の外で使います。MPは普通に減ります。</p>
  <h3 style="margin:14px 0 6px;font:800 15px 'Shippori Mincho B1',serif;color:var(--gold)">自動で回復</h3>
  <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="pheal" ${s.heal?'checked':''} style="width:20px;height:20px"> セットした薬を使う</label><p style="margin:-4px 0 10px;font-size:12px;opacity:.8">下の%を下回ったら自動で飲みます。ボス戦では5秒待ってから次を飲みます（HPとMPは別々）。</p>
  <div style="display:grid;grid-template-columns:auto 1fr;gap:18px 14px;align-items:center">
@@ -4792,6 +4801,7 @@ function renderPet(){
  <p style="margin:18px 0 0"><small>持ち物の「消費」から薬をつかんで、上の枠に置きます。枠を押すと外れます。ペットを呼んでいるときだけ働きます。</small></p></div>`;
  w.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.pet;if(PET.s.active===id){PET.s.active=null;PET.on=null;persist();sendPresence(true)}else summon(id);renderPet()}));
  $('ppick').addEventListener('change',e=>{PET.s.pick=e.target.checked?1:0;persist()});
+ $('pbuff').addEventListener('change',e=>{PET.s.buff=e.target.checked?1:0;persist()});
  $('pheal').addEventListener('change',e=>{PET.s.heal=e.target.checked?1:0;persist()});
  $('hpth').addEventListener('input',e=>{PET.s.hpTh=+e.target.value;$('hpv').textContent=PET.s.hpTh+'%';persist()});
  $('mpth').addEventListener('input',e=>{PET.s.mpTh=+e.target.value;$('mpv').textContent=PET.s.mpTh+'%';persist()});

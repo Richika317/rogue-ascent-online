@@ -44,6 +44,7 @@ div.wmb{flex-wrap:wrap;overflow:visible}
 .skc .kd.kb{color:#c2401c!important;opacity:1;font-weight:900}.skc .kd.ka{color:#1f7a45!important;opacity:1;font-weight:900}
 #scrK .mvb button{margin:4px 6px 0 0}
 .qse{margin-top:8px}.qsh{display:flex;gap:6px;flex-wrap:wrap}.qsg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:5px;max-width:560px}.qsg button{height:32px;min-width:0;padding:0;border-radius:6px;border:1px solid #6a86a8;background:#22364e;color:#eaf4ff;font-size:11px;font-weight:800;overflow:hidden}.qsg button.on{background:#ffd24a;color:#3a2400;border-color:#fff}
+.skup{grid-column:1/-1;margin:5px 0 0;padding:3px 8px;border-left:4px solid #ffd24a;color:#ffe9a8;line-height:1.35}.skup b{margin-right:8px}.skup small{color:#d8e4f0!important}.skc.up .nm{white-space:normal!important;height:auto!important;line-height:1.25!important;font-size:11px!important;background:linear-gradient(#8a7a5a,#5e5038)!important}
 div.trw .trr{row-gap:3px}
 #winv .slotadd{flex-wrap:wrap;row-gap:5px;height:auto!important;max-height:none!important;flex:none!important}.slotadd .chip{flex:none;white-space:nowrap}.slb{flex-wrap:wrap;gap:6px}
 .skc .ups{display:flex;flex-direction:column;gap:3px}.skc .ups .up{width:34px;height:19px;font-size:10px;line-height:1}#pthud .pm+.pm{margin-top:5px}#pthud .pn{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}#pthud .pn b{color:#bfe0ff;overflow:hidden;text-overflow:ellipsis}#pthud .pn b.me{color:#ffe08a}#pthud .pn small{color:#c8d4d8;font-size:10px}#pthud .pb{position:relative;height:13px;margin-top:2px;background:#1a1620;border:1px solid #e8dcc0;border-radius:4px;overflow:hidden}#pthud .pb i{position:absolute;left:0;top:0;bottom:0;transition:width .15s}#pthud .pb span{position:absolute;inset:0;text-align:center;font-size:9.5px;line-height:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap}#pthud .far{opacity:.6}#pthud .ko .pb span{color:#ff9a8a}
@@ -289,7 +290,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v134</div>
+<div id="ver">v135</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -584,7 +585,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v134';
+const VER='v135';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1136,7 +1137,7 @@ const L6=(id,like,name,ic,tip,x={})=>[id,name,SK[like].t,{...BASE(like),...x,lik
 const cores=(from,t)=>{const lin=LIN(from),all=lin.flatMap(j=>JOBS[j].skills),hit=k=>/^(melee|proj|zone|dash|summon)$/.test(SK[k].t)&&!SK[k].ult,main=[];for(const k of all)if(hit(k)&&main.length<3&&!main.some(q=>chain(q).includes(k)))main.push(k);
  const used=new Set(main.flatMap(chain)),mk=(q,name,L,ic,tip)=>['up'+t+q+'_'+from,name,'pas',{p:{},up:L,max:30,ui:L[0]},ic,tip+'1レベルごとに威力 +1%。Lv.15で範囲技の当たる数 +2、Lv.30で再使用 -10%。'];
  const ul=all.filter(k=>SK[k].ult),rest=all.filter(k=>hit(k)&&!used.has(k));
- return[...main.map((k,i)=>{const L=chain(k);return mk('abc'[i],SK[k].name+{6:'・真',7:'・絶',8:'・天',9:'・終'}[t],L,SK[k].ic,`「${L.map(q=>SK[q].name).join('」「')}」が進化する。`)}),mk('u',{6:'奥義・極',7:'奥義・絶',8:'奥義・天',9:'奥義・終'}[t],ul,SK[ul[0]].ic,'これまでに覚えた奥義が、すべて進化する。'),mk('r','積み重ねた技'+{6:'',7:' 二',8:' 三',9:' 四'}[t],rest,SK[rest[0]].ic,'これまでの、ほかの攻撃技すべてが進化する。')]};
+ return[...main.map((k,i)=>{const L=chain(k);return mk('abc'[i],'強化：'+SK[k].name,L,SK[k].ic,`「${L.map(q=>SK[q].name).join('」「')}」が進化する。`)}),mk('u',`強化：奥義すべて`,ul,SK[ul[0]].ic,'これまでに覚えた奥義が、すべて進化する。'),mk('r',`強化：ほかの技すべて`,rest,SK[rest[0]].ic,'これまでの、ほかの攻撃技すべてが進化する。')]};
 const JN=(t,req,id,from,name,cape,desc,sk)=>{const f=JOBS[from];job(id,{name,tier:t,from,req,tc:f.tc,hpL:Math.round(f.hpL*1.2),mpL:Math.round(f.mpL*1.15),wpn:f.wpn,cape,auto:{...f.auto},...(f.cri?{cri:+(f.cri+.01).toFixed(2)}:{}),...(f.eva?{eva:+(f.eva+.01).toFixed(2)}:{}),...(f.magbow?{magbow:1}:{}),...(f.ear?{ear:1}:{}),desc},[...sk,...cores(from,t)]);
  for(const k of JOBS[id].skills){const s=SK[k];for(const q in s)if(s[q]===undefined)delete s[q];if(s.t!=='pas'&&s.t!=='pbuff')s.gr=.025}};
 globalThis.JOBN=JN;globalThis.LIKEN=L6;globalThis.ULTN=U;
@@ -5941,9 +5942,10 @@ function renderSkill(){
  if(!w.dataset.tab||!lin.includes(w.dataset.tab))w.dataset.tab=p.job;
  const tab=w.dataset.tab,J=JOBS[tab],pt=p.sps[J.tier]||0;
  const tabs=ROMAN.map((r,t)=>{const j=lin.find(x=>JOBS[x].tier===t);return`<button ${j?`data-tab="${j}"`:'disabled'} class="${j===tab?'on':''}">${r}${j?(p.sps[t]?`<em class="spn">${p.sps[t]}</em>`:''):'🔒'}</button>`}).join('');
- const cards=J.skills.map(id=>{const s=SK[id],lv=p.sk[id]||0,mx=s.max||20,kind=s.bs?'ボス用・1体':s.ar||s.ult?'狩り用・範囲':s.up?'コア':s.t==='pas'?'パッシブ':s.t==='pbuff'?'パーティー強化':s.t==='move'||s.t==='mv'||s.t==='tele'?'移動':'';
+ const cards=J.skills.map(id=>{const s=SK[id],lv=p.sk[id]||0,mx=s.max||20,kind=s.bs?'ボス用・1体':s.ar||s.ult?'狩り用・範囲':s.up?'自動で効く':s.t==='pas'?'パッシブ':s.t==='pbuff'?'パーティー強化':s.t==='move'||s.t==='mv'||s.t==='tele'?'移動':'';
   const ic=lv&&s.t!=='pas'?`${skIcon(id,`data-dg="skill" data-id="${id}" data-tip="skill:${id}"`)}`:`${skIcon(id,`data-tip="skill:${id}"`,!lv)}`;
-  return`<div class="skc">${ic}<div class="tx"><span class="nm">${s.name}</span><span class="lv">${lv} / ${mx}</span>${kind?`<span class="kd${s.bs?' kb':s.ar||s.ult?' ka':''}">${kind}</span>`:''}</div><div class="ups"><button class="up" data-sk="${id}" ${pt&&lv<mx&&!s.free?'':'disabled'} aria-label="1つ上げる" title="1つ上げる">▲</button><button class="up mx" data-skm="${id}" ${pt&&lv<mx&&!s.free?'':'disabled'} title="振れるだけ全部振る">一括</button></div></div>`}).join('');
+  const hd=s.up&&id===J.skills.find(k=>SK[k].up)?'<div class="skup"><b>前の技の強化</b><small>前の次で覚えた技が強くなります。キーに置かなくても、覚えるだけで効きます。</small></div>':'';
+  return`${hd}<div class="skc${s.up?' up':''}">${ic}<div class="tx"><span class="nm">${s.name}</span><span class="lv">${lv} / ${mx}</span>${kind?`<span class="kd${s.bs?' kb':s.ar||s.ult?' ka':''}">${kind}</span>`:''}</div><div class="ups"><button class="up" data-sk="${id}" ${pt&&lv<mx&&!s.free?'':'disabled'} aria-label="1つ上げる" title="1つ上げる">▲</button><button class="up mx" data-skm="${id}" ${pt&&lv<mx&&!s.free?'':'disabled'} title="振れるだけ全部振る">一括</button></div></div>`}).join('');
  const empty=Math.max(0,8-J.skills.length);
  w.innerHTML=`<div style="width:min(470px,92vw)"><div class="tabs skt">${tabs}</div>
  <div class="skhd"><span>${J.name}</span><button class="chip" id="skmac" style="padding:2px 14px;font-weight:800">マクロ</button>${J.tier?`<span class="spv">${J.tier}次スキルポイント <b>${pt}</b></span>`:''}</div>

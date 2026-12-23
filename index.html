@@ -289,7 +289,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v133</div>
+<div id="ver">v134</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -584,7 +584,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v133';
+const VER='v134';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1622,7 +1622,7 @@ for(const k in MOBS)if(MOBS[k].boss){MOBS[k].hp=Math.round(MOBS[k].hp*3.2);MOBS[
 const BOSSHP={horn:3080000,golem:14400000,volga:61400000,lilith:70600000,roc:66200000,shadowking:66200000,champion:49200000,sylvia:63100000,volt:65600000,goldguard:60500000,elder:38900000,chronoa:245000000,valgas:296000000,zephard:354000000,ende:413000000,melvia:289000000,fiore:378000000,vaisu:514000000,orcanos:1,regurd:1,eclisia:1,yustia:1,lucied:1,gaiard:1,orzea:1,nigredo:1,silfiria:1,ignid:1,grimdo:1,selenea:1,obsidor:1,ragnos:1,celesti:1,solga:1,drageia:1,xenovia:1,azrei:1,velgr:1,noxlia:1,glaciera:1,seraphiel:1,eterna:1,ordia:1};for(const k in BOSSHP){const b=MOBS[k];b.hp=BOSSHP[k];b.atk=Math.round(b.atk*(b.lv<115?1.3:1.7));b.exp=Math.round(b.exp*3);b.g=b.g.map(v=>v*3)}
 for(const k in MOBS){const d=MOBS[k];if(!d.boss&&!/^(sm_|dummy)/.test(k)&&d.hp<1e8)d.hp=Math.max(1,Math.round(d.hp*.5))}/* v082 雑魚のHPを半分に */
 /* v110 狩場を歩いているボス：そのレベルの装備を全部+10にした人が、1人で約60秒（bs.py で計算）。ボス部屋のボスは5分のまま */
-const FBHP={horn:231000,elder:3090000,volga:5140000,lilith:5790000,roc:5190000,shadowking:5190000,chronoa:20700000,valgas:23800000,zephard:27800000,ende:34900000,orcanos:141e6,regurd:142e6,eclisia:152e6,gaiard:302e6,orzea:329e6,nigredo:332e6,grimdo:598e6,selenea:606e6,obsidor:666e6,ragnos:989e6,celesti:1034e6,solga:1086e6,drageia:1631e6,xenovia:1680e6,azrei:1799e6};for(const k in FBHP)MOBS[k].hp=FBHP[k];
+const FBHP={horn:231000,elder:3090000,volga:5140000,lilith:5790000,roc:5190000,shadowking:5190000,chronoa:20700000,valgas:23800000,zephard:27800000,ende:34900000,orcanos:152e6,regurd:154e6,eclisia:165e6,gaiard:339e6,orzea:373e6,nigredo:376e6,grimdo:828e6,selenea:839e6,obsidor:923e6,ragnos:1649e6,celesti:1720e6,solga:1811e6,drageia:3093e6,xenovia:3177e6,azrei:3422e6};for(const k in FBHP)MOBS[k].hp=FBHP[k];
 
 for(const [m,b] of [['volcano','volga'],['astraltower','lilith'],['skypeak','roc'],['abyss','shadowking']])MAPS[m].spawns.push([b,-3,1]);
 /* ===== キー設定（フル配列） ===== */
@@ -1968,7 +1968,7 @@ function surf(pi){
 }
 for(const k in MOBS){const d=MOBS[k];if(d.lv>=400&&d.exp>0){if(!d.boss){d.hp=Math.round(d.hp*HP400(d.lv));d.atk=Math.round(d.atk*1.7)}d.exp=Math.round(d.exp*.25)}}
 const EXP_X=1.95; // 敵からもらう経験値（倍）
-const RBHP={golem:11.65e6,champion:40.9e6,goldguard:50.5e6,volt:51.1e6,sylvia:51.2e6,melvia:249.7e6,fiore:302e6,vaisu:442e6,yustia:1417e6,lucied:1621e6,silfiria:3274e6,ignid:3504e6,velgr:6044e6,noxlia:6121e6,glaciera:10250e6,seraphiel:10840e6,eterna:16940e6,ordia:17441e6};for(const k in RBHP)MOBS[k].hp=RBHP[k];
+const RBHP={golem:11.65e6,champion:40.9e6,goldguard:50.5e6,volt:51.1e6,sylvia:51.2e6,melvia:249.7e6,fiore:302e6,vaisu:442e6,yustia:1530e6,lucied:1756e6,silfiria:3692e6,ignid:3964e6,velgr:8421e6,noxlia:8509e6,glaciera:17006e6,seraphiel:17999e6,eterna:32076e6,ordia:32964e6};for(const k in RBHP)MOBS[k].hp=RBHP[k];
 for(const k in MOBS)if(MOBS[k].exp>1)MOBS[k].exp=Math.round(MOBS[k].exp*EXP_X*(MOBS[k].room?3:1));
 for(const k in MOBS){const d=MOBS[k];if(!d.boss&&d.exp>1)d.exp=Math.round(d.exp*2);if(d.boss&&d.exp>1)d.exp=Math.max(d.exp,Math.min(d.exp*10,Math.round(expNeed(d.lv)*15)))} // みんなで戦うボスは3倍
 const MOB_X=2; // 雑魚の湧く数（倍）
@@ -2167,6 +2167,11 @@ function hitBox(sk,x0){const p=P,X=x0??p.x,x1=X+p.dir*(x0!=null?sk.dist+sk.r*.5:
 function mobsIn(b){return tg().filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>b.l&&m.x-m.d.w/2<b.r&&m.y>b.t&&m.y-m.d.h<b.b).sort((a,c)=>Math.abs(a.x-P.x)-Math.abs(c.x-P.x))}
 /* v129 7〜9次の職業どうしの強さをそろえる */
 for(const[l,x]of[['rei',1.24],['mugen',1.1],['yume',1.05],['gin',1.08],['muk',.93],['shi',.88],['ten',.95]])for(const t of[7,8,9])for(const q of'bhu'){const S=SK[l+t+q];S.m=+(S.m*x).toFixed(4)}
+/* v134 ボス用の技：①覚えたLv1から、前の次のボス用（最大）より強い ②最大で前の次の1.45倍以上（1秒あたり） ③レベルで伸びるのは残りの分 */
+const BSL={},BSG=.0065;for(const j in JOBS)if(JOBS[j].tier>4){const k=JOBS[j].skills.find(k=>SK[k].bs);if(k)BSL[j]=k}
+for(let t=5;t<=10;t++)for(const j in BSL){if(JOBS[j].tier!==t)continue;const s=SK[BSL[j]],T=x=>x.m*(x.hits||1)*(x.mh||1)*(1+(x.gr||.06)*(x.max-1));let v=T(s);const o=SK[BSL[JOBS[j].from]];if(o)v=Math.max(v,T(o)/o.cd*s.cd*1.45);if(t===7)v*={rei:1.3,mugen:1.12,kikai:1.1,seijo:1.1,gek:1.08,gin:1.1,serei:1.08}[j.slice(0,-1)]||1;s.gr=BSG;s.m=+(v/((s.hits||1)*(s.mh||1)*(1+BSG*(s.max-1)))).toFixed(5)}
+/* 前の次のボス用の技に付けたコアは、上の次のボス用の技にも効く */
+for(let t=6;t<=10;t++)for(const j in BSL)if(JOBS[j].tier===t){const a=BSL[JOBS[j].from],b=BSL[j];if(a&&UPM[a])UPM[b]=[...new Set([...(UPM[b]||[]),...UPM[a]])]}
 const isLine=j=>lineage(P.job).includes(j);
 /* ボス用の技は、近くにボスがいればボスを先にねらう */
 const bsSort=(L,sk)=>sk.bs?L.sort((a,b)=>(b.d&&b.d.boss?1:0)-(a.d&&a.d.boss?1:0)):L;
@@ -6391,7 +6396,7 @@ const PNAME={mg:['MPで受けるダメージ','%'],atkP:['物理攻撃','%'],mag
 const STYPE={summon:'召喚（自動で攻撃する）',guard:'仲間を守る技',melee:'近接攻撃',proj:'飛び道具',zone:'範囲攻撃',dash:'突進攻撃',heal:'回復',tele:'瞬間移動',move:'移動',mv:'移動スキル（ほかの技の途中でも使える）',pas:'パッシブ（覚えるだけで常に効く）',pbuff:'パーティー強化（キーに置いて使う）',buff:'自己強化'};
 const f1=v=>(Math.round(v*10)/10).toString();
 function skNums(sk,lv){
- const out=[],pw=1+(sk.gr||.06)*(lv-1);if(sk.up)return[`威力 +${f1(lv*UPV*100)}%`,...(lv>=15?['当たる数 +2・範囲 +3%']:[]),...(lv>=sk.max?['再使用 -10%（奥義は除く）']:[])];
+ const out=[],pw=1+(sk.gr||.06)*(lv-1);if(sk.up)return[`威力 +${f1(lv*UPV*100)}%`,...(lv>=15?['当たる数 +2・範囲 +3%']:[]),...(lv>=sk.max?['再使用 -10%（奥義は除く）']:[]),...(sk.up.some(k=>SK[k].bs)?['上の次のボス用の技にも効く']:[])];
  if(sk.t==='pas'){for(const k in sk.p){const [n,u]=PNAME[k]||[k,''];out.push(`${n} ${u==='-%'?'-':'+'}${f1(sk.p[k]*lv*100)}%`)}return out}
  if(sk.t==='pbuff'){out.push(`${PBN[sk.buf]} +${f1(sk.v*lv*100)}%　${60+lv*3}秒`);return out}
  if(sk.t==='heal'){out.push(`回復量：最大HPの${Math.round(sk.amt*pw*100)}%`);return out}

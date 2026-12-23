@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v101</div>
+<div id="ver">v102</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v101';
+const VER='v102';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1555,7 +1555,7 @@ function spawnMob(type,pi){const d=MOBS[type],s=surf(pi);return{type,d,pi,x:s.x?
 
 /* ===== 入力 ===== */
 function actOf(code){return FIXED[code]||(P&&P.keys[code])}
-const NPK={106:'Multiply',107:'Add',109:'Subtract',110:'Decimal',111:'Divide'},codeOf=e=>e.code||(e.keyCode>=96&&e.keyCode<=105?'Numpad'+(e.keyCode-96):NPK[e.keyCode]?'Numpad'+NPK[e.keyCode]:'');
+const NPK={106:'Multiply',107:'Add',109:'Subtract',110:'Decimal',111:'Divide'},codeOf=e=>e.code==='ShiftRight'?'ShiftLeft':e.code||(e.keyCode>=96&&e.keyCode<=105?'Numpad'+(e.keyCode-96):NPK[e.keyCode]?'Numpad'+NPK[e.keyCode]:'');
 const typing=()=>{const a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')};
 addEventListener('keydown',e=>{const d=$('dlg');if(!d||d.style.display!=='block'||document.activeElement===cin)return;if(e.key==='Enter'){const p=d.querySelector('.bs .pri');if(p&&!p.disabled){e.preventDefault();e.stopPropagation();p.click()}}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();d.style.display='none'}},{capture:true});
 addEventListener('keydown',e=>{
@@ -1784,7 +1784,7 @@ function kill(m,remote){
 }
 function gainExp(e){
  if(TRIAL)return;
- const p=P;if(p.lv>=MAX_LV){p.exp=0;return}
+ const p=P;if(e>0&&p.hp<=0)return;if(p.lv>=MAX_LV){p.exp=0;return}
  p.exp+=e;if(e)slog(`経験値を獲得しました（+${e.toLocaleString()}）`,'ex');
  while(p.lv<MAX_LV&&p.exp>=expNeed(p.lv)){
   p.exp-=expNeed(p.lv);p.lv++;const J=JOBS[p.job];p.bhp+=J.hpL;p.bmp+=J.mpL;{const a=J.auto||JOBS.beginner.auto;for(const k in a)p.st[k]+=a[k]}if(p.lv>10)fixSp();
@@ -4837,6 +4837,7 @@ function renderOpt(){
 let selItem=null;
 function bindName(a){if(!a)return'';if(a.startsWith('sk:'))return SK[a.slice(3)]?.name||'';if(a.startsWith('it:'))return USE[a.slice(3)]?.name||'';return ACTS[a]||''}
 function keyCell(c,wu){
+ if(c==='ShiftRight')c='ShiftLeft';
  const a=P.keys[c],fix=NOASSIGN.has(c);let cls='',inner='';
  if(a&&a.startsWith('sk:')&&SK[a.slice(3)]){cls='s';inner=`${skIcon(a.slice(3))}`}
  else if(a&&a.startsWith('it:')&&USE[a.slice(3)]){cls='i';inner=icon({cat:'use',id:a.slice(3)},`<em>${countItem(a.slice(3))}</em>`)}
@@ -5375,7 +5376,7 @@ $('go').addEventListener('click',()=>{
 });
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 function begin(s){
- makePlayer(s);ptRestore();$('ttl').style.display='none';
+ makePlayer(s);if(P.keys.ShiftRight){const a=P.keys.ShiftRight;delete P.keys.ShiftRight;if(!P.keys.ShiftLeft)P.keys.ShiftLeft=a}ptRestore();$('ttl').style.display='none';
  $('hud').style.display='flex';$('map').style.display='block';$('tr').style.display='flex';$('chat').style.display='block';
  petLoad();playing=true;{let mp=MAPS[s.map]?s.map:'town',sx=s.x||1100;if(MAPS[mp].bossRoom){const ex=(BROOMS[mp]||BROOMS.golem).exit;mp=ex[0];sx=ex[1]}enterMap(mp,sx)}PET.x=P.x-40;PET.y=P.y;buildTouchSkills();badges();drawFace();applyOpt();if(P.lv<MAX_LV&&P.exp>=expNeed(P.lv))setTimeout(()=>gainExp(0),600);
  addLog('',`チャンネル ${myCh} へようこそ、${P.name}。同じチャンネル・同じマップにいる人の姿が見えます。`,1);

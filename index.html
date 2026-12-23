@@ -276,7 +276,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で目を覚まします（ボス部屋なら入口、ほかは近くの村）。<br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v110</div>
+<div id="ver">v111</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -571,7 +571,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>
 {
-const VER='v110';
+const VER='v111';
 const MAX_LV=400;       // いま遊べる上限（2次職まで）。3次職を入れたら上げる
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1167,13 +1167,13 @@ const MAPS={
   portals:[{x:70,to:'warrior_town',tx:1840,label:'← 鋼の砦（戦士の地）'},{x:3330,to:'mage_town',tx:160,label:'星見の塔（魔法使いの地） →'},{x:1000,to:'archer_town',tx:160,label:'↑ 風鳴りの村（弓使いの地）'},{x:2400,to:'thief_town',tx:160,label:'↓ 霧の街（盗賊の地）'},{x:1700,to:'field1',tx:160,label:'風の草原（Lv.1〜）'}],
   houses:[{x:200,w:220,h:150,c:'#9e3a3a'},{x:1180,w:200,h:140,c:'#5a8a4a'},{x:2000,w:220,h:150,c:'#6a5a3a'},{x:2900,w:220,h:150,c:'#3e5fc8'}],
   npcs:[['shop',1350],['salon',2700],['petshop',2050],['ware',1540]],spawns:[]},
- warrior_town:townMap('鋼の砦',{sky:['#e8b888','#7a8ab0'],hill:'#7a6a5a',grass:'#8a8a5a',dirt:'#5a4a3a'},[['ware',330],['astral',500],['gra',900],['val',1250],['petshop',1480],['gatew',1600]],
+ warrior_town:townMap('鋼の砦',{sky:['#e8b888','#7a8ab0'],hill:'#7a6a5a',grass:'#8a8a5a',dirt:'#5a4a3a'},[['ware',330],['shop',700],['astral',500],['gra',900],['val',1250],['petshop',1480],['gatew',1600]],
   [{x:280,to:'thief_town',tx:1720,label:'← 霧の街（盗賊の地）'},{x:1720,to:'archer_town',tx:280,label:'風鳴りの村（弓使いの地） →'},{x:70,to:'canyon',tx:2640,label:'← 鉄の峡谷（Lv.14〜）'},{x:1930,to:'town',tx:160,label:'ルミナの町へ →'}],[{x:300,w:260,h:170,c:'#7a3a3a'},{x:1000,w:300,h:180,c:'#6a6a7a'}]),
- mage_town:townMap('星見の塔',{sky:['#b8a8e8','#2a2a5a'],hill:'#4a4a7a',grass:'#6a8a8a',dirt:'#3a3a4a'},[['ware',330],['elfin',600],['iya',1000],['petshop',1450],['gatem',1250]],
+ mage_town:townMap('星見の塔',{sky:['#b8a8e8','#2a2a5a'],hill:'#4a4a7a',grass:'#6a8a8a',dirt:'#3a3a4a'},[['ware',330],['shop',790],['elfin',600],['iya',1000],['petshop',1450],['gatem',1250]],
   [{x:280,to:'archer_town',tx:1720,label:'← 風鳴りの村（弓使いの地）'},{x:1720,to:'thief_town',tx:280,label:'霧の街（盗賊の地） →'},{x:70,to:'town',tx:3240,label:'← ルミナの町へ'},{x:1930,to:'lakeside',tx:160,label:'星降る湖畔（Lv.20〜） →'}],[{x:300,w:220,h:260,c:'#4a4a8a'},{x:1300,w:240,h:160,c:'#8a6ab8'}]),
- archer_town:townMap('風鳴りの村',{sky:['#f2e8b0','#8ac8e8'],hill:'#7aa870',grass:'#8ac060',dirt:'#6a5030'},[['ware',330],['sera',800],['petshop',1450],['gatea',1150]],
+ archer_town:townMap('風鳴りの村',{sky:['#f2e8b0','#8ac8e8'],hill:'#7aa870',grass:'#8ac060',dirt:'#6a5030'},[['ware',330],['shop',680],['sera',800],['petshop',1450],['gatea',1150]],
   [{x:280,to:'warrior_town',tx:1720,label:'← 鋼の砦（戦士の地）'},{x:1720,to:'mage_town',tx:280,label:'星見の塔（魔法使いの地） →'},{x:70,to:'town',tx:1000,label:'← ルミナの町へ'},{x:1930,to:'field2',tx:160,label:'草原の奥地（Lv.18〜） →'}],[{x:300,w:240,h:150,c:'#5a8a4a'},{x:1300,w:220,h:150,c:'#8a6a3a'}]),
- thief_town:townMap('霧の街',{sky:['#8a8a9a','#3a3a4a'],hill:'#4a4a5a',grass:'#5a5a5a',dirt:'#3a3230',dark:.18},[['ware',330],['zev',600],['gori',1000],['petshop',1450],['gatet',1250]],
+ thief_town:townMap('霧の街',{sky:['#8a8a9a','#3a3a4a'],hill:'#4a4a5a',grass:'#5a5a5a',dirt:'#3a3230',dark:.18},[['ware',330],['shop',465],['zev',600],['gori',1000],['petshop',1450],['gatet',1250]],
   [{x:280,to:'mage_town',tx:1720,label:'← 星見の塔（魔法使いの地）'},{x:1720,to:'warrior_town',tx:280,label:'鋼の砦（戦士の地） →'},{x:70,to:'town',tx:2400,label:'← ルミナの町へ'},{x:1930,to:'alley',tx:160,label:'霧の旧市街（Lv.16〜） →'}],[{x:250,w:260,h:180,c:'#3a3440'},{x:1250,w:300,h:170,c:'#5a4a4a'}]),
  canyon:field('鉄の峡谷',2800,11,{sky:['#f0c890','#9a8ab0'],hill:'#9a7a5a',grass:'#b89a6a',dirt:'#6a4a30'},['rockling','scorpion','ironbeetle','cragboar'],
   [{x:70,to:'quarry',tx:2840,label:'← 灼熱の採石場（Lv.32〜）'},{x:2730,to:'warrior_town',tx:160,label:'鋼の砦へ →'}]),
@@ -1818,11 +1818,13 @@ function gainExp(e){
  uiDirty();
 }
 function heal(a,quiet,over){if(P.hp<=0)return;if(pvHot())a*=.3;const p=P,cap=over?p.mhp*1.5:p.mhp,b=p.hp;p.hp=Math.min(Math.max(cap,p.hp),p.hp+a);if(!quiet&&p.hp>b)popText(p.x,p.y-96,String(Math.round(p.hp-b)),'#6ae08a',20)}
+/* ボスの攻撃は最大HPの割合。ふつうの攻撃：狩場のボス12%・部屋のボス18%。突進は×1.4、たたきつけと衝撃波は×1.6。防御が高いと最大3割減、低いと最大2割5分増 */
+function bossPct(d){const a=d.atk0||d.atk,r=a/(a+P.def*1.1);return(d.room?.18:.12)*(d.mul||1)*Math.max(.7,Math.min(1.25,r/.45))}
 function hurt(m,sx){
  const p=P;if(p.inv>0||p.god>0||p.hp<=0)return;
  if(Math.random()<p.eva){popText(p.x,p.y-90,'MISS','#cfe',18);sfx('dodge',.7);p.inv=.5;p.evaded=1.5;return}
- let d=Math.max(1,Math.round(m.d.atk*m.d.atk/(m.d.atk+p.def*1.1)*(.9+Math.random()*.2)));
- d=Math.max(1,Math.round(d*(1-Math.min(.6,(p.pas?.dr||0)+pbv('dr')))));
+ const bp=m.d.boss?bossPct(m.d):0;let d=Math.max(1,Math.round((bp?p.mhp*bp:m.d.atk*m.d.atk/(m.d.atk+p.def*1.1))*(.9+Math.random()*.2)));
+ d=Math.max(1,Math.round(d*(1-Math.min(bp?.45:.6,(p.pas?.dr||0)+pbv('dr')))));
  if(inDome(p.x,p.y))d=Math.max(1,Math.round(d*.6));{const mg=Math.min(.9,p.pas?.mg||0),q=Math.min(Math.floor(p.mp),Math.round(d*mg));if(q>0){p.mp-=q;d-=q;popText(p.x+34,p.y-70,'MP -'+q,'#8ac0ff',14)}}
  const kbr=Math.min(.95,(p.pas?.kbr||0)),stand=Math.random()<kbr;
  p.hp=Math.max(0,p.hp-d);p.inv=1.1;if(stand){if(reviving){popText(p.x,p.y-120,'耐えた！','#9fe0ff',14)}}else{p.knock=(p.x<(sx??m.x)?-1:1)*420;if(p.ground){p.vy=-260;p.ground=false}if(reviving){reviving=null;popText(p.x,p.y-120,'蘇生が中断された','#ff9a8a',15)}}
@@ -1861,7 +1863,7 @@ function resolveTel(m){
  if(t.k==='slam'){shake=.35;sfx('slam');for(let i=0;i<8;i++)fx.push({k:'ring',x:l+(r-l)*i/7,y:m.y-24,t:0,life:.35,c:'#e8c890'})}
  if(t.k==='charge'){fx.push({k:'dash',x:m.x,y:m.y,dir:t.x1>t.x0?1:-1,t:0,life:.3});m.x=t.x1-(t.x1>t.x0?1:-1)*m.d.w*.3;if(m.d.boss)shake=.2}
  if(t.k==='hit')fx.push({k:'slash',x:(t.x0+t.x1)/2,y:m.y-m.d.h*.45,dir:t.x1>t.x0?1:-1,r:Math.abs(t.x1-t.x0)*.5,t:0,life:.18,c:'#ff8a7a'});
- if(inside&&p.hp>0)hurt({d:{...m.d,atk:m.d.atk*t.mul}},m.x);
+ if(inside&&p.hp>0)hurt({d:{...m.d,atk:m.d.atk*t.mul,atk0:m.d.atk,mul:t.mul}},m.x);
 }
 function drawTel(m){
  const t=m.tel;if(!t)return;if(t.k==='wipe'){drawWipe(m);return}const l=Math.min(t.x0,t.x1),r=Math.max(t.x0,t.x1),k=Math.min(1,t.t/t.dur),h=t.y1-t.y0;
@@ -1872,7 +1874,7 @@ function drawTel(m){
  cx.restore();
 }
 function updateWaves(dt){
- for(const w of waves){w.t+=dt;w.x+=w.dir*620*dt;if(P.hp>0&&P.ground&&Math.abs(P.x-w.x)<34&&P.inv<=0&&!w.hit){w.hit=1;const g=w.m||mobs.find(m=>m.d.room);if(g)hurt({d:{...g.d,atk:g.d.atk*1.6}},w.x)}}
+ for(const w of waves){w.t+=dt;w.x+=w.dir*620*dt;if(P.hp>0&&P.ground&&Math.abs(P.x-w.x)<34&&P.inv<=0&&!w.hit){w.hit=1;const g=w.m||mobs.find(m=>m.d.room);if(g)hurt({d:{...g.d,atk:g.d.atk*1.6,atk0:g.d.atk,mul:1.6}},w.x)}}
  waves=waves.filter(w=>w.t<1.8&&w.x>0&&w.x<M.w);
 }
 const BROOMS={
@@ -2042,12 +2044,13 @@ function updateCoins(dt){
  for(const c of drops){c.t+=dt;fall(c,dt);if(c.fly){c.x+=(P.x-c.x)*Math.min(1,dt*14);c.y+=(P.y-40-c.y)*Math.min(1,dt*14);c.ft-=dt;if(c.ft<=0)c.done=1}if(c.t>90&&!c.own&&!c.rem)c.done=1}
  drops=drops.filter(c=>!c.done);
 }
+let pkMute=0;
 function collect(c,quiet){
  const p=P;
- if(coins.includes(c)){sfx('coin',.6);p.gold+=c.v;if(!quiet)slog(`${c.v.toLocaleString()} G を手に入れました`,'gd');c.fly=1;c.ft=.15;return true}
+ if(coins.includes(c)){if(!pkMute)sfx('coin',.6);p.gold+=c.v;if(!quiet)slog(`${c.v.toLocaleString()} G を手に入れました`,'gd');c.fly=1;c.ft=.15;return true}
  const it=c.it;
  if(!addItem(it.cat==='eq'?it:{...it})){if(!c.full){popText(p.x,p.y-80,TABN[it.cat]+'欄がいっぱい','#ff9a8a',14);c.full=1}return false}
- sfx('item',.6);c.fly=1;c.ft=.15;slog(`アイテムを手に入れました：${itName(it)}${it.n>1?' ×'+it.n:''}`,'it');uiDirty();return true;
+ if(!pkMute)sfx('item',.6);c.fly=1;c.ft=.15;slog(`アイテムを手に入れました：${itName(it)}${it.n>1?' ×'+it.n:''}`,'it');uiDirty();return true;
 }
 /* ===== v095 落とした物をみんなに見せる =====
    置いた人が持ち主：dr＝置いてある物、gr＝「これを拾いたい」、gv＝「渡した」。持ち主が1回だけ渡すので増えない */
@@ -2142,8 +2145,8 @@ function updatePet(dt){
  PET.pk-=dt;
  const pd=PETS[PET.on]||{};
  if(PET.s.pick&&PET.pk<=0){PET.pk=pd.magnet?.12:.25;const R=pd.range||150,list=[];
-  for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||c.own||c.rem)continue;const d=Math.hypot(c.x-(pd.magnet?p.x:PET.x),(c.y-PET.y)*(pd.magnet?.6:1.5));if(d<R)list.push([d,c])}
-  list.sort((a,b)=>a[0]-b[0]).slice(0,pd.magnet?4:1).forEach(([,c])=>{if(collect(c,pd.magnet&&list.length>1)&&pd.magnet){c.ft=.35}});}
+  for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||c.own||c.rem)continue;const pa=Math.min(PET.lx??PET.x,PET.x),pb=Math.max(PET.lx??PET.x,PET.x),nx=Math.max(pa,Math.min(pb,c.x)),d=Math.hypot(c.x-(pd.magnet?p.x:nx),(c.y-PET.y)*(pd.magnet?.6:1.5));if(d<R)list.push([d,c])}PET.lx=PET.x;
+  {let gd=0,k=0;pkMute=0;list.sort((a,b)=>a[0]-b[0]).slice(0,60).forEach(([,c])=>{const v=coins.includes(c)?c.v:0;if(collect(c,list.length>1)){gd+=v;k++;pkMute=1;if(pd.magnet)c.ft=.35}});pkMute=0;if(gd&&list.length>1)slog(`${gd.toLocaleString()} G を手に入れました`,'gd')}}
  // 自動回復
  if(PET.s.heal&&p.hp>0&&p.potT<=0){
   if(PET.s.hp&&p.hp<p.mhp*PET.s.hpTh/100&&!(potWait(PET.s.hp)>0)){if(countItem(PET.s.hp))useItemId(PET.s.hp);else petWarn('HP')}

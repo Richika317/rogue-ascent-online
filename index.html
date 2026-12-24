@@ -387,7 +387,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v172</div>
+<div id="ver">v173</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -682,7 +682,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v172';
+const VER='v173';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1867,11 +1867,11 @@ const SEP=(()=>{
 const SE_VAR={hit:.07,slash:.05,swing:.06,punch:.07,coin:.04,crit:.04,zap:.05,bow:.05,kill:.05};
 const BGM={title:'title',town:'town',field1:'field1',field2:'field2',forest:'forest',boss:'boss'};
 let AC=null,BUF={},lastPlay={},bgmEl=null,bgmKey='';
-let SEOUT=null,seReady=0;
+let SEOUT=null,seReady=0;const HTS={n:0,t:0,l:''},SEGAP={hit:125,crit:185,kill:170,coin:110,item:110,jackpot:500},ATK=new Set('slash slash2 blade thrust zap glass stars boom bolt dash swing magic fireball ice chain punch hammer bow bowH volley throw ping fan firework taiko tele flower fan psn fall wind nature dark holy air gravity bell song clock cheer charge ping flower'.split(' '));for(const k of ATK)SEGAP[k]=125;
 /* 効果音の出口：いくつ重なっても急に大きくならないようにおさえる */
 function seBus(C,to){const c=C.createDynamicsCompressor(),g=C.createGain();c.threshold.value=-11;c.knee.value=4;c.ratio.value=12;c.attack.value=.002;c.release.value=.12;g.gain.value=SEPOST;c.connect(g);g.connect(to||C.destination);return c}
 /* 音ごとに「聞こえる大きさ」と「鳴り始め」をはかって、同じ大きさ・すぐ鳴るようにそろえる */
-const SEPOST=.4,SEM=new WeakMap(),SEKEEP={charge:1,wind:1,swing:1},SEUP={hit:1.6,firework:1.6,bow:1.4,swing:1.2,dice:1.2};
+const SEPOST=.4,SEM=new WeakMap(),SEKEEP={charge:1,wind:1,swing:1},SEUP={hit:.8,hit2:.8,hit3:.8,hit4:.8,crit:.95,crit2:.95,kill:.8,firework:1.6,bow:1.4,swing:1.2,dice:1.2};
 function seMeas(k){const b=BUF[k];let m=SEM.get(b);if(m)return m;const x=b.getChannelData(0),sr=b.sampleRate,W=Math.floor(sr*.2),n=x.length,E=new Float32Array(Math.ceil(n/48)+1);let a1=0,a2=0,b1=0,b2=0,c1=0,c2=0,d1=0,d2=0,S=0,M=0;const Y=new Float32Array(n);
  for(let i=0;i<n;i++){const v=x[i],y=1.53512486*v-2.69169619*a1+1.19839281*a2+1.69065929*b1-.73248077*b2;a2=a1;a1=v;b2=b1;b1=y;const z=y-2*c1+c2+1.99004745*d1-.99007225*d2;c2=c1;c1=y;d2=d1;d1=z;Y[i]=z*z;S+=Y[i];if(i>=W)S-=Y[i-W];if(S>M)M=S}
  let pk=0;const H=Math.floor(sr*.005);for(let i=0,j=0;i+H<n;i+=48,j++){let q=0;for(let t=0;t<H;t+=4){const v=x[i+t];q+=v*v}E[j]=q;if(q>pk)pk=q}let on=0;while(on<E.length&&E[on]<pk*.2)on++;
@@ -1879,7 +1879,7 @@ function seMeas(k){const b=BUF[k];let m=SEM.get(b);if(m)return m;const x=b.getCh
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();SEOUT=seBus(AC);loadSE()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 async function loadSE(){seFiles();const first=['btn','hit','swing','slash','jump','coin','item','hurt'];for(const k of [...first,...Object.keys(SEP.D).filter(k=>!first.includes(k))])try{if(sfOk[k])continue;const b=await SEP.render(k);if(!sfOk[k])BUF[k]=b}catch(e){}seReady=1}
 /* v169 効果音ファイル（ElevenLabsで作ったもの）。読めたものから入れかえる */
-const SEF='air bell blade bolt boom bossdie bow bowH buffA buffD buffM buffS buy chain charge cheer clang clock coin crit dark dash dead dice dodge door drink enh fail fall fan fireball firework flower glass gravity hammer heal hit holy horn hurt ice item jackpot jump kill limit lvup magic nature pick ping psn punch quest screech slam slash slash2 song stars swing taiko tele throw thrust volley warn wind zap'.split(' ');
+const SEF='hit2 hit3 hit4 crit2 air bell blade bolt boom bossdie bow bowH buffA buffD buffM buffS buy chain charge cheer clang clock coin crit crit2 dark dash dead dice dodge door drink enh fail fall fan fireball firework flower glass gravity hammer heal hit hit2 hit3 hit4 holy horn hurt ice item jackpot jump kill limit lvup magic nature pick ping psn punch quest screech slam slash slash2 song stars swing taiko tele throw thrust volley warn wind zap'.split(' ');
 const sfOk={};let sfP=0;async function seFiles(){if(sfP)return;sfP=1;const Q=[...SEF];await Promise.all([1,2,3,4].map(async()=>{while(Q.length){const k=Q.shift();try{const r=await fetch('audio/se/'+k+'.mp3?v='+VER);if(!r.ok)continue;const b=await r.arrayBuffer(),u=await new Promise((o,x)=>AC.decodeAudioData(b,o,x));BUF[k]=u;sfOk[k]=1}catch(e){}}}));sfP=2}
 /* ===== v153 ボタンを押した音：本物のマウスのクリック音（押す「カ」・はなす「チ」） ===== */
 let ckT=-1e9;
@@ -1891,7 +1891,9 @@ function ckSnd(up,C=AC,out){if(!C||!OPT.se)return;const t=C.currentTime+.001,o=C
  addEventListener('pointerup',()=>{if(!on)return;on=0;const w=Math.max(0,55-(performance.now()-ckT));ckT=performance.now();setTimeout(()=>ckSnd(1),w)});addEventListener('pointercancel',()=>{on=0})}
 function sfx(k,vol=1,rate=1){
  if(k==='btn'){if(performance.now()-ckT>400){ckT=performance.now();ckSnd(0);setTimeout(()=>ckSnd(1),70)}return}
- const a=AC;if(!a||!OPT.se||!BUF[k])return;const now=performance.now();if(now-(lastPlay[k]||0)<45)return;lastPlay[k]=now;
+ const a=AC;if(!a||!OPT.se||!BUF[k])return;const now=performance.now();if(now-(lastPlay[k]||0)<(SEGAP[k]||45))return;
+ if(k==='hit'||k==='crit'){const H=HTS;if(now-H.t>420)H.n=0;/* 会心のすぐあとの普通の音は重ねない */if(k==='hit'&&now-(lastPlay.crit||0)<165)return;lastPlay[k]=now;if(k==='crit')lastPlay.hit=now;H.n++;H.t=now;
+  vol*=1/(1+Math.min(14,H.n-1)*.055);rate*=1+Math.min(12,H.n-1)*.012;/* 続けて当てると、少しずつ高く・ひかえめに */const V=k==='hit'?['hit','hit2','hit3','hit4']:['crit','crit2'],L=V.filter(q=>sfOk[q]&&BUF[q]&&q!==H.l);if(L.length)k=H.l=L[Math.floor(Math.random()*L.length)]}else{if(ATK.has(k)){const Q=HTS.q=(HTS.q||[]).filter(t=>now-t<300);if(Q.length>=(vol>=.95?4:3))return;Q.push(now)}lastPlay[k]=now}
  const g=a.createGain();const q=seMeas(k),V=OPT.se*Math.pow(Math.max(0,vol),.6)*.8*q.g,t0=a.currentTime;if(q.off){g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(V,t0+.006)}else g.gain.value=V;g.connect(SEOUT||a.destination);const s=a.createBufferSource(),v=SE_VAR[k]||.02;s.buffer=BUF[k];s.playbackRate.value=rate*(1+(Math.random()-.5)*2*v);s.connect(g);s.start(0,q.off);
 }
 function bgmLike(k){if(k==='blanche')return'town';if(/^(paperfield|wordforest|dawnhill)$/.test(k))return'forest';if(/^(colorsea|draftroom|firstpage)$/.test(k))return'field2';if(/^(noctia|asterio|omeria)$/.test(k))return'town';if(/^(cloudgarden|sanctum|stardesert|bloodrose)$/.test(k))return'forest';if(/^(ghostroad|bonecrypt|shadowchapel|boneopera|moonaltar|thunderhall|crystalpalace|frostthrone|lightcourt|timerift|voidsea|lastgate|clockvoid|endthrone)$/.test(k))return'field2';if(k==='rootia')return'town';if(/deepgreen/.test(k))return'forest';if(/crystalhollow|sunkencity|dragongrave|emeraldhall|embernest/.test(k))return'field2';if(/cloudsea|sunshrine/.test(k))return'forest';if(/starsea|eclipsekeep|judgehall|fallenthrone/.test(k))return'field2';const m=MAPS[k];if(/town/.test(k)||m&&m.npcs&&m.npcs.length>2)return'town';if(/forest|wood|garden|highland|lakeside|shore|field2/.test(k))return'forest';if(/hall|throne|genesis|colosseum|golem|abyss|volcano|fort|palace|nest|tower/.test(k))return'field2';return'field1'}
@@ -4454,10 +4456,19 @@ const DR={
 };
 let FXA=1;const drkC=c=>{const h=/^#([0-9a-f]{6})/i.exec(c);if(!h)return false;const n=parseInt(h[1],16);return(.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))<120};
 
+const FXS=globalThis.FXS={};
+/* 足もとを、当たる範囲のはしまで走る光 */
+function rngWave(C,sk){if(!PXF.on)return;if(sk.ult){const b=C.bx,c=sk.ic||'#a8d0ff',n=C.rem?2:4;for(const[e,s]of[[b.l,-1],[b.r,1]])for(let i=0;i<n;i++){const f=(i+1)/n,X=C.x+(e-s*16-C.x)*(.3+.7*f),t=.1+f*.3;C.a(t,.62,k=>DR.pillar(X,C.y,34+f*20,Math.min(560,(b.b-b.t)*.98),k,i%2?pR(c)[1]:c)).a(t+.04,.36,k=>DR.burst(X,C.y-26,46+f*22,k,c,11,i))}}const b=C.bx,c=sk.ic||'#a8d0ff',u=sk.ult,H=u?92:Math.min(56,24+(b.r-b.l)*.035),y=C.y;C.a(0,u?.62:.4,k=>{const R=pR(c),q=eo(Math.min(1,k*2.1)),a=k>.5?1-(k-.5)*2:1;if(a<=0)return;cx.save();for(const[e,s]of[[b.l,-1],[b.r,1]]){const X=C.x+(e-C.x)*q,L=Math.abs(X-C.x);if(L<8)continue;const x0=C.x+(X-C.x)*Math.max(0,k*1.5-.35);
+  let g=cx.createLinearGradient(x0,0,X,0);g.addColorStop(0,R[2]+'00');g.addColorStop(.7,R[2]+'90');g.addColorStop(1,R[1]);cx.globalAlpha=a*.85;cx.fillStyle=g;cx.beginPath();cx.moveTo(x0,y+3);cx.lineTo(X,y+4);cx.lineTo(X,y-5);cx.lineTo(x0,y);cx.fill();
+  const h=H*(k<.24?k/.24:1)*(1-k*.35);for(const[w,z,f]of[[1,1,R[2]+'80'],[.62,.82,R[1]+'d0'],[.3,.6,R[0]]]){cx.globalAlpha=a;cx.fillStyle=f;cx.beginPath();cx.moveTo(X-s*h*.95*w,y+3);cx.quadraticCurveTo(X-s*h*.16*w,y-h*.2*z,X-s*2,y-h*z);cx.quadraticCurveTo(X+s*3,y-h*.3*z,X,y+4);cx.fill()}if(!u&&b.b-b.t>120){const n=Math.max(4,Math.min(9,Math.round((b.r-b.l)/62)));for(let i=0;i<n;i++){const z=pH(i,b.l),v=k*1.5-i/n*.35;if(v<=0||v>=1)continue;const x=b.l+14+(b.r-b.l-28)*(i+.25+z*.5)/n,top=b.b-(b.b-b.t)*(.72+z*.28)*eo(v*1.6),bt=b.b-(b.b-b.t)*Math.max(0,v*1.5-.5)*.9,g=cx.createLinearGradient(0,bt,0,top);if(bt-top<4)continue;g.addColorStop(0,R[2]+'00');g.addColorStop(.7,R[1]+'a0');g.addColorStop(1,'#ffffff');cx.globalAlpha=(1-v)*.8;cx.fillStyle=g;const w=1.4+z*2;cx.beginPath();cx.moveTo(x-w,bt);cx.lineTo(x,top);cx.lineTo(x+w,bt);cx.fill()}}}cx.restore()})}
+/* 当たる範囲の外の光を、ふわっと消す */
+let RM=null,RT=null;function rngMask(S){const W=cx.canvas.width,H=cx.canvas.height,q=6,w=Math.ceil(W/q),h=Math.ceil(H/q);if(!RM){RM=document.createElement('canvas');RT=document.createElement('canvas')}if(RM.width!==w||RM.height!==h){RM.width=RT.width=w;RM.height=RT.height=h}const m=RM.getContext('2d'),t=RT.getContext('2d'),T=cx.getTransform();m.clearRect(0,0,w,h);const X=v=>(v*T.a+T.e)/q,Y=v=>(v*T.d+T.f)/q,sd=(a,b,ma,mb,f)=>{const L=a-ma-f,R=b+mb+f,g=[[0,0],[f/(R-L),1],[1-f/(R-L),1],[1,0]];return[L,R,g]};
+ for(const b of S){const A=sd(b.l,b.r,b.x-b.l<140&&b.x-b.l>=0?50:24,b.r-b.x<140&&b.r-b.x>=0?50:24,64),B=sd(b.t,b.b,8,62,60);t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);let g=t.createLinearGradient(X(A[0]),0,X(A[1]),0);for(const[o,a]of A[2])g.addColorStop(Math.max(0,Math.min(1,o)),`rgba(0,0,0,${a})`);t.fillStyle=g;t.fillRect(X(A[0]),0,X(A[1])-X(A[0]),h);t.globalCompositeOperation='destination-in';g=t.createLinearGradient(0,Y(B[0]),0,Y(B[1]));for(const[o,a]of B[2])g.addColorStop(Math.max(0,Math.min(1,o)),`rgba(0,0,0,${a})`);t.fillStyle=g;t.fillRect(0,0,w,h);m.drawImage(RT,0,0)}
+ cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='destination-in';cx.imageSmoothingEnabled=true;cx.drawImage(RM,0,0,w*q,h*q);cx.restore()}
 const SEQ=[],SEHIT=new Set(['boom','slam','bolt','hammer','taiko','crit','glass','firework','punch','clang','ice','bossdie','hit']);
 /* 1回の技の「舞台」。追加した絵はすべて時間どおりに再生される */
 function stage(x,y,d,o={}){const rem=o.rem,V=rem?OPT.fxOther:1;const C={x,y,d,r:o.r||110,h:o.h||80,T:o.T||[],rem,im:[],
- a(delay,life,fn){if(o.z&&o.z!==1){const f0=fn,z=o.z;fn=(k,t)=>{if(o.fs){f0(k,t);return}cx.save();cx.translate(x,y);cx.scale(z,z);cx.translate(-x,-y);f0(k,t);cx.restore()}}fx.push({k:'cu',t:-delay,life,fn,o:rem?1:0,ty:C.ty,cl:C.cl,dr:d});return C},
+ a(delay,life,fn){if(o.z&&o.z!==1){const f0=fn,z=o.z;fn=(k,t)=>{if(o.fs){f0(k,t);return}cx.save();cx.translate(x,y);cx.scale(z,z);cx.translate(-x,-y);f0(k,t);cx.restore()}}fx.push({k:'cu',t:-delay,life,fn,o:rem?1:0,ty:C.ty,cl:C.cl,bx:C.bx,dr:d});return C},
  s(n,v=.8,rate=1,delay=0){if(V<=0)return C;(C.q=C.q||[]).push([n,v*(rem?.45:1),rate,delay]);if(C.q.length===1)queueMicrotask(()=>{const Q=C.q,I=C.im;C.q=null;for(const q of Q){if(I.length&&SEHIT.has(q[0])){let b=q[3],z=.36;for(const t of I){const e=Math.abs(t-q[3]);if(e<z){z=e;b=t}}q[3]=b}q[3]>.012?SEQ.push([q[3],q]):sfx(q[0],q[1],q[2])}});return C},
  sw(c,rots=[0],o2={}){rots.forEach((q,i)=>{const cc=Array.isArray(c)?c[i%c.length]:c,R=(o2.r||C.r*.57),fx1=x+d*(o2.dx??C.r*.44),fy=y-(o2.dy??36),dd=o2.alt&&i%2?-d:d;for(let j=0;j<7;j++){const an=-1.9+j*.5,X=Math.cos(an)*R,Y=Math.sin(an)*R*(o2.sq||.72),ca=Math.cos(q),sa=Math.sin(q),ta=Math.atan2(Math.cos(an)*.72,-Math.sin(an));PTC.emit({x:fx1+(X*ca-Y*sa)*dd,y:fy+X*sa+Y*ca,n:2.2,c:cc,a:dd>0?[ta+q-.35,ta+q+.35]:[Math.PI-ta-q-.35,Math.PI-ta-q+.35],v:[60,230],l:.42,g:120,s:1.8,dl:(o2.gap||.09)*i+j*.014,rem})}C.a((o2.gap||.09)*i,o2.life||.28,k=>DR.swoosh(x+d*(o2.dx??C.r*.44),y-(o2.dy??36),(o2.r||C.r*.57),q,o2.alt&&i%2?-d:d,k,cc,o2.w||1,o2.sq||.72))});return C},
  b(bx,by,r,c,dl=0,n=9,l=.3){this.im.push(dl);const q=Math.random()*6;PTC.emit({x:bx,y:by,n:6+r*.22,c,v:[r*1.6,r*6],l:.5,g:260,dl,rem});return C.a(dl,l,k=>DR.burst(bx,by,r,k,c,n,q))},
@@ -4587,7 +4598,7 @@ const SFXD={
 /* 技の範囲内の敵（いなければ前方の3か所）に向けて再生 */
 function skFx(id,x,y,d,sk,rem){if((rem?OPT.fxOther:1)<=0)return;const r=sk.r||110,h=sk.h||80;let T=[];const dn=zDn(sk,x,y);
  if(sk.t==='zone'){const xb=x-d*(sk.bk||0),l=Math.min(xb,x+d*r)-10,q=Math.max(xb,x+d*r)+10;T=(rem?mobs:tg()).filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>l&&m.x-m.d.w/2<q&&m.y>y-h&&m.y-m.d.h<y+6+dn).sort((a,c)=>Math.abs(a.x-x)-Math.abs(c.x-x)).slice(0,sk.n||6).map(m=>({x:m.x,y:m.y,h:Math.min(150,m.d.h)}));if(!T.length)T=(sk.ult?[-.8,-.5,-.22,.22,.5,.8]:[.32,.6,.88]).map(k=>({x:x+d*r*k,y,h:46}))}
- const C=stage(x,y,d,{r:r/(sk.fz||1),h,T,rem,z:sk.fz}),f=SFXD[id];C.ty=PXK[id]||null;C.cl=sk.ic||null;
+ const C=stage(x,y,d,{r:r/(sk.fz||1),h,T,rem,z:sk.fz}),f=SFXD[id];C.ty=PXK[id]||null;C.cl=sk.ic||null;if(/^(melee|zone|dash)$/.test(sk.t)){const da=sk.t==='dash',e=x+d*(da?(sk.dist||0)+r*.5:r),k0=x-d*(sk.bk||0);C.bx={l:Math.min(k0,e)-10,r:Math.max(k0,e)+10,t:y-h,b:y+6+dn,x,y};rngWave(C,sk)}const fs=FXS[id];if(fs&&PXF.on)C.r*=fs;
  if(f)f(C);else if(sk.t==='melee'||sk.t==='dash')C.sw(sk.ic||'#fff',[0]).s('slash');else if(sk.t==='zone')C.each(t=>C.pil(t.x,t.y,50,260,sk.fx||sk.ic)).s('magic');else if(sk.t==='heal')SFXD.groupheal(C);else if(/buff/.test(sk.t)){aura(C,sk.ic,'spark');C.s('buffA')}else if(sk.t==='proj')C.s('zap')}
 const FALLS=/^(meteor|starfall|arrowrain|starrain|skylance|spiritrain|barrage|meteorlance|supernova|heavengate)$/;
 /* 飛び道具 */
@@ -5466,7 +5477,7 @@ function drawFx(dt){const _m=cx,_u=fx.length||projs.length||PTC.n;if(_u)cx=BLM.b
 function drawFxL(dt){
  if(fx.length>420){let n=fx.length-420;fx=fx.filter(f=>f.keep||n--<=0)}
  if(SEQ.length)for(let i=SEQ.length-1;i>=0;i--){const s=SEQ[i];if((s[0]-=dt)<=0){SEQ.splice(i,1);sfx(s[1][0],s[1][1],s[1][2])}}
- for(const f of fx){f.t+=dt;if(f.t<0||f.t>=f.life||(f.o?OPT.fxOther:OPT.fxMe)<=0)continue;if(PXF.act){const t0=f.t;f.t=Math.min(f.life*.999,(Math.floor(t0*PXF.fps)+.5)/PXF.fps);if(f.ty){PXF.ty=f.ty;PXF.col=f.cl;PXF.cap=[];PXF.k=f.t/f.life}drawFxItem(f);if(f.ty){pxFlush(f.t/f.life,f.dr||1);PXF.ty=PXF.col=null}f.t=t0}else drawFxItem(f)}
+ for(const f of fx)f.t+=dt;const bxS=new Set();if(PXF.act)for(const f of fx)if(f.bx&&f.t>=0&&f.t<f.life)bxS.add(f.bx);for(const ps of bxS.size?[1,0]:[0]){for(const f of fx){if(bxS.size&&!!f.bx!==!!ps)continue;if(f.t<0||f.t>=f.life||(f.o?OPT.fxOther:OPT.fxMe)<=0)continue;if(PXF.act){const t0=f.t;f.t=Math.min(f.life*.999,(Math.floor(t0*PXF.fps)+.5)/PXF.fps);if(f.ty){PXF.ty=f.ty;PXF.col=f.cl;PXF.cap=[];PXF.k=f.t/f.life}drawFxItem(f);if(f.ty){pxFlush(f.t/f.life,f.dr||1);PXF.ty=PXF.col=null}f.t=t0}else drawFxItem(f)}if(ps){const D=BLM.fl.splice(0),K=[];for(const g of D)if(g.fsh)K.push(g);else{cx.save();g();cx.restore()}BLM.fl.push(...K);rngMask(bxS)}}
  fx=fx.filter(f=>f.t<f.life);
  for(const pr of projs){const pa=pr.o?OPT.fxOther:OPT.fxMe;if(pa<=0)continue;cx.save();cx.globalAlpha=pa;if(pr.vy){cx.translate(pr.x,pr.y);cx.rotate(Math.atan2(pr.vy,Math.abs(pr.vx))*pr.dir);cx.translate(-pr.x,-pr.y)}drawProj(pr);cx.restore();if(OPT.ptc&&Math.random()<dt*70)PTC.emit({x:pr.x-pr.dir*8,y:pr.y,n:1.6,c:pr.sk.ic||'#ffe0a0',v:[10,50],l:.45,g:20,ty:pr.sk.poison?1:0,rem:pr.o})}
  PTC.draw(dt)}
@@ -7463,6 +7474,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v173','12/25','当たった音と、攻撃範囲',['敵に当たった音・会心の音・たおした音を、手ごたえのある気持ちいい音に作り直しました','たくさん当てても、うるさくならないようにしました。続けて当てると、音が少しずつ高くなります','キンキンしていた斬る音・氷の音なども、やわらかくしました','技のエフェクトを、本当に当たる範囲に合わせました。足もとの光が、範囲のはしまで走ります']],
 ['v172','12/25','翼と羽を全部描き直し',['翼を、羽根が1枚ずつ重なった本格的な大翼に描き直しました。金の飾りと宝石つきです','職業ごとに、天使の翼・竜の翼・闇の翼・鋼の刃の翼があります','戦乙女が空を飛ぶ時の背中の翼も、新しくなりました。次数が上がるほど大きくなります','舞い散る羽根と、翼の技のアイコンも描き直しました']],
 ['v171','12/25','光の柱の手直し',['光の柱の上のはしが、切れずにふわっと消えるようになりました']],
 ['v170','12/25','エフェクト全部と、音のバランスを一新',['全職業・全部の技のエフェクトを、こまかいドット絵で描き直しました。職業ごとに「斬撃・光の槍・結晶・炎・星」の形になります','「全力スマイル」は、ドット絵のスマイルになりました','会心の光が、技の色で出るようになりました（前は全部ピンクでした）','効果音とBGMの大きさを、全部同じくらいにそろえました。たくさん重なってもうるさくなりません','技の音が、当たる瞬間にぴったり鳴るようになりました']],
@@ -7651,7 +7663,7 @@ void main(){vec2 f=floor(gl_FragCoord.xy);f.y=z.y-1.-f.y;vec4 c=texture2D(s,(f+.
  BLM.begin=()=>{if(!PXF.on)return L0();if(gl===0){ginit();if(gl===-1){PXD=2;PXB.clear()}}const T=cx.getTransform();S1=T.a;const u=S1*PXD,w=Math.ceil(cv.width/u)+2,h=Math.ceil(cv.height/u)+2;
   if(!a){a=document.createElement('canvas');o=document.createElement('canvas');ax=null}if(W!==w||H!==h||!ax){W=a.width=w;H=a.height=h;ax=a.getContext('2d',gl===-1?{willReadFrequently:true}:undefined);if(gl===-1){o.width=w;o.height=h;ox=o.getContext('2d');im=ox.createImageData(w,h)}else{gc.width=w;gc.height=h;gl.viewport(0,0,w,h);gl.uniform2f(U.z,w,h)}}
   ax.setTransform(1,0,0,1,0,0);ax.globalAlpha=1;ax.globalCompositeOperation='source-over';ax.clearRect(0,0,w,h);const ex=T.e/u,ey=T.f/u,ix=Math.floor(ex),iy=Math.floor(ey);fx0=(ex-ix)*u;fy0=(ey-iy)*u;ax.setTransform(1/PXD,0,0,1/PXD,ix,iy);ax.imageSmoothingEnabled=false;PXF.act=1;PXF.ix=ix;PXF.iy=iy;return ax};
- let tL=0,tS=0,tN=0;BLM.end=()=>{if(!PXF.act)return E0();{const n=performance.now(),q=n-tL;tL=n;if(q<200){tS+=q;if(++tN>=45){if(tS/tN>38&&PXD<2){PXD=PXD<1.4?1.5:2;PXB.clear()}tS=tN=0}}}const Q=BLM.fl.splice(0),F=[],m=cx;cx=ax;for(const f of Q)if(f.fsh)F.push(f);else{cx.save();f();cx.restore()}cx=m;PXF.act=0;
+ let tL=0,tS=0,tN=0;BLM.end=()=>{if(!PXF.act)return E0();{const n=performance.now(),q=n-tL;tL=n;if(q<200){tS+=q;if(++tN>=45){if(tS/tN>38&&PXD<2){PXD=PXD<1.4?1.5:2;PXB.clear()}tS=tN=0}}}const Q=BLM.fl.splice(0),F=[],m=cx;cx=ax;for(const f of Q)if(f.fsh)F.push(f);else{cx.save();f();cx.restore()}cx=m;PXF.act=0;if(PXF.probe)PXF.probe(ax,W,H);
   if(gl!==-1){gl.uniform2f(U.o,((PXF.ix%4)+4)%4,((PXF.iy%4)+4)%4);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a);gl.drawArrays(gl.TRIANGLES,0,3)}
   else{const s=ax.getImageData(0,0,W,H).data,d=im.data;for(let y=0,i=0;y<H;y++){const by=((y-PXF.iy)&3)<<2;for(let x=0;x<W;x++,i+=4){const A=s[i+3];if(A<26||A<232&&A<B[by|((x-PXF.ix)&3)]*.8+14){d[i+3]=0;continue}
     const r=s[i],g=s[i+1],b=s[i+2],M=r>g?r>b?r:b:g>b?g:b,n=r<g?r<b?r:b:g<b?g:b;if(M<9){d[i]=22;d[i+1]=16;d[i+2]=34;d[i+3]=255;continue}

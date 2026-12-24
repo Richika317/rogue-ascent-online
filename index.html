@@ -363,7 +363,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v145</div>
+<div id="ver">v146</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -658,7 +658,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v145';
+const VER='v146';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -3265,9 +3265,9 @@ function lip(x0,x1,y,t,wrap){const g=M.grass,k=tint(g,-.5),st=22,n=Math.round((x
  cx.fillStyle=tint(g,.5);for(let i=0;i<n;i++){const a=x0+i*w+4;cx.beginPath();cx.roundRect(a,y-4,w*(i%3?.62:.3),3.4,2);cx.fill()}}
 let TER={id:null};
 function terrain(){if(TER.id===mapId)return TER;const t=thOf(mapId).tile,s=hash(mapId),gw=528,gh=M.h-M.ground+30;
- const ground=dcvs(gw,gh+12,1,()=>{cx.translate(0,12);dirtTex(gw,gh,rng(s+3),t);lip(0,gw,0,t,1)});
+ const ground=twOn()?twGround(gw,gh):dcvs(gw,gh+12,1,()=>{cx.translate(0,12);dirtTex(gw,gh,rng(s+3),t);lip(0,gw,0,t,1)});
  const plats=M.plats.map((p,i)=>dcvs(p.w+32,72,1,()=>{cx.translate(16,14);const w=p.w,h=40;const d=`M0 0H${w}Q${w+3} 24 ${w-12} 34Q${w*.75} ${h+6} ${w*.5} ${h}Q${w*.25} ${h+8} 12 34Q-3 24 0 0Z`,P=new Path2D(d);cx.save();cx.clip(P);dirtTex(w,48,rng(s+i*77+11),t);cx.fillStyle=LG(18,46,'rgba(40,20,40,0)','rgba(40,20,40,.3)');cx.fillRect(0,0,w,48);cx.restore();cx.strokeStyle=tint(M.dirt,-.5);cx.lineWidth=2.6;cx.stroke(P);lip(-8,w+8,0,t)}));
- return TER={id:mapId,ground,plats,deco:decoList(s)}}
+ return TER={id:mapId,ground,plats,deco:twOn()?twDeco():decoList(s)}}
 function decoList(s){const r=rng(s+41),D=thOf(mapId).deco,out=[],small=/daisy|rose|lav|flower|tulip|grass|shroom|rock|bush|berry|crystal/,busy=[...M.portals.map(p=>p.x),...(M.npcs||[]).map(n=>n[1]),...(M.houses||[]).map(h=>h.x+h.w/2)];
  const add=(x,y,on)=>{let k=D[Math.floor(r()*D.length)];if(on&&!small.test(k))k='grass';const sc=(on?.8:1)*(.85+r()*.4);out.push({k,x,y,s:sc,c:Math.floor(r()*5)})};
  for(let x=130;x<M.w-90;x+=70+r()*110)if(!busy.some(b=>Math.abs(b-x)<64)&&!(M.houses||[]).some(h=>x>h.x-20&&x<h.x+h.w+20))add(x,M.ground,0);
@@ -3282,6 +3282,39 @@ function decoCv(o){const key=mapId+o.k+o.c;if(decoC[key])return decoC[key];const
   case'rock':S0.rock(0,0,1,mix(M.dirt,'#a8a4b0',.5));break;case'pine':S0.pine(0,0,1.05,'#4a9a7a');break;case'spine':S0.pine(0,0,1.05,'#6aaab0',INK,'#ffffff');break;case'dead':S0.dead(0,0,.95,'#94705c');break;
   case'crystal':S0.crystal(0,0,.8,n==='abyss'?'#b86aff':n==='snow'?'#9ae0ff':['#7ae0ff','#c48aff','#8affd0','#ff9ad8','#8ab0ff'][o.c]);break;case'lpool':S0.pool(0,0,1,'#ff7a2a');break;case'gpool':S0.pool(0,0,1,'#7acc5a');break;case'banner':S0.banner(0,0,1,['#a02c40','#34488c','#a02c40','#34488c','#6a3c94'][o.c]);break;
   case'egg':S0.egg(0,0,1,['#ffe680','#a8e0ff','#ffe680','#d8c4ff','#ffc8a8'][o.c]);break;case'pillar':S0.pillar(0,0,1,n==='vault'?'#d8b864':n==='sky'?'#f4f4fa':n==='star'?'#8c88d4':'#a8a48c');break;case'mirror':S0.mirror(0,0,1,'#a4b8ff');break;default:S0[o.k](0,0,1)}})}
+/* ===== v146 街：ローグ・アセントの街に合わせた、半木造の家・屋台・街灯・噴水・石だたみ（絵は dot/town_draw.py） ===== */
+const TWP={"hC":[0,0,173,320],"hC_l":[174,0,173,320],"hA":[348,0,220,280],"hA_l":[0,321,220,280],"hB":[221,321,267,240],"hB_l":[489,321,267,240],"fountain":[0,602,219,164],"lamp":[220,602,113,157],"lamp_l":[334,602,113,157],"stall":[448,602,153,127],"stall_l":[602,602,153,127],"barrel":[0,767,38,48],"flw":[39,767,56,43],"flw_l":[96,767,56,43]},TWI=new Image(),TWG=new Image();
+/* [空気の色（昼＝白・夜＝青むらさき）, 屋根と日よけの色, 灯りの強さ] */
+const TWM={town:['#9ea2e4','#4a62ac',1],warrior_town:['#fff0dc','#a0503c',.3],mage_town:['#9c94e8','#6a52b4',1],archer_town:['#ffffff','#4f8a58',.18],thief_town:['#8a92b8','#4c5878',1],aurora:['#ffe8ea','#b8687e',.35],eljion:['#fff6e2','#c08c44',.18],rootia:['#e6f4d8','#5f8a48',.4],noctia:['#9486e0','#6c58b0',1],asterio:['#f6f4ff','#4f7cbc',.22],omeria:['#b088e0','#96509e',1]};
+const twOk=()=>TWI.complete&&TWI.naturalWidth&&TWG.complete&&TWG.naturalWidth,twOn=()=>!!(M.safe&&TWM[mapId]&&twOk());
+for(const i of[TWI,TWG])i.onload=()=>{if(twOk())TER={id:null}};TWI.src='images/dot/town.webp';TWG.src='images/dot/cobble.webp';
+const twC={};
+function twSp(k){const id=mapId+k;if(twC[id])return twC[id];const[x,y,w,h]=TWP[k],[air,rf]=TWM[mapId],c=document.createElement('canvas');c.width=w;c.height=h;const X=c.getContext('2d',{willReadFrequently:true});X.drawImage(TWI,x,y,w,h,0,0,w,h);
+ const n=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=n(air),R=n(rf),art=k==='fountain'||k==='barrel',nt=art&&TWM[mapId][2]<.5;
+ try{const I=X.getImageData(0,0,w,h),d=I.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let r=d[i],g=d[i+1],b=d[i+2];
+  if(!art){if(b>r+16&&b>=g){const l=(r*.3+g*.55+b*.15)/92;r=R[0]*l;g=R[1]*l;b=R[2]*l}r=r*A[0]/255;g=g*A[1]/255;b=b*A[2]/255}
+  else if(nt){/* 夜の絵を昼の明るさに */const wt=b>150&&b>r*1.25;r=Math.min(255,r*(wt?1.25:1.9)+14);g=Math.min(255,g*(wt?1.25:1.75)+12);b=Math.min(255,b*(wt?1.05:1.25)+4)}
+  d[i]=r;d[i+1]=g;d[i+2]=b}X.putImageData(I,0,0)}catch(e){}
+ return twC[id]=c}
+function twDraw(k,x,y,s=1){const c=twSp(k),w=c.width*1.5*s,h=c.height*1.5*s,L=TWP[k+'_l'],X=Math.round(x-w/2),Y=Math.round(y-h);cx.drawImage(c,X,Y,w,h);
+ if(L){const q=TWM[mapId][2],a=cx.globalAlpha,o=cx.globalCompositeOperation;cx.globalAlpha=a*q*(.9+.05*Math.sin(performance.now()/420+x));cx.globalCompositeOperation='lighter';cx.drawImage(TWI,L[0],L[1],L[2],L[3],X,Y,w,h);cx.globalAlpha=a;cx.globalCompositeOperation=o}
+ if(k==='fountain'){const t=performance.now()/1000;cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<16;i++){const u=(t*.8+i*.37)%1,v=((i*53)%100)/100-.5;cx.globalAlpha=(1-u)*.7;cx.fillStyle=i%3?'#bfe4ff':'#ffffff';cx.fillRect(Math.round(x+v*w*.42),Math.round(y-h*(.62-.36*u)),2,3)}cx.restore()}}
+/* 家のならび：もともとの家の場所を使い、広い街には足す */
+const TWH={town:[[330,'hA'],[640,'hB'],[1290,'hA'],[1560,'hC'],[2110,'hB'],[2530,'hA'],[3010,'hC']]};
+const twHouses=()=>TWH[mapId]||(M.houses||[]).map((h,i)=>[h.x+h.w/2,(M.houses.length>2?['hA','hB','hC']:['hC','hA'])[i%3]]);
+function twDeco(){const H=twHouses(),po=M.portals.map(p=>p.x),free=(x,d)=>x>90&&x<M.w-90&&!po.some(p=>Math.abs(p-x)<d),o=[],use=[],put=(k,x,r,s)=>{if(!free(x,r+52)||use.some(u=>Math.abs(u[0]-x)<u[1]+r))return 0;use.push([x,r]);o.push({k,x,y:M.ground+3,s:s||1});return 1};
+ const cov=(x,r)=>M.plats.some(p=>x+r>p.x&&x-r<p.x+p.w),mid=mapId==='town'?1200:M.w*.55;fo:for(const lim of[150,95,-60])for(let d=0;d<900;d+=20)for(const g of[1,-1]){const x=mid+d*g;if(cov(x,lim)||!free(x,120)||(M.npcs||[]).filter(n=>Math.abs(n[1]-x)<100).length>1)continue;if(put('fountain',x,120,.78))break fo}
+ const sh=(M.npcs||[]).find(n=>n[0]==='shop');if(sh)for(const d of[-125,125,-150,150])if(put('stall',sh[1]+d,96))break;
+ for(let x=150;x<M.w-100;x+=390)for(const d of[0,40,-40,80,-80,120,-120,160])if(!cov(x+d,22)&&put('lamp',x+d,22))break;
+ const r=rng(hash(mapId)+9);for(const[x,k]of H){const w=TWP[k][2]*.75;put('flw',x-w*.72,34);put('barrel',x+w*.7,22);if(r()<.6)put('barrel',x+w*.7+44,20,.86)}
+ return o}
+function twGround(gw,gh){return dcvs(gw,gh+12,1,()=>{cx.imageSmoothingEnabled=false;cx.fillStyle='#2c2838';cx.fillRect(0,5,gw,gh+8);cx.drawImage(TWG,0,5,528,130);cx.globalCompositeOperation='multiply';cx.fillStyle=TWM[mapId][0];cx.fillRect(0,5,gw,gh+8);cx.fillStyle=LG(40,gh+10,'#ffffff','#8c86a4');cx.fillRect(0,34,gw,gh);cx.globalCompositeOperation='source-over';const q=TWM[mapId][2];if(q>.5)for(const x of[120,380]){cx.globalAlpha=.32;E(x,18,58,11,RG(x,18,58,'rgba(255,196,110,.9)','rgba(255,180,90,0)'),null);cx.globalAlpha=1}cx.fillStyle='#16121f';cx.fillRect(0,4,gw,1.6)})}
+/* ===== v146 ボタンにマウスを置いた時の音（ローグ・アセントの、宝箱カードに置いた時の音） ===== */
+{let cur=null,buf=null,ld=0;const load=async()=>{if(ld||!AC)return;ld=1;try{const r=await fetch('audio/se_hover.mp3');if(!r.ok)throw 0;buf=await AC.decodeAudioData(await r.arrayBuffer())}catch(e){}};
+ const stop=()=>{if(!cur)return;const c=cur;cur=null;try{c.g.gain.cancelScheduledValues(0);c.g.gain.setTargetAtTime(0,AC.currentTime,.07);c.s.stop(AC.currentTime+.4)}catch(e){}};
+ const btn=e=>e.target&&e.target.closest?e.target.closest('button'):null;let last=0;
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=btn(e);if(!b||b.disabled||e.relatedTarget&&b.contains(e.relatedTarget))return;load();if(!AC||!buf||!OPT.se)return;const n=performance.now();if(n-last<50)return;last=n;stop();const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;g.gain.value=0;g.gain.setTargetAtTime(OPT.se*.62,AC.currentTime,.03);s.connect(g);g.connect(SEOUT||AC.destination);s.start();cur={s,g};window.__hv=(window.__hv||0)+1});
+ document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const b=btn(e);if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))stop()});document.addEventListener('pointerdown',()=>setTimeout(load,300))}
 /* ----- 家 ----- */
 const houseC={};
 function houseCv(h,i){const key=mapId+i;if(houseC[key])return houseC[key];const pad=70,W=h.w+pad*2,H=h.h+190;return houseC[key]=dcvs(W,H,1,()=>{cx.translate(pad,H-6);const w=h.w,b=h.h,n=MTH[mapId],r=rng(hash(key)),dark=n==='night',lum=n==='town'||n==='magic',ro=lum?mix(h.c,'#34509c',.72):mix(h.c,dark?'#5a54a0':'#c86a5a',.4),wall=n==='fort'?'#d0bcb4':lum?'#d4c8e0':dark?'#a4a0bc':'#fff2d8',beam=dark||lum?'#5c4868':'#94603c';
@@ -3298,8 +3331,9 @@ function houseCv(h,i){const key=mapId+i;if(houseC[key])return houseC[key];const 
   A(`M${w/2-34} -86Q${w/2} -98 ${w/2+34} -86L${w/2+40} -72Q${w/2} -84 ${w/2-40} -72Z`,'#fff',INK,2.4);for(const k of [-26,-8,10])A(`M${w/2+k} -90L${w/2+k-2} -78L${w/2+k+9} -79L${w/2+k+9} -91Z`,ro,null)})}
 function drawWorld(){
  const T=terrain(),x0=cam.x-120,x1=cam.x+VW+120;cx.imageSmoothingEnabled=false;
- if(M.houses)M.houses.forEach((h,i)=>{if(h.x+h.w+70<x0||h.x-70>x1)return;const c=houseCv(h,i);cx.drawImage(c,h.x-70,M.ground-c.lh+6,c.lw,c.lh)});
- for(const o of T.deco)if(o.x>x0&&o.x<x1){const c=decoCv(o);cx.drawImage(c,o.x-100*o.s,o.y-6-150*o.s,200*o.s,190*o.s)}
+ if(twOn()){for(const[x,k]of twHouses())if(x>x0-220&&x<x1+220)twDraw(k,x,M.ground+3);for(const o of T.deco)if(TWP[o.k]&&o.x>x0-160&&o.x<x1+160)twDraw(o.k,o.x,o.y,o.s)}
+ else if(M.houses)M.houses.forEach((h,i)=>{if(h.x+h.w+70<x0||h.x-70>x1)return;const c=houseCv(h,i);cx.drawImage(c,h.x-70,M.ground-c.lh+6,c.lw,c.lh)});
+ for(const o of T.deco)if(!TWP[o.k]&&o.x>x0&&o.x<x1){const c=decoCv(o);cx.drawImage(c,o.x-100*o.s,o.y-6-150*o.s,200*o.s,190*o.s)}
  for(const r of M.ropes)if(r.x>x0&&r.x<x1){A(`M${r.x} ${r.t-10}V${r.b-4}`,null,'#5a3c22',8);A(`M${r.x} ${r.t-10}V${r.b-4}`,null,'#e4bc74',4.6);cx.strokeStyle='#a87838';cx.lineWidth=2;cx.beginPath();for(let y=r.t-6;y<r.b-10;y+=9){cx.moveTo(r.x-2.4,y);cx.lineTo(r.x+2.4,y+5)}cx.stroke();E(r.x,r.t-10,7,5,'#c89850','#5a3c22',2);E(r.x,r.b-6,5,6,'#c89850','#5a3c22',2)}
  M.plats.forEach((p,i)=>{if(p.x+p.w>x0&&p.x<x1){const c=T.plats[i];cx.drawImage(c,p.x-16,p.y-14,c.lw,c.lh)}});
  const g=T.ground;for(let x=Math.floor((cam.x-40)/g.lw)*g.lw;x<cam.x+VW+40;x+=g.lw)cx.drawImage(g,x,M.ground-12,g.lw+.5,g.lh);
@@ -6368,31 +6402,27 @@ function keyCell(c,wu){
 function kbBlock(rows){return`<div class="kbb">${rows.map(r=>`<div class="kr">${r.map(([c,wu])=>c?keyCell(c,wu):`<div class="gap" style="width:calc(var(--u)*${wu})"></div>`).join('')}</div>`).join('')}</div>`}
 /* ===== v113 マクロ：技を20個まで並べて、1つのキーで順番に出す。P.mac=5本×20マス、キーには 'mc:0'〜'mc:4' ===== */
 const MAC_N=5,MAC_K=20;let macTab=0,mcR=null;
-const macClean=a=>Array.from({length:MAC_N},(_,i)=>Array.from({length:MAC_K},(_,k)=>{const id=Array.isArray(a)&&Array.isArray(a[i])?a[i][k]:null;return typeof id==='string'&&SK[id]&&SK[id].t!=='pas'?id:null}));
+const macClean=a=>Array.from({length:MAC_N},(_,i)=>Array.from({length:MAC_K},(_,k)=>{const id=Array.isArray(a)&&Array.isArray(a[i])?a[i][k]:null;return typeof id==='string'&&SK[id]&&!/^(pas|pbuff|buff)$/.test(SK[id].t)?id:null}));
 const macIc=n=>`<i class="ic mcic">M${n+1}</i>`,macLen=n=>P.mac&&P.mac[n]?P.mac[n].filter(Boolean).length:0;
 function macGo(n){if(!macLen(n)){toast(`マクロ${n+1} に技が入っていません（スキル窓の「マクロ」で入れます）`);return}if(!mcR||mcR.n!==n)mcR={n,i:0}}
-/* 使えない技（再使用待ち・MP不足・覚えていない）は飛ばす。押し続けると、最初にもどってくり返す */
+/* v146 マクロに入れた技を、一斉に出す。押し続けると、再使用が終わった技からまた出る。使えない技（再使用待ち・MP不足・覚えていない）は飛ばす */
 function macTick(){
- if(!mcR)return;const p=P,L=(p.mac[mcR.n]||[]);if(p.hp<=0){mcR=null;return}
- for(let c=0;c<=MAC_K;c++){
-  while(mcR.i<L.length&&!L[mcR.i])mcR.i++;
-  if(mcR.i>=L.length){if(keys['mc:'+mcR.n]&&!mcR.end){mcR.i=0;mcR.end=1;continue}if(!keys['mc:'+mcR.n])mcR=null;else mcR.end=0;return}
-  const id=L[mcR.i],s=SK[id],lv=p.sk[id]||0,mv=s.t==='tele'||s.t==='mv';
-  if(!(lv>0)&&!s.free||(p.cd[id]||0)>0||macOn(s)||p.mp<Math.round((s.mp||0)*(1+.01*(lv-1)))){mcR.i++;continue}
-  if(p.pull||p.rope&&!mv)return; /* 鎖で登っている間などは、飛ばさずに待つ */
-  /* 攻撃の動きがない技（強化・召喚・回復・守り）は、前の技の動きを待たず、間も空けずに続けて出す */
-  if(/^(pbuff|summon|heal|guard|buff)$/.test(s.t)){const w=p.actT;p.actT=0;useSkill(id);p.actT=w;mcR.i++;mcR.end=0;continue}
-  if(p.actT<=.009)p.actT=0;if(p.actT>0&&!mv)return;useSkill(id);mcR.i++;mcR.end=0;return}}
+ if(!mcR)return;const p=P,n=mcR.n,L=p.mac[n]||[];if(p.hp<=0){mcR=null;return}let mvd=0;
+ for(const id of L){if(!id)continue;const s=SK[id],lv=p.sk[id]||0,mv=s.t==='tele'||s.t==='mv';
+  if(!(lv>0)&&!s.free||(p.cd[id]||0)>0||macOn(s)||p.mp<Math.round((s.mp||0)*(1+.01*(lv-1))))continue;
+  if(p.pull||p.rope&&!mv)return; /* 鎖で登っている間などは待つ */
+  if(mv&&mvd)continue;p.actT=0;useSkill(id);if(mv)mvd=1}
+ if(!keys['mc:'+n])mcR=null}
+/* マクロに入れられない技：パッシブとバフ */
+const macNg=id=>!SK[id]||/^(pas|pbuff|buff)$/.test(SK[id].t);
 /* ===== v140 マクロの「おまかせ」：狩り用・ボス用の技を、いまの職業から自動でならべる ===== */
-/* 召喚・強化が先、次に強い順。1周の時間（動き0.24秒ずつと、再使用の時間の長いほう）あたりの合計がいちばん大きくなる数だけ入れる */
+/* 召喚が先、次に強い順。バフと奥義（画面全体の攻撃）は入れない。1周の時間（動き0.24秒ずつと、再使用の時間の長いほう）あたりの合計がいちばん大きくなる数だけ入れる */
 function macPick(kind){
  const p=P,own=lineage(p.job).flatMap(j=>JOBS[j].skills).filter(k=>SK[k]&&p.sk[k]>0),tot=k=>{const s=skUp(k)||SK[k];return s.m*(s.hits||1)*(s.mh||1)*(1+(s.gr||.06)*(p.sk[k]-1))};
  const sum=own.filter(k=>SK[k].t==='summon'),kb=sum.filter(k=>SK[k].kb).pop(),S=[...(kb?[kb]:[]),...sum.filter(k=>!SK[k].kb).slice(-2)];
- const B={};for(const k of own)if(SK[k].t==='pbuff'){const v=SK[k].v*p.sk[k],b=SK[k].buf;if(!B[b]||v>B[b][1])B[b]=[k,v]}
  const fight=own.filter(k=>SK[k].m&&!SK[k].ult&&/^(melee|proj|zone|dash)$/.test(SK[k].t)),hunt=fight.filter(k=>(SK[k].n||1)>=3),val=kind==='h'?k=>tot(k)*Math.min(12,SK[k].n||1):tot;
- let L=(kind==='h'&&hunt.length?hunt:fight).sort((a,b)=>val(b)-val(a));{const cd=k=>(skUp(k)||SK[k]).cd,ps=n=>{const q=L.slice(0,n);return q.reduce((a,k)=>a+val(k),0)/Math.max(q.reduce((a,k)=>a+Math.min(.24,cd(k)*.8),0),...q.map(cd))};let bn=1,bv=0;for(let n=1;n<=Math.min(8,L.length);n++){const v=ps(n);if(v>=bv*.97){bn=n;bv=Math.max(bv,v)}}L=L.slice(0,bn)}
- const U=kind==='b'?own.filter(k=>SK[k].ult&&SK[k].m).sort((a,b)=>tot(b)-tot(a)).slice(0,3):[];
- return[...S,...Object.values(B).map(b=>b[0]),...U,...L].slice(0,MAC_K)}
+ let L=(kind==='h'&&hunt.length?hunt:fight).sort((a,b)=>val(b)-val(a));const top=L.length?val(L[0]):0;L=L.filter((k,i)=>i<2||val(k)>=top*.08).slice(0,6);
+ return[...S,...L].slice(0,MAC_K)}
 function macAuto(kind){
  const L=macPick(kind);if(!L.length||!L.some(k=>SK[k].m&&SK[k].t!=='summon')){toast('まだ、ならべられる攻撃の技がありません');return}
  let n=macLen(macTab)?P.mac.findIndex((_,i)=>!macLen(i)):macTab;if(n<0){toast('空いているマクロがありません。どれかを空にしてね');return}
@@ -6400,15 +6430,15 @@ function macAuto(kind){
  toast(`マクロ${n+1} を${kind==='h'?'狩り':'ボス'}用にしました`+(Object.values(P.keys).includes('mc:'+n)?'':'。下の M'+(n+1)+' をキーに置いてね'))}
 /* まだ続いている召喚・強化は、マクロでは出し直さない */
 const macOn=s=>s.t==='pbuff'?(()=>{const b=PB[s.buf];return!!b&&b.until-performance.now()>8000})():s.t==='summon'?SUMS.some(q=>!q.o&&(s.kb?KBST[q.id]:q.id===s.id)&&q.t<(q.sk.life||30)-4&&(!s.fix||Math.abs(q.x-P.x)<420)):false;
-function macSet(n,k,id){if(!SK[id]||SK[id].t==='pas'){toast('パッシブは入れられません');return}P.mac[n][k]=id;sfx('btn',.6);refreshWins();persist()}
+function macSet(n,k,id){if(macNg(id)){toast(SK[id]&&SK[id].t!=='pas'?'バフの技はマクロに入れられません':'パッシブは入れられません');return}P.mac[n][k]=id;sfx('btn',.6);refreshWins();persist()}
 function renderMac(){
  const w=WIN.macw.body,L=P.mac[macTab],where=Object.keys(P.keys).filter(c=>P.keys[c]==='mc:'+macTab).map(KLAB).join('・');
  w.innerHTML=`<div style="width:min(490px,92vw)"><div class="tabs">${P.mac.map((_,i)=>`<button data-mt5="${i}" class="${i===macTab?'on':''}">マクロ${i+1}${macLen(i)?` <small>${macLen(i)}</small>`:''}</button>`).join('')}</div>
  <div class="mcg">${L.map((id,k)=>`<div class="cell" data-drop="mac" data-n="${macTab}" data-k="${k}" ${id?`data-dg="mac" data-tip="skill:${id}"`:''}><b class="mcn">${k+1}</b>${id?skIcon(id):''}</div>`).join('')}</div>
  <div style="display:flex;align-items:center;gap:12px;margin:12px 0 4px"><div class="cell" data-dg="macro" data-n="${macTab}" style="width:52px;height:52px;cursor:grab">${macIc(macTab)}</div><div style="flex:1"><b>← これをつかんで、キー設定か右下のスロットに置く</b><br><small>${where?`いまのキー：${esc(where)}`:'まだキーに置いていません'}</small></div><span><button class="chip" id="macsk">スキルを開く</button><br><button class="chip" id="mackey" style="margin-top:4px">キー設定を開く</button></span></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px"><button class="chip" id="machunt" style="font-weight:800;padding:6px 14px">狩り用におまかせ</button><button class="chip" id="macboss" style="font-weight:800;padding:6px 14px">ボス用におまかせ</button></div>
- <p style="margin:6px 0 0"><small>「おまかせ」は、覚えている技から強いものを選んで、空いているマクロにならべます。キーを押し続けるだけで、次々に技が出ます。続いている召喚と強化は、切れるころに出し直します。</small></p>
- <p style="margin:6px 0 0"><small>スキル窓の技を、つかんでマスに置きます（技を1回押すと、空いている次のマスに入ります）。マスの技を押すと外れます。キーを押すと左上から順番に出て、押し続けるとくり返します。再使用待ちやMPが足りない技は飛ばします。</small></p>
+ <p style="margin:6px 0 0"><small>「おまかせ」は、覚えている技から強いものを選んで、空いているマクロにならべます。キーを押し続けるだけで、次々に技が出ます。続いている召喚は、切れるころに出し直します。バフの技は入れられません。</small></p>
+ <p style="margin:6px 0 0"><small>スキル窓の技を、つかんでマスに置きます（技を1回押すと、空いている次のマスに入ります）。マスの技を押すと外れます。キーを押すと、入っている技が一斉に出ます。押し続けると、使えるようになった技から次々に出ます。再使用待ちやMPが足りない技は飛ばします。</small></p>
  <button class="chip" id="macclr" style="margin-top:6px">このマクロを空にする</button></div>`;
  w.querySelectorAll('[data-mt5]').forEach(b=>b.addEventListener('click',()=>{macTab=+b.dataset.mt5;hideTip();renderMac()}));
  $('macsk').addEventListener('click',()=>openWin('skw'));$('mackey').addEventListener('click',()=>openWin('keyw'));$('machunt').addEventListener('click',()=>macAuto('h'));$('macboss').addEventListener('click',()=>macAuto('b'));$('macclr').addEventListener('click',()=>{P.mac[macTab]=Array(MAC_K).fill(null);sfx('btn');refreshWins();persist()})}
@@ -6925,6 +6955,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v146','12/24','街の新しい見た目・ボタンの音',['11の街を、半木造の家・屋台・街灯・噴水・石だたみの街なみに描き直しました','ボタンにマウスを置くと音が鳴ります','マクロには、バフの技を入れられないようにしました。「おまかせ」は、バフと奥義をえらびません','マクロに入れた技が、一斉に出るようにしました。押し続けると、使えるようになった技から次々に出ます']],
 ['v145','12/24','チャンネルは自動',['チャンネルを選ばなくても、自動でチャンネル1に入ります。いっぱい（20人）の時は、2、3…と次の空いている所に入ります','キャラクター選択の右上から、今までどおり自分でも選べます']],
 ['v144','12/24','持ち物の窓',['お金を落とすボタンの名前を「Gを落とす」にしました']],
 ['v143','12/24','タイトルの直し',['ログイン済みでも、自動で進まないようにしました。「はじめる」を押すと、チャンネル選択に進みます','バージョンを左下、パッチノートを右下に置きました','「クラウド保存」と「セーブの引っ越し」のボタンをなくしました。ログインしていれば、今までどおり自動で保存されます']],

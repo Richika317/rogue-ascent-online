@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v153</div>
+<div id="ver">v154</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v153';
+const VER='v154';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2440,7 +2440,7 @@ function kill(m,remote){
  m.dying=1;m.dT=0;if(m.d.boss&&!m.d.room)fbSet(m.type);
  if(remote&&m.d.boss&&m.mine)remote=0;
  if(remote){killFx(m);if(m.mine){const diff=P.lv-m.d.lv,k=diff>10?Math.max(.1,1-(diff-10)*.1):1;gainExp(Math.max(1,Math.round(m.d.exp*k*.7)));questKill(m.type)}else if(m.ptHit){const diff=P.lv-m.d.lv,k=diff>10?Math.max(.1,1-(diff-10)*.1):1;gainExp(Math.max(1,Math.round(m.d.exp*k*.1)));if(m.d.boss){dropAt(m.x,m.y,bossGear(m.d.lv));dropAt(m.x+18,m.y,{cat:'etc',id:'fdice',n:bossDice(m.d)});questKill(m.type)}}return}killFx(m);
- const g=Math.round((m.d.g[0]+Math.floor(Math.random()*(m.d.g[1]-m.d.g[0]+1)))*(m.d.boss?(m.d.room?20:12)+m.d.lv/8:1)),n=m.d.boss?20:1;
+ const g=Math.round((m.d.g[0]+Math.floor(Math.random()*(m.d.g[1]-m.d.g[0]+1)))*(m.d.boss?((m.d.room?20:12)+m.d.lv/8)*.25:1)),n=m.d.boss?20:1;
  if(m.d.boss)slog(`${m.d.name} が ${g.toLocaleString()} G を落とした！`,'g');
  for(let i=0;i<n;i++)coins.push({x:m.x+(Math.random()-.5)*m.d.w,y:m.y-20,vy:-380-Math.random()*200,vx:(Math.random()-.5)*160,v:Math.max(1,Math.round(g/n)),t:0,ground:false});
  if(Math.random()<(m.d.boss?1:.1))dropAt(m.x,m.y,m.d.boss?bossGear(m.d.lv):dropGear(m.d.lv));
@@ -7279,6 +7279,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v154','12/24','ボスのお金の調整',['ボスが落とすお金を、4分の1にしました（ボス部屋と、狩場にいるボスの両方）。雑魚とクエストのお金、もう持っているお金は変わりません']],
 ['v153','12/24','クリックの音',['ボタンを押した時の音を、マウスのクリック音にしました']],
 ['v152','12/24','サブキャラ育成ボーナス',['いちばんレベルの高いキャラクターを超すまで、ほかのキャラクターの経験値がふえます。ふえる量は「いちばん高いレベル×0.1%」です（Lv900なら +90%）']],
 ['v150','12/24','キャラクターが24人まで',['キャラクター選択に2ページ目を付けました。作れるキャラクターが12人から24人に増えました']],

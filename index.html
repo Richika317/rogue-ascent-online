@@ -296,6 +296,8 @@ div.trw .trr{row-gap:3px}
 @media (max-height:460px){#ttl #scrT h1{font-size:28px!important}#ttl #scrT.on{gap:6px}#lgp{padding:8px 16px 2px}#lgw{padding-bottom:6px}#lgg,#lgs{min-height:42px;font-size:16px}#lgl{margin-top:4px}#ttl #scrS.on{min-height:0}#cslots{width:var(--pw)}.shf{padding-bottom:32px}.shf>canvas{height:18px;bottom:17px}.csl .nt{margin-top:3px;padding:1px 6px}.csl .nt b{font-size:11.5px}.csl .nt small{font-size:9.5px}#stop{width:auto!important}#stop>button,#stsl{padding:4px 10px;font-size:12px}#stop #stch{padding:4px 10px}#stch small{display:none}#stch b{font-size:13px}#sbk{top:6px;padding:6px 12px}#ttl #sbot{top:auto;bottom:4px;display:flex;justify-content:center;align-items:center;gap:8px;padding:0}#sbot .tb{gap:8px;flex-wrap:nowrap}#sbot .sm{flex-wrap:nowrap}#ttl #sbot .tb button{padding:4px 14px;font-size:13px}#ttl #scrP.on{padding-top:0}#pnl h3{font-size:14px}#pnl ul{font-size:12.5px}#scrP h2{font-size:17px}#pnv{display:none}#ttl #scrP .tb button{padding:4px 18px;font-size:13px}}
 #ttl{overflow-x:hidden}#ttl #scrT h1 small{-webkit-text-stroke-width:clamp(2.5px,.07em,5px)!important;font-size:max(13px,.34em)!important;margin-top:8px!important}
 @media (max-height:460px){#scrM h2{display:none}#ttl .scr{gap:8px}#scrM .tb button{padding:6px 22px;font-size:14px}}
+#tver{position:fixed;left:clamp(10px,2vw,26px);bottom:clamp(12px,2.6vh,28px)}
+#lgc,#lgx,#scl,#smove{display:none!important}#lgl:not(:has(button:not([style*=none]):not(#lgc):not(#lgx))){margin-top:0}
 </style>
 <div id="ttl">
  <div class="scr on" id="scrT">
@@ -361,7 +363,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v142</div>
+<div id="ver">v143</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -656,7 +658,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v142';
+const VER='v143';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -6919,8 +6921,9 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v143','12/24','タイトルの直し',['ログイン済みでも、自動で進まないようにしました。「はじめる」を押すと、チャンネル選択に進みます','バージョンを左下、パッチノートを右下に置きました','「クラウド保存」と「セーブの引っ越し」のボタンをなくしました。ログインしていれば、今までどおり自動で保存されます']],
 ['v142','12/24','タイトルの新しい絵・パッチノート',['タイトルとキャラクター選択の背景を、魔法の巻物の絵にしました','タイトルにバージョンとパッチノートを付けました']],
-['v141','12/24','ログイン画面とキャラクター選択',['タイトルに「Googleでログイン」を付けました。ログイン済みなら、そのままチャンネル選択に進みます','キャラクター選択を新しくしました','作れるキャラクターを6人から12人に増やしました']],
+['v141','12/24','ログイン画面とキャラクター選択',['タイトルに「Googleでログイン」を付けました。','キャラクター選択を新しくしました','作れるキャラクターを6人から12人に増やしました']],
 ['v140','12/24','マクロの「おまかせ」',['ボタン1つで、狩り用・ボス用のマクロを作れます。キーを押しっぱなしで、次々に技が出ます','Lv400から先の、レベルアップに必要な討伐数を減らしました（Lv500からは半分）']],
 ['v139','12/24','Lv400からの調整',['Lv400〜500の敵の強さと経験値が、少しずつ変わるようにしました','技が続けて当たっても、ボスの姿が見えるようにしました']],
 ['v138','12/24','職業のバランス',['職業どうしの強さの差を小さくしました。召喚士（2次）・死神・聖職者の系統は少し弱く、エルフの魔弓士（2次）などは少し強くなりました']],
@@ -6944,14 +6947,13 @@ function ttlFit(){const W=innerWidth,H=innerHeight,k=Math.max(W/2048,H/1144),x0=
  for(const[n,v]of[['pl',L],['pt',T],['pw',R-L],['ph',B-T],['pb',H-B],['ch',Math.max(50,Math.min(176,(B-T)/2-(H<460?44:58),(R-L)/6*1.9))]])e.setProperty('--'+n,v.toFixed(1)+'px')}
 ttlFit();addEventListener('resize',ttlFit);
 let selSlot=0;
-/* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人はそのままチャンネル選択へ ===== */
-const SLOT_N=12;let lgAuto=0;
+/* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
+const SLOT_N=12;
 const lgOk=()=>!window.CLOUD||!!(CL.rd&&CL.u);
 function lgDraw(){const g=$('lgg');if(!g)return;const on=!!window.CLOUD,u=CL.u,rd=!on||CL.rd,sh=(k,v)=>$(k).style.display=v?'':'none';
  $('lgw').textContent=!on?'冒険をはじめよう':!rd?'ログインを確認しています…':u?`${u.name} さん、おかえりなさい`:'ログインすると、どこでも続きから遊べます';
  sh('lgg',on&&rd&&!u);sh('lgs',!on||rd&&u);sh('lgn',on&&rd&&!u);sh('lgo',on&&rd&&u);sh('lgc',on&&rd&&u);
- $('lgm').textContent=on&&rd&&!u&&CL.lg?CL.msg:'';
- if(on&&rd&&u&&!lgAuto){lgAuto=1;setTimeout(()=>{if(!playing&&$('scrT').classList.contains('on'))scr('C')},1300)}}
+ $('lgm').textContent=on&&rd&&!u&&CL.lg?CL.msg:'';}
 /* 空いている枠：光る人の形 */
 let ghostC=null;
 function ghost(){if(ghostC)return ghostC;const a=document.createElement('canvas'),b=document.createElement('canvas');a.width=b.width=200;a.height=b.height=220;const x=a.getContext('2d'),y=b.getContext('2d');

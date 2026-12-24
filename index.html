@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v163</div>
+<div id="ver">v164</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v163';
+const VER='v164';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2288,6 +2288,7 @@ function useSkill(id){
  if(sk.name&&sk.t!=='mv')popText(p.x,p.y-104,sk.name,'#ffe9a8',15,1);
  if(s.t==='mv'){const q=[p.x,p.y];if(doMove(id,{...s,mp,dur:sk.dur},lv)){act8(p,id);pushCast(id,q)}return}
  if(sk.ult&&sk.gd){p.god=2.6;p.inv=Math.max(p.inv,2.6)}
+ if(s.bs&&s.t==='melee'){const t=bsSort(mlPick(mobsIn(hitBox(s)),s),s)[0];if(t&&(t.x-p.x)*p.dir<-20-t.d.w*.3)p.dir*=-1}
  pushCast(id);act8(p,id);skFx(sk.id,p.x,p.y,p.dir,s,0);
  if(s.t==='melee')doMelee(s);
  else if(s.t==='move'){}
@@ -2418,8 +2419,9 @@ const BALM={"majokko":1.0538,"kirameki":0.9741,"seiten":0.9819,"kiseki":1.0209,"
 const isLine=j=>lineage(P.job).includes(j);
 /* ボス用の技は、近くにボスがいればボスを先にねらう */
 const bsSort=(L,sk)=>sk.bs?L.sort((a,b)=>(b.d&&b.d.boss?1:0)-(a.d&&a.d.boss?1:0)):L;
+const mlPick=(L,sk)=>sk.t==='melee'&&sk.n===1&&L.length>1?[...L.filter(m=>(m.x-P.x)*P.dir>=-20),...L.filter(m=>(m.x-P.x)*P.dir<-20)]:L;
 function doMelee(sk,x0){
- const p=P,ts=bsSort(mobsIn(hitBox(sk,x0)),sk).slice(0,sk.n);
+ const p=P,ts=bsSort(mlPick(mobsIn(hitBox(sk,x0)),sk),sk).slice(0,sk.n);
  if(sk.shake)shake=.25;
  ts.forEach(m=>{
   if(sk.gamble){for(let i=0;i<sk.hits;i++)setTimeout(()=>{const k=[0,.5,1,2,3,6][Math.floor(Math.random()*6)];damage(m,sk,sk.m*k,i);if(k>=6)popText(m.x,m.y-m.d.h-34,'大当たり！','#ffd24a',18)},i*90);return}
@@ -7292,6 +7294,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v164','12/24','ボス用の技の直し',['1体に当てる近くの技が、前の敵ではなく、うしろの敵に当たることがあったのを直しました','ボス用の近くの技は、うしろにしか敵がいない時、そちらを向いて出します']],
 ['v163','12/24','ポーションの値段',['ポーションとマナポーションを100G、オーバーポーションを1,000Gにしました（売値は前のままです）']],
 ['v162','12/24','Lv400から上の敵',['Lv400から上のふつうの敵の攻撃が、少しずつ痛くなります。Lv500から先は、防具を強化していても1発でHPが約3割へります','固い職業は少なめ、防具が弱いともっと大きくへります。ポーションを多めに持っていってください','ボスはそのままです']],
 ['v161','12/24','敵の強さ',['ふつうの敵の攻撃力を1.2倍にしました（ボスはそのまま）']],

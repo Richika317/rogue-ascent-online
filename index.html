@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v161</div>
+<div id="ver">v162</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v161';
+const VER='v162';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2499,10 +2499,12 @@ function gainExp(e){
 function heal(a,quiet,over){if(P.hp<=0)return;if(pvHot())a*=.3;const p=P,cap=over?p.mhp*1.5:p.mhp,b=p.hp;p.hp=Math.min(Math.max(cap,p.hp),p.hp+a);if(!quiet&&p.hp>b)popText(p.x,p.y-96,String(Math.round(p.hp-b)),'#6ae08a',20)}
 /* ボスの攻撃は最大HPの割合。ふつうの攻撃：狩場のボス26%・部屋のボス32%。突進は×1.4、たたきつけと衝撃波は×1.6。防御が高いと最大3割減、低いと最大2割5分増 */
 function bossPct(d){const a=d.atk0||d.atk,r=a/(a+P.def*1.1);return(d.room?.32:.26)*(d.mul||1)*Math.max(.7,Math.min(1.25,r/.45))}
+/* v162 Lv400から上の雑魚：最大HPの割合。400→500で少しずつ、500からは強化した装備の人で約30%。固い職は少なく、弱い装備だと多い */
+function mobPct(d){const a=d.atk0||d.atk,r=a*a/(a+P.def*1.1)*.85/P.mhp,t=Math.max(0,Math.min(1,(d.lv-400)/100)),u=r/(.055-.022*Math.max(0,Math.min(1,(d.lv-500)/400))),q=.3*Math.max(.4,Math.min(1.6,Math.pow(u,u<1?.2:.27)));return Math.min(.6,(r+(Math.max(q,r)-r)*t)*(d.mul||1))}
 function hurt(m,sx){
  const p=P;if(p.inv>0&&(!m.burn||p.inv>1.15)||p.god>0||p.hp<=0)return;
  if(!m.burn&&Math.random()<p.eva){popText(p.x,p.y-90,'MISS','#cfe',18);sfx('dodge',.7);p.inv=.5;p.evaded=1.5;return}
- const bp=m.d.boss?bossPct(m.d):0;let d=Math.max(1,Math.round((bp?p.mhp*bp:m.d.atk*m.d.atk/(m.d.atk+p.def*1.1)*.85)*(.9+Math.random()*.2)));
+ const bp=m.d.boss?bossPct(m.d):m.d.lv>400&&!TRIAL?mobPct(m.d):0;let d=Math.max(1,Math.round((bp?p.mhp*bp:m.d.atk*m.d.atk/(m.d.atk+p.def*1.1)*.85)*(.9+Math.random()*.2)));
  d=Math.max(1,Math.round(d*(1-Math.min(bp?.45:.6,(p.pas?.dr||0)+pbv('dr')))));
  if(inDome(p.x,p.y))d=Math.max(1,Math.round(d*.6));{const mg=Math.min(.9,p.pas?.mg||0),q=Math.min(Math.floor(p.mp),Math.round(d*mg));if(q>0){p.mp-=q;d-=q;popText(p.x+34,p.y-70,'MP -'+q,'#8ac0ff',14)}}
  const kbr=Math.min(.95,(p.pas?.kbr||0)),stand=Math.random()<kbr;
@@ -7290,6 +7292,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v162','12/24','Lv400から上の敵',['Lv400から上のふつうの敵の攻撃が、少しずつ痛くなります。Lv500から先は、防具を強化していても1発でHPが約3割へります','固い職業は少なめ、防具が弱いともっと大きくへります。ポーションを多めに持っていってください','ボスはそのままです']],
 ['v161','12/24','敵の強さ',['ふつうの敵の攻撃力を1.2倍にしました（ボスはそのまま）']],
 ['v160','12/24','小さな直し',['装備の「技」では、魔法攻撃が上がらないようになりました（物理攻撃だけ上がります）']],
 ['v159','12/24','緑のオプションの調整',['弓使いと盗賊は「技」のオプションで、攻撃がしっかり上がるようになりました','自分の職業に合う「力・技・魔力」は「攻撃」と、「体力」は「HP」「防御」と同じくらいの価値になりました','装備の「技」では、回避率が上がらないようになりました']],

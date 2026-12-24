@@ -242,10 +242,45 @@ div.trw .trr{row-gap:3px}
 #dead h2{margin:0;font:800 34px "Shippori Mincho B1",serif}
 #dead button{padding:10px 30px;border-radius:10px;border:0;background:var(--gold);color:#1a1205;font-weight:800}
 </style>
+<style>
+/* ===== v141 ログイン画面とキャラクター選択 ===== */
+#ttl #scrT.on{gap:clamp(12px,4vh,34px)}
+#ttl #scrT h1{margin:0!important;transform:none!important;font-size:clamp(30px,6.2vw,66px)!important}
+#lgp{width:min(370px,88vw);padding:22px 22px 14px;border-radius:18px;background:linear-gradient(rgba(214,228,255,.30),rgba(120,150,210,.24));border:1.5px solid rgba(255,255,255,.62);box-shadow:0 12px 34px rgba(4,8,26,.55),inset 0 1px 0 rgba(255,255,255,.5);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);text-align:center;box-sizing:border-box}
+#lgp p{margin:0;color:#fff;font-weight:800;text-shadow:0 1px 5px #0a1230}#lgw{font-size:clamp(13px,3.7vw,16px);padding:2px 0 14px}#lgm{font-size:13px;line-height:1.6}#lgm:not(:empty){padding:10px 0 2px}
+#lgg,#lgs{width:100%;min-height:52px;border-radius:11px;border:0;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(#35b4d6,#1583ab);box-shadow:0 3px 0 #0c5a7a,0 6px 14px rgba(4,16,40,.4);text-shadow:0 1px 2px #0a4058;cursor:pointer}
+#lgg:hover,#lgs:hover{filter:brightness(1.1)}#lgg:active,#lgs:active{transform:translateY(2px);box-shadow:0 1px 0 #0c5a7a}#lgg:disabled{opacity:.6}
+#lgl{display:flex;justify-content:center;flex-wrap:wrap;margin-top:12px}#lgl button{background:none;border:0;padding:8px 10px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px #0a1230;cursor:pointer}#lgl button:hover{text-decoration:underline}
+#ttl #scrS.on{display:grid;grid-template-rows:1fr auto;gap:8px;min-height:calc(100dvh - 32px);position:relative}
+#stop{position:absolute;right:0;top:0;width:clamp(150px,19vw,236px);display:grid;gap:6px;z-index:2}
+#stop>button,#stsl{box-sizing:border-box;width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(24,48,74,.62);color:#fff;font-size:13px;font-weight:800;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 1px 3px #0008}
+#stop #stch{flex-direction:column;gap:1px;cursor:pointer}#stch b{font-size:17px}#stch small{font-size:11px;font-weight:700;color:#cfe6ff}#stsl{background:rgba(150,96,62,.86)}#stsl b{font-size:16px}#stj i{font-style:normal;font-size:11px}#stop>button:hover{background:rgba(40,76,110,.8)}
+#stjl{border-radius:10px;background:rgba(14,30,50,.9);border:1px solid rgba(255,255,255,.4);padding:6px 12px;color:#fff;font-size:13px;max-height:46vh;overflow:auto}#stjl div{display:flex;justify-content:space-between;gap:8px;padding:4px 0}#stjl b{color:#ffe08a;white-space:nowrap}
+#cslots{align-self:center;justify-self:center;width:min(1010px,100%);display:grid;gap:clamp(4px,2.4vh,22px);padding-top:clamp(0px,5vh,44px)}
+.shf{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 3.5% clamp(34px,7.4vh,60px)}.shf>canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(46px,10vh,80px);pointer-events:none}
+.csl{position:relative;z-index:1;background:none;border:0;padding:0;min-width:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center}.csl canvas{height:clamp(74px,21vh,168px);max-width:none;display:block;transition:transform .15s;filter:drop-shadow(0 3px 3px rgba(10,20,40,.35))}
+.csl.em canvas{filter:drop-shadow(0 0 3px rgba(20,50,90,.75)) drop-shadow(0 0 7px #fff2a0);animation:cgl 2.6s ease-in-out infinite}.csl.em:hover canvas,.csl:not(.em):hover canvas{transform:translateY(-4px)}@keyframes cgl{50%{opacity:.72}}
+.csl .nt{position:absolute;top:100%;margin-top:clamp(2px,.7vh,6px);max-width:98%;padding:2px 9px 3px;border-radius:8px;background:rgba(16,28,48,.82);text-align:center;line-height:1.25;box-sizing:border-box}.csl .nt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.csl .nt small{display:block;font-size:11px;color:#ffe08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csl.on .nt{background:#d8892a;box-shadow:0 0 0 2px #fff0c0,0 0 16px #ffd870}.csl.on .nt small{color:#fff}.csl.on::before{content:"";position:absolute;left:50%;bottom:-6px;width:92%;height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,150,.95),rgba(255,220,100,0))}
+.csl:focus-visible,#lgp button:focus-visible,#stop button:focus-visible,#sbot button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
+#sbot{display:grid;justify-items:center;gap:12px}#ttl #sinfo{min-height:0;font-weight:700}#ttl #sbot .tb button{padding:9px 28px;font-size:17px;white-space:nowrap;border-radius:999px!important}
+#sbot .sm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#sbot .sm button,#sbk{border-radius:9px;border:1px solid rgba(255,255,255,.4);background:rgba(20,36,58,.78);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;cursor:pointer}#sbot .sm button:disabled{opacity:.45}#sbot .sm button:not(:disabled):hover,#sbk:hover{background:rgba(44,76,112,.9)}
+#sbk{position:absolute;left:0;bottom:22px;font-size:14px;padding:10px 18px}
+@media (max-width:820px){#sbk{position:static;justify-self:center}#ttl #scrS.on{grid-template-rows:auto 1fr auto auto}#stop{position:relative;width:100%;grid-template-columns:1fr 1fr 1fr}#stjl{position:absolute;right:0;top:100%;width:min(260px,80vw);z-index:5}#stop>button,#stsl{font-size:12px;padding:6px 8px}#cslots{padding-top:0}.csl .nt{padding:2px 4px}.csl .nt b{font-size:11px}.csl .nt small{font-size:9.5px}}
+@media (max-width:820px) and (orientation:portrait){#ttl #sbot .tb button{padding:9px 16px;font-size:15px}#stsl{white-space:nowrap}#stsl span{font-size:0}#stsl span::after{content:'スロット';font-size:12px}.csl canvas{height:clamp(70px,24vw,120px)}#stch small{display:none}}
+@media (max-height:460px){#ttl{padding:8px 14px!important}#ttl #scrS.on{min-height:calc(100dvh - 16px);gap:2px}#ttl #sbot{gap:9px;padding-bottom:4px}#sinfo{display:none}#ttl #sbot .tb button{padding:4px 20px;font-size:14px}#sbot .sm button{padding:3px 9px;font-size:11.5px}#stsl{white-space:nowrap}#stsl span{font-size:0}#stsl span::after{content:'スロット';font-size:12px}.shf{padding-bottom:32px}.shf>canvas{height:42px}.csl canvas{height:17.5vh}#cslots{padding-top:0;gap:0;width:76%;justify-self:start}#stop{position:absolute!important;right:0;top:0;width:22%!important;grid-template-columns:1fr!important}#sbk{position:absolute;left:0;bottom:16px;font-size:12px;padding:6px 10px}#ttl #scrS.on{grid-template-rows:1fr auto!important}#ttl #scrT h1{font-size:34px!important}#lgp{padding:12px 18px 6px}#lgw{padding-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.csl.em canvas{animation:none}}
+</style>
 <div id="ttl">
  <div class="scr on" id="scrT">
   <h1>ローグ・アセント<small>ONLINE</small></h1>
-  <p class="blink" id="pressk">クリック・タップ・どれかのキーで はじめる</p>
+  <div id="lgp">
+   <p id="lgw" role="status">ログインを確認しています…</p>
+   <button id="lgg" style="display:none">Googleでログイン</button>
+   <button id="lgs" style="display:none">はじめる</button>
+   <p id="lgm" role="status"></p>
+   <div id="lgl"><button id="lgn">ログインしないで遊ぶ</button><button id="lgc">クラウド保存</button><button id="lgx">セーブの引っ越し</button><button id="lgo">ログアウト</button></div>
+  </div>
  </div>
  <div class="scr" id="scrC">
   <h2>チャンネルを選ぶ</h2>
@@ -253,10 +288,14 @@ div.trw .trr{row-gap:3px}
   <div class="tb"><button class="sub" data-back="T">もどる</button></div>
  </div>
  <div class="scr" id="scrS">
-  <h2>キャラクターを選ぶ <small id="chlab"></small></h2>
-  <div id="slots"></div>
-  <div id="sinfo"></div>
-  <div class="tb"><button id="sgo">ゲーム開始</button><button class="sub" id="snew">キャラを作る</button><button class="sub" id="sren">名前を変える</button><button class="sub" id="sdel">キャラを消す</button><button class="sub" id="scl" style="display:none">☁ クラウド保存</button><button class="sub" id="smove">セーブの引っ越し</button><button class="sub" data-back="C">チャンネル変更</button></div>
+  <div id="stop"><button id="stch" data-back="C"><b id="chlab"></b><small>チャンネルを変える</small></button><div id="stsl"><span>キャラクタースロット</span><b id="stn"></b></div><button id="stj" aria-expanded="false"><span>育てている職業</span><i>▼</i></button><div id="stjl" hidden></div></div>
+  <div id="cslots"></div>
+  <div id="sbot">
+   <div id="sinfo"></div>
+   <div class="tb"><button id="sgo">ゲーム開始</button><button id="snew">＋ キャラクター作成</button></div>
+   <div class="sm"><button id="sren">名前を変える</button><button id="sdel">キャラクター削除</button><button id="scl" style="display:none">☁ クラウド保存</button><button id="smove">セーブの引っ越し</button></div>
+  </div>
+  <button id="sbk" data-back="C">◀ もどる</button>
  </div>
  <div class="scr" id="scrK">
   <h2>クラウド保存</h2>
@@ -267,7 +306,7 @@ div.trw .trr{row-gap:3px}
  <div class="scr" id="scrX">
   <h2>セーブの引っ越し</h2>
   <div class="mvb"><b>1. 今のブラウザから書き出す</b><small>作っているキャラ全部が入った文字を作ります。引っ越し先で下の枠に貼ってください。</small><button id="xout">書き出してコピー</button></div>
-  <div class="mvb"><b>2. 別の場所で読み込む</b><small>書き出した文字を貼って「読み込む」を押します。今いるキャラは消えません（キャラは全部で6人まで）。</small><textarea id="xtx" rows="4" spellcheck="false" aria-label="書き出した文字"></textarea><button id="xin">読み込む</button></div>
+  <div class="mvb"><b>2. 別の場所で読み込む</b><small>書き出した文字を貼って「読み込む」を押します。今いるキャラは消えません（キャラは全部で12人まで）。</small><textarea id="xtx" rows="4" spellcheck="false" aria-label="書き出した文字"></textarea><button id="xin">読み込む</button></div>
   <p id="xmsg" role="status"></p>
   <div class="tb"><button class="sub" data-back="S">もどる</button></div>
  </div>
@@ -290,7 +329,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v140</div>
+<div id="ver">v141</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -585,7 +624,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v140';
+const VER='v141';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1781,7 +1820,7 @@ function swapCtx(n,fn){const o=cx;cx=n;try{fn()}finally{cx=o}}
 /* ===== セーブ ===== */
 let save=null,CH={list:[],cur:0};
 try{const c=JSON.parse(localStorage.getItem('ra_chars')||'null');if(c&&Array.isArray(c.list))CH=c;else{const s=JSON.parse(localStorage.getItem('ra_online2')||'null');if(s&&(s.v===2||s.v===3))CH={list:[migrate(s)],cur:0}}}catch(e){}
-CH.list=CH.list.map(x=>x&&migrate(x)).filter(Boolean).slice(0,6);CH.list.forEach(c=>{if(c.job==='cleric')c.job='mage';if(!JOBS[c.job])c.job='beginner'});
+CH.list=CH.list.map(x=>x&&migrate(x)).filter(Boolean).slice(0,12);CH.list.forEach(c=>{if(c.job==='cleric')c.job='mage';if(!JOBS[c.job])c.job='beginner'});
 function saveChars(){try{localStorage.setItem('ra_chars',JSON.stringify(CH))}catch(e){}}
 function emptyPouch(){return{chair:Array(24).fill(null),eq:Array(24).fill(null),use:Array(24).fill(null),etc:Array(24).fill(null)}}
 function migrate(s){
@@ -3971,7 +4010,7 @@ function drawBG(){const im=bgImg(mapId),t=thOf(mapId),n=MTH[mapId],tt=performanc
  for(let i=Math.floor(cxm/w);i*w-cxm<VW;i++){const x=Math.round((i*w-cxm)*S)/S;cx.save();cx.translate(x,Math.round(y*S)/S);if(i&1){cx.translate(w,0);cx.scale(-1,1)}cx.drawImage(im,0,0,w+.6,h);cx.restore()}
  cx.fillStyle=LG(VH*.55,VH,M.sky[0]+'00',M.sky[0]+'50');cx.fillRect(0,VH*.5,VW+2,VH*.5);
  if(t.ember){cx.fillStyle=t.ember;for(let i=0;i<34;i++){const sp=9+i%5*6,dn=n==='snow'||n==='icep'?-1:1,b=((i*97-dn*tt*sp)%VH+VH)%VH,x=((i*173+Math.sin(tt*.7+i)*26-cam.x*.35)%VW+VW)%VW,z=2+i%2;cx.globalAlpha=.35+.5*Math.abs(Math.sin(tt*1.4+i));cx.fillRect(Math.round(x),Math.round(b),z,z)}cx.globalAlpha=1}}
-function drawTitleBG(t){const im=bgImg('_title'),W=VW,H=VH;if(im.bad||!im.complete||!im.naturalWidth){if(im.bad)drawTitleBGV(t);else{cx.fillStyle='#0c1024';cx.fillRect(0,0,W+2,H)}return}
+function drawTitleBG(t){const im=bgImg($('scrS').classList.contains('on')?'skygarden':'_title'),W=VW,H=VH;if(im.bad||!im.complete||!im.naturalWidth){if(im.bad)drawTitleBGV(t);else{cx.fillStyle='#0c1024';cx.fillRect(0,0,W+2,H)}return}
  const k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;cx.imageSmoothingEnabled=false;cx.drawImage(im,-(w-W)*(W<H?.2:.5),-(h-H)*.6,w,h);
  for(let i=0;i<30;i++){const x=(i*151+Math.sin(t*.5+i)*34)%W,y=H*.5+(i*47)%(H*.46)+Math.sin(t*.9+i*2)*12;cx.globalAlpha=.3+.7*Math.abs(Math.sin(t*1.1+i));cx.fillStyle='#fff0a0';cx.fillRect(Math.round(x),Math.round(y),2,2)}cx.globalAlpha=1}
 const petD={};function petDraw(id,t,mv){const f=Math.floor(t*(mv?14:5))%10,k=id+(mv?1:0)+f,c=petD[k]||(petD[k]=dcvs(80,64,1,()=>{cx.translate(40,58);petBody(id,mv?f/14*1.25:f/5*3.14,mv)}));cx.imageSmoothingEnabled=false;cx.drawImage(c,-40,-58,80,64)}
@@ -6824,7 +6863,7 @@ let look={hair:HAIRS[2],col:CLOTHS[0],hs:0,fc:0,skin:SKINS[0]};
 function scr(k){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==='scr'+k));
  if(k==='C')renderCh();if(k==='S'){renderSlots();if(CL.ask)setTimeout(()=>CL.ask&&clAsk(CL.ask),60)}if(k==='M'){$('nm').value='';preview();setTimeout(()=>$('nm').focus(),50)}sfx('btn',.5)}
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();scr(b.dataset.back)}));
-function startTitle(){if(!$('scrT').classList.contains('on'))return;ac();bgm('title');scr('C')}
+function startTitle(f){if(!$('scrT').classList.contains('on'))return;if(f!==1&&!lgOk())return;ac();bgm('title');scr('C')}
 $('ttl').addEventListener('click',startTitle);
 addEventListener('keydown',e=>{if(!playing&&$('scrT').classList.contains('on')&&!typing())startTitle()});
 const CHN=6;
@@ -6847,19 +6886,53 @@ function renderCh(){
  $('chs').querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{myCh=+b.dataset.ch;scr('S')}));
 }
 let selSlot=0;
+/* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人はそのままチャンネル選択へ ===== */
+const SLOT_N=12;let lgAuto=0;
+const lgOk=()=>!window.CLOUD||!!(CL.rd&&CL.u);
+function lgDraw(){const g=$('lgg');if(!g)return;const on=!!window.CLOUD,u=CL.u,rd=!on||CL.rd,sh=(k,v)=>$(k).style.display=v?'':'none';
+ $('lgw').textContent=!on?'冒険をはじめよう':!rd?'ログインを確認しています…':u?`${u.name} さん、おかえりなさい`:'ログインすると、どこでも続きから遊べます';
+ sh('lgg',on&&rd&&!u);sh('lgs',!on||rd&&u);sh('lgn',on&&rd&&!u);sh('lgo',on&&rd&&u);sh('lgc',on&&rd&&u);
+ $('lgm').textContent=on&&rd&&!u&&CL.lg?CL.msg:'';
+ if(on&&rd&&u&&!lgAuto){lgAuto=1;setTimeout(()=>{if(!playing&&$('scrT').classList.contains('on'))scr('C')},1300)}}
+/* 空いている枠：光る人の形 */
+let ghostC=null;
+function ghost(){if(ghostC)return ghostC;const a=document.createElement('canvas'),b=document.createElement('canvas');a.width=b.width=200;a.height=b.height=220;const x=a.getContext('2d'),y=b.getContext('2d');
+ swapCtx(x,()=>{x.save();x.translate(100,200);x.scale(2,2);drawChibi(0,0,1,'stand',0,{...lookOf('beginner',{hs:0,fc:0},{}),wpn:''},1,'');x.restore()});
+ x.globalCompositeOperation='source-in';x.fillStyle='#ffffff';x.fillRect(0,0,200,220);
+ for(let i=0;i<16;i++)y.drawImage(a,Math.cos(i*.3927)*4,Math.sin(i*.3927)*4);y.globalCompositeOperation='destination-out';y.drawImage(a,0,0);y.globalCompositeOperation='source-over';y.globalAlpha=.42;y.drawImage(a,0,0);y.globalAlpha=1;
+ const g=y.createRadialGradient(100,200,2,100,200,60);g.addColorStop(0,'rgba(255,246,170,.9)');g.addColorStop(1,'rgba(255,240,140,0)');y.save();y.translate(0,150);y.scale(1,.25);y.fillStyle=g;y.fillRect(0,0,200,420);y.restore();return ghostC=b}
+/* 棚：空に浮かぶ石の足場。はしにツタと花、下に小さな水晶 */
+function shelf(c,k){const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w||!h)return;c.width=w*d;c.height=h*d;const x=c.getContext('2d');
+ swapCtx(x,()=>{x.save();x.scale(d,d);const q=h/80,O='#2a3450',R=i=>{const v=Math.sin((i+k*31)*12.9898)*43758.5453;return v-Math.floor(v)};
+  const P2=[[6,14*q]];for(let i=0;i<=22;i++){const u=i/22;P2.push([6+(w-12)*u,(30+26*Math.sin(u*Math.PI)**.5+(R(i)-.5)*14)*q])}P2.push([w-6,14*q]);
+  const body=new Path2D('M'+P2.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z');x.lineJoin='round';x.fillStyle=LG(0,h,'#c8c4d4','#6a6c94');x.fill(body);x.save();x.clip(body);
+  for(let i=0;i<w/34;i++){x.fillStyle=i%2?'rgba(255,255,255,.16)':'rgba(40,44,90,.16)';x.beginPath();x.moveTo(i*36+R(i)*12,14*q);x.lineTo(i*36+22,14*q);x.lineTo(i*36+10+R(i+9)*16,64*q);x.fill()}x.restore();x.strokeStyle=O;x.lineWidth=2.5;x.stroke(body);
+  for(let i=0;i<5;i++){const X=w*(.2+.15*i)+R(i+40)*20,Y=(50+R(i+50)*6)*q,z=(9+R(i+60)*7)*q;x.beginPath();x.moveTo(X-z*.45,Y);x.lineTo(X,Y+z*1.7);x.lineTo(X+z*.45,Y);x.lineTo(X,Y-z*.4);x.closePath();x.fillStyle=i%2?'#9ae4ff':'#c8b0ff';x.fill();x.lineWidth=1.8;x.stroke()}
+  x.beginPath();x.moveTo(2,16*q);x.quadraticCurveTo(2,3*q,14,3*q);x.lineTo(w-14,3*q);x.quadraticCurveTo(w-2,3*q,w-2,16*q);for(let i=Math.floor(w/17);i>=0;i--)x.lineTo(i*17+4,(i%2?17:23+R(i)*6)*q);x.closePath();x.fillStyle=LG(0,26*q,'#b4ec7a','#4aa85a');x.fill();x.lineWidth=2.5;x.stroke();
+  x.fillStyle='rgba(255,255,220,.55)';x.fillRect(14,5*q,w-28,2.4*q);
+  for(const s of[0,1])for(let i=0;i<3;i++){const X=s?w-12-i*17:12+i*17,n=5-i;for(let j=0;j<n;j++){x.beginPath();x.ellipse(X+Math.sin(j*1.3+i)*4,(14+j*11)*q,5.5*q,4*q,j%2?.6:-.6,0,7);x.fillStyle=j%2?'#3f9a5a':'#6cc46a';x.fill();x.lineWidth=1.4;x.stroke()}
+   if(i<2){const Y=(12+i*12)*q;for(let j=0;j<5;j++){x.beginPath();x.arc(X+Math.cos(j*1.257)*4.4*q,Y+Math.sin(j*1.257)*4.4*q,3.3*q,0,7);x.fillStyle=i?'#ffd0ea':'#fff';x.fill();x.lineWidth=1;x.stroke()}x.beginPath();x.arc(X,Y,2.6*q,0,7);x.fillStyle='#ffd24a';x.fill()}}
+  x.restore()})}
+function shelves(){document.querySelectorAll('.shf>canvas').forEach(shelf)}
+addEventListener('resize',()=>{if(!playing&&$('scrS').classList.contains('on'))shelves()});
 function renderSlots(){
- $('chlab').textContent='（チャンネル '+myCh+'）';
+ $('chlab').textContent='チャンネル '+myCh;
  if(selSlot>=CH.list.length)selSlot=Math.max(0,CH.list.length-1);
- $('slots').innerHTML=Array.from({length:6},(_,i)=>{const c=CH.list[i];return c?`<button data-s="${i}" class="${i===selSlot?'on':''}"><canvas width="200" height="220"></canvas><b>${esc(c.name)}</b><small>Lv.${c.lv} ${JOBS[c.job]?.name||''}</small></button>`:`<button data-s="${i}" class="em">空き</button>`}).join('');
- $('slots').querySelectorAll('[data-s]').forEach(b=>{const i=+b.dataset.s,c=CH.list[i];
-  if(c){const x=b.querySelector('canvas').getContext('2d');swapCtx(x,()=>{x.save();x.translate(94,196);x.scale(2,2);drawChibi(0,0,1,'stand',0,lookOf(c.job,c.look,eqVis(c.eq)),1,'ch_'+c.job);x.restore()})}
-  b.addEventListener('click',()=>{if(!c){scr('M');return}if(selSlot===i&&b.dataset.t&&performance.now()-b.dataset.t<400){enterGame();return}selSlot=i;delArm=0;renderSlots();$('slots').querySelector(`[data-s="${i}"]`).dataset.t=performance.now()});
- });
+ const box=$('cslots');box.innerHTML=[0,1].map(r=>`<div class="shf"><canvas aria-hidden="true"></canvas>${Array.from({length:SLOT_N/2},(_,q)=>{const i=r*SLOT_N/2+q,c=CH.list[i];return`<button class="csl${c?'':' em'}${c&&i===selSlot?' on':''}" data-s="${i}" aria-label="${c?esc(c.name):'空いている枠。キャラクターを作る'}"><canvas width="200" height="220"></canvas>${c?`<span class="nt"><b>${esc(c.name)}</b><small>Lv.${c.lv} ${esc(JOBS[c.job]?.name||'')}</small></span>`:''}</button>`}).join('')}</div>`).join('');
+ box.querySelectorAll('[data-s]').forEach(b=>{const i=+b.dataset.s,c=CH.list[i],x=b.querySelector('canvas').getContext('2d');
+  if(c)swapCtx(x,()=>{x.save();x.translate(100,200);x.scale(2,2);drawChibi(0,0,1,'stand',0,lookOf(c.job,c.look,eqVis(c.eq)),1,'ch_'+c.job);x.restore()});else x.drawImage(ghost(),0,0);
+  b.addEventListener('click',()=>{if(!c){scr('M');return}if(selSlot===i&&b.dataset.t&&performance.now()-b.dataset.t<400){enterGame();return}selSlot=i;delArm=0;renderSlots();const n=box.querySelector(`[data-s="${i}"]`);n.dataset.t=performance.now();n.focus({preventScroll:true})})});
  const c=CH.list[selSlot];
- $('sinfo').textContent=c?`${c.name}　Lv.${c.lv}　${JOBS[c.job]?.name||''}　HP ${c.bhp+c.st.vit*6}　${MAPS[c.map]?.name||''}にいます　（ダブルクリックでも開始）`:'キャラクターがいません。「キャラを作る」から始めましょう。';
- $('sgo').disabled=!c;$('sdel').disabled=!c;$('sren').disabled=!c;$('snew').disabled=CH.list.length>=6;
- $('sdel').textContent=delArm?'本当に消す？（もう一度押す）':'キャラを消す';
+ $('sinfo').textContent=c?`${c.name}　Lv.${c.lv}　${JOBS[c.job]?.name||''}　${MAPS[c.map]?.name||''}にいます`:'光っている枠か「キャラクター作成」を押すと、キャラクターを作れます。';
+ $('stn').textContent=CH.list.length+'/'+SLOT_N;$('stjl').innerHTML=CH.list.length?CH.list.slice().sort((a,b)=>b.lv-a.lv).map(q=>`<div><span>${esc(JOBS[q.job]?.name||'')}</span><b>Lv.${q.lv}</b></div>`).join(''):'<div>まだいません</div>';
+ $('sgo').style.display=c?'':'none';$('sgo').disabled=!c;$('sdel').disabled=!c;$('sren').disabled=!c;$('snew').disabled=CH.list.length>=SLOT_N;$('snew').classList.toggle('sub',!!c);
+ $('sdel').textContent=delArm?'本当に消す？（もう一度押す）':'キャラクター削除';shelves();
 }
+$('stj').addEventListener('click',()=>{const l=$('stjl');l.hidden=!l.hidden;$('stj').setAttribute('aria-expanded',!l.hidden)});
+$('lgp').addEventListener('click',e=>e.stopPropagation());
+$('lgs').addEventListener('click',()=>startTitle(1));$('lgn').addEventListener('click',()=>startTitle(1));
+$('lgg').addEventListener('click',()=>{ac();CL.lg=1;clSay('ログイン画面を開いています…');window.CLOUD.login().then(()=>location.reload(),e=>clSay(clErr(e)))});
+$('lgc').addEventListener('click',()=>{scr('K');clDraw()});$('lgx').addEventListener('click',()=>$('smove').click());$('lgo').addEventListener('click',()=>$('kout').click());
 let delArm=0;
 /* ===== v109 情報窓：ほかの人の装備とステータス。頼まれた時だけ送る（iq＝見せて、ie＝見せる） ===== */
 let infU='',infQ=null,infAns=0;const infC=new Map();
@@ -6932,10 +7005,10 @@ $('smove').addEventListener('click',()=>{$('xmsg').textContent='';$('xtx').value
 $('xout').addEventListener('click',async()=>{try{const t=await packSave();$('xtx').value=t;try{await navigator.clipboard.writeText(t);$('xmsg').textContent=`${CH.list.length}人分をコピーしました。引っ越し先で貼ってください。`}catch(e){$('xtx').focus();$('xtx').select();$('xmsg').textContent='下の枠に文字を出しました。全部選んでコピーしてください。'}}catch(e){$('xmsg').textContent='書き出せませんでした。'}});
 $('xin').addEventListener('click',async()=>{const m=$('xmsg');let d;try{d=await unpackSave($('xtx').value)}catch(e){m.textContent='読み込めませんでした。文字が全部入っているか確かめてください。';return}
  let whm='';if(d&&d.wh&&typeof d.wh==='object'){const c=o=>{try{return whClean(o)}catch(e){return null}},n=c(d.wh);if(n&&!whEmpty(n)){if(whEmpty(whGet())){if(whSet(n))whm='倉庫の中身も入りました。'}else whm='倉庫は、こちらに中身があるので読み込みませんでした。'}}
- const all=Array.isArray(d&&d.list)?d.list.slice(0,6):[],L=[];for(const c of all)if(okChar(c)){try{L.push(migrate(c))}catch(e){}}
+ const all=Array.isArray(d&&d.list)?d.list.slice(0,SLOT_N):[],L=[];for(const c of all)if(okChar(c)){try{L.push(migrate(c))}catch(e){}}
  if(!L.length){m.textContent='読み込めるキャラが入っていませんでした。'+whm;return}
- const have=new Set(CH.list.map(c=>JSON.stringify(c))),nw=L.filter(c=>!have.has(JSON.stringify(c))),room=6-CH.list.length,add=nw.slice(0,room);
- if(!nw.length){m.textContent='同じキャラがもう入っています。'+whm;return}if(!add.length){m.textContent='キャラがいっぱいです（6人まで）。'+whm;return}
+ const have=new Set(CH.list.map(c=>JSON.stringify(c))),nw=L.filter(c=>!have.has(JSON.stringify(c))),room=SLOT_N-CH.list.length,add=nw.slice(0,room);
+ if(!nw.length){m.textContent='同じキャラがもう入っています。'+whm;return}if(!add.length){m.textContent='キャラがいっぱいです（12人まで）。'+whm;return}
  CH.list.push(...add);saveChars();$('xout').disabled=false;$('xtx').value='';m.textContent=`${add.length}人を読み込みました。`+whm+(nw.length>add.length?`（${nw.length-add.length}人は、いっぱいで入りませんでした）`:'')});
 
 $('sdel').addEventListener('click',()=>{if(!CH.list[selSlot])return;if(!delArm){delArm=1;renderSlots();return}delArm=0;const n=CH.list[selSlot].name;CH.list.splice(selSlot,1);saveChars();toast(n+' を消しました');renderSlots()});
@@ -6949,7 +7022,7 @@ preview();setInterval(()=>{if(!playing&&$('scrM').classList.contains('on'))previ
 $('go').addEventListener('click',()=>{
  const n=$('nm').value.trim();if(!n){toast('名前を入れてください');$('nm').focus();return}
  if(CH.list.some(c=>c.name===n)){toast('同じ名前のキャラがいます');return}
- if(CH.list.length>=6){toast('キャラは6人までです');return}
+ if(CH.list.length>=SLOT_N){toast('キャラは12人までです');return}
  CH.list.push(newSave(n,{...look}));selSlot=CH.list.length-1;saveChars();toast(n+' を作りました');scr('S');
 });
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
@@ -6975,7 +7048,7 @@ async function clPut(force){
  finally{CL.busy=0;clDraw()}}
 function clBak(o){try{localStorage.setItem('ra_bak',JSON.stringify({t:Date.now(),...o}))}catch(e){}}
 /* 文字列から読み込む。1人でも読めなければ、消えないように何も変えない */
-async function clRead(data){const d=await unpackSave(data);if(!d||!Array.isArray(d.list))throw Error('こわれたデータ');const L=d.list.slice(0,6).map(c=>{if(!okChar(c))throw Error('このゲームより新しい版のデータです。ページを開き直してください');return migrate(c)});return{L,wh:d.wh?whClean(d.wh):null}}
+async function clRead(data){const d=await unpackSave(data);if(!d||!Array.isArray(d.list))throw Error('こわれたデータ');const L=d.list.slice(0,SLOT_N).map(c=>{if(!okChar(c))throw Error('このゲームより新しい版のデータです。ページを開き直してください');return migrate(c)});return{L,wh:d.wh?whClean(d.wh):null}}
 async function clUse(data,at){const r=await clRead(data);if(!clEmpty())clBak({data:await packSave()});CH.list=r.L;CH.cur=0;saveChars();if(r.wh)whSet(r.wh);selSlot=0;if(at)clSet(at,clHs(clStr()));renderSlots()}
 async function clSync(){
  if(playing||!CL.u||CL.syn)return;CL.syn=1;clSay('クラウドを確認しています…');
@@ -6994,6 +7067,7 @@ function clAsk(r){if(!['scrS','scrK','scrX','scrM'].some(k=>$(k).classList.conta
  b('クラウドを使う','pri',async()=>{await clUse(r.data,r.at);CL.ok=1;clSay('クラウドから読み込みました：'+clT(r.at))});
  b('この端末を使う','',async()=>{clBak({data:r.data});await clPut(1)});b('あとで','',async()=>{CL.ok=0;clSay('まだ選んでいません。選ぶまで、クラウドには保存しません。')});d.style.display='block'}
 function clDraw(){
+ lgDraw();
  const b=$('scl');if(!b)return;const on=!!window.CLOUD;b.style.display=on?'':'none';if(!on)return;b.textContent=CL.u?'☁ クラウド保存：'+(CL.conf||!CL.ok?'確認が必要':'オン'):'☁ クラウド保存';
  const k=$('kmsg2');if(!k)return;$('kwho').textContent=CL.u?`${CL.u.name} でログイン中`:'まだログインしていません';k.textContent=CL.msg;$('kin').style.display=CL.u?'none':'';$('kout').style.display=$('know').style.display=CL.u?'':'none';let bk=null;try{bk=JSON.parse(localStorage.getItem('ra_bak')||'null')}catch(e){}$('kbak').style.display=bk&&bk.data?'':'none';if(bk)$('kbak').textContent=`控えに戻す（${clT(bk.t)}）`}
 $('scl').addEventListener('click',()=>{scr('K');clDraw()});
@@ -7004,7 +7078,7 @@ $('kbak').addEventListener('click',()=>{let b=null;try{b=JSON.parse(localStorage
 /* 自動保存：1分ごと（変わった時だけ）と、画面を閉じる・隠す時 */
 const clAuto=()=>{if(CL.u&&CL.ok&&!CL.conf&&!TRIAL&&clHs(clStr())!==clMeta().h)clPut()};
 setInterval(clAuto,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing&&P)persist();clAuto()}});
-CL.wait=(async()=>{clDraw();if(!window.CLOUD)return;try{CL.u=await window.CLOUD.user()}catch(e){}clDraw();if(CL.u)await clSync()})();
+CL.wait=(async()=>{clDraw();if(!window.CLOUD)return;const lt=setTimeout(()=>{CL.rd=1;clDraw()},7000);try{CL.u=await window.CLOUD.user()}catch(e){}clearTimeout(lt);CL.rd=1;clDraw();if(CL.u)await clSync()})();
 window.claude?.hot?.snapshot?.(()=>({v:VER}));
 fetch('assets/list.json').then(r=>r.ok?r.json():null).then(list=>{if(!Array.isArray(list))return;list.forEach(f=>{const k=String(f).replace(/\.(png|webp|jpg)$/,'').replace(/\//g,'_');loadImg(k,'assets/'+f)})}).catch(()=>{});
 }

@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v162</div>
+<div id="ver">v163</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v162';
+const VER='v163';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1756,9 +1756,9 @@ const KLAB=c=>KNAMES[c]||(c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c
 
 /* ===== アイテム ===== */
 const USE={
- pot:{name:'ポーション',hp:100,price:10,c:'#e8504a',tip:'HPを全回復する。'},
- mpot:{name:'マナポーション',mp:100,price:10,c:'#4a8de0',tip:'MPを全回復する。'},
- opot:{name:'オーバーポーション',hp:100,mp:100,price:100,c:'#ffd24a',tip:'HPとMPを全回復する。'},
+ pot:{name:'ポーション',hp:100,price:100,sell:5,c:'#e8504a',tip:'HPを全回復する。'},
+ mpot:{name:'マナポーション',mp:100,price:100,sell:5,c:'#4a8de0',tip:'MPを全回復する。'},
+ opot:{name:'オーバーポーション',hp:100,mp:100,price:1000,sell:50,c:'#ffd24a',tip:'HPとMPを全回復する。'},
  ret:{name:'帰還の羽',ret:1,price:150,c:'#f2e6b0',tip:'ルミナの町に帰る。'},
  chair:{name:'木の椅子',chair:1,uniq:1,price:5000,c:'#a8743a',tip:'持っていると、座るキー（最初はA）か、ダブルクリックで座れる。座っている間はHPとMPの回復が早くなる。使ってもなくならない。'},
  tstone:{name:'転移の石',warp:1,price:5000,c:'#8ad8ff',tip:'ワールドマップで行きたい場所をダブルクリックすると、そこへ飛べる。1回で1個使う。'},
@@ -5895,7 +5895,7 @@ const STONES={
  lstone:{tag:'上限解放に使う石（貴重）',use:'強化が+10になった装備の上限を解放するのに使う。1回ごとに能力が10%ずつ上がり、+10まで。上がるほど失敗しやすくなり、失敗しても使った石は戻らない。',get:'ボス部屋のグループボスを倒す、またはその素材を分解する（狩場のボスからは出ない）'}};
 const isStone=it=>!!(it&&it.cat==='etc'&&STONES[it.id]);
 function stoneTip(it){const s=STONES[it.id];return`<b style="color:${ETCC[it.id]}">${esc(itName(it))}</b><br><span class="tk">${s.tag}</span><br><b style="font-size:inherit;color:#9fe0b0">使い道：</b>${s.use}<br><b style="font-size:inherit;color:#9fe0b0">手に入れ方：</b>${s.get}<br><span style="color:#ffd86a">売り物ではありません（店では売れません）</span><br><small>${it.n.toLocaleString()}個持っている</small>`}
-function sellPrice(it){return it.cat==='chair'?Math.round(CHAIRS[it.id].price*.5):it.cat==='eq'?Math.round(eqPrice(it)*.5):it.cat==='use'?Math.round(USE[it.id].price*.5):Math.round(MOBS[it.id]?MOBS[it.id].lv*4+2:5)}
+function sellPrice(it){return it.cat==='chair'?Math.round(CHAIRS[it.id].price*.5):it.cat==='eq'?Math.round(eqPrice(it)*.5):it.cat==='use'?USE[it.id].sell||Math.round(USE[it.id].price*.5):Math.round(MOBS[it.id]?MOBS[it.id].lv*4+2:5)}
 /*ICO0*/
 /* ===== アイテムの絵（64×64のSVG。全部オリジナル） ===== */
 const ICO=(()=>{
@@ -7292,6 +7292,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v163','12/24','ポーションの値段',['ポーションとマナポーションを100G、オーバーポーションを1,000Gにしました（売値は前のままです）']],
 ['v162','12/24','Lv400から上の敵',['Lv400から上のふつうの敵の攻撃が、少しずつ痛くなります。Lv500から先は、防具を強化していても1発でHPが約3割へります','固い職業は少なめ、防具が弱いともっと大きくへります。ポーションを多めに持っていってください','ボスはそのままです']],
 ['v161','12/24','敵の強さ',['ふつうの敵の攻撃力を1.2倍にしました（ボスはそのまま）']],
 ['v160','12/24','小さな直し',['装備の「技」では、魔法攻撃が上がらないようになりました（物理攻撃だけ上がります）']],

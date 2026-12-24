@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v154</div>
+<div id="ver">v155</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v154';
+const VER='v155';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2433,8 +2433,8 @@ function damage(m,sk,mult,idx){
  popDmg(m.x+Math.floor(idx/8)*34,m.y-m.d.h-12-idx%8*24,d,cr?'c':'n');sfx(cr?'crit':'hit',cr?.55:.4);if(OPT.fxMe>0&&(!idx||fx.length<150))hitFx(m,cr,sk);
  if(m.hp<=0)kill(m);
 }
-/* サイコロの数：雑魚1・ボスはレベルの4分の1 */
-const bossDice=d=>!d.boss?1:Math.max(1,Math.round(d.lv/4));
+/* サイコロの数：雑魚1・ボスはレベルの10分の1 */
+const bossDice=d=>!d.boss?1:Math.max(1,Math.round(d.lv/10));
 function kill(m,remote){
  if(TRIAL){m.dying=1;m.dT=0;killFx(m);return}
  m.dying=1;m.dT=0;if(m.d.boss&&!m.d.room)fbSet(m.type);
@@ -5877,7 +5877,7 @@ function itColor(it){return it.cat==='chair'?'#ffd86a':it.cat==='eq'?RAR[it.r].c
 function eqPrice(it){return isFinite(it.price)&&it.price>0?it.price:Math.round(((+it.lv||1)*14+20)*(1+(+it.r||0)*.8))}
 /* 強化に使う石：説明と、店で売れないようにする印 */
 const STONES={
- fdice:{tag:'装備の追加能力を変えるサイコロ',use:'メニューの「運命のサイコロ」に装備を置いて1個使うと、緑の追加能力が、種類も数値もランダムに変わる。',get:'敵が落とす（5%）。ボスは「ボスのレベルの4分の1」個落とす'},
+ fdice:{tag:'装備の追加能力を変えるサイコロ',use:'メニューの「運命のサイコロ」に装備を置いて1個使うと、緑の追加能力が、種類も数値もランダムに変わる。',get:'敵が落とす（5%）。ボスは「ボスのレベルの10分の1」個落とす'},
  estone:{tag:'装備強化に使う石',use:'メニューの「装備強化」で装備を強くするのに使う。1回ごとに能力が5%ずつ上がり、+10まで必ず成功する。',get:'敵の素材を右クリック →「分解する」'},
  lstone:{tag:'上限解放に使う石（貴重）',use:'強化が+10になった装備の上限を解放するのに使う。1回ごとに能力が10%ずつ上がり、+10まで。上がるほど失敗しやすくなり、失敗しても使った石は戻らない。',get:'ボス部屋のグループボスを倒す、またはその素材を分解する（狩場のボスからは出ない）'}};
 const isStone=it=>!!(it&&it.cat==='etc'&&STONES[it.id]);
@@ -6496,7 +6496,7 @@ function slotAsk(tab){
  const no=document.createElement('button');no.textContent='やめる';no.addEventListener('click',()=>d.style.display='none');bs.append(ok,no);d.style.display='block';
 }
 function mobLvOf(id){return MOBS[id]?MOBS[id].lv:0}
-function disYield(id,n){const lv=mobLvOf(id),boss=MOBS[id]&&MOBS[id].boss;const e=Math.floor(n*(.4+lv*.08)*(boss?3:1)),l=boss&&MOBS[id].room?Math.floor(n*(.3+lv/200)):0;return{e,l}}
+function disYield(id,n){const lv=mobLvOf(id),boss=MOBS[id]&&MOBS[id].boss;const e=Math.floor(n*(.4+Math.min(400,lv)*.08)*(boss?3:1)),l=boss&&MOBS[id].room?Math.floor(n*(.3+lv/200)):0;return{e,l}}
 function itemMenu(e,tab,i){
  const it=tab==='@eq'?P.eq[i]:P.pouch[tab][i];if(!it)return;const lk=it.lk;const m=$('ctx');let h=`<b>${esc(itName(it))}${it.cat==='eq'?eqTag(it):''}</b>`;
  if(it.cat==='etc'&&MOBS[it.id]&&!lk)h+=`<button data-c="dis">分解する</button>`;if(tab!=='@eq')h+=`<button data-c="lk">${lk?'ロックを外す':'ロックする'}</button>`;if(it.id==='fdice'&&it.cat==='etc')h+=`<button data-c="odice">サイコロの窓を開く</button>`;else if(isStone(it))h+=`<button data-c="oenh">装備強化を開く</button>`;if(it.cat==='eq'&&it.opt&&it.opt.length)h+=`<button data-c="dice">運命のサイコロを使う</button>`;
@@ -6530,7 +6530,7 @@ function disAsk(tab,i){
 }
 // ===== 装備強化 =====
 let enhSel=null;
-function enhCost(it){const e=it.enh||0;return{st:Math.ceil((2+it.lv/8)*(1+e*.35)),g:Math.max(1,Math.round((200+it.lv*60)*(1+e*.5)/20)*10)}}
+function enhCost(it){const e=it.enh||0;return{st:Math.ceil((2+it.lv/8)*(1+e*.35)*(it.lv>=430?1.8:1)),g:Math.max(1,Math.round((200+it.lv*60)*(1+e*.5)/20)*10)}}
 function limRate(it){return Math.max(.1,1-(it.lim||0)*.1)}
 function limCost(it){const l=it.lim||0;return{st:1+Math.floor(l/4),g:Math.max(1,Math.round((1000+it.lv*120)*(1+l*.25)/100)*100)}}
 /* ===== 装備強化：枠に装備を置いて強化する ===== */
@@ -7279,6 +7279,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v155','12/24','強化石とサイコロの調整',['Lv400より上の素材を分解した時の強化石を、Lv400の素材と同じ数（1個で約32個）までにしました','Lv430からの装備の強化に使う強化石を、1.8倍にしました','ボスが落とす運命のサイコロを、レベルの4分の1から10分の1にしました。雑魚の分は変わりません','もう持っている強化石とサイコロは減りません']],
 ['v154','12/24','ボスのお金の調整',['ボスが落とすお金を、4分の1にしました（ボス部屋と、狩場にいるボスの両方）。雑魚とクエストのお金、もう持っているお金は変わりません']],
 ['v153','12/24','クリックの音',['ボタンを押した時の音を、マウスのクリック音にしました']],
 ['v152','12/24','サブキャラ育成ボーナス',['いちばんレベルの高いキャラクターを超すまで、ほかのキャラクターの経験値がふえます。ふえる量は「いちばん高いレベル×0.1%」です（Lv900なら +90%）']],

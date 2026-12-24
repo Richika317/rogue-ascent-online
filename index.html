@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v151</div>
+<div id="ver">v152</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v151';
+const VER='v152';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2451,8 +2451,8 @@ function kill(m,remote){
  if(m.d.boss)toast(m.d.name+'を倒した！');
  if(m.d.room){bossClear=1;if(myBoss){bcOut=myBoss;bcT=performance.now()+120000;sendPresence(true)}waves=[];for(let i=0;i<2;i++){dropAt(m.x,m.y,bossGear(m.d.lv,1))}addLog('',m.d.name+'を倒した！ 左の出口から帰れます。',1)}
 }
-/* ===== v151 サブキャラ育成ボーナス：自分のほかの、いちばんレベルの高いキャラを超すまで、経験値が「そのレベル×0.05%」ふえる ===== */
-const SEN_X=.05,senTop=i=>CH.list.reduce((a,c,k)=>k!==i&&c&&c.lv>a?c.lv:a,0),senPct=(i,lv)=>{const t=senTop(i);return t>=lv&&lv<MAX_LV?t*SEN_X:0};
+/* ===== v151 サブキャラ育成ボーナス：自分のほかの、いちばんレベルの高いキャラを超すまで、経験値が「そのレベル×0.1%」ふえる ===== */
+const SEN_X=.1,senTop=i=>CH.list.reduce((a,c,k)=>k!==i&&c&&c.lv>a?c.lv:a,0),senPct=(i,lv)=>{const t=senTop(i);return t>=lv&&lv<MAX_LV?t*SEN_X:0};
 const senTxt=v=>'+'+(Math.round(v*100)/100)+'%';let senF=0;
 /* 1より小さい分は、ためておいて次に足す */
 function senAdd(e){const v=TRIAL||!(e>0)?0:senPct(CH.cur,P.lv);if(!v)return 0;senF+=e*v/100;const n=Math.floor(senF+1e-9);senF-=n;return n}
@@ -7270,7 +7270,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
-['v151','12/24','サブキャラ育成ボーナス',['いちばんレベルの高いキャラクターを超すまで、ほかのキャラクターの経験値がふえます。ふえる量は「いちばん高いレベル×0.05%」です（Lv900なら +45%）']],
+['v152','12/24','サブキャラ育成ボーナス',['いちばんレベルの高いキャラクターを超すまで、ほかのキャラクターの経験値がふえます。ふえる量は「いちばん高いレベル×0.1%」です（Lv900なら +90%）']],
 ['v150','12/24','キャラクターが24人まで',['キャラクター選択に2ページ目を付けました。作れるキャラクターが12人から24人に増えました']],
 ['v149','12/24','ボタンの音',['ボタンにマウスを置いた時の音を、「ポッ」という短くてやわらかい音に変えました']],
 ['v148','12/24','竜騎士・暗黒騎士・兵団',['戦士の2次職に「竜騎士」と「暗黒騎士」、盗賊の2次職に「兵団」が登場。どれも9次まであります','竜騎士：高く跳んで、槍と一緒に落ちる技がたくさん。サブ武器は腕輪','暗黒騎士：攻撃を当てるとHPが回復します。武器は大剣、サブ武器は盾','兵団：ワイヤーで飛びまわって斬ります。両手に硬質剣を持ちます','戦乙女の系譜は、ヒット数を2倍、1回の威力を半分にしました','戦乙女の系譜は、空中でジャンプを長押しすると翼で飛べます。2次は1.2秒、だんだん長くなって、9次はいつまでも飛べます','狩場にいるボスは、倒すと5分後に復活します','同じ効果のバフは1つにまとめました。あとの次のバフは、前のバフを強くするパッシブになります','マクロの「おまかせ」は、使える攻撃の技を強い順に、入るだけ入れるようになりました（1次・2次の技も入ります）','Lv400からの武器と帽子の形が、いちばん簡単な形に戻っていたのを直しました','道具屋・倉庫・ペット屋・美容室の頭の上に、お店の札を出しました']],

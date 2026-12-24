@@ -387,7 +387,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v174</div>
+<div id="ver">v175</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -682,7 +682,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v174';
+const VER='v175';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1871,7 +1871,7 @@ let SEOUT=null,seReady=0;/* 何回当たっても、技1つにつき「はじめ
 const HSF={slash:'hs',lance:'hl',crystal:'hc',flame:'hf',star:'ht'},HSK={},HSG={t:0,c:0,i:0};
 function hitSnd(sk,cr,idx){const now=performance.now(),id=sk&&sk.id||'basic',h=HSK[id]=HSK[id]||{t:0,n:0};if(now-h.t>420)h.n=0;const gap=h.n?300:0;if(h.n>=2||now-h.t<gap||now-HSG.t<115)return;if(!h.n||now-h.t>=300){const first=!h.n;h.n++;h.t=now;HSG.t=now;
  const f=HSF[typeof PXK!=='undefined'&&PXK[id]]||'hs',k=f+(1+(HSG.i++&1));if(!sfOk[k]){sfx(cr?'crit':'hit',.5);return}const v=.92+Math.random()*.16;sfx(k,(first?.72:.4)*v,.97+Math.random()*.06);if(cr&&first&&now-HSG.c>330){HSG.c=now;sfx('crit',.42,1.02)}}}
-const HTS={n:0,t:0,l:''},SEGAP={hit:125,crit:185,kill:170,coin:110,item:110,jackpot:500},ATK=new Set('slash slash2 blade thrust zap glass stars boom bolt dash swing magic fireball ice chain punch hammer bow bowH volley throw ping fan firework taiko tele flower fan psn fall wind nature dark holy air gravity bell song clock cheer charge ping flower'.split(' '));for(const k of ATK)SEGAP[k]=125;
+const HTS={n:0,t:0,l:''},SEGAP={kira1:70,kira2:70,hit:125,crit:185,kill:170,coin:110,item:110,jackpot:500},ATK=new Set('slash slash2 blade thrust zap glass stars boom bolt dash swing magic fireball ice chain punch hammer bow bowH volley throw ping fan firework taiko tele flower fan psn fall wind nature dark holy air gravity bell song clock cheer charge ping flower'.split(' '));for(const k of ATK)SEGAP[k]=125;
 /* 効果音の出口：いくつ重なっても急に大きくならないようにおさえる */
 function seBus(C,to){const c=C.createDynamicsCompressor(),g=C.createGain();c.threshold.value=-11;c.knee.value=4;c.ratio.value=12;c.attack.value=.002;c.release.value=.12;g.gain.value=SEPOST;c.connect(g);g.connect(to||C.destination);return c}
 /* 音ごとに「聞こえる大きさ」と「鳴り始め」をはかって、同じ大きさ・すぐ鳴るようにそろえる */
@@ -1883,7 +1883,7 @@ function seMeas(k){const b=BUF[k];let m=SEM.get(b);if(m)return m;const x=b.getCh
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();SEOUT=seBus(AC);loadSE()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 async function loadSE(){seFiles();const first=['btn','hit','swing','slash','jump','coin','item','hurt'];for(const k of [...first,...Object.keys(SEP.D).filter(k=>!first.includes(k))])try{if(sfOk[k])continue;const b=await SEP.render(k);if(!sfOk[k])BUF[k]=b}catch(e){}seReady=1}
 /* v169 効果音ファイル（ElevenLabsで作ったもの）。読めたものから入れかえる */
-const SEF='hs1 hs2 hl1 hl2 hc1 hc2 hf1 hf2 ht1 ht2 hit2 hit3 hit4 crit2 air bell blade bolt boom bossdie bow bowH buffA buffD buffM buffS buy chain charge cheer clang clock coin crit crit2 dark dash dead dice dodge door drink enh fail fall fan fireball firework flower glass gravity hammer hc1 hc2 heal hf1 hf2 hit hit2 hit3 hit4 hl1 hl2 holy horn hs1 hs2 ht1 ht2 hurt ice item jackpot jump kill limit lvup magic nature pick ping psn punch quest screech slam slash slash2 song stars swing taiko tele throw thrust volley warn wind zap'.split(' ');
+const SEF='kira1 kira2 kiraR hs1 hs2 hl1 hl2 hc1 hc2 hf1 hf2 ht1 ht2 hit2 hit3 hit4 crit2 air bell blade bolt boom bossdie bow bowH buffA buffD buffM buffS buy chain charge cheer clang clock coin crit crit2 dark dash dead dice dodge door drink enh fail fall fan fireball firework flower glass gravity hammer hc1 hc2 heal hf1 hf2 hit hit2 hit3 hit4 hl1 hl2 holy horn hs1 hs2 ht1 ht2 hurt ice item jackpot jump kill kira1 kira2 kiraR limit lvup magic nature pick ping psn punch quest screech slam slash slash2 song stars swing taiko tele throw thrust volley warn wind zap'.split(' ');
 const sfOk={};let sfP=0;async function seFiles(){if(sfP)return;sfP=1;const Q=[...SEF];await Promise.all([1,2,3,4].map(async()=>{while(Q.length){const k=Q.shift();try{const r=await fetch('audio/se/'+k+'.mp3?v='+VER);if(!r.ok)continue;const b=await r.arrayBuffer(),u=await new Promise((o,x)=>AC.decodeAudioData(b,o,x));BUF[k]=u;sfOk[k]=1}catch(e){}}}));sfP=2}
 /* ===== v153 ボタンを押した音：本物のマウスのクリック音（押す「カ」・はなす「チ」） ===== */
 let ckT=-1e9;
@@ -3151,13 +3151,15 @@ function updateCoins(dt){
  for(const c of drops){c.t+=dt;fall(c,dt);if(c.fly){c.x+=(P.x-c.x)*Math.min(1,dt*14);c.y+=(P.y-40-c.y)*Math.min(1,dt*14);c.ft-=dt;if(c.ft<=0)c.done=1}if(c.t>(c.kp?600:90)&&!c.own&&!c.rem)c.done=1}
  drops=drops.filter(c=>!c.done);
 }
-let pkMute=0;
+let pkMute=0,pkIt=0;const PKC={t:0,n:0};
+/* 続けて拾うと、少しずつ高くなる。ユニーク以上の装備は長いキラーン */
+function pkSnd(it){const n=performance.now();if(it.cat==='eq'&&it.r>=3&&sfOk.kiraR){PKC.t=n;sfx('kiraR',.8);return}if(n-PKC.t>900)PKC.n=0;PKC.t=n;const i=PKC.n++;const k=i&1?'kira2':'kira1';if(!sfOk[k]){sfx('item',.6);return}sfx(k,.62,Math.pow(2,[0,0,2,2,4,4,5,5,7][Math.min(8,i)]/12))}
 function collect(c,quiet){
  const p=P;
  if(coins.includes(c)){if(!pkMute)sfx('coin',.6);p.gold+=c.v;if(!quiet)slog(`${c.v.toLocaleString()} G を手に入れました`,'gd');c.fly=1;c.ft=.15;return true}
  const it=c.it;
  if(!addItem(it.cat==='eq'?it:{...it})){if(!c.full){popText(p.x,p.y-80,TABN[it.cat]+'欄がいっぱい','#ff9a8a',14);c.full=1}return false}
- if(!pkMute)sfx('item',.6);c.fly=1;c.ft=.15;slog(`アイテムを手に入れました：${itName(it)}${it.n>1?' ×'+it.n:''}`,'it');uiDirty();return true;
+ if(!pkMute)pkSnd(it);else if(!pkIt||it.cat==='eq'&&(pkIt.cat!=='eq'||it.r>pkIt.r))pkIt=it;c.fly=1;c.ft=.15;slog(`アイテムを手に入れました：${itName(it)}${it.n>1?' ×'+it.n:''}`,'it');uiDirty();return true;
 }
 /* ===== v095 落とした物をみんなに見せる =====
    置いた人が持ち主：dr＝置いてある物、gr＝「これを拾いたい」、gv＝「渡した」。持ち主が1回だけ渡すので増えない */
@@ -3177,7 +3179,7 @@ function dropSeen(peer,o,r){
  const q=r.gr;if(Array.isArray(q)&&q[0]===me){const k=DRP.findIndex(d=>d.i===q[1]);if(k>=0&&DRP[k].m===o.m){const d=DRP.splice(k,1)[0];myGv.push([peer,d.i,q[2],Date.now()]);for(const c of [...drops,...coins])if(c.own===d.i)c.done=1;sendPresence(true);slog(`${o.name} が ${d.gold?d.gold.toLocaleString()+' G':itName(d.it)+(d.it.n>1?' ×'+d.it.n:'')} を拾いました`,'it')}}
  if(Array.isArray(r.gv))for(const rq of myReqs.filter(q=>q.p===peer&&r.gv.some(g=>Array.isArray(g)&&g[0]===me&&g[1]===q.i&&g[2]===q.t))){const w=rq.raw;myReqs=myReqs.filter(q=>q!==rq);if(myReq===rq)myReq=null;
   if(w.g){const g=Math.max(0,Math.min(1e12,Math.floor(+w.g||0)));P.gold+=g;sfx('coin',.6);popText(P.x,P.y-80,g.toLocaleString()+' G','#ffe08a',14)}
-  else{const it=unslim(w);if(it){const nm=itName(it)+(it.n>1?' ×'+it.n:'');if(addItem(it)){sfx('item',.6);popText(P.x,P.y-80,nm,it.cat==='eq'?RAR[it.r].c:'#fff',14,1.1);slog(`アイテムを手に入れました：${nm}`,'it')}else{const c={x:P.x,y:P.y-30,vy:-300,vx:0,it,t:0,ground:false};drops.push(c);placeDrop(c,it)}}}
+  else{const it=unslim(w);if(it){const nm=itName(it)+(it.n>1?' ×'+it.n:'');if(addItem(it)){pkSnd(it);popText(P.x,P.y-80,nm,it.cat==='eq'?RAR[it.r].c:'#fff',14,1.1);slog(`アイテムを手に入れました：${nm}`,'it')}else{const c={x:P.x,y:P.y-30,vy:-300,vx:0,it,t:0,ground:false};drops.push(c);placeDrop(c,it)}}}
   uiDirty();persist();sendPresence(true)}
 }
 function syncDrops(dt){
@@ -3202,10 +3204,10 @@ function pickUp(){
  let best=null,bd=1e9;
  for(const c of [...coins,...drops]){if(c.fly||c.done||c.t<.35||(c.own&&!DRP.some(d=>d.i===c.own)))continue;const d=Math.abs(c.x-p.x);if(d<44&&Math.abs(c.y-p.y)<56&&d<bd){bd=d;best=c}}
  if(!best)return;p.pickT=.12;if(best.rem){reqPick(best);return}
- if(coins.includes(best)){p.gold+=best.v;popText(p.x,p.y-80,best.v+' G','#ffe08a',14);best.fly=1;best.ft=.15;ownDone(best);return}
+ if(coins.includes(best)){p.gold+=best.v;popText(p.x,p.y-80,best.v+' G','#ffe08a',14);sfx('coin',.6);best.fly=1;best.ft=.15;ownDone(best);return}
  const it=best.it;
  if(!addItem(it.cat==='eq'?it:{...it})){if(!best.full){popText(p.x,p.y-80,TABN[it.cat]+'欄がいっぱい','#ff9a8a',14);best.full=1}p.pickT=.5;return}
- best.fly=1;best.ft=.15;ownDone(best);popText(p.x,p.y-80,itName(it)+(it.n>1?' ×'+it.n:''),it.cat==='eq'?RAR[it.r].c:'#fff',14,1.1);uiDirty();
+ pkSnd(it);best.fly=1;best.ft=.15;ownDone(best);popText(p.x,p.y-80,itName(it)+(it.n>1?' ×'+it.n:''),it.cat==='eq'?RAR[it.r].c:'#fff',14,1.1);uiDirty();
 }
 
 /* ===== ペット ===== */
@@ -3254,7 +3256,7 @@ function updatePet(dt){
  const pd=PETS[PET.on]||{};
  if(PET.s.pick&&PET.pk<=0){PET.pk=pd.magnet?.12:.25;const R=pd.range||150,list=[];
   for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||c.own||c.rem||petSkip(c))continue;const pa=Math.min(PET.lx??PET.x,PET.x),pb=Math.max(PET.lx??PET.x,PET.x),nx=Math.max(pa,Math.min(pb,c.x)),d=Math.hypot(c.x-(pd.magnet?p.x:nx),(c.y-PET.y)*(pd.magnet?.6:1.5));if(d<R)list.push([d,c])}PET.lx=PET.x;
-  {let gd=0,k=0;pkMute=0;list.sort((a,b)=>a[0]-b[0]).slice(0,60).forEach(([,c])=>{const v=coins.includes(c)?c.v:0;if(collect(c,list.length>1)){gd+=v;k++;pkMute=1;if(pd.magnet)c.ft=.35}});pkMute=0;if(gd&&list.length>1)slog(`${gd.toLocaleString()} G を手に入れました`,'gd')}}
+  {let gd=0,k=0;pkMute=0;pkIt=0;const one=PKC.t;list.sort((a,b)=>a[0]-b[0]).slice(0,60).forEach(([,c])=>{const v=coins.includes(c)?c.v:0;if(collect(c,list.length>1)){gd+=v;k++;pkMute=1;if(pd.magnet)c.ft=.35}});pkMute=0;if(pkIt&&(PKC.t===one||pkIt.cat==='eq'&&pkIt.r>=3))pkSnd(pkIt);if(gd&&list.length>1)slog(`${gd.toLocaleString()} G を手に入れました`,'gd')}}
  // 自動回復
  if(PET.s.heal&&p.hp>0&&p.potT<=0){
   if(PET.s.hp&&p.hp<p.mhp*PET.s.hpTh/100&&!(potWait(PET.s.hp)>0)){if(countItem(PET.s.hp))useItemId(PET.s.hp);else petWarn('HP')}
@@ -7478,6 +7480,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v175','12/25','アイテムを拾うとキラーン',['アイテムを拾うと「キラーン」と鳴るようになりました。続けて拾うと、音が少しずつ高くなります','ユニーク以上の装備は、長くて豪華なキラーンになります','自分のボタンで拾った時にも、音が鳴るようになりました']],
 ['v174','12/25','当たった音と、いろいろな効果音',['ジャンプ・拾う・お金・レベルアップ・回復・ワープ・強化などの音を、鈴や木琴の明るい音に作り直しました','当たった音が、斬る・突く・魔法・炎・星の5種類になりました','たくさん当たる技でも、はじめの1発をしっかり鳴らして、音が何重にも重ならないようにしました']],
 ['v173','12/25','当たった音と、攻撃範囲',['敵に当たった音・会心の音・たおした音を、手ごたえのある気持ちいい音に作り直しました','たくさん当てても、うるさくならないようにしました。続けて当てると、音が少しずつ高くなります','キンキンしていた斬る音・氷の音なども、やわらかくしました','技のエフェクトを、本当に当たる範囲に合わせました。足もとの光が、範囲のはしまで走ります']],
 ['v172','12/25','翼と羽を全部描き直し',['翼を、羽根が1枚ずつ重なった本格的な大翼に描き直しました。金の飾りと宝石つきです','職業ごとに、天使の翼・竜の翼・闇の翼・鋼の刃の翼があります','戦乙女が空を飛ぶ時の背中の翼も、新しくなりました。次数が上がるほど大きくなります','舞い散る羽根と、翼の技のアイコンも描き直しました']],

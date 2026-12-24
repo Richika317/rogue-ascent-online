@@ -303,6 +303,8 @@ div.trw .trr{row-gap:3px}
 @media (max-height:460px){#spg{top:calc(var(--pt) - 2px)}#spg button{padding:3px 10px;font-size:12px}#spg button small{font-size:10px}}
 /* v151 サブキャラ育成ボーナスの印 */
 .csl .sn{position:absolute;left:50%;bottom:-5px;z-index:2;transform:translateX(-50%);padding:1px 7px;border-radius:8px;background:#d8522e;border:1px solid #ffe08a;color:#fff;font:800 11px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}@media (max-width:820px),(max-height:460px){.csl .sn{font-size:9px;padding:0 4px}}
+
+#secr{font-size:11px;font-weight:700;color:#e8e0ff;text-decoration:none;text-shadow:0 0 4px #000,0 1px 3px #000}
 </style>
 <div id="ttl">
  <div class="scr on" id="scrT">
@@ -314,7 +316,7 @@ div.trw .trr{row-gap:3px}
    <p id="lgm" role="status"></p>
    <div id="lgl"><button id="lgn">ログインしないで遊ぶ</button><button id="lgc">クラウド保存</button><button id="lgx">セーブの引っ越し</button><button id="lgo">ログアウト</button></div>
   </div>
-  <div id="tvr"><button id="pnb">パッチノート</button><span id="tver"></span></div>
+  <div id="tvr"><a id="secr" href="https://elevenlabs.io" target="_blank" rel="noopener">効果音：elevenlabs.io</a><button id="pnb">パッチノート</button><span id="tver"></span></div>
  </div>
  <div class="scr" id="scrP">
   <h2>パッチノート</h2><p id="pnv"></p>
@@ -385,7 +387,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v168</div>
+<div id="ver">v169</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +682,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v168';
+const VER='v169';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1867,7 +1869,10 @@ const BGM={title:'title',town:'town',field1:'field1',field2:'field2',forest:'for
 let AC=null,BUF={},lastPlay={},bgmEl=null,bgmKey='';
 let SEOUT=null,seReady=0;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;c.connect(AC.destination);SEOUT=c;loadSE()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
-async function loadSE(){const first=['btn','hit','swing','slash','jump','coin','item','hurt'];for(const k of [...first,...Object.keys(SEP.D).filter(k=>!first.includes(k))])try{BUF[k]=await SEP.render(k)}catch(e){}seReady=1}
+async function loadSE(){seFiles();const first=['btn','hit','swing','slash','jump','coin','item','hurt'];for(const k of [...first,...Object.keys(SEP.D).filter(k=>!first.includes(k))])try{if(sfOk[k])continue;const b=await SEP.render(k);if(!sfOk[k])BUF[k]=b}catch(e){}seReady=1}
+/* v169 効果音ファイル（ElevenLabsで作ったもの）。読めたものから入れかえる */
+const SEF='air bell blade bolt boom bossdie bow bowH buffA buffD buffM buffS buy chain charge cheer clang clock coin crit dark dash dead dice dodge door drink enh fail fall fan fireball firework flower glass gravity hammer heal hit holy horn hurt ice item jackpot jump kill limit lvup magic nature pick ping psn punch quest screech slam slash slash2 song stars swing taiko tele throw thrust volley warn wind zap'.split(' ');
+const sfOk={};let sfP=0;async function seFiles(){if(sfP)return;sfP=1;const Q=[...SEF];await Promise.all([1,2,3,4].map(async()=>{while(Q.length){const k=Q.shift();try{const r=await fetch('audio/se/'+k+'.mp3?v='+VER);if(!r.ok)continue;const b=await r.arrayBuffer(),u=await new Promise((o,x)=>AC.decodeAudioData(b,o,x));BUF[k]=u;sfOk[k]=1}catch(e){}}}));sfP=2}
 /* ===== v153 ボタンを押した音：本物のマウスのクリック音（押す「カ」・はなす「チ」） ===== */
 let ckT=-1e9;
 function ckSnd(up,C=AC,out){if(!C||!OPT.se)return;const t=C.currentTime+.001,o=C.createGain();o.gain.value=OPT.se*(up?.34:.58);o.connect(out||SEOUT||C.destination);
@@ -7444,6 +7449,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v169','12/25','効果音を一新',['攻撃・魔法・ボス・コイン・レベルアップなど、71個の効果音を新しくしました（ボタンの音は前のままです）','効果音は elevenlabs.io で作りました']],
 ['v168','12/25','バインドのアイコンと、技の暗転',['ボスの頭の上に、「バインド中」（金色の鎖）と「まだバインドできない」（赤い斜線のついた鎖）のアイコンが出るようになりました','技を使った時に、画面が暗くなるのをなくしました（全職業）']],
 ['v167','12/25','DPSカウンターとボス戦の結果',['「DPSカウンター」ができました。キー設定で好きなキーに置くか、メニューの「冒険」から出せます。パーティー全員の分も出ます。つかんで動かせます','DPSは、敵1体あたりの平均です。まとめて攻撃した時も、1体分になります','ボス部屋の戦いが終わると、ダメージの割合・平均DPS・死亡と蘇生の回数・MVPが出ます','ボスの頭の上のゲージをなくして、画面の上にまとめました。狩場のボスも上に出ます','バインド中の残り秒数と、次にバインドできるまでの秒数が、ゲージの所に出ます']],
 ['v166','12/24','10次職と、はじまりの白紙',['最大レベルが1000になり、18の系譜すべてに10次職（Lv.900）が登場しました','10次の奥義は2分に1回。5秒間ずっと無敵で、まわり全部の敵を攻撃しつづけます。当てた敵は10秒しばられます（一度しばった敵は60秒しばれません）','新しい地域「はじまりの白紙」：都1つ・狩場4つ・敵16体・狩場のボス3体・ボス部屋2つ・クエスト5つ・ペット1匹、Lv930とLv980の装備','18体のボスが、HPがへると第二形態・最終形態へ変貌するようになりました','すべてのボスに、よける時間のあとの「すき（チャンス！）」ができました。Lv600からのボス部屋はギミックがふえ、全体攻撃が2倍の回数になります','9次・10次のボスは、10秒ごとに最大HPの1割の全体攻撃をします（予告なし）','転職するほど、技がはでになりました']],

@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v155</div>
+<div id="ver">v156</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v155';
+const VER='v156';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2185,7 +2185,7 @@ function updatePlayer(dt){
  for(const k in p.cd)p.cd[k]=Math.max(0,p.cd[k]-dt);
  for(const b in p.buffs){p.buffs[b]-=dt;if(p.buffs[b]<=0)delete p.buffs[b]}
  if(p.hp<=0){deathT+=dt;const inB=!!BROOMS[mapId]&&!TRIAL,alone=inB&&!roomMates().some(o=>o.hp>0),left=Math.max(0,(alone?4:60)-deathT);const el=$('deadT');if(el){el.textContent=inB?`あと ${Math.ceil(left)} 秒で外に出ます`:`あと ${Math.ceil(left)} 秒で目を覚まします`;const [,,nm]=reviveSpot();$('rev').textContent=inB?'あきらめて外に出る':nm+'で目を覚ます';$('deadB').textContent=inB?(alone?'ボス戦に負けました。':'仲間が戦っています。ここで蘇生を待てます。全員が倒れると外に出ます。'):''}if(left<=0)doRevive()}else deathT=0;
- if(p.hp<=0)return;
+ if(p.hp<=0){p.wfOn=0;p.flyT=0;return}
  p.regenT+=dt;if(p.regenT>=4){p.regenT=0;if(p.hp<p.mhp)p.hp=Math.min(p.mhp,p.hp+Math.max(1,Math.round(p.mhp*.02)));p.mp=Math.min(p.mmp,p.mp+Math.max(6,Math.round(p.mmp*(.04+(p.pas?.mpr||0)))))}
  if(mvTick(dt))return;
  const L=keys.left,R=keys.right;
@@ -3221,7 +3221,7 @@ function drawGrave(dt){if(!grave)return;if(!P||P.hp>0||grave.map!==undefined&&gr
  cx.save();cx.translate(grave.x,grave.y);cx.fillStyle='#8a8f98';cx.strokeStyle='#3a3e46';cx.lineWidth=3;cx.beginPath();cx.moveTo(-20,0);cx.lineTo(-20,-42);cx.quadraticCurveTo(-20,-62,0,-62);cx.quadraticCurveTo(20,-62,20,-42);cx.lineTo(20,0);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#5a5e66';cx.fillRect(-3,-52,6,26);cx.fillRect(-11,-44,22,6);cx.fillStyle='#6a5a3a';cx.fillRect(-26,-4,52,6);cx.restore()}
 /* 1億からは「1.23億」、1兆からは「1.23兆」 */
 const fmtD=v=>{if(typeof v!=='number'||v<1e8)return String(v);const[u,n]=v>=1e12?[1e12,'兆']:[1e8,'億'],q=v/u;return(q<10?Math.floor(q*100)/100:q<100?Math.floor(q*10)/10:Math.floor(q)).toLocaleString()+n};
-function popDmg(x,y,v,k){if(!OPT.dmg)return;texts.push({x:x+(Math.random()-.5)*6,y,s:fmtD(v),dm:k||'n',size:k==='c'?34:k==='o'?20:28,t:0,life:1.05})}
+function popDmg(x,y,v,k){if(!OPT.dmg)return;if(texts.length>=300)texts.splice(0,texts.length-299);texts.push({x:x+(Math.random()-.5)*6,y,s:fmtD(v),dm:k||'n',size:k==='c'?34:k==='o'?20:28,t:0,life:1.05})}
 let toastT=0;function toast(s){const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,1600)}
 
 /* ===== 描画 ===== */
@@ -7279,6 +7279,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v156','12/24','小さな直し',['ダメージの数字が多すぎる時は、古いものから消えるようにしました','飛んでいる時に倒れると、飛んだままになることがあったのを直しました']],
 ['v155','12/24','強化石とサイコロの調整',['Lv400より上の素材を分解した時の強化石を、Lv400の素材と同じ数（1個で約32個）までにしました','Lv430からの装備の強化に使う強化石を、1.8倍にしました','ボスが落とす運命のサイコロを、レベルの4分の1から10分の1にしました。雑魚の分は変わりません','もう持っている強化石とサイコロは減りません']],
 ['v154','12/24','ボスのお金の調整',['ボスが落とすお金を、4分の1にしました（ボス部屋と、狩場にいるボスの両方）。雑魚とクエストのお金、もう持っているお金は変わりません']],
 ['v153','12/24','クリックの音',['ボタンを押した時の音を、マウスのクリック音にしました']],

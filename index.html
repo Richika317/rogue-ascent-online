@@ -290,7 +290,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v139</div>
+<div id="ver">v140</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -585,7 +585,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v139';
+const VER='v140';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1968,7 +1968,7 @@ function surf(pi){
  if(pi===-4)return{x0:300,x1:M.w-200,y:M.ground,x:M.w*.7};
  const p=M.plats[pi];return{x0:p.x+10,x1:p.x+p.w-10,y:p.y};
 }
-for(const k in MOBS){const d=MOBS[k];if(d.lv>=400&&d.exp>0){if(!d.boss){d.hp=Math.round(d.hp*HP400(d.lv));d.atk=Math.round(d.atk*(1+.7*Math.min(1,(d.lv-400)/100)))}d.exp=Math.round(d.exp*Math.pow(.25,Math.min(1,(d.lv-400)/100)))}}
+for(const k in MOBS){const d=MOBS[k];if(d.lv>=400&&d.exp>0){if(!d.boss){d.hp=Math.round(d.hp*HP400(d.lv));d.atk=Math.round(d.atk*(1+.7*Math.min(1,(d.lv-400)/100)))}d.exp=Math.round(d.exp*Math.pow(d.boss?.25:.5,Math.min(1,(d.lv-400)/100)))}}
 const EXP_X=1.95; // 敵からもらう経験値（倍）
 const RBHP={golem:11.65e6,champion:40.9e6,goldguard:50.5e6,volt:51.1e6,sylvia:51.2e6,melvia:249.7e6,fiore:302e6,vaisu:442e6,yustia:1530e6,lucied:1756e6,silfiria:3848e6,ignid:4132e6,velgr:9205e6,noxlia:9302e6,glaciera:19331e6,seraphiel:20458e6,eterna:37705e6,ordia:38729e6};for(const k in RBHP)MOBS[k].hp=RBHP[k];
 for(const k in MOBS)if(MOBS[k].exp>1)MOBS[k].exp=Math.round(MOBS[k].exp*EXP_X*(MOBS[k].room?3:1));
@@ -6305,21 +6305,40 @@ function macTick(){
   while(mcR.i<L.length&&!L[mcR.i])mcR.i++;
   if(mcR.i>=L.length){if(keys['mc:'+mcR.n]&&!mcR.end){mcR.i=0;mcR.end=1;continue}if(!keys['mc:'+mcR.n])mcR=null;else mcR.end=0;return}
   const id=L[mcR.i],s=SK[id],lv=p.sk[id]||0,mv=s.t==='tele'||s.t==='mv';
-  if(!(lv>0)&&!s.free||(p.cd[id]||0)>0||p.mp<Math.round((s.mp||0)*(1+.01*(lv-1)))){mcR.i++;continue}
+  if(!(lv>0)&&!s.free||(p.cd[id]||0)>0||macOn(s)||p.mp<Math.round((s.mp||0)*(1+.01*(lv-1)))){mcR.i++;continue}
   if(p.pull||p.rope&&!mv)return; /* 鎖で登っている間などは、飛ばさずに待つ */
   /* 攻撃の動きがない技（強化・召喚・回復・守り）は、前の技の動きを待たず、間も空けずに続けて出す */
   if(/^(pbuff|summon|heal|guard|buff)$/.test(s.t)){const w=p.actT;p.actT=0;useSkill(id);p.actT=w;mcR.i++;mcR.end=0;continue}
   if(p.actT<=.009)p.actT=0;if(p.actT>0&&!mv)return;useSkill(id);mcR.i++;mcR.end=0;return}}
+/* ===== v140 マクロの「おまかせ」：狩り用・ボス用の技を、いまの職業から自動でならべる ===== */
+/* 召喚・強化が先、次に強い順。1周の時間（動き0.24秒ずつと、再使用の時間の長いほう）あたりの合計がいちばん大きくなる数だけ入れる */
+function macPick(kind){
+ const p=P,own=lineage(p.job).flatMap(j=>JOBS[j].skills).filter(k=>SK[k]&&p.sk[k]>0),tot=k=>{const s=skUp(k)||SK[k];return s.m*(s.hits||1)*(s.mh||1)*(1+(s.gr||.06)*(p.sk[k]-1))};
+ const sum=own.filter(k=>SK[k].t==='summon'),kb=sum.filter(k=>SK[k].kb).pop(),S=[...(kb?[kb]:[]),...sum.filter(k=>!SK[k].kb).slice(-2)];
+ const B={};for(const k of own)if(SK[k].t==='pbuff'){const v=SK[k].v*p.sk[k],b=SK[k].buf;if(!B[b]||v>B[b][1])B[b]=[k,v]}
+ const fight=own.filter(k=>SK[k].m&&!SK[k].ult&&/^(melee|proj|zone|dash)$/.test(SK[k].t)),hunt=fight.filter(k=>(SK[k].n||1)>=3),val=kind==='h'?k=>tot(k)*Math.min(12,SK[k].n||1):tot;
+ let L=(kind==='h'&&hunt.length?hunt:fight).sort((a,b)=>val(b)-val(a));{const cd=k=>(skUp(k)||SK[k]).cd,ps=n=>{const q=L.slice(0,n);return q.reduce((a,k)=>a+val(k),0)/Math.max(q.reduce((a,k)=>a+Math.min(.24,cd(k)*.8),0),...q.map(cd))};let bn=1,bv=0;for(let n=1;n<=Math.min(8,L.length);n++){const v=ps(n);if(v>=bv*.97){bn=n;bv=Math.max(bv,v)}}L=L.slice(0,bn)}
+ const U=kind==='b'?own.filter(k=>SK[k].ult&&SK[k].m).sort((a,b)=>tot(b)-tot(a)).slice(0,3):[];
+ return[...S,...Object.values(B).map(b=>b[0]),...U,...L].slice(0,MAC_K)}
+function macAuto(kind){
+ const L=macPick(kind);if(!L.length||!L.some(k=>SK[k].m&&SK[k].t!=='summon')){toast('まだ、ならべられる攻撃の技がありません');return}
+ let n=macLen(macTab)?P.mac.findIndex((_,i)=>!macLen(i)):macTab;if(n<0){toast('空いているマクロがありません。どれかを空にしてね');return}
+ P.mac[n]=Array.from({length:MAC_K},(_,k)=>L[k]||null);macTab=n;sfx('buy',.6);refreshWins();persist();
+ toast(`マクロ${n+1} を${kind==='h'?'狩り':'ボス'}用にしました`+(Object.values(P.keys).includes('mc:'+n)?'':'。下の M'+(n+1)+' をキーに置いてね'))}
+/* まだ続いている召喚・強化は、マクロでは出し直さない */
+const macOn=s=>s.t==='pbuff'?(()=>{const b=PB[s.buf];return!!b&&b.until-performance.now()>8000})():s.t==='summon'?SUMS.some(q=>!q.o&&(s.kb?KBST[q.id]:q.id===s.id)&&q.t<(q.sk.life||30)-4&&(!s.fix||Math.abs(q.x-P.x)<420)):false;
 function macSet(n,k,id){if(!SK[id]||SK[id].t==='pas'){toast('パッシブは入れられません');return}P.mac[n][k]=id;sfx('btn',.6);refreshWins();persist()}
 function renderMac(){
  const w=WIN.macw.body,L=P.mac[macTab],where=Object.keys(P.keys).filter(c=>P.keys[c]==='mc:'+macTab).map(KLAB).join('・');
  w.innerHTML=`<div style="width:min(490px,92vw)"><div class="tabs">${P.mac.map((_,i)=>`<button data-mt5="${i}" class="${i===macTab?'on':''}">マクロ${i+1}${macLen(i)?` <small>${macLen(i)}</small>`:''}</button>`).join('')}</div>
  <div class="mcg">${L.map((id,k)=>`<div class="cell" data-drop="mac" data-n="${macTab}" data-k="${k}" ${id?`data-dg="mac" data-tip="skill:${id}"`:''}><b class="mcn">${k+1}</b>${id?skIcon(id):''}</div>`).join('')}</div>
  <div style="display:flex;align-items:center;gap:12px;margin:12px 0 4px"><div class="cell" data-dg="macro" data-n="${macTab}" style="width:52px;height:52px;cursor:grab">${macIc(macTab)}</div><div style="flex:1"><b>← これをつかんで、キー設定か右下のスロットに置く</b><br><small>${where?`いまのキー：${esc(where)}`:'まだキーに置いていません'}</small></div><span><button class="chip" id="macsk">スキルを開く</button><br><button class="chip" id="mackey" style="margin-top:4px">キー設定を開く</button></span></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px"><button class="chip" id="machunt" style="font-weight:800;padding:6px 14px">狩り用におまかせ</button><button class="chip" id="macboss" style="font-weight:800;padding:6px 14px">ボス用におまかせ</button></div>
+ <p style="margin:6px 0 0"><small>「おまかせ」は、覚えている技から強いものを選んで、空いているマクロにならべます。キーを押し続けるだけで、次々に技が出ます。続いている召喚と強化は、切れるころに出し直します。</small></p>
  <p style="margin:6px 0 0"><small>スキル窓の技を、つかんでマスに置きます（技を1回押すと、空いている次のマスに入ります）。マスの技を押すと外れます。キーを押すと左上から順番に出て、押し続けるとくり返します。再使用待ちやMPが足りない技は飛ばします。</small></p>
  <button class="chip" id="macclr" style="margin-top:6px">このマクロを空にする</button></div>`;
  w.querySelectorAll('[data-mt5]').forEach(b=>b.addEventListener('click',()=>{macTab=+b.dataset.mt5;hideTip();renderMac()}));
- $('macsk').addEventListener('click',()=>openWin('skw'));$('mackey').addEventListener('click',()=>openWin('keyw'));$('macclr').addEventListener('click',()=>{P.mac[macTab]=Array(MAC_K).fill(null);sfx('btn');refreshWins();persist()})}
+ $('macsk').addEventListener('click',()=>openWin('skw'));$('mackey').addEventListener('click',()=>openWin('keyw'));$('machunt').addEventListener('click',()=>macAuto('h'));$('macboss').addEventListener('click',()=>macAuto('b'));$('macclr').addEventListener('click',()=>{P.mac[macTab]=Array(MAC_K).fill(null);sfx('btn');refreshWins();persist()})}
 /* 右下に出すキーを選ぶ：枠を押してから、出したいキーを押す（画面のキーボードを押してもいい） */
 function qsPut(c){if(qsSel<0)return;if(c&&(NOASSIGN.has(c)||FIXED[c])){toast('このキーは選べません');return}const L=[...qsk()],j=c?L.indexOf(c):-1;if(j>=0&&j!==qsSel)L[j]=L[qsSel];L[qsSel]=c;qsSave(L);qsSel=c&&qsSel<19?qsSel+1:-1;sfx('btn');renderKeys()}
 function qsSave(L){OPT.qsk=L;try{localStorage.setItem('ra_opt',JSON.stringify(OPT))}catch(x){}$('qs').dataset.sig=''}

@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v159</div>
+<div id="ver">v160</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v159';
+const VER='v160';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2057,7 +2057,7 @@ function derive(){
  p.pas=passives();const ps=p.pas;
  p.eqb=e;const st={str:p.st.str+e.str,dex:p.st.dex+e.dex,int:p.st.int+e.int,vit:p.st.vit+e.vit};
  const mS=mainSt(p.job);p.mhp=Math.round((p.bhp+st.vit*6+X.vit*6+e.hp)*(1+ps.hpP));p.mmp=Math.round((p.bmp+st.int*3+e.mp)*(1+ps.mpP));
- p.atk=3+st.str*1.2+st.dex*.5+(mS==='str'?X.str*.8:mS==='dex'?X.dex*1.5:0)+p.lv*.6+e.atk;p.mag=3+st.int*1.3+st.dex*.2+(mS==='int'?X.int*.7:0)+p.lv*.6+e.mag;if(lineage(p.job).some(j=>JOBS[j].magbow)){const w=p.eq&&p.eq.wpn;if(w&&!w.mag)p.mag+=Math.round((w.atk||0)*eqMul(w))}
+ p.atk=3+st.str*1.2+st.dex*.5+(mS==='str'?X.str*.8:mS==='dex'?X.dex*1.5:0)+p.lv*.6+e.atk;p.mag=3+st.int*1.3+p.st.dex*.2+(mS==='int'?X.int*.7:0)+p.lv*.6+e.mag;if(lineage(p.job).some(j=>JOBS[j].magbow)){const w=p.eq&&p.eq.wpn;if(w&&!w.mag)p.mag+=Math.round((w.atk||0)*eqMul(w))}
  p.def=(st.vit*.6+X.vit*.6+p.lv*.4+e.def)*(1+ps.defP);p.cri=Math.min(CRI_MAX,.05+jobStat(p.job,'cri')+e.cri/100+ps.cri);p.eva=Math.min(EVA_MAX,.03+.12*p.st.dex/(p.st.dex+p.lv*2+60)+jobStat(p.job,'eva')+e.eva/100+ps.eva);
  if(p.hp>p.mhp*(isLine('bishop')?1.5:1))p.hp=p.mhp;if(p.mp>p.mmp)p.mp=p.mmp;
 }
@@ -7289,6 +7289,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v160','12/24','小さな直し',['装備の「技」では、魔法攻撃が上がらないようになりました（物理攻撃だけ上がります）']],
 ['v159','12/24','緑のオプションの調整',['弓使いと盗賊は「技」のオプションで、攻撃がしっかり上がるようになりました','自分の職業に合う「力・技・魔力」は「攻撃」と、「体力」は「HP」「防御」と同じくらいの価値になりました','装備の「技」では、回避率が上がらないようになりました']],
 ['v158','12/24','装備のレベル差',['自分のレベルと離れた装備は、能力が下がるようになりました。次の段の装備が着られるレベルをこえた分、1レベルごとに0.2%（いちばん下がっても50%まで）','いま着られるいちばん新しい段の装備は、下がりません','下がっている時は、装備の説明にオレンジ色で出ます']],
 ['v157','12/24','バランスの調整',['マクロで一斉に技を出した時の強さが、職業どうしで近くなるように直しました（パラディン・召喚士・司教などが強く、怪盗・狙撃手・エルフの魔弓士などがひかえめに）','Lv110〜395の狩場のボスのHPを1.8倍にしました','「幽霊街道」と「星屑の荒野」の敵を約1.5倍にして、群れで出るようにしました']],

@@ -387,7 +387,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v170</div>
+<div id="ver">v171</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -682,7 +682,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v170';
+const VER='v171';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7460,6 +7460,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v171','12/25','光の柱の手直し',['光の柱の上のはしが、切れずにふわっと消えるようになりました']],
 ['v170','12/25','エフェクト全部と、音のバランスを一新',['全職業・全部の技のエフェクトを、こまかいドット絵で描き直しました。職業ごとに「斬撃・光の槍・結晶・炎・星」の形になります','「全力スマイル」は、ドット絵のスマイルになりました','会心の光が、技の色で出るようになりました（前は全部ピンクでした）','効果音とBGMの大きさを、全部同じくらいにそろえました。たくさん重なってもうるさくなりません','技の音が、当たる瞬間にぴったり鳴るようになりました']],
 ['v169','12/25','効果音を一新',['攻撃・魔法・ボス・コイン・レベルアップなど、71個の効果音を新しくしました（ボタンの音は前のままです）','効果音は elevenlabs.io で作りました']],
 ['v168','12/25','バインドのアイコンと、技の暗転',['ボスの頭の上に、「バインド中」（金色の鎖）と「まだバインドできない」（赤い斜線のついた鎖）のアイコンが出るようになりました','技を使った時に、画面が暗くなるのをなくしました（全職業）']],
@@ -7672,8 +7673,8 @@ alt('burst',(x,y,r,k,c,n=9,rot=0)=>{const R=pR(c),m=Math.max(9,Math.min(16,n+4))
 alt('shock',(x,y,r,k,c,w=8)=>{const R=pR(c),q=r*eo(k)+6,z=(1-k)*(1-k),W=Math.max(PXD,Math.min(18,w*1.1)*z);cx.save();cx.globalAlpha=k>.6?1-(k-.6)/.4:1;cx.lineCap='butt';for(const[m,l,f]of[[1,W*2.1,R[2]],[1.012,W,R[1]],[1.018,Math.max(PXD*.8,W*.4),R[0]],[.84,Math.max(PXD*.8,W*.5),R[2]]]){cx.strokeStyle=f;cx.lineWidth=l;cx.beginPath();cx.ellipse(x,y,q*m,q*m*.25,0,0,7);cx.stroke()}
  cx.globalAlpha=1;if(k<.75)for(let i=0;i<14;i++){const a=i*.4488+pH(i,r)*.4,l=q*(.12+pH(i,2)*.2)*(1-k),X=x+Math.cos(a)*q*1.04,Y=y+Math.sin(a)*q*.26,u=Math.cos(a)*l*1.2,v=-l*(.35+pH(i,4)*.6);pPl(R[i%3?1:0],X-2,Y,X+u,Y+v,X+3,Y)}cx.restore()});
 alt('pillar',(x,y,w,h,k,c)=>{const R=pR(c),q=w*.5*(k<.16?eo(k/.16):k>.55?Math.max(0,1-(k-.55)/.45):1);if(q<1)return;const T=Math.floor(k*22);cx.save();cx.globalAlpha=1;
- let g=cx.createLinearGradient(x-q*2.1,0,x+q*2.1,0);g.addColorStop(0,R[2]+'00');g.addColorStop(.3,R[2]+'70');g.addColorStop(.5,R[1]+'c0');g.addColorStop(.7,R[2]+'70');g.addColorStop(1,R[2]+'00');cx.fillStyle=g;cx.fillRect(x-q*2.1,y-h,q*4.2,h);
- for(const[z,f]of[[.62,R[2]],[.44,R[1]],[.24,R[0]]])pPl(f,x-q*z*.55,y-h,x+q*z*.55,y-h,x+q*z,y-q*.4,x+q*z*1.5,y,x-q*z*1.5,y,x-q*z,y-q*.4);
+ let g=cx.createLinearGradient(x-q*2.1,0,x+q*2.1,0);g.addColorStop(0,R[2]+'00');g.addColorStop(.3,R[2]+'70');g.addColorStop(.5,R[1]+'c0');g.addColorStop(.7,R[2]+'70');g.addColorStop(1,R[2]+'00');cx.fillStyle=g;cx.fillRect(x-q*2.1,y-h*.7,q*4.2,h*.7);for(let i=0;i<10;i++){cx.globalAlpha=1-(i+.5)/10;cx.fillRect(x-q*2.1,y-h*(.7+(i+1)*.03),q*4.2,h*.03)}cx.globalAlpha=1;
+ for(const[z,f]of[[.62,R[2]],[.44,R[1]],[.24,R[0]]])pPl(pG(0,y-h,0,y-h*.65,0,f+'00',1,f),x-q*z*.55,y-h,x+q*z*.55,y-h,x+q*z,y-q*.4,x+q*z*1.5,y,x-q*z*1.5,y,x-q*z,y-q*.4);
  for(let i=0;i<9;i++){const u=((pH(i,w)+k*1.5)%1),s=pH(i,3)>.5?1:-1,X=x+s*q*(1.05+pH(i,5)*1.1),l=q*(.5+pH(i,7)*.9);cx.fillStyle=R[i%3?1:0];cx.fillRect(X-PXD/2,y-u*h,PXD*(i%3?1:2),l)}
  cx.strokeStyle=R[1];cx.lineWidth=Math.max(PXD,q*.1);for(const z of[1.5,2.3]){cx.beginPath();cx.ellipse(x,y,q*z*eo(k*3),q*z*.24*eo(k*3),0,0,7);cx.stroke()}cx.restore()});
 alt('circle',(x,y,r,k,c,n=6,flat=.3)=>{const R=pR(c),q=r*eo(k*3);if(k>.76&&Math.floor(k*30)%2)return;cx.save();cx.globalAlpha=1;const rt=Math.floor(k*22)*.09,L=Math.max(PXD,Math.min(3.6,r*.018)),pt=(a,z)=>[x+Math.cos(a+rt)*q*z,y+Math.sin(a+rt)*q*z*flat],el=(z,w,f)=>{cx.strokeStyle=f;cx.lineWidth=w;cx.beginPath();cx.ellipse(x,y,q*z,q*z*flat,0,0,7);cx.stroke()};

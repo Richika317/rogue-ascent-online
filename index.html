@@ -379,7 +379,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v148</div>
+<div id="ver">v149</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -674,7 +674,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v148';
+const VER='v149';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -3425,12 +3425,9 @@ function twDeco(){const H=twHouses(),po=M.portals.map(p=>p.x),free=(x,d)=>x>90&&
  const r=rng(hash(mapId)+9);for(const[x,k]of H){const w=TWP[k][2]*.75;put('flw',x-w*.72,34);put('barrel',x+w*.7,22);if(r()<.6)put('barrel',x+w*.7+44,20,.86)}
  return o}
 function twGround(gw,gh){return dcvs(gw,gh+12,1,()=>{cx.imageSmoothingEnabled=false;cx.fillStyle='#2c2838';cx.fillRect(0,5,gw,gh+8);cx.drawImage(TWG,0,5,528,130);cx.globalCompositeOperation='multiply';cx.fillStyle=TWM[mapId][0];cx.fillRect(0,5,gw,gh+8);cx.fillStyle=LG(40,gh+10,'#ffffff','#8c86a4');cx.fillRect(0,34,gw,gh);cx.globalCompositeOperation='source-over';const q=TWM[mapId][2];if(q>.5)for(const x of[120,380]){cx.globalAlpha=.32;E(x,18,58,11,RG(x,18,58,'rgba(255,196,110,.9)','rgba(255,180,90,0)'),null);cx.globalAlpha=1}cx.fillStyle='#16121f';cx.fillRect(0,4,gw,1.6)})}
-/* ===== v146 ボタンにマウスを置いた時の音（ローグ・アセントの、宝箱カードに置いた時の音） ===== */
-{let cur=null,buf=null,ld=0;const load=async()=>{if(ld||!AC)return;ld=1;try{const r=await fetch('audio/se_hover.mp3');if(!r.ok)throw 0;buf=await AC.decodeAudioData(await r.arrayBuffer())}catch(e){}};
- const stop=()=>{if(!cur)return;const c=cur;cur=null;try{c.g.gain.cancelScheduledValues(0);c.g.gain.setTargetAtTime(0,AC.currentTime,.07);c.s.stop(AC.currentTime+.4)}catch(e){}};
- const btn=e=>e.target&&e.target.closest?e.target.closest('button'):null;let last=0;
- document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=btn(e);if(!b||b.disabled||e.relatedTarget&&b.contains(e.relatedTarget))return;load();if(!AC||!buf||!OPT.se)return;const n=performance.now();if(n-last<50)return;last=n;stop();const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;g.gain.value=0;g.gain.setTargetAtTime(OPT.se*.62,AC.currentTime,.03);s.connect(g);g.connect(SEOUT||AC.destination);s.start();cur={s,g};window.__hv=(window.__hv||0)+1});
- document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const b=btn(e);if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))stop()});document.addEventListener('pointerdown',()=>setTimeout(load,300))}
+/* ===== v149 ボタンにマウスを置いた時の音「ポッ」（その場で作る。マウスだけ） ===== */
+{let last=0;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b||b.disabled||e.relatedTarget&&b.contains(e.relatedTarget)||!AC||AC.state!=='running'||!OPT.se)return;const n=performance.now();if(n-last<50)return;last=n;
+ const t=AC.currentTime,s=AC.createOscillator(),g=AC.createGain();s.type='sine';s.frequency.setValueAtTime(420,t);s.frequency.exponentialRampToValueAtTime(760,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(OPT.se*.36,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.09);s.connect(g);g.connect(SEOUT||AC.destination);s.start(t);s.stop(t+.12);window.__hv=(window.__hv||0)+1})}
 /* ----- 家 ----- */
 const houseC={};
 function houseCv(h,i){const key=mapId+i;if(houseC[key])return houseC[key];const pad=70,W=h.w+pad*2,H=h.h+190;return houseC[key]=dcvs(W,H,1,()=>{cx.translate(pad,H-6);const w=h.w,b=h.h,n=MTH[mapId],r=rng(hash(key)),dark=n==='night',lum=n==='town'||n==='magic',ro=lum?mix(h.c,'#34509c',.72):mix(h.c,dark?'#5a54a0':'#c86a5a',.4),wall=n==='fort'?'#d0bcb4':lum?'#d4c8e0':dark?'#a4a0bc':'#fff2d8',beam=dark||lum?'#5c4868':'#94603c';
@@ -7261,6 +7258,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v149','12/24','ボタンの音',['ボタンにマウスを置いた時の音を、「ポッ」という短くてやわらかい音に変えました']],
 ['v148','12/24','竜騎士・暗黒騎士・兵団',['戦士の2次職に「竜騎士」と「暗黒騎士」、盗賊の2次職に「兵団」が登場。どれも9次まであります','竜騎士：高く跳んで、槍と一緒に落ちる技がたくさん。サブ武器は腕輪','暗黒騎士：攻撃を当てるとHPが回復します。武器は大剣、サブ武器は盾','兵団：ワイヤーで飛びまわって斬ります。両手に硬質剣を持ちます','戦乙女の系譜は、ヒット数を2倍、1回の威力を半分にしました','戦乙女の系譜は、空中でジャンプを長押しすると翼で飛べます。2次は1.2秒、だんだん長くなって、9次はいつまでも飛べます','狩場にいるボスは、倒すと5分後に復活します','同じ効果のバフは1つにまとめました。あとの次のバフは、前のバフを強くするパッシブになります','マクロの「おまかせ」は、使える攻撃の技を強い順に、入るだけ入れるようになりました（1次・2次の技も入ります）','Lv400からの武器と帽子の形が、いちばん簡単な形に戻っていたのを直しました','道具屋・倉庫・ペット屋・美容室の頭の上に、お店の札を出しました']],
 ['v147','12/24','転職の電球・いろいろな地形・美容室',['転職できるレベルになると、画面の左に電球が出ます。押すと、どこにいても転職できます。はじめての転職では、4つの職業とその先の職業の見た目を見て、「試す」で動かしてから選べます','人にふちどりを付けました。自分は緑、NPCは白、ほかのプレイヤーは青です。設定で、消したり色を変えたりできます','40の狩場の地形を作り直しました。上へ登る塔や山、下へ降りる穴、浮島、大きな木、何階もある建物、とても広い平地などがあります','美容室だけで選べる髪型10種・髪の色22色（2色の髪も）・顔8種を追加しました','ボス戦の案内人の頭の上に「ボス戦」とボスの名前を出しました。ワールドマップとミニマップでも、ボスのいる所が分かります','道具屋ルルに話しかけると、いつでもすぐお店が開きます（クエスト「薬の材料あつめ」はアストラルに引っこしました）','ペットの窓に、値段と拾う範囲を出しました']],
 ['v146','12/24','街の新しい見た目・ボタンの音',['11の街を、半木造の家・屋台・街灯・噴水・石だたみの街なみに描き直しました','ボタンにマウスを置くと音が鳴ります','マクロには、バフの技を入れられないようにしました。「おまかせ」は、バフと奥義をえらびません','マクロに入れた技が、一斉に出るようにしました。押し続けると、使えるようになった技から次々に出ます']],

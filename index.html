@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v157</div>
+<div id="ver">v158</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v157';
+const VER='v158';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2041,7 +2041,13 @@ function newSave(name,look){
  return{v:3,name,look,job:'beginner',lv:1,exp:0,gold:100,ap:0,sp:0,st:{str:4,dex:4,int:4,vit:4},sk:{bash:1,airstep:1,tsukikusari:1},bhp:50,bmp:20,map:'town',x:1700,
   keys:{...DEFKEYS},kv:4,eq:{wpn:{id:0,cat:'eq',slot:'wpn',lv:1,r:0,name:'木の剣',w:'sword',atk:4,price:10}},pouch,iid:1};
 }
-function eqMul(it){return Math.pow(1.05,it.enh||0)*Math.pow(1.1,it.lim||0)}
+/* ===== v158 装備の型落ち：次の段の装備が着られるレベルをこえた分、1レベルごとに能力が0.2%下がる（下がるのは半分まで） ===== */
+const AGE_X=.002,AGE_MIN=.5;
+const ageNext=lv=>{for(const x of TIER)if(x[0]>lv)return x[0];return 0};
+function eqAge(it){if(!P||!it||!it.lv)return 1;const n=ageNext(it.lv);return n&&P.lv>n?Math.max(AGE_MIN,1-(P.lv-n)*AGE_X):1}
+const agePct=it=>Math.round((1-eqAge(it))*1000)/10;
+const ageTxt=it=>{const a=agePct(it);return a?`<span style="color:#ffb066">レベル差で能力 −${a}%</span><br>`:''};
+function eqMul(it){return Math.pow(1.05,it.enh||0)*Math.pow(1.1,it.lim||0)*eqAge(it)}
 function eqTag(it){return(it.enh?` +${it.enh}`:'')+(it.lim?`（上限+${it.lim}）`:'')}
 function eqGlow(it){if(it.cat!=='eq')return'';if((it.lim||0)>=10)return'g-p';if(it.lim)return'g-r';if((it.enh||0)>=10)return'g-g';if(it.enh)return'g-b';return''}
 function derive(){
@@ -2262,7 +2268,7 @@ for(const[L,c,e]of[['warrior',.25,.12],['mage',.25,.1],['archer',.38,.1],['thief
  for(const[k,m]of[['cri',c],['eva',e]]){const mx=Math.max(...E.map(j=>lineage(j).flatMap(q=>JOBS[q].skills).reduce((a,i)=>a+(SK[i].t==='pas'&&SK[i].p[k]||0)*SK[i].max,0)));if(mx>m)for(const i of ids)if(SK[i].t==='pas'&&SK[i].p[k])SK[i].p[k]=+(SK[i].p[k]*m/mx).toFixed(5)}}
 /* 装備の「クリティカル率・回避率」は割合なので、ほかの能力のようには増やさない。1つ0.6〜3%くらい、強化で最大1.5倍。+10・上限解放10の装備19か所に「クリティカル率」が2つずつ付けば、どの職業でも100%に届く。回避は装備の合計20%まで */
 const PCK=k=>k==='cri'||k==='eva',EQCAP={cri:100,eva:20},EVA_MAX=.45,CRI_MAX=1;
-const optV=(o,it)=>PCK(o.k)?Math.round((o.k==='cri'?.6+2*o.v/(o.v+12):.5+1.3*o.v/(o.v+12))*(1+.03*Math.min(10,it.enh||0)+.02*Math.min(10,it.lim||0))*10)/10:fmtV(o.v,eqMul(it));
+const optV=(o,it)=>PCK(o.k)?Math.round((o.k==='cri'?.6+2*o.v/(o.v+12):.5+1.3*o.v/(o.v+12))*(1+.03*Math.min(10,it.enh||0)+.02*Math.min(10,it.lim||0))*eqAge(it)*10)/10:fmtV(o.v,eqMul(it));
 /* ===== 戦闘 ===== */
 function skillDef(id){if(id==='basic')return basicOf(P.job);return skUp(id)}
 function useSkill(id){
@@ -2475,6 +2481,7 @@ function gainExp(e){
   p.exp-=expNeed(p.lv);p.lv++;const J=JOBS[p.job];p.bhp+=J.hpL;p.bmp+=J.mpL;{const a=J.auto||JOBS.beginner.auto;for(const k in a)p.st[k]+=a[k]}if(p.lv>10)fixSp();
   derive();if(p.hp>0){p.hp=p.mhp;p.mp=p.mmp}
   lvFx(0);pushEv('!lv');texts.push({x:p.x,y:p.y-130,s:'LEVEL UP!',dm:'n',size:40,t:0,life:1.8});sfx('lvup');toast('LEVEL UP!  Lv.'+p.lv);addLog('',`${p.name} がLv.${p.lv}になった！`,1);
+  if(p.lv>1&&TIER.some(x=>x[0]===p.lv))addLog('',`Lv.${p.lv}の装備が着られるようになりました。これより前の装備は、レベルが離れるほど能力が下がっていきます。`,1);
   if(p.lv===10&&J.tier===0)addLog('','町の教官に話しかけると、職業に就けます。',1);
   if(p.lv===50&&J.tier===1)addLog('','町の師匠に話しかけると、2次転職できます。',1);
   if(p.lv===100&&J.tier===2)addLog('','2次転職をした師匠に話しかけると、3次転職できます。',1);
@@ -5856,7 +5863,7 @@ function rollCls(lv,own){const ls=['warrior','mage','archer','thief'],mine=linea
 const clsTxt=it=>it.cls?`<br>専用：<b style="color:${canWear(it)?'#9fe0b0':'#ff8a7a'}">${JOBS[it.cls].name}${JOBS[it.cls].tier===1?'系':''}</b>`:'';
 const cbTxt=it=>it.cb&&it.cb.length?`<br><span style="color:#ffd87a">職業ボーナス：${it.cb.map(o=>`${OPT_N[o.k]} +${optV(o,it)}${o.k==='cri'||o.k==='eva'?'%':''}`).join('　')}</span>`:'';
 /* 今の装備と比べる：付けかえたつもりで能力を計算し、差を出す */
-const eqBox=(it,hd)=>`<div class="cmpb">${hd?`<div class="cmph">${hd}</div>`:''}<b style="color:${RAR[it.r].c}">${esc(it.name)}${eqTag(it)}</b><br>${it.enh||it.lim?`<span class="tk">強化 ${it.enh||0}/10　上限解放 ${it.lim||0}/10　能力 ×${eqMul(it).toFixed(2)}</span><br>`:''}${SLOTS[it.slot]}　レア度：${RAR[it.r].n}<br>必要レベル：<span style="color:${P.lv>=it.lv?'#9fe0b0':'#ff8a7a'}">${it.lv}</span>${clsTxt(it)}<br>${itTxt(it)}${cbTxt(it)}${it.opt&&it.opt.length?`<br><span style="color:#7ae08a">${optTxt(it)}</span>`:''}<br><small>売値 ${sellPrice(it).toLocaleString()} G</small></div>`;
+const eqBox=(it,hd)=>`<div class="cmpb">${hd?`<div class="cmph">${hd}</div>`:''}<b style="color:${RAR[it.r].c}">${esc(it.name)}${eqTag(it)}</b><br>${it.enh||it.lim?`<span class="tk">強化 ${it.enh||0}/10　上限解放 ${it.lim||0}/10　能力 ×${eqMul(it).toFixed(2)}</span><br>`:''}${ageTxt(it)}${SLOTS[it.slot]}　レア度：${RAR[it.r].n}<br>必要レベル：<span style="color:${P.lv>=it.lv?'#9fe0b0':'#ff8a7a'}">${it.lv}</span>${clsTxt(it)}<br>${itTxt(it)}${cbTxt(it)}${it.opt&&it.opt.length?`<br><span style="color:#7ae08a">${optTxt(it)}</span>`:''}<br><small>売値 ${sellPrice(it).toLocaleString()} G</small></div>`;
 function eqDiff(it,key){const S=()=>({cp:cpower(),atk:P.atk,mag:P.mag,def:P.def,hp:P.mhp,mp:P.mmp,cri:P.cri*100,eva:P.eva*100}),hp=P.hp,mp=P.mp,old=P.eq[key];derive();const a=S();P.eq[key]=it;derive();const b=S();if(old)P.eq[key]=old;else delete P.eq[key];derive();P.hp=hp;P.mp=mp;
  const N={cp:'戦闘力',...ST_N,cri:'クリティカル率',eva:'回避率'};return Object.keys(N).map(k=>{const pc=k==='cri'||k==='eva',d=pc?Math.round((b[k]-a[k])*10)/10:Math.round(b[k]-a[k]);return d?`<div class="${k==='cp'?'cp':''}"><span>${N[k]}</span><b class="${d>0?'up':'dn'}">${d>0?'▲ +':'▼ '}${d.toLocaleString()}${pc?'%':''}</b></div>`:''}).join('')}
 function eqCompare(it){let key=freeKey(it.slot);if(P.eq[key]&&(it.slot==='ring'||it.slot==='neck'))key=(it.slot==='ring'?['ring1','ring2','ring3','ring4']:['neck1','neck2'])[0];const cur=P.eq[key],ok=canWear(it)&&P.lv>=it.lv,df=eqDiff(it,key);
@@ -7281,6 +7288,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v158','12/24','装備のレベル差',['自分のレベルと離れた装備は、能力が下がるようになりました。次の段の装備が着られるレベルをこえた分、1レベルごとに0.2%（いちばん下がっても50%まで）','いま着られるいちばん新しい段の装備は、下がりません','下がっている時は、装備の説明にオレンジ色で出ます']],
 ['v157','12/24','バランスの調整',['マクロで一斉に技を出した時の強さが、職業どうしで近くなるように直しました（パラディン・召喚士・司教などが強く、怪盗・狙撃手・エルフの魔弓士などがひかえめに）','Lv110〜395の狩場のボスのHPを1.8倍にしました','「幽霊街道」と「星屑の荒野」の敵を約1.5倍にして、群れで出るようにしました']],
 ['v156','12/24','小さな直し',['ダメージの数字が多すぎる時は、古いものから消えるようにしました','飛んでいる時に倒れると、飛んだままになることがあったのを直しました']],
 ['v155','12/24','強化石とサイコロの調整',['Lv400より上の素材を分解した時の強化石を、Lv400の素材と同じ数（1個で約32個）までにしました','Lv430からの装備の強化に使う強化石を、1.8倍にしました','ボスが落とす運命のサイコロを、レベルの4分の1から10分の1にしました。雑魚の分は変わりません','もう持っている強化石とサイコロは減りません']],

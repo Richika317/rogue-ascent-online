@@ -290,7 +290,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v137</div>
+<div id="ver">v138</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -585,7 +585,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v137';
+const VER='v138';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2200,6 +2200,8 @@ for(let t=5;t<=10;t++)for(const j in BSL){if(JOBS[j].tier!==t)continue;const s=S
 /* 前の次のボス用の技に付けたコアは、上の次のボス用の技にも効く */
 for(let t=6;t<=10;t++)for(const j in BSL)if(JOBS[j].tier===t){const a=BSL[JOBS[j].from],b=BSL[j];if(a&&UPM[a])UPM[b]=[...new Set([...(UPM[b]||[]),...UPM[a]])]}
 for(const j in JOBS)if(JOBS[j].tier>5)for(const k of JOBS[j].skills){const s=SK[k];if(!s.ar||s.ult)continue;const v=s.m*(1+(s.gr||.06)*(s.max-1));s.gr=BSG;s.m=+(v/(1+BSG*(s.max-1))).toFixed(5)}
+/* v138 職業どうしの強さをそろえる（技の威力にかける） */
+const BALJ={"spiritarcher":1.116,"valkyrie":0.988,"shoukan":0.95,"karakuri":1.046,"makyu":1.12,"shinra":1.016,"keiyakusha":0.985,"seiten":1.013,"tenjun":1.019,"tenkyu":0.965,"gyoukou":1.025,"hasha":0.981,"tokoyami":0.937,"kiseki":1.08,"shinju":1.057,"soushin":0.989,"tenjou":1.03,"gyousei":0.983,"tenkyuushin":0.917,"meiya":0.901,"reiou":1.066,"mugenou":1.071,"mukyoku":0.952,"kongen":0.948,"tenjin":0.963,"shinigami":0.88,"kikai7":1.016,"muk7":0.885,"serei7":1.03,"shi7":0.82,"rei8":0.933,"kikai8":1.044,"seijo8":1.012,"ten8":0.87,"shi8":0.9,"rei9":0.979,"kikai9":1.019,"muk9":0.9,"shi9":0.84,"muk8":0.97,"ten7":0.94,"ten9":0.97};for(const j in BALJ)for(const k of JOBS[j].skills)if(SK[k].m)SK[k].m=+(SK[k].m*BALJ[j]).toFixed(5);const BALC={"shoukan":1.45,"tenkyu":1.16};for(const j in BALC)for(const k of JOBS[j].skills){const s=SK[k];if(!s.m)continue;if(s.kb)s.m=+(s.m*.6).toFixed(5);else if(!s.ult)s.cd=+(s.cd*BALC[j]).toFixed(3)}
 const isLine=j=>lineage(P.job).includes(j);
 /* ボス用の技は、近くにボスがいればボスを先にねらう */
 const bsSort=(L,sk)=>sk.bs?L.sort((a,b)=>(b.d&&b.d.boss?1:0)-(a.d&&a.d.boss?1:0)):L;

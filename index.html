@@ -363,7 +363,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v143</div>
+<div id="ver">v144</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -658,7 +658,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v143';
+const VER='v144';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -6100,7 +6100,7 @@ function renderInv(){
  ${full?'':`<div class="ivp">${Array.from({length:pages},(_,k)=>`<button data-pg="${k}" data-drop="invpg" class="${k===pg?'on':''}">${k+1}</button>`).join('')}</div>`}
  <div class="slotadd"><span style="display:flex;gap:6px"><button class="chip" id="invsort" style="padding:2px 12px;font-size:12px">整理</button><button class="chip" id="invlock" style="padding:2px 12px;font-size:12px;${lockMode?'background:#c8602a!important;color:#fff!important':''}">${lockMode?'ロック終了':'ロック'}</button>${tab==='etc'?`<button class="chip" id="invdis" style="padding:2px 12px;font-size:12px;${disMode?'background:#3a7ad8!important;color:#fff!important':''}">${disMode?'分解をやめる':'まとめて分解'}</button>`:''}</span><small>枠 ${arr.filter(Boolean).length} / ${arr.length}（最大${SLOT_MAX}）</small>${arr.length<SLOT_MAX?`<button class="chip" id="slotplus" style="padding:2px 8px;font-size:12px">＋6枠　${slotCost(tab).toLocaleString()} G</button>`:'<small style="color:#9af0a0">枠はMAX</small>'}</div>
  ${shopOn&&tab==='eq'?`<div class="rsl"><small>まとめて売る</small>${RAR.slice(0,4).map((x,k)=>`<button class="chip" data-rs="${k}" ${rarList(k).length?'':'disabled'} style="color:${x.c}!important">${x.n}${k?'以下':''}<em>${rarList(k).length}</em></button>`).join('')}</div>`:''}
- <div class="ivg"><b style="color:#ffe08a">${p.gold.toLocaleString()} G</b><button class="chip" id="gdrop" style="padding:2px 8px;font-size:12px">落とす</button></div>
+ <div class="ivg"><b style="color:#ffe08a">${p.gold.toLocaleString()} G</b><button class="chip" id="gdrop" style="padding:2px 8px;font-size:12px;white-space:nowrap">Gを落とす</button></div>
  ${disMode?`<div class="slb"><span><b>${selIt.size}枠</b>　<b style="color:#8ac8ff">強化石 ×${selDis().e.toLocaleString()}</b>${selDis().l?` <b style="color:#ff9ab0">リミットストーン ×${selDis().l.toLocaleString()}</b>`:''}</span><span><button class="chip" id="disall">全部選ぶ</button> <button class="chip" id="disgo" ${selIt.size?'':'disabled'} style="background:#3a7ad8!important;color:#fff!important;font-weight:800">分解する</button></span></div>`:''}${shopOn&&selIt.size?`<div class="slb"><span><b>${selIt.size}枠</b>　合計 <b style="color:#ffe08a">${selVal().toLocaleString()} G</b></span><span><button class="chip" id="selgo" style="background:#c8602a!important;color:#fff!important;font-weight:800">まとめて売る</button> <button class="chip" id="selno">やめる</button></span></div>`:''}<small class="ivh" ${shopOn&&selIt.size?'hidden':''} ${lockMode?'style="color:#ffc890"':''}>${lockMode?'アイテムを押すと、ロックする・外す。ロックした物は、捨てる・売る・交換・分解・整理ができません。':disMode?'押す、または空き枠からドラッグ（アイテムは長押し→ドラッグ）で、まとめて選べます。ロックした物は選ばれません。':shopOn?'右クリック・ダブルクリックで売る（数字は売値）。空き枠からドラッグ、またはアイテムを長押し→ドラッグで、まとめて選べます。':'ダブルクリックで使う・装備。消費アイテムは「キー設定」のキーに置けます。窓の外へドラッグすると地面に置きます。'}</small></div>`;
  if(st)w.querySelector('.grid').scrollTop=st;
  w.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{selIt.clear();w.dataset.tab=b.dataset.tab;renderInv();invFit()}));
@@ -6110,7 +6110,7 @@ function renderInv(){
  $('invlock').addEventListener('click',()=>{lockMode=lockMode?0:1;if(disMode){disMode=0;selIt.clear()}sfx('btn');hideTip();renderInv()});
  {const b=$('invdis');if(b)b.addEventListener('click',()=>{disMode=disMode?0:1;lockMode=0;selIt.clear();sfx('btn');hideTip();renderInv();invFit()});if(disMode){$('disall').addEventListener('click',()=>{const L=P.pouch.etc.filter(canDis),all=L.length&&L.every(x=>selIt.has(x));selIt=new Set(all?[]:L);sfx('btn');renderInv()});$('disgo').addEventListener('click',disSel)}}
  $('invsort').addEventListener('click',()=>{sortInv(tab);sfx('btn')});
- $('gdrop').addEventListener('click',()=>askNum('落とすお金',P.gold,n=>dropGold(n)));
+ $('gdrop').addEventListener('click',()=>askNum('落とすG',P.gold,n=>dropGold(n)));
  const sp=$('slotplus');if(sp)sp.addEventListener('click',()=>slotAsk(tab));
  $('invmode').addEventListener('click',()=>{OPT.invFull=full?0:1;try{localStorage.setItem('ra_opt',JSON.stringify(OPT))}catch(x){}sfx('btn');hideTip();renderInv();invFit()});
 }
@@ -6921,6 +6921,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v144','12/24','持ち物の窓',['お金を落とすボタンの名前を「Gを落とす」にしました']],
 ['v143','12/24','タイトルの直し',['ログイン済みでも、自動で進まないようにしました。「はじめる」を押すと、チャンネル選択に進みます','バージョンを左下、パッチノートを右下に置きました','「クラウド保存」と「セーブの引っ越し」のボタンをなくしました。ログインしていれば、今までどおり自動で保存されます']],
 ['v142','12/24','タイトルの新しい絵・パッチノート',['タイトルとキャラクター選択の背景を、魔法の巻物の絵にしました','タイトルにバージョンとパッチノートを付けました']],
 ['v141','12/24','ログイン画面とキャラクター選択',['タイトルに「Googleでログイン」を付けました。','キャラクター選択を新しくしました','作れるキャラクターを6人から12人に増やしました']],

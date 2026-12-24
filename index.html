@@ -319,7 +319,7 @@ div.trw .trr{row-gap:3px}
  <div class="scr" id="scrC">
   <h2>チャンネルを選ぶ</h2>
   <div id="chs"></div>
-  <div class="tb"><button class="sub" data-back="T">もどる</button></div>
+  <div class="tb"><button class="sub" data-back="S">もどる</button></div>
  </div>
  <div class="scr" id="scrS">
   <div id="stop"><button id="stch" data-back="C"><b id="chlab"></b><small>チャンネルを変える</small></button><div id="stsl"><span>キャラクタースロット</span><b id="stn"></b></div><button id="stj" aria-expanded="false"><span>育てている職業</span><i>▼</i></button><div id="stjl" hidden></div></div>
@@ -329,7 +329,7 @@ div.trw .trr{row-gap:3px}
    <div class="tb"><button id="sgo">ゲーム開始</button><button id="snew">＋ キャラクター作成</button></div>
    <div class="sm"><button id="sren">名前を変える</button><button id="sdel">キャラクター削除</button><button id="scl" style="display:none">☁ クラウド保存</button><button id="smove">セーブの引っ越し</button></div>
   </div>
-  <button id="sbk" data-back="C">◀ もどる</button>
+  <button id="sbk" data-back="T">◀ もどる</button>
  </div>
  <div class="scr" id="scrK">
   <h2>クラウド保存</h2>
@@ -363,7 +363,7 @@ div.trw .trr{row-gap:3px}
 </div>
 <div id="trbar"></div>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v144</div>
+<div id="ver">v145</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -658,7 +658,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v144';
+const VER='v145';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -6845,7 +6845,7 @@ function addLog(name,text,sys,kind){
  const d=document.createElement('div');d.dataset.k=sys?'sys':kind||'say';if(sys){d.className='sys';d.textContent=text}else{const b=document.createElement('b');b.textContent=name+'：';d.append(b,document.createTextNode(text))}
  const l=$('log'),atEnd=l.scrollHeight-l.scrollTop-l.clientHeight<20;l.append(d);while(l.children.length>60)l.firstChild.remove();if(atEnd)l.scrollTop=l.scrollHeight;
 }
-(async()=>{try{if(!window.claude?.use)return;room=await window.claude.use('room');if(!room)return;room.onPeers(ch=>{onPeersChange(ch);if(!playing&&$('scrC').classList.contains('on'))renderCh()},()=>{});if(playing)sendPresence(true)}catch(e){room=null}})();
+(async()=>{try{if(!window.claude?.use)return;room=await window.claude.use('room');if(!room)return;room.onPeers(ch=>{onPeersChange(ch);if(!playing&&$('scrC').classList.contains('on'))renderCh();if(!playing&&$('scrS').classList.contains('on')){chAuto();$('chlab').textContent='チャンネル '+myCh}},()=>{});if(playing)sendPresence(true)}catch(e){room=null}})();
 
 /* ===== ループ ===== */
 addEventListener('pagehide',()=>{if(playing&&P)persist()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&P)persist()});
@@ -6897,7 +6897,7 @@ let look={hair:HAIRS[2],col:CLOTHS[0],hs:0,fc:0,skin:SKINS[0]};
 function scr(k){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==='scr'+k));
  if(k==='C')renderCh();if(k==='S'){renderSlots();if(CL.ask)setTimeout(()=>CL.ask&&clAsk(CL.ask),60)}if(k==='M'){$('nm').value='';preview();setTimeout(()=>$('nm').focus(),50)}sfx('btn',.5)}
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();scr(b.dataset.back)}));
-function startTitle(f){if(!$('scrT').classList.contains('on'))return;if(f!==1&&!lgOk())return;ac();bgm('title');scr('C')}
+function startTitle(f){if(!$('scrT').classList.contains('on'))return;if(f!==1&&!lgOk())return;ac();bgm('title');chAuto();scr('S')}
 $('ttl').addEventListener('click',startTitle);
 addEventListener('keydown',e=>{if(!playing&&$('scrT').classList.contains('on')&&!typing())startTitle()});
 const CHN=6;
@@ -6906,7 +6906,7 @@ function renderChWin(){
  const w=WIN.chw.body,cnt=Array(CHN+1).fill(0);if(room)for(const pe of room.peers()){const r=pe.presence?.ra;if(r&&!pe.sameTab)cnt[Math.max(1,Math.min(CHN,+r.ch||1))]++}
  cnt[myCh]=Math.max(cnt[myCh],0);
  w.innerHTML=`<div style="width:min(420px,90vw)"><p style="margin:0 0 8px"><small>今いるのは <b style="color:#9fd8ff">チャンネル ${myCh}</b> です。ほかのチャンネルの人とは、同じマップにいても会えません。</small></p>
- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${Array.from({length:CHN},(_,i)=>{const n=i+1,c=cnt[n]+(n===myCh?1:0),lv=Math.min(100,c*10);return`<button class="chip" data-cn="${n}" ${n===myCh?'disabled':''} style="display:flex;flex-direction:column;gap:3px;align-items:stretch;padding:7px 8px;${n===myCh?'outline:2px solid #3ac0e0':''}"><b>チャンネル ${n}</b><small>${c}人</small><span style="display:block;height:6px;border-radius:3px;background:#1a1e24;overflow:hidden"><span style="display:block;height:100%;width:${lv}%;background:${lv>70?'#ff8a5a':lv>40?'#ffd24a':'#7ae07a'}"></span></span></button>`}).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${Array.from({length:CHN},(_,i)=>{const n=i+1,c=cnt[n]+(n===myCh?1:0),lv=Math.min(100,c/CH_FULL*100);return`<button class="chip" data-cn="${n}" ${n===myCh?'disabled':''} style="display:flex;flex-direction:column;gap:3px;align-items:stretch;padding:7px 8px;${n===myCh?'outline:2px solid #3ac0e0':''}"><b>チャンネル ${n}</b><small>${c}人</small><span style="display:block;height:6px;border-radius:3px;background:#1a1e24;overflow:hidden"><span style="display:block;height:100%;width:${lv}%;background:${lv>70?'#ff8a5a':lv>40?'#ffd24a':'#7ae07a'}"></span></span></button>`}).join('')}</div>
  <p style="margin:8px 0 0"><small>移動すると、同じマップの同じ場所のまま、別のチャンネルに入ります。${myParty?'パーティーの仲間が別のチャンネルにいると、姿が見えなくなります。':''}</small></p></div>`;
  w.querySelectorAll('[data-cn]').forEach(b=>b.addEventListener('click',()=>{
   if(performance.now()<chCool){toast('少し待ってからもう一度どうぞ');return}
@@ -6914,13 +6914,18 @@ function renderChWin(){
   chCool=performance.now()+5000;myCh=+b.dataset.cn;others.clear();myHits=[];myCasts=[];sendPresence(true);if(room)try{onPeersChange({peers:room.peers()})}catch(e){}
   closeWin('chw');fx.push({k:'tele',x:P.x,y:P.y,t:0,life:.4});sfx('door');toast('チャンネル '+myCh+' に移動しました');addLog('',`チャンネル ${myCh} に移動しました。`,1);uiDirty()}));
 }
+/* ===== v145 チャンネルは自動で決める：1から順に見て、いっぱい（CH_FULL人）でない所へ。全部いっぱいなら、いちばん空いている所へ。自分で選んだら、それを使う ===== */
+const CH_FULL=20;let chMan=false;
+function chCount(){const c=Array(CHN+1).fill(0);if(room)try{for(const pe of room.peers()){const r=pe.presence?.ra;if(r&&!pe.sameTab)c[Math.max(1,Math.min(CHN,+r.ch||1))]++}}catch(e){}return c}
+function chAuto(){if(chMan)return myCh;const c=chCount();let b=0;for(let n=1;n<=CHN&&!b;n++)if(c[n]<CH_FULL)b=n;if(!b){b=1;for(let n=2;n<=CHN;n++)if(c[n]<c[b])b=n}return myCh=b}
 function renderCh(){
  const cnt=Array(CHN+1).fill(0);if(room)for(const pe of room.peers()){const r=pe.presence?.ra;if(r&&!pe.sameTab)cnt[Math.max(1,Math.min(CHN,+r.ch||1))]++}
- $('chs').innerHTML=Array.from({length:CHN},(_,i)=>{const n=i+1,c=cnt[n];return`<button data-ch="${n}"><b>チャンネル ${n}</b><small>${room?c+'人が遊んでいます':'一人で遊ぶ'}</small><div class="bar"><i style="width:${Math.min(100,c*10)}%;background:linear-gradient(#9fe0b0,#4fb59a)"></i></div></button>`}).join('');
- $('chs').querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{myCh=+b.dataset.ch;scr('S')}));
+ $('chs').innerHTML=Array.from({length:CHN},(_,i)=>{const n=i+1,c=cnt[n];return`<button data-ch="${n}"><b>チャンネル ${n}</b><small>${room?c+'人が遊んでいます':'一人で遊ぶ'}</small><div class="bar"><i style="width:${Math.min(100,c/CH_FULL*100)}%;background:linear-gradient(#9fe0b0,#4fb59a)"></i></div></button>`}).join('');
+ $('chs').querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{myCh=+b.dataset.ch;chMan=true;scr('S')}));
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v145','12/24','チャンネルは自動',['チャンネルを選ばなくても、自動でチャンネル1に入ります。いっぱい（20人）の時は、2、3…と次の空いている所に入ります','キャラクター選択の右上から、今までどおり自分でも選べます']],
 ['v144','12/24','持ち物の窓',['お金を落とすボタンの名前を「Gを落とす」にしました']],
 ['v143','12/24','タイトルの直し',['ログイン済みでも、自動で進まないようにしました。「はじめる」を押すと、チャンネル選択に進みます','バージョンを左下、パッチノートを右下に置きました','「クラウド保存」と「セーブの引っ越し」のボタンをなくしました。ログインしていれば、今までどおり自動で保存されます']],
 ['v142','12/24','タイトルの新しい絵・パッチノート',['タイトルとキャラクター選択の背景を、魔法の巻物の絵にしました','タイトルにバージョンとパッチノートを付けました']],
@@ -7067,7 +7072,7 @@ $('xin').addEventListener('click',async()=>{const m=$('xmsg');let d;try{d=await 
  CH.list.push(...add);saveChars();$('xout').disabled=false;$('xtx').value='';m.textContent=`${add.length}人を読み込みました。`+whm+(nw.length>add.length?`（${nw.length-add.length}人は、いっぱいで入りませんでした）`:'')});
 
 $('sdel').addEventListener('click',()=>{if(!CH.list[selSlot])return;if(!delArm){delArm=1;renderSlots();return}delArm=0;const n=CH.list[selSlot].name;CH.list.splice(selSlot,1);saveChars();toast(n+' を消しました');renderSlots()});
-function enterGame(){const c=CH.list[selSlot];if(!c)return;if(CL.syn){toast('クラウドを確認しています。少し待ってください');return}CH.cur=selSlot;saveChars();save=c;begin(c)}
+function enterGame(){const c=CH.list[selSlot];if(!c)return;if(CL.syn){toast('クラウドを確認しています。少し待ってください');return}chAuto();CH.cur=selSlot;saveChars();save=c;begin(c)}
 function swatches(id,arr,key){const box=$(id);box.querySelectorAll('button').forEach(b=>b.remove());arr.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label',key==='hair'?'髪の色':key==='skin'?'肌の色':'服の色');b.className=look[key]===c?'on':'';b.addEventListener('click',()=>{look[key]=c;swatches(id,arr,key);preview()});box.append(b)})}
 function preview(){const c=$('pv'),x=c.getContext('2d');x.clearRect(0,0,300,300);swapCtx(x,()=>{x.save();x.translate(150,262);x.scale(2.8,2.8);drawChibi(0,0,1,'stand',0,lookOf('beginner',look,eqVis({wpn:{w:'sword'}})),1,'');x.restore()})}
 swatches('swh',HAIRS,'hair');swatches('swc',CLOTHS,'col');swatches('sws',SKINS,'skin');

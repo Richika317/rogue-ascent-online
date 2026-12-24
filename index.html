@@ -385,7 +385,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v164</div>
+<div id="ver">v165</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -680,7 +680,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v164';
+const VER='v165';
 const MAX_LV=900;       // いま遊べる上限（9次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2416,6 +2416,8 @@ function bufVal(id,lv){const s=SK[id];let v=s.v*lv,d=60+lv*3,m=v;const L=P?linea
 function bufFix(){if(!P||!P.sk)return;for(const j of lineage(P.job))for(const k of JOBS[j].skills)if(P.sk[k]>0&&SK[k].bup&&!(P.sk[SK[k].bup]>0))P.sk[SK[k].bup]=1}
 /* v157 マクロで一斉に撃つ時の強さをそろえる */
 const BALM={"majokko":1.0538,"kirameki":0.9741,"seiten":0.9819,"kiseki":1.0209,"yumehime":1.0108,"yume7":0.9462,"yume8":0.9812,"yume9":1.1396,"shoukan":1.7659,"keiyakusha":1.7659,"banrei":1.3915,"shinju":1.242,"reiou":1.1344,"rei7":0.82,"rei8":0.8393,"rei9":1.1867,"karakuri":1.1079,"kikou":1.1142,"tenki":1.0758,"soushin":1.0554,"kikaishin":1.0251,"kikai7":1.0057,"kikai8":1.0042,"kikai9":0.9611,"kaitou":0.8615,"daikaitou":0.9618,"kaitouou":0.8689,"genyou":0.8334,"mugenou":0.7294,"mugen7":0.6607,"mugen8":0.6631,"mugen9":0.6103,"paladin":0.9615,"bastion":1.5765,"tenjun":1.5399,"tenjou":1.264,"seijou":1.2556,"seijo7":1.2418,"seijo8":1.2341,"seijo9":1.1535,"valkyrie":0.8313,"tensohime":1.0081,"sekijo":0.9965,"gyousei":0.9195,"seisen":0.8639,"sei7":0.9138,"sei8":0.9127,"sei9":0.8546,"kensei":0.8761,"kengo":1.1302,"musou":1.0221,"kamui":0.928,"mukyoku":1.0288,"muk7":1.0885,"muk8":1.0275,"muk9":1.0125,"sage":1.5192,"daikenja":1.2415,"bansho":1.0989,"kotowari":1.0477,"kongen":1.0203,"kon7":0.9222,"kon8":0.9714,"kon9":1.1487,"hoshiyomi":1.3464,"seishuku":1.0489,"tenkyu":1.0354,"seikai":0.9913,"ginga":0.9554,"gin7":0.8763,"gin8":0.9003,"gin9":1.0349,"bishop":1.6425,"archbishop":1.3254,"gyoukou":1.2335,"shinkou":1.0335,"tenjin":0.9844,"ten7":0.9263,"ten8":0.9148,"ten9":1.3187,"sniper":0.9518,"takame":0.8219,"hasha":0.902,"tenkyuushin":0.9235,"gouten":0.8097,"gou7":0.8341,"gou8":0.8365,"gou9":0.7733,"spiritarcher":0.992,"shinra":0.9315,"seireiou":0.9475,"sekaiju":0.9378,"seireikai":0.9654,"serei7":0.9491,"serei8":0.9242,"serei9":0.8538,"assassin":1.0,"kageboshi":0.9286,"tokoyami":1.0072,"meiya":0.9687,"shinigami":1.0201,"shi7":1.0619,"shi8":1.0005,"shi9":0.9806,"entertainer":1.0,"manager":0.9784,"soushihai":1.2013,"kaichou":1.0657,"uchukaichou":1.051,"kai7":1.1416,"kai8":1.0932,"kai9":1.0062,"makyu":1.1244,"gekkou":1.1175,"yukyu":0.8706,"getten":0.8775,"gekkan":0.8619,"gek7":0.8037,"gek8":0.8214,"gek9":0.9821,"ryu2":0.8146,"ryu3":0.9921,"ryu4":0.9852,"ryu5":0.9055,"ryu6":0.8509,"ryu7":0.8984,"ryu8":0.8999,"ryu9":0.8477,"ank2":0.9363,"ank3":1.2044,"ank4":1.0767,"ank5":0.9718,"ank6":1.0961,"ank7":1.1881,"ank8":1.0985,"ank9":1.0825,"hei2":1.0,"hei3":0.9286,"hei4":1.0072,"hei5":0.9687,"hei6":1.0201,"hei7":1.0619,"hei8":1.0005,"hei9":0.9806};for(const j in BALM)for(const k of JOBS[j].skills)if(SK[k].m)SK[k].m=+(SK[k].m*BALM[j]).toFixed(5);
+/* v165 竜騎士・戦乙女の狩り用の技 [5次, 6〜9次, ボス用] */
+for(const[e,a,b,c]of[['ryu9',.9,.7157,1.1114],['sei9',.9,.7381,1.1031]])for(const j of lineage(e))if(JOBS[j].tier>4)for(const k of JOBS[j].skills){const s=SK[k];if(s.m&&!s.ult&&s.t!=='mv')s.m=+(s.m*(s.bs?c:JOBS[j].tier===5?a:b)).toFixed(5)}
 const isLine=j=>lineage(P.job).includes(j);
 /* ボス用の技は、近くにボスがいればボスを先にねらう */
 const bsSort=(L,sk)=>sk.bs?L.sort((a,b)=>(b.d&&b.d.boss?1:0)-(a.d&&a.d.boss?1:0)):L;
@@ -7294,6 +7296,7 @@ function renderCh(){
 }
 /* ===== v142 パッチノート（新しい順）。版を上げたら、いちばん上に足す ===== */
 const PNOTE=[
+['v165','12/24','竜騎士と戦乙女',['竜騎士と戦乙女の系譜の、5次からの狩り用の技を少しひかえめにしました。ボスへの強さはほぼ同じです']],
 ['v164','12/24','ボス用の技の直し',['1体に当てる近くの技が、前の敵ではなく、うしろの敵に当たることがあったのを直しました','ボス用の近くの技は、うしろにしか敵がいない時、そちらを向いて出します']],
 ['v163','12/24','ポーションの値段',['ポーションとマナポーションを100G、オーバーポーションを1,000Gにしました（売値は前のままです）']],
 ['v162','12/24','Lv400から上の敵',['Lv400から上のふつうの敵の攻撃が、少しずつ痛くなります。Lv500から先は、防具を強化していても1発でHPが約3割へります','固い職業は少なめ、防具が弱いともっと大きくへります。ポーションを多めに持っていってください','ボスはそのままです']],

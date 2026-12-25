@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v211</div>
+<div id="ver">v212</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v211';
+const VER='v212';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -3329,7 +3329,7 @@ function petBuff(dt){
  const p=P;PET.bt=(PET.bt||0)-dt;if(PET.bt>0)return;PET.bt=.3;
  if(PET.s.buff===0||TRIAL||M.safe||p.hp<=0||p.rope||p.pull||p.sit||p.actT>0)return;
  const best={};for(const id in p.sk){const s=SK[id],l=p.sk[id];if(!(l>0)||!s||s.t!=='pbuff')continue;const v=bufVal(id,l)[0];if(!best[s.buf]||v>best[s.buf].v)best[s.buf]={id,v,mp:Math.round(s.mp*(1+.01*(l-1)))}}
- for(const k in best){const b=best[k],n=PB[k],left=n?n.until-performance.now():0;if(left>600&&n.v>=b.v-1e-9)continue;if((p.cd[b.id]||0)>0||p.mp<b.mp)continue;useSkill(b.id);PET.bt=.7;return}}
+ for(const k in best){const b=best[k],n=PB[k],left=n?n.until-performance.now():0;if(left>600&&n.v>=b.v-1e-9)continue;if((p.cd[b.id]||0)>0||p.mp<b.mp)continue;{/* v212 ペットがかけるバフ：自分の体には技の動きをつけない（歩き・ジャンプ・攻撃が止まらない） */const a0=p.actT,c0=p.ac;useSkill(b.id);p.actT=a0;p.ac=c0}PET.bt=.7;return}}
 function petWarn(k){if(PET.warn>0)return;PET.warn=8;popText(PET.x,PET.y-50,k+'の薬がもうないよ','#ffd8a8',13,1.6)}
 /* ===== 文字・演出 ===== */
 function popText(x,y,s,c,size,dur,big){if(!OPT.dmg&&/^\d+$/.test(s))return;texts.push({x,y,s,c,size,t:0,life:dur||.9,big})}
@@ -7616,6 +7616,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v212','12/26','ペットの自動バフ',['ペットが自動でバフをかける時に、体が一瞬止まるのを直しました。歩きながらでもそのまま動けます']],
 ['v211','12/25','エフェクトの位置',['技の絵が、当たっている敵より手前に出ていたのを直しました（全職業・全部の技を1つずつ測りました）']],
 ['v210','12/25','エフェクトの途切れ・ずれ',['魔法陣や衝撃波が、範囲のはしで切れて見えるのを直しました（全職業）','絵が当たる範囲の先まで届いていなかった技を、範囲に合わせました']],
 ['v209','12/25','ポータル',['ポータルで移動すると、かならず「戻るポータル」の前に出るようになりました','戻る入口がなかった所（都と狩場のあいだなど31か所）に、入口を足しました。都では台の上にあります','名前の頭が欠けていたポータル（血染めの薔薇園など）を直しました']],

@@ -387,7 +387,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v176</div>
+<div id="ver">v177</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -682,7 +682,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v176';
+const VER='v177';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1901,7 +1901,7 @@ function sfx(k,vol=1,rate=1){
  const a=AC;if(!a||!OPT.se||!BUF[k])return;const now=performance.now();if(now-(lastPlay[k]||0)<(SEGAP[k]||45))return;
  if(k==='hit'||k==='crit'){const H=HTS;if(now-H.t>420)H.n=0;/* 会心のすぐあとの普通の音は重ねない */if(k==='hit'&&now-(lastPlay.crit||0)<165)return;lastPlay[k]=now;if(k==='crit')lastPlay.hit=now;H.n++;H.t=now;
   vol*=1/(1+Math.min(14,H.n-1)*.055);rate*=1+Math.min(12,H.n-1)*.012;/* 続けて当てると、少しずつ高く・ひかえめに */const V=k==='hit'?['hit','hit2','hit3','hit4']:['crit','crit2'],L=V.filter(q=>sfOk[q]&&BUF[q]&&q!==H.l);if(L.length)k=H.l=L[Math.floor(Math.random()*L.length)]}else{if(ATK.has(k)){const Q=HTS.q=(HTS.q||[]).filter(t=>now-t<300);if(Q.length>=(vol>=.95?2:1))return;Q.push(now);if(now-WSG.t<520&&vol<.95)vol*=.42}lastPlay[k]=now}
- const g=a.createGain();const q=seMeas(k),V=OPT.se*Math.pow(Math.max(0,vol),.6)*.8*q.g,t0=a.currentTime;if(q.off){g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(V,t0+.006)}else g.gain.value=V;g.connect(SEOUT||a.destination);const s=a.createBufferSource(),v=SE_VAR[k]||.02;s.buffer=BUF[k];s.playbackRate.value=rate*(1+(Math.random()-.5)*2*v);s.connect(g);s.start(0,q.off);
+ const g=a.createGain();const q=seMeas(k),V=OPT.se*Math.pow(Math.max(0,vol),.6)*.8*q.g,t0=a.currentTime;if(q.off){g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(V,t0+.006)}else g.gain.value=V;g.connect(SEOUT||a.destination);const s=a.createBufferSource(),v=SE_VAR[k]||.02;s.buffer=BUF[k];s.playbackRate.value=/^(kira|coin$|item$)/.test(k)?1:rate*(1+(Math.random()-.5)*2*v);s.connect(g);s.start(0,q.off);
 }
 function bgmLike(k){if(k==='blanche')return'town';if(/^(paperfield|wordforest|dawnhill)$/.test(k))return'forest';if(/^(colorsea|draftroom|firstpage)$/.test(k))return'field2';if(/^(noctia|asterio|omeria)$/.test(k))return'town';if(/^(cloudgarden|sanctum|stardesert|bloodrose)$/.test(k))return'forest';if(/^(ghostroad|bonecrypt|shadowchapel|boneopera|moonaltar|thunderhall|crystalpalace|frostthrone|lightcourt|timerift|voidsea|lastgate|clockvoid|endthrone)$/.test(k))return'field2';if(k==='rootia')return'town';if(/deepgreen/.test(k))return'forest';if(/crystalhollow|sunkencity|dragongrave|emeraldhall|embernest/.test(k))return'field2';if(/cloudsea|sunshrine/.test(k))return'forest';if(/starsea|eclipsekeep|judgehall|fallenthrone/.test(k))return'field2';const m=MAPS[k];if(/town/.test(k)||m&&m.npcs&&m.npcs.length>2)return'town';if(/forest|wood|garden|highland|lakeside|shore|field2/.test(k))return'forest';if(/hall|throne|genesis|colosseum|golem|abyss|volcano|fort|palace|nest|tower/.test(k))return'field2';return'field1'}
 function bgm(k){
@@ -3155,8 +3155,8 @@ function updateCoins(dt){
  drops=drops.filter(c=>!c.done);
 }
 let pkMute=0,pkIt=0;const PKC={t:0,n:0};
-/* 続けて拾うと、少しずつ高くなる。ユニーク以上の装備は長いキラーン */
-function pkSnd(it){const n=performance.now();if(it.cat==='eq'&&it.r>=3&&sfOk.kiraR){PKC.t=n;sfx('kiraR',.8);return}if(n-PKC.t>900)PKC.n=0;PKC.t=n;const i=PKC.n++;const k=i&1?'kira2':'kira1';if(!sfOk[k]){sfx('item',.6);return}sfx(k,.62,Math.pow(2,[0,0,2,2,4,4,5,5,7][Math.min(8,i)]/12))}
+/* いつも同じ音・同じ高さ。ユニーク以上の装備は長いキラーン */
+function pkSnd(it){const n=performance.now();if(it.cat==='eq'&&it.r>=3&&sfOk.kiraR){PKC.t=n;sfx('kiraR',.8);return}PKC.t=n;if(!sfOk.kira1){sfx('item',.6);return}sfx('kira1',.62)}
 function collect(c,quiet){
  const p=P;
  if(coins.includes(c)){if(!pkMute)sfx('coin',.6);p.gold+=c.v;if(!quiet)slog(`${c.v.toLocaleString()} G を手に入れました`,'gd');c.fly=1;c.ft=.15;return true}
@@ -7483,6 +7483,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v177','12/25','拾う音の高さを一定に',['アイテムを拾った時の「キラーン」が、続けて拾っても、いつも同じ音・同じ高さで鳴ります。コインの音も同じです']],
 ['v176','12/25','狩りの音をすっきり',['技の音が、ひとつながりの大きなうねりになりました。いくつも一斉に使っても、細かい音が重なりません','「キラーン」を、すばやく駆け上がって澄んだ音がのびる形に作り直しました']],
 ['v175','12/25','アイテムを拾うとキラーン',['アイテムを拾うと「キラーン」と鳴るようになりました。続けて拾うと、音が少しずつ高くなります','ユニーク以上の装備は、長くて豪華なキラーンになります','自分のボタンで拾った時にも、音が鳴るようになりました']],
 ['v174','12/25','当たった音と、いろいろな効果音',['ジャンプ・拾う・お金・レベルアップ・回復・ワープ・強化などの音を、鈴や木琴の明るい音に作り直しました','当たった音が、斬る・突く・魔法・炎・星の5種類になりました','たくさん当たる技でも、はじめの1発をしっかり鳴らして、音が何重にも重ならないようにしました']],

@@ -10,7 +10,7 @@
 <script data-esc>(()=>{let t=0;const h=e=>{if(e.key!=="Escape"&&e.code!=="Escape")return;if(e.isComposing||e.keyCode===229)return;e.preventDefault();e.stopImmediatePropagation();if(e.type!=="keydown")return;t=performance.now();if(!e.repeat&&window.__esc)window.__esc()};for(const k of["keydown","keypress","keyup"])window.addEventListener(k,h,true);window.addEventListener("blur",()=>{if(performance.now()-t<400)setTimeout(()=>window.focus(),0)});document.addEventListener("fullscreenchange",()=>{const k=navigator.keyboard;try{if(document.fullscreenElement){if(k&&k.lock)k.lock(["Escape"]).catch(()=>{})}else if(k&&k.unlock)k.unlock()}catch(_){}})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>ローグ・アセント オンライン</title>
-<link rel="manifest" href="app/manifest.webmanifest"><link rel="icon" type="image/png" href="app/icon-192.png"><link rel="apple-touch-icon" href="app/icon-180.png"><meta name="theme-color" content="#1c1238"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ローグ・アセント"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e})</script><link rel="manifest" href="app/manifest.webmanifest"><link rel="icon" type="image/png" href="app/icon-192.png"><link rel="apple-touch-icon" href="app/icon-180.png"><meta name="theme-color" content="#1c1238"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ローグ・アセント"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="ローグ・アセントの世界を舞台にした、横スクロールのアクションRPGです。自分のキャラを作って見習いから始め、敵を倒してレベルを上げ、町の教官のもとで職業に就き、さらに上の職へ転職します。能力とスキルにポイントを振り、キーボードの絵にスキルを置いてキー設定をします。同じマップの他のプレイヤーが見え、チャットもできる2DのオンラインRPGです。">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -350,7 +350,7 @@ div.trw .trr{row-gap:3px}
   </div>
   <div id="tvr"><button id="appb" style="display:none"><img src="app/icon-192.png" alt="" width="38" height="38"><span><b>アプリ版をインストール</b><small>アイコンからすぐ遊べる・全画面で広い</small></span></button><a id="secr" href="https://elevenlabs.io" target="_blank" rel="noopener">効果音：elevenlabs.io</a><button id="pnb">パッチノート</button><span id="tver"></span></div>
  </div>
- <div id="appd" role="dialog" aria-modal="true" aria-label="アプリ版の入れ方"><div><img src="app/icon-192.png" alt="" width="64" height="64"><h2>アプリ版の入れ方</h2><ol id="appt"></ol><p>アプリ版は、ブラウザ版とセーブが別になることがあります。先に<b>Googleでログイン</b>しておくと、同じキャラで遊べます。</p><div><button id="appok">もう入れた</button><button id="appx">閉じる</button></div></div></div>
+ <div id="appd" role="dialog" aria-modal="true" aria-label="アプリ版の入れ方"><div><img src="app/icon-192.png" alt="" width="64" height="64"><h2>アプリ版の入れ方</h2><button id="appgo" style="display:none;margin:4px 0 12px;padding:10px 22px;border-radius:12px;border:2px solid #ffe08a;background:linear-gradient(#ffb84a,#e8842a);color:#fff;font-weight:800;font-size:16px;cursor:pointer">今すぐインストール</button><ol id="appt"></ol><p>アプリ版は、ブラウザ版とセーブが別になることがあります。先に<b>Googleでログイン</b>しておくと、同じキャラで遊べます。</p><div><button id="appok">もう入れた</button><button id="appx">閉じる</button></div></div></div>
  <div class="scr" id="scrP">
   <h2>パッチノート</h2><p id="pnv"></p>
   <div id="pnl" tabindex="0"></div>
@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v201</div>
+<div id="ver">v202</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v201';
+const VER='v202';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7546,6 +7546,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v202','12/25','アプリ版の案内',['タイトルの右下の「アプリ版をインストール」が、出ないことがあったのを直しました（もう入れた人には出ません）']],
 ['v201','12/25','雑魚をもっと早く倒せるように',['Lv60より先の雑魚のHPを下げました。平均的な装備で狩り用マクロを使うと、約9割が0.5秒以内に倒れます']],
 ['v200','12/25','雑魚のHPと攻撃力',['雑魚のHPを、平均的な装備で狩り用マクロを使うとワンパンくらいになるように、レベルごとに合わせ直しました','雑魚の攻撃は、全部のレベルで、1発で最大HPの約3割へります（平均的な装備の時）。Lv30までは少しずつ上がります。防御が低いともっとへるので、装備をそろえましょう']],
 ['v199','12/25','雑魚はワンパン・ボスは長く',['全部の狩場の雑魚を、順に進めて強化した平均的な装備なら、主な技1回くらいで倒せるHPにしました','Lv120からのボスのHPをさらに多くしました。下のほうのボスほど長く戦えます']],
@@ -8319,16 +8320,25 @@ for(const[e,x]of Object.entries({kikai10:1.15,serei10:1.25,hei10:1.15,shi10:1.18
 {const b=$('appb'),ua=navigator.userAgent,isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1\b/.test(location.search);
  const get=()=>{try{return localStorage.getItem('ra_app')}catch(e){return null}},set=v=>{try{v?localStorage.setItem('ra_app',v):localStorage.removeItem('ra_app')}catch(e){}};
  const ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,mac=!ios&&/Macintosh/.test(ua)&&/Version\/(1[7-9]|[2-9]\d).*Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua);
- let ev=null;const show=v=>{b.style.display=v?'flex':'none'};
+ /* v202 Chromeの「入れられる」の知らせは、1回さわって30秒ほどたたないと来ない。だから待たずに最初から出し、知らせが来ていない時は入れ方を説明する */
+ let ev=window.__bip||null;const show=v=>{b.style.display=v?'flex':'none'},gone=()=>{set('1');ev=null;show(0);$('appd').style.display='none'};
+ const ask=async()=>{const e=ev;ev=null;try{e.prompt();if((await e.userChoice).outcome==='accepted')gone()}catch(q){$('appd').style.display='flex'}};
  if(isApp)set('1');
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(isApp)return;ev=e;set('');show(1)});
- addEventListener('appinstalled',()=>{set('1');ev=null;show(0);toast('アプリを入れました！ 次からはアイコンから開けます。')});
- if(!isApp&&!get()&&(ios||mac))show(1);
- b.addEventListener('click',async()=>{if(ev){const e=ev;ev=null;let ok=0;try{e.prompt();ok=(await e.userChoice).outcome==='accepted'}catch(q){}if(ok){set('1');show(0)}else show(0);return}
-  $('appd').style.display='flex'});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(isApp)return;ev=e;set('');show(1);$('appgo').style.display='inline-block'});
+ addEventListener('appinstalled',()=>{gone();toast('アプリを入れました！ 次からはアイコンから開けます。')});
+ if(!isApp&&(ev||!get()))show(1);
+ if(!isApp&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(L=>{if(L&&L.length)gone()}).catch(()=>{});
+ b.addEventListener('click',()=>{if(ev)ask();else{$('appgo').style.display='none';$('appd').style.display='flex'}});
+ $('appgo').addEventListener('click',()=>{if(ev)ask()});
  const close=()=>{$('appd').style.display='none'};$('appx').addEventListener('click',close);$('appd').addEventListener('click',e=>{if(e.target===$('appd'))close()});
  $('appok').addEventListener('click',()=>{set('1');show(0);close()});
- $('appt').innerHTML=mac?'<li>メニューの<b>「ファイル」</b>を押す</li><li><b>「Dockに追加」</b>をえらぶ</li>':'<li>画面の<b>共有ボタン</b>（四角から上矢印が出ているマーク）を押す</li><li><b>「ホーム画面に追加」</b>をえらぶ</li><li>右上の<b>「追加」</b>を押す</li>';
+ const and=/Android/.test(ua),ff=/Firefox/.test(ua),edge=/Edg\//.test(ua);
+ $('appt').innerHTML=mac?'<li>メニューの<b>「ファイル」</b>を押す</li><li><b>「Dockに追加」</b>をえらぶ</li>'
+  :ios?'<li>画面の<b>共有ボタン</b>（四角から上矢印が出ているマーク）を押す</li><li><b>「ホーム画面に追加」</b>をえらぶ</li><li>右上の<b>「追加」</b>を押す</li>'
+  :and?'<li>ブラウザのメニュー（<b>︙</b>など）を押す</li><li><b>「ホーム画面に追加」</b>か<b>「アプリをインストール」</b>をえらぶ</li>'
+  :ff?'<li>Firefoxのパソコン版では入れられないことがあります。<b>Chrome</b>か<b>Edge</b>でこのページを開いてください</li><li>タイトルの右下の、このボタンをもう一度押す</li>'
+  :edge?'<li>右上のメニュー（<b>…</b>）を押す</li><li><b>「アプリ」</b>から<b>「このサイトをアプリとしてインストール」</b>をえらぶ</li>'
+  :'<li>アドレスバーの右はしの<b>インストールのマーク</b>（画面に下矢印）を押す</li><li>マークがない時は、右上の<b>︙</b>から<b>「キャスト、保存、共有」</b>→<b>「ページをアプリとしてインストール」</b>をえらぶ</li>';
 }
 /* v197 敵のHP：レベル1から順に育てた時の装備（ほとんどレジェンド、2〜3段前、使える緑が1個に約4行、強化10・上限5〜8。インフィニティなし）を基準に決めた倍率。
    m＝雑魚、f＝狩場のボス、r＝ボス部屋。Lv200までは変えない */

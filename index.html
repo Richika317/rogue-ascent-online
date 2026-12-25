@@ -414,7 +414,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v191</div>
+<div id="ver">v192</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -709,7 +709,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v191';
+const VER='v192';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -3333,7 +3333,12 @@ function checkRevived(o,r){
 function drawGrave(dt){if(!grave)return;if(!P||P.hp>0||grave.map!==undefined&&grave.map!==mapId){grave=null;return}if(!grave.done){grave.vy+=2600*dt;grave.y+=grave.vy*dt;if(grave.y>=grave.land){grave.y=grave.land;grave.done=1;sfx('hurt',.5)}}
  cx.save();cx.translate(grave.x,grave.y);cx.fillStyle='#8a8f98';cx.strokeStyle='#3a3e46';cx.lineWidth=3;cx.beginPath();cx.moveTo(-20,0);cx.lineTo(-20,-42);cx.quadraticCurveTo(-20,-62,0,-62);cx.quadraticCurveTo(20,-62,20,-42);cx.lineTo(20,0);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#5a5e66';cx.fillRect(-3,-52,6,26);cx.fillRect(-11,-44,22,6);cx.fillStyle='#6a5a3a';cx.fillRect(-26,-4,52,6);cx.restore()}
 /* 1億からは「1.23億」、1兆からは「1.23兆」 */
-const fmtD=v=>{if(typeof v!=='number'||v<1e8)return String(v);const[u,n]=v>=1e12?[1e12,'兆']:[1e8,'億'],q=v/u;return(q<10?Math.floor(q*100)/100:q<100?Math.floor(q*10)/10:Math.floor(q)).toLocaleString()+n};
+if(!['man','com','sho','no'].includes(OPT.dmgU))OPT.dmgU='man';
+const fmtD=v=>{if(typeof v!=='number'||v<1e4)return String(v);const U=OPT.dmgU;
+ if(U==='com')return Math.round(v).toLocaleString('en-US');
+ if(U==='man'){v=Math.round(v);let o='',f=0;for(const[u,n]of[[1e12,'兆'],[1e8,'億'],[1e4,'万'],[1,'']]){const q=Math.floor(v/u);v-=q*u;if(!q&&!f)continue;o+=(f?String(q).padStart(4,'0'):q)+n;f=1}return o}
+ if(U==='sho'&&v<1e8){const q=v/1e4;return(q<100?Math.floor(q*10)/10:Math.floor(q))+'万'}
+ if(v<1e8)return String(v);const[u,n]=v>=1e12?[1e12,'兆']:[1e8,'億'],q=v/u;return(q<10?Math.floor(q*100)/100:q<100?Math.floor(q*10)/10:Math.floor(q)).toLocaleString()+n};
 if(OPT.dmgSt===undefined)OPT.dmgSt=1;if(OPT.warp===undefined)OPT.warp=1;
 function popDmg(x,y,v,k,tg,who){if(!OPT.dmg)return;if(tg&&!who&&OPT.dmgTot&&(k==='n'||k==='c')){totPush(x,y,v,k,tg);return}if(tg&&OPT.dmgSt){dstPush(tg.x,tg.y-tg.d.h-(tg.pvp?26:12),v,k||'n',tg,who);return}if(who){texts.push({x:x+(who.id.charCodeAt(0)%2?1:-1)*112,y,s:who.n+' '+fmtD(v),dm:who.p?'p':'o',size:15,t:0,life:1.2});if(texts.length>300)texts.splice(0,texts.length-300);return}if(texts.length>=300)texts.splice(0,texts.length-299);texts.push({x:x+(Math.random()-.5)*6,y,s:fmtD(v),dm:k||'n',size:k==='c'?34:k==='o'?20:28,t:0,life:1.05})}
 let toastT=0;function toast(s){const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,1600)}
@@ -6912,7 +6917,7 @@ function renderOpt(){
   <div><b>画質</b>${seg('hq',[[1,'高い'],[0,'軽い']])}</div>
   <div><b>光の粒</b>${seg('ptc',[[1.6,'多い'],[1,'ふつう'],[.4,'少ない'],[0,'なし']])}</div>
   <div><b>画面効果</b><small>　光のにじみ・衝撃のゆがみ・集中ブラー</small>${seg('post',[[2,'強い'],[1,'ふつう'],[0,'なし']])}${chk('warp','画面のゆがみ（大技の時のゆがみ・ブレ・色ずれ）')}</div>
-  <div><b>ダメージの数字</b>${seg('dmgSt',[[1,'縦に積む'],[0,'前の表示']])}${chk('dmgTot','合計で表示（同時に当たったダメージを、1つにまとめる）')}<div style="margin-top:8px"><b>数字のスキン</b><small>　上がふつう、下が会心</small>${sknList()}</div><div style="margin-top:8px"><b>数字のフォント</b><small>　スキンと自由に組み合わせられます（<a href="font-license.txt" target="_blank" rel="noopener" style="color:#9fd8ff">ライセンス</a>）</small>${dfList()}</div></div>
+  <div><b>ダメージの数字</b>${seg('dmgSt',[[1,'縦に積む'],[0,'前の表示']])}<div style="margin-top:6px"><b>位の区切り</b>${seg('dmgU',[['man','5271万0613'],['com','52,710,613'],['sho','5271万'],['no','なし']])}</div>${chk('dmgTot','合計で表示（同時に当たったダメージを、1つにまとめる）')}<div style="margin-top:8px"><b>数字のスキン</b><small>　上がふつう、下が会心</small>${sknList()}</div><div style="margin-top:8px"><b>数字のフォント</b><small>　スキンと自由に組み合わせられます（<a href="font-license.txt" target="_blank" rel="noopener" style="color:#9fd8ff">ライセンス</a>）</small>${dfList()}</div></div>
   <div><b>画面の部品の位置</b><div style="margin-top:4px"><small>地図・パーティーのHP・チャットは、つかんで好きな場所に動かせます。</small><br><button class="chip" id="vpos">最初の位置に戻す</button></div></div>
   <div><b>エフェクトの濃さ</b><div style="display:grid;grid-template-columns:7em 1fr 3em;gap:6px;align-items:center;margin-top:4px"><span>自分の技</span><input type="range" id="vfxme" min="0" max="1" step="0.05" value="${OPT.fxMe}"><b id="vfxmev">${Math.round(OPT.fxMe*100)}%</b><span>ほかの人の技</span><input type="range" id="vfxot" min="0" max="1" step="0.05" value="${OPT.fxOther}"><b id="vfxotv">${Math.round(OPT.fxOther*100)}%</b></div></div>
   <div><b>表示</b>${chk('dmg','ダメージの数字')}${chk('names','ほかの人とNPCの名前')}${chk('mini','ミニマップ')}${chk('chat','チャット欄')}${chk('others','ほかのプレイヤー')}${chk('shake','画面の揺れ')}</div>
@@ -7534,6 +7539,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v192','12/25','ダメージの位が分かるように',['ダメージの数字が「5271万0613」のように、万・億で区切られるようになりました','設定の「位の区切り」で、「万・億」「カンマ」「短く」「なし」からえらべます']],
 ['v191','12/25','ダメージの合計表示',['設定の「ダメージの数字」に「合計で表示」ができました。オンにすると、同時に当たったダメージが、敵ごとに1つの大きな数字にまとまります']],
 ['v190','12/25','だれのダメージか分かるように',['ほかの人が出したダメージは、名前つきの小さい数字で、自分の数字とは別の列に出ます。仲間は青、それ以外の人は灰色です','自分のダメージは今まで通り大きく、いつも手前に出ます']],
 ['v189','12/25','ダメージの数字のフォント30種類',['設定の「数字のフォント」で、数字の字の形を30種類からえらべるようになりました。まるまる・コミック・ゲーム・おばけ・らくがきなどです','スキン（色とかざり）と、自由に組み合わせられます']],
@@ -8077,8 +8083,8 @@ function sknG(id,ch,k,i=0,fn=OPT.dfont){
  const S1=Math.min(3,Math.max(1,S));if(DST.s!==S1){DST.s=S1;DST.g={}}
  let s=SKN[id]||SKN.def;const fo=id!=='_o'&&id!=='_p'&&/\d/.test(ch)&&DFM[fn]&&DFM[fn].ok?DFM[fn]:null;if(fo)s={...s,f:null,s:0};const cr=k==='c'?1:0,v=s.v&&(!cr||s.cr)?i%s.v:0,q=id+k+ch+v+(fo?fn:''),h=DST.g[q];if(h)return h;
  const mk=f=>{const c=document.createElement('canvas');c.width=c.height=Math.ceil(40*S1);const x=c.getContext('2d');x.scale(S1,S1);x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';f(x);return c};
- const C=cr?(s.cr&&s.vc?s.vc[(v+3)%s.v]:s.c):s.vc?s.vc[v]:s.n,o=s.o[cr],fam=s.f&&!/^(pix|seg)$/.test(s.f)?s.f:FR,ico=ch==='★'&&SKI[s.k],fz=s.f===FM?26:s.f===FA?22:25,F=x=>{if(fo){x.font=`${fo.z}px ${fo.fam}`;x.FO=fo;return}x.font=`900 ${fz}px ${fam}`;if(s.s){x.translate(20,20);x.transform(1,0,s.s,1,0,0);x.translate(-20,-20)}},pad=s.f==='pix'?3.2:s.f==='seg'?4:6.5;let w=14.6;
- const gr=x=>{const g=ico?x.createLinearGradient(0,-8,0,8):x.createLinearGradient(0,11,0,30);g.addColorStop(0,C[0]);g.addColorStop(.5,C[1]);g.addColorStop(1,C[2]);return g};
+ const C=cr?(s.cr&&s.vc?s.vc[(v+3)%s.v]:s.c):s.vc?s.vc[v]:s.n,o=s.o[cr],fam=s.f&&!/^(pix|seg)$/.test(s.f)&&!/[万億兆]/.test(ch)?s.f:FR,ico=ch==='★'&&SKI[s.k],un=/[万億兆]/.test(ch),fz=un?17:s.f===FM?26:s.f===FA?22:25,F=x=>{if(fo){x.font=`${fo.z}px ${fo.fam}`;x.FO=fo;return}x.font=`900 ${fz}px ${fam}`;if(s.s){x.translate(20,20);x.transform(1,0,s.s,1,0,0);x.translate(-20,-20)}},pad=s.f==='pix'?3.2:s.f==='seg'?4:6.5;let w=14.6;
+ const gr=x=>{if(un)return s.d==='brush'||id==='galaxy'?C[1]:C[0];const g=ico?x.createLinearGradient(0,-8,0,8):x.createLinearGradient(0,11,0,30);g.addColorStop(0,C[0]);g.addColorStop(.5,C[1]);g.addColorStop(1,C[2]);return g};
  const e=mk(x=>{F(x);x.strokeStyle=x.fillStyle=o;if(s.g){x.shadowColor=s.g[cr];x.shadowBlur=7*S1}
   if(ico){x.translate(23,22);x.beginPath();SKI[s.k](x);x.lineWidth=s.k==='snow'?3.2:4.4;x.stroke();x.fill();return}sknOut(x,s,o,0);w=x.measureText(ch).width;sknCh(x,ch,s.f,pad);if(s.g)sknCh(x,ch,s.f,pad)});
  const f=mk(x=>{F(x);if(ico){x.translate(23,22);x.beginPath();SKI[s.k](x);x.fillStyle=gr(x);x.fill();sknDetail(x,s.k,s.k==='seal'?'#fff4e8':s.k==='flower'?'#ffe86a':o);return}
@@ -8087,7 +8093,7 @@ function sknG(id,ch,k,i=0,fn=OPT.dfont){
   const D=SKD[s.d];if(D&&!(s.dn&&cr)){x.globalCompositeOperation='source-atop';x.save();D(x,s);x.restore();x.globalCompositeOperation='source-over'}
   if(s.i&&!s.f?.includes?.('pix')){const y=mk(z=>{F(z);z.strokeStyle=s.i;sknCh(z,ch,null,1.5);z.globalCompositeOperation='destination-in';z.fillStyle='#000';sknCh(z,ch,null,0)});x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=.75;x.drawImage(y,0,0);x.restore()}
   sknOut(x,s,o,1)});
- return DST.g[q]={e,f,w:fo?fo.w:/\d/.test(ch)?14.6:ico?14:Math.max(6,w-.5)}}
+ return DST.g[q]={e,f,w:fo?fo.w:/\d/.test(ch)?14.6:ico?14:un?16.5:ch===','||ch==='.'?6.5:Math.max(6,w-.5)}}
 /* 文字のならびを描く。h＝字の大きさ（ふつう25） */
 function sknDraw(x,id,s,cx0,y0,k,h=25,fn=OPT.dfont){
  const z=h/25,A=[...s].map((q,i)=>sknG(id,q,k,i,fn)),w=A.reduce((a,g)=>a+g.w,0)*z,X=cx0-w/2,Y=y0-30*z,D=40*z;

@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v205</div>
+<div id="ver">v207</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v205';
+const VER='v207';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1904,10 +1904,14 @@ let AC=null,BUF={},lastPlay={},bgmEl=null,bgmKey='';
 let SEOUT=null,seReady=0;/* 何回当たっても、技1つにつき「はじめの1発」をしっかり鳴らす。長い連打は、とちゅうで小さくもう1回だけ */
 const WSF={slash:'ws',lance:'wl',crystal:'wc',flame:'wf',star:'wt'},WSG={t:0,l:''};
 /* 自分の攻撃技：ひとつながりの広い音を1回。何個も一斉に出しても、重ねすぎない */
-function washSnd(id,sk){if(!sk.m||sk.ult)return;const n=performance.now(),big=(sk.hits||1)>=3||(sk.n||1)>=4;if(!big||n-WSG.t<560)return;const k=WSF[PXK[id]]||'ws';if(!sfOk[k])return;WSG.t=n;sfx(k,sk.n>1?.8:.7,.95+Math.random()*.1)}
-const HSF={slash:'hs',lance:'hl',crystal:'hc',flame:'hf',star:'ht'},HSK={},HSG={t:0,c:0,i:0};
-function hitSnd(sk,cr,idx){const now=performance.now(),id=sk&&sk.id||'basic',h=HSK[id]=HSK[id]||{t:0,n:0};if(now-h.t>420)h.n=0;const gap=h.n?300:0;if(h.n>=2||now-h.t<gap||now-HSG.t<290)return;if(!h.n||now-h.t>=300){const first=!h.n;h.n++;h.t=now;HSG.t=now;
- const f=HSF[typeof PXK!=='undefined'&&PXK[id]]||'hs',k=f+(1+(HSG.i++&1));if(!sfOk[k]){sfx(cr?'crit':'hit',.5);return}const v=.92+Math.random()*.16;sfx(k,(first?.6:.3)*v,.97+Math.random()*.06);if(cr&&first&&now-HSG.c>900){HSG.c=now;sfx('crit',.42,1.02)}}}
+function washSnd(id,sk){if(!sk.m||sk.ult)return;const n=performance.now(),big=(sk.hits||1)>=3||(sk.n||1)>=4;if(!big||n-WSG.t<560)return;const k=WSF[PXK[id]]||'ws';if(!sfOk[k])return;WSG.t=n;sfx(k,sk.n>1?.7:.6,.95+Math.random()*.1)}
+const HSF={slash:'hs',lance:'hl',crystal:'hc',flame:'hf',star:'ht'},HSK={},HSG={t:0,c:0,i:0,f:-1e9};
+/* v207 当たるたびに鳴らす。1発目はしっかり、続きは短く歯切れよく。同じ瞬間に何体に当たっても1回、1秒に最大22回。たくさん続く時は少しずつ小さくして、うるさくならないようにする */
+function hitSnd(sk,cr,idx){const now=performance.now(),id=sk&&sk.id||'basic',h=HSK[id]=HSK[id]||{t:0,n:0};if(now-h.t>420)h.n=0;const first=!h.n&&now-HSG.f>200;if(now-HSG.t<(first?30:45))return;h.n++;h.t=now;HSG.t=now;if(first)HSG.f=now;
+ const Q=HSG.q=(HSG.q||[]).filter(t=>now-t<900);Q.push(now);const f=HSF[typeof PXK!=='undefined'&&PXK[id]]||'hs',k=f+(1+(HSG.i++&1));if(!sfOk[k]){sfx(cr?'crit':'hit',.5);return}
+ if(first)sfx(k,.6*(.92+Math.random()*.16),.97+Math.random()*.06);else hitTick(k,(cr?.4:.32)/(1+Math.max(0,Q.length-5)*.05),.98+Math.random()*.04);if(cr&&now-HSG.c>900){HSG.c=now;sfx('crit',.42,1.02)}}
+/* 続きのヒット：同じ音の頭だけを、短く切って鳴らす */
+function hitTick(k,vol,rate){const a=AC;if(!a||!OPT.se||!BUF[k])return;const q=seMeas(k),V=OPT.se*Math.pow(vol,.6)*.8*q.g,t=a.currentTime,g=a.createGain(),s=a.createBufferSource();g.gain.setValueAtTime(V,t);g.gain.setValueAtTime(V,t+.03);g.gain.exponentialRampToValueAtTime(V*.02,t+.11);g.connect(SEOUT||a.destination);s.buffer=BUF[k];s.playbackRate.value=rate;s.connect(g);s._d=V;s.start(t,q.off,.13)}
 const HTS={n:0,t:0,l:''},SEGAP={kira1:70,kira2:70,hit:125,crit:185,kill:380,coin:110,item:110,jackpot:500},ATK=new Set('slash slash2 blade thrust zap glass stars boom bolt dash swing magic fireball ice chain punch hammer bow bowH volley throw ping fan firework taiko tele flower fan psn fall wind nature dark holy air gravity bell song clock cheer charge ping flower'.split(' '));for(const k of ATK)SEGAP[k]=260;
 /* 効果音の出口：いくつ重なっても急に大きくならないようにおさえる */
 function seBus(C,to){const c=C.createDynamicsCompressor(),g=C.createGain();c.threshold.value=-11;c.knee.value=4;c.ratio.value=12;c.attack.value=.002;c.release.value=.12;g.gain.value=SEPOST;c.connect(g);g.connect(to||C.destination);return c}
@@ -7034,9 +7038,9 @@ const macNg=id=>!SK[id]||/^(pas|pbuff|buff)$/.test(SK[id].t);
 function macPick(kind){
  const p=P,own=lineage(p.job).flatMap(j=>JOBS[j].skills).filter(k=>SK[k]&&p.sk[k]>0),tot=k=>{const s=skUp(k)||SK[k];return s.m*(s.hits||1)*(s.mh||1)*(1+(s.gr||.06)*(p.sk[k]-1))};
  const sum=own.filter(k=>SK[k].t==='summon'),kb=sum.filter(k=>SK[k].kb).pop(),S=[...(kb?[kb]:[]),...sum.filter(k=>!SK[k].kb).slice(-2)];
- const fight=own.filter(k=>SK[k].m&&!SK[k].ult&&/^(melee|proj|zone|dash)$/.test(SK[k].t)),hunt=fight.filter(k=>(SK[k].n||1)>=3),val=kind==='h'?k=>tot(k)*Math.min(12,SK[k].n||1):tot;
- let L=(kind==='h'&&hunt.length?hunt:fight).sort((a,b)=>val(b)/Math.max(.3,(skUp(b)||SK[b]).cd)-val(a)/Math.max(.3,(skUp(a)||SK[a]).cd));L=L.slice(0,MAC_K);
- return[...S,...L].slice(0,MAC_K)}
+ const fight=own.filter(k=>k!=='bash'&&SK[k].m&&!SK[k].ult&&/^(melee|proj|zone)$/.test(SK[k].t))/* v206 前へ進む技（dash）は入れない */,hunt=fight.filter(k=>(SK[k].n||1)>=3),val=kind==='h'?k=>tot(k)*Math.min(12,SK[k].n||1):tot;
+ /* v207 1回で当たる合計の威力が高い順（ボス用は、ボス用の技が先）。召喚は最後の枠に入れる */const bs=k=>kind==='b'&&SK[k].bs?1:0;const L=(kind==='h'&&hunt.length?hunt:fight).sort((a,b)=>bs(b)-bs(a)||tot(b)-tot(a));
+ return[...L.slice(0,MAC_K-S.length),...S]}
 function macAuto(kind){
  const L=macPick(kind);if(!L.length||!L.some(k=>SK[k].m&&SK[k].t!=='summon')){toast('まだ、ならべられる攻撃の技がありません');return}
  let n=macLen(macTab)?P.mac.findIndex((_,i)=>!macLen(i)):macTab;if(n<0){toast('空いているマクロがありません。どれかを空にしてね');return}
@@ -7603,6 +7607,8 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v207','12/25','当たった音・おまかせマクロ',['マクロの「おまかせ」は、20枠に強い技から順に入るようになりました。「ぶちかまし」は入りません','攻撃が敵に当たるたびに、当たった音が鳴るようになりました。連続ヒットは「ザザザザッ」と続けて鳴ります']],
+['v206','12/25','おまかせマクロ',['マクロの「おまかせ」に、使うと前へ進んでしまう技（ミラージュステップなど）が入らなくなりました。自分で入れることはできます','そのぶん弱くならないように、剣聖・パラディン・暗黒騎士・暗殺者・兵団・アミューズメントスタッフ・忍者の3〜5次の、ほかの攻撃技を強くしました']],
 ['v205','12/25','アプリ版の案内',['「もう入れた」ボタンをなくしました。タイトルの案内は、アプリで開いた時だけ出なくなります']],
 ['v204','12/25','新しい職業「忍者」',['盗賊の新しい2次職「忍者」が出ました（Lv.50から、10次まで全部あります）。先生は霧の街のシグレです','範囲はせまいかわりに、足が25%速く、移動技もすぐまた使えます','技がだれにもとどかない時は、向いている方の近くの敵の目の前へ、一瞬で移ってから斬ります（瞬身）','残りHPが3割より少なくなった雑魚は、その場で倒します','転職する前に「試す」「技を体験する」で遊べます']],
 ['v203','12/25','アプリ版のインストール',['「アプリ版をインストール」を押すと、すぐにインストールの確認が出るようになりました（新しいChrome・Edge・Android）。iPhoneは入れ方が出ます','入れ方の画面を閉じると、キャラ画面に進んでしまうのを直しました']],
@@ -8426,6 +8432,8 @@ for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||!(d.exp>0))
 for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||d.boss||!(d.exp>0)||d.lv<=60)continue;d.hp=Math.round(hp197([[59,1],...T],d.lv))}}
 /* v204 忍者：範囲はせまい（ふつうの約75%）。移動技はすぐまた使える */
 for(const k of new Set(lineage('nin10').filter(j=>JOBS[j].tier>=2).flatMap(j=>JOBS[j].skills))){const s=SK[k];if(s.t==='mv'){s.cd=+(s.cd*.7).toFixed(3);if(s.r)s.r=Math.round(s.r*1.12);continue}if(!s.m||s.ult)continue;for(const q of['r','h','bk'])if(s[q]>0)s[q]=Math.round(s[q]*.75);const T=+(k.match(/^nin(\d+)/)||[0,2])[1];s.m=+(s.m*(s.bs?(T<7?.9:.88):T<5?1.02:T<6?1.08:1.25)).toFixed(5)}
+/* v206 おまかせのマクロから前へ進む技が抜けて弱くなる系統は、3〜5次の残りの技を強くして、前と同じ強さにする */
+for(const[e,x]of Object.entries({muk10:1.26,seijo10:1.22,ank10:1.2,hei10:1.2,kai10:1.18,shi10:1.2,nin10:1.13}))for(const j of lineage(e))if(JOBS[j].tier>2&&JOBS[j].tier<6)for(const k of JOBS[j].skills){const s=SK[k];if(s.m&&!s.ult&&/^(melee|proj|zone)$/.test(s.t))s.m=+(s.m*x).toFixed(5)}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

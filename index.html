@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v199</div>
+<div id="ver">v200</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v199';
+const VER='v200';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2602,12 +2602,12 @@ function gainExp(e){
 function heal(a,quiet,over){if(P.hp<=0)return;if(pvHot())a*=.3;const p=P,cap=over?p.mhp*1.5:p.mhp,b=p.hp;p.hp=Math.min(Math.max(cap,p.hp),p.hp+a);if(!quiet&&p.hp>b)popText(p.x,p.y-96,String(Math.round(p.hp-b)),'#6ae08a',20)}
 /* ボスの攻撃は最大HPの割合。ふつうの攻撃：狩場のボス26%・部屋のボス32%。突進は×1.4、たたきつけと衝撃波は×1.6。防御が高いと最大3割減、低いと最大2割5分増 */
 function bossPct(d){const a=d.atk0||d.atk,r=a/(a+P.def*1.1);return(d.room?.32:.26)*(d.mul||1)*Math.max(.7,Math.min(1.25,r/.45))}
-/* v162 Lv400から上の雑魚：最大HPの割合。400→500で少しずつ、500からは強化した装備の人で約30%。固い職は少なく、弱い装備だと多い */
-function mobPct(d){const a=d.atk0||d.atk,r=a*a/(a+P.def*1.1)*.85/P.mhp,t=Math.max(0,Math.min(1,(d.lv-400)/100)),u=r/(.055-.022*Math.max(0,Math.min(1,(d.lv-500)/400))),q=.3*Math.max(.4,Math.min(1.6,Math.pow(u,u<1?.2:.27)));return Math.min(.6,(r+(Math.max(q,r)-r)*t)*(d.mul||1))}
+/* v200 雑魚の攻撃：最大HPの割合。そのレベルまで順に育てた平均的な装備で、1発約30%。固い職は少なく、弱い装備だと多い。Lv30までは少しずつ上がる */
+function mobPct(d){const a=d.atk0||d.atk,r=a*a/(a+P.def*1.1)*.85/P.mhp,t=Math.max(0,Math.min(1,d.lv/30)),u=r/hp197([[1,.04],[15,.037],[45,.025],[60,.0177],[100,.0125],[160,.0155],[250,.0132],[400,.0099],[401,.0099],[450,.0133],[500,.0191],[600,.017],[700,.0158],[800,.0133],[900,.0112],[1000,.0083]],d.lv),q=.345*Math.max(.5,Math.min(1.5,Math.pow(u,.22)));return Math.min(.6,(r+(Math.max(q,r)-r)*t)*(d.mul||1))}
 function hurt(m,sx){
  const p=P;if(p.inv>0&&(!m.burn||p.inv>1.15)||p.god>0||p.hp<=0)return;
  if(!m.burn&&Math.random()<p.eva){popText(p.x,p.y-90,'MISS','#cfe',18);sfx('dodge',.7);p.inv=.5;p.evaded=1.5;return}
- const bp=m.d.boss?bossPct(m.d):m.d.lv>400&&!TRIAL?mobPct(m.d):0;let d=Math.max(1,Math.round((bp?p.mhp*bp:m.d.atk*m.d.atk/(m.d.atk+p.def*1.1)*.85)*(.9+Math.random()*.2)));
+ const bp=m.d.boss?bossPct(m.d):(m.d.lv>400||m.d.exp>0)&&!TRIAL?mobPct(m.d):0;let d=Math.max(1,Math.round((bp?p.mhp*bp:m.d.atk*m.d.atk/(m.d.atk+p.def*1.1)*.85)*(.9+Math.random()*.2)));
  d=Math.max(1,Math.round(d*(1-Math.min(bp?.45:.6,(p.pas?.dr||0)+pbv('dr')))));
  if(inDome(p.x,p.y))d=Math.max(1,Math.round(d*.6));{const mg=Math.min(.9,p.pas?.mg||0),q=Math.min(Math.floor(p.mp),Math.round(d*mg));if(q>0){p.mp-=q;d-=q;popText(p.x+34,p.y-70,'MP -'+q,'#8ac0ff',14)}}
  const kbr=Math.min(.95,(p.pas?.kbr||0)),stand=Math.random()<kbr;
@@ -7546,6 +7546,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v200','12/25','雑魚のHPと攻撃力',['雑魚のHPを、平均的な装備で狩り用マクロを使うとワンパンくらいになるように、レベルごとに合わせ直しました','雑魚の攻撃は、全部のレベルで、1発で最大HPの約3割へります（平均的な装備の時）。Lv30までは少しずつ上がります。防御が低いともっとへるので、装備をそろえましょう']],
 ['v199','12/25','雑魚はワンパン・ボスは長く',['全部の狩場の雑魚を、順に進めて強化した平均的な装備なら、主な技1回くらいで倒せるHPにしました','Lv120からのボスのHPをさらに多くしました。下のほうのボスほど長く戦えます']],
 ['v198','12/25','下のほうのグループボス',['Lv120〜840のグループボスのHPを多くして、もう少し長く戦えるようにしました。とくにLv155〜490のボスが長くなりました']],
 ['v197','12/25','敵とボスの強さの見直し',['Lv200より先の敵とボスのHPを、レベルが上がるほど多くしました。2〜3段前のレジェンド装備に、緑の能力をそろえたくらいで、ちょうどいい手ごたえです','後半ほど、装備の強化・上限・緑の能力をそろえないと勝てません。サイコロで、攻撃力や魔力、自分の職業の能力をねらうのがおすすめです','ボス用の技の強さを、職業どうしで近づけました','「技を体験する」の装備も強くなりました']],
@@ -8343,6 +8344,9 @@ for(const e in BAL197)for(const k of new Set(lineage(e).flatMap(j=>JOBS[j].skill
 f:[[110,1],[120,1.5],[155,1.6],[200,2],[250,1.8],[300,1.8],[395,1.6],[495,1.5],[595,1.25],[695,1.15],[795,1.1],[895,1]],
 r:[[110,1],[120,1.5],[155,1.55],[240,1.6],[300,1.55],[380,1.4],[440,1.28],[490,1.18],[590,1.13],[690,1.1],[790,1.07],[890,1.08],[940,1]]};
 for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||!(d.exp>0))continue;d.hp=Math.max(1,Math.round(d.hp*hp197(T[d.room?'r':d.boss?'f':'m'],d.lv)))}}
+/* v200 雑魚のHP：順に育てた平均的な装備で、狩り用マクロを押しっぱなしにした時に、約9割が1秒以内に倒れる強さ。転職で強くなる所で段がつく。Lv60より下はv199のまま */
+{const T=[[60,3390],[80,4500],[95,7000],[100,15000],[130,26000],[160,38000],[195,55000],[200,130000],[250,235000],[290,290000],[300,340000],[390,520000],[400,900000],[490,1450000],[500,2600000],[590,3600000],[600,6000000],[690,8200000],[700,11500000],[790,15500000],[800,22000000],[890,30000000],[900,40000000],[1000,48000000]];
+for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||d.boss||!(d.exp>0)||d.lv<=60)continue;d.hp=Math.round(hp197([[59,1],...T],d.lv))}}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

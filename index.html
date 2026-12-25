@@ -387,7 +387,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v178</div>
+<div id="ver">v179</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -682,7 +682,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v178';
+const VER='v179';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1870,10 +1870,10 @@ let AC=null,BUF={},lastPlay={},bgmEl=null,bgmKey='';
 let SEOUT=null,seReady=0;/* 何回当たっても、技1つにつき「はじめの1発」をしっかり鳴らす。長い連打は、とちゅうで小さくもう1回だけ */
 const WSF={slash:'ws',lance:'wl',crystal:'wc',flame:'wf',star:'wt'},WSG={t:0,l:''};
 /* 自分の攻撃技：ひとつながりの広い音を1回。何個も一斉に出しても、重ねすぎない */
-function washSnd(id,sk){if(!sk.m||sk.ult)return;const n=performance.now(),big=(sk.hits||1)>=3||(sk.n||1)>=4;if(!big||n-WSG.t<560)return;const k=WSF[PXK[id]]||'ws';if(!sfOk[k])return;WSG.t=n;sfx(k,sk.n>1?.8:.7,.95+Math.random()*.1)}
+function washSnd(id,sk){if(!sk.m||sk.ult)return;const n=performance.now(),big=(sk.hits||1)>=3||(sk.n||1)>=4;if(!big||n-WSG.t<560)return;const k=WSF[PXK[id]]||'ws';if(!sfOk[k])return;WSG.t=n;sfx(k,sk.n>1?.42:.36,.95+Math.random()*.1)}
 const HSF={slash:'hs',lance:'hl',crystal:'hc',flame:'hf',star:'ht'},HSK={},HSG={t:0,c:0,i:0};
 function hitSnd(sk,cr,idx){const now=performance.now(),id=sk&&sk.id||'basic',h=HSK[id]=HSK[id]||{t:0,n:0};if(now-h.t>420)h.n=0;const gap=h.n?300:0;if(h.n>=2||now-h.t<gap||now-HSG.t<290)return;if(!h.n||now-h.t>=300){const first=!h.n;h.n++;h.t=now;HSG.t=now;
- const f=HSF[typeof PXK!=='undefined'&&PXK[id]]||'hs',k=f+(1+(HSG.i++&1));if(!sfOk[k]){sfx(cr?'crit':'hit',.5);return}const v=.92+Math.random()*.16;sfx(k,(first?.6:.3)*v,.97+Math.random()*.06);if(cr&&first&&now-HSG.c>900){HSG.c=now;sfx('crit',.42,1.02)}}}
+ const f=HSF[typeof PXK!=='undefined'&&PXK[id]]||'hs',k=f+(1+(HSG.i++&1));if(!sfOk[k]){sfx(cr?'crit':'hit',.5);return}const v=.92+Math.random()*.16;sfx(k,(first?.8:.5)*v,.98+Math.random()*.04);if(cr&&first&&now-HSG.c>900){HSG.c=now;sfx('crit',.42,1.02)}}}
 const HTS={n:0,t:0,l:''},SEGAP={kira1:70,kira2:70,hit:125,crit:185,kill:380,coin:110,item:110,jackpot:500},ATK=new Set('slash slash2 blade thrust zap glass stars boom bolt dash swing magic fireball ice chain punch hammer bow bowH volley throw ping fan firework taiko tele flower fan psn fall wind nature dark holy air gravity bell song clock cheer charge ping flower'.split(' '));for(const k of ATK)SEGAP[k]=260;
 /* 効果音の出口：いくつ重なっても急に大きくならないようにおさえる */
 function seBus(C,to){const c=C.createDynamicsCompressor(),g=C.createGain();c.threshold.value=-11;c.knee.value=4;c.ratio.value=12;c.attack.value=.002;c.release.value=.12;g.gain.value=SEPOST;c.connect(g);g.connect(to||C.destination);return c}
@@ -7483,6 +7483,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v179','12/25','当たった音をダムダムに',['敵に当たった音が、軽い太鼓のような「ダムダムッ」になりました。職業の系統ごとに、少しずつ高さがちがいます','技のうねりの音は、ひかえめにしました']],
 ['v178','12/25','拾う音を軽く',['アイテムを拾った時の「キラーン」を、短くて軽い音にしました。大きさも少しひかえめです']],
 ['v177','12/25','拾う音の高さを一定に',['アイテムを拾った時の「キラーン」が、続けて拾っても、いつも同じ音・同じ高さで鳴ります。コインの音も同じです']],
 ['v176','12/25','狩りの音をすっきり',['技の音が、ひとつながりの大きなうねりになりました。いくつも一斉に使っても、細かい音が重なりません','「キラーン」を、すばやく駆け上がって澄んだ音がのびる形に作り直しました']],

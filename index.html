@@ -45,6 +45,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wmx .wmb button b{display:block;font-size:14px}.wmx .wmb button small{font-size:10.5px;color:#8fa6c0!important}
 .wmx .wmb button.on{background:linear-gradient(#ffe08a,#e8b04a);color:#2a1c08;border-color:#fff0c0}.wmx .wmb button.on small{color:#5a3e10!important}
 .ci.eqsum{width:auto;max-width:400px;margin:24px 0 6px}.eqsum .eqh{display:block;font-size:13px;color:#ffe08a;margin-bottom:2px}.eqsum .sec{margin-top:5px}.eqsum .sec b{color:#9af0a0!important}.eqsum .sec b.no{color:#7f93a0!important;font-weight:400}
+.itcp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:5px 0;padding:3px 7px;border-radius:6px;border:1px solid #e8b04a;background:rgba(232,176,74,.16);font-weight:800;color:#ffe9b0}#tip .itcp b{font-size:15px;color:#ffe08a}.cpe{display:block;text-align:right;font-size:12px;line-height:1.3;color:#9af0a0!important}.eqsum .big{margin:0 0 8px}.eqsum .big b{color:#ffe08a}
+#wequip .eqs{width:54px;height:54px}#wequip .eqs .ic.pic{width:45px;height:45px}#wequip .eqsum{margin:20px 0 4px}#wequip .eqsum .big{padding:3px 12px;margin-bottom:5px}#wequip .eqsum .big b{font-size:18px}#wequip .eqsum .sec{padding:4px 10px;margin-top:4px;gap:1px 18px}.ci .big b:has(.cpe){text-align:right}
 .itr{margin:4px 0;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.07);min-width:180px}.itr em{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--c)}.itr div{display:flex;justify-content:space-between;gap:14px;line-height:1.45}#tip .itr b{font-size:12.5px;color:var(--c)}
 .wma{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:38px;gap:5px;width:var(--mw);box-sizing:border-box;min-height:93px;margin-bottom:7px;padding:6px;border-radius:0 0 9px 9px;background:rgba(232,176,74,.16);align-content:start}
 .wma button{position:relative;padding:3px 4px 3px 9px;border-radius:7px;border:1px solid #3a5674;border-left:5px solid var(--c,#e8eef8);background:#16283c;color:#fff;text-align:left;line-height:1.2;min-width:0}.wma button[hidden]{display:none}
@@ -401,7 +403,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v182</div>
+<div id="ver">v183</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -696,7 +698,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v182';
+const VER='v183';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -6045,7 +6047,11 @@ const clsTxt=it=>it.cls?`<br>専用：<b style="color:${canWear(it)?'#9fe0b0':'#
 const cbTxt=it=>it.cb&&it.cb.length?`<br><span style="color:#ffd87a">職業ボーナス：${it.cb.map(o=>`${OPT_N[o.k]} +${optV(o,it)}${o.k==='cri'||o.k==='eva'?'%':''}`).join('　')}</span>`:'';
 /* 今の装備と比べる：付けかえたつもりで能力を計算し、差を出す */
 const itRows=(L,h,c)=>L.length?`<div class="itr" style="--c:${c}">${h?`<em>${h}</em>`:''}${L.map(x=>`<div><span>${x[0]}</span><b>+${x[1]}</b></div>`).join('')}</div>`:'',itOp=(a,it)=>(a||[]).map(o=>[OPT_N[o.k],Number(optV(o,it)).toLocaleString()+(o.k==='cri'||o.k==='eva'?'%':'')]);
-const eqBox=(it,hd)=>`<div class="cmpb">${hd?`<div class="cmph">${hd}</div>`:''}<b style="color:${RAR[it.r].c}">${esc(it.name)}${eqTag(it)}</b><br>${it.enh||it.lim?`<span class="tk">強化 ${it.enh||0}/10　上限解放 ${it.lim||0}/10　能力 ×${eqMul(it).toFixed(2)}</span><br>`:''}${ageTxt(it)}${SLOTS[it.slot]}　レア度：${RAR[it.r].n}<br>必要レベル：<span style="color:${P.lv>=it.lv?'#9fe0b0':'#ff8a7a'}">${it.lv}</span>${clsTxt(it)}${itRows(Object.keys(ST_N).filter(k=>it[k]).map(k=>[ST_N[k],Math.round(it[k]*eqMul(it)).toLocaleString()]),'','#fff')}${itRows(itOp(it.cb,it),'職業ボーナス','#ffd87a')}${itRows(itOp(it.opt,it),'追加の能力','#7ae08a')}<small>売値 ${sellPrice(it).toLocaleString()} G</small></div>`;
+/* 装備を付けたつもり・外したつもりで戦闘力を計算し、その差＝装備の戦闘力。装備中の物は今の欄、ほかは空いている欄（なければ1つ目）で数える */
+function cpWith(eq){const o=P.eq,hp=P.hp,mp=P.mp;try{P.eq=eq;derive();return cpower()}finally{P.eq=o;derive();P.hp=hp;P.mp=mp}}
+function eqCp(it){if(!canWear(it))return null;const key=Object.keys(P.eq).find(k=>P.eq[k]&&(P.eq[k]===it||it.id!=null&&P.eq[k].id===it.id))||freeKey(it.slot);return cpWith({...P.eq,[key]:it})-cpWith({...P.eq,[key]:null})}
+const eqCpAll=()=>cpower()-cpWith({}),eqCpBox=it=>{const v=eqCp(it);return`<div class="itcp"><span>戦闘力</span>${v==null?'<small>この職業では使えない</small>':`<b>+${v.toLocaleString()}</b>`}</div>`};
+const eqBox=(it,hd)=>`<div class="cmpb">${hd?`<div class="cmph">${hd}</div>`:''}<b style="color:${RAR[it.r].c}">${esc(it.name)}${eqTag(it)}</b><br>${it.enh||it.lim?`<span class="tk">強化 ${it.enh||0}/10　上限解放 ${it.lim||0}/10　能力 ×${eqMul(it).toFixed(2)}</span><br>`:''}${ageTxt(it)}${SLOTS[it.slot]}　レア度：${RAR[it.r].n}<br>必要レベル：<span style="color:${P.lv>=it.lv?'#9fe0b0':'#ff8a7a'}">${it.lv}</span>${clsTxt(it)}${eqCpBox(it)}${itRows(Object.keys(ST_N).filter(k=>it[k]).map(k=>[ST_N[k],Math.round(it[k]*eqMul(it)).toLocaleString()]),'','#fff')}${itRows(itOp(it.cb,it),'職業ボーナス','#ffd87a')}${itRows(itOp(it.opt,it),'追加の能力','#7ae08a')}<small>売値 ${sellPrice(it).toLocaleString()} G</small></div>`;
 function eqDiff(it,key){const S=()=>({cp:cpower(),atk:P.atk,mag:P.mag,def:P.def,hp:P.mhp,mp:P.mmp,cri:P.cri*100,eva:P.eva*100}),hp=P.hp,mp=P.mp,old=P.eq[key];derive();const a=S();P.eq[key]=it;derive();const b=S();if(old)P.eq[key]=old;else delete P.eq[key];derive();P.hp=hp;P.mp=mp;
  const N={cp:'戦闘力',...ST_N,cri:'クリティカル率',eva:'回避率'};return Object.keys(N).map(k=>{const pc=k==='cri'||k==='eva',d=pc?Math.round((b[k]-a[k])*10)/10:Math.round(b[k]-a[k]);return d?`<div class="${k==='cp'?'cp':''}"><span>${N[k]}</span><b class="${d>0?'up':'dn'}">${d>0?'▲ +':'▼ '}${d.toLocaleString()}${pc?'%':''}</b></div>`:''}).join('')}
 function eqCompare(it){let key=freeKey(it.slot);if(P.eq[key]&&(it.slot==='ring'||it.slot==='neck'))key=(it.slot==='ring'?['ring1','ring2','ring3','ring4']:['neck1','neck2'])[0];const cur=P.eq[key],ok=canWear(it)&&P.lv>=it.lv,df=eqDiff(it,key);
@@ -6586,7 +6592,7 @@ function renderStat(){
   <div class="mid"><span class="lv">Lv.${p.lv}</span><canvas id="cimg" width="200" height="200" style="width:120px;height:120px;display:block;margin:2px auto"></canvas><span class="jb">${esc(p.name)}</span></div>
   <div><div class="pill"><span>経験値</span><b>${p.lv>=MAX_LV?'MAX':(p.exp/n*100).toFixed(1)+'%'}</b></div><div class="pill"><span>お金</span><b>${p.gold.toLocaleString()}</b></div><div class="pill"><span>ペット</span><b>${PET.on?PETS[PET.on].name:'—'}</b></div></div>
  </div>
- <div class="big"><span>戦闘力</span><b>${cpower().toLocaleString()}</b></div><p style="margin:4px 0 0"><small>レベルが上がると${JOBS[p.job].name}に合った能力が自動で上がります。戦闘力は${useMag(p.job)?'魔法攻撃・防御・HP・MP':'物理攻撃・防御・HP'}・クリティカル・回避・レベルから計算した、強さの目安です。</small></p>
+ <div class="big"><span>戦闘力</span><b>${cpower().toLocaleString()}<small class="cpe">うち装備 +${eqCpAll().toLocaleString()}</small></b></div><p style="margin:4px 0 0"><small>レベルが上がると${JOBS[p.job].name}に合った能力が自動で上がります。戦闘力は${useMag(p.job)?'魔法攻撃・防御・HP・MP':'物理攻撃・防御・HP'}・クリティカル・回避・レベルから計算した、強さの目安です。</small></p>
  <div class="sec"><div><span>HP</span><b>${base('hp')}${g(b.hp)}</b></div><div><span>MP</span><b>${base('mp')}${g(b.mp)}</b></div>
   ${Object.keys(STN).map(k=>`<div><span title="${STN[k][1]}">${STN[k][0]}</span><b>${p.st[k]}${g(b[k])}</b></div>`).join('')}</div>
  <div class="sec"><div><span>物理攻撃</span><b>${base('atk')}${g(b.atk)}</b></div><div><span>魔法攻撃</span><b>${base('mag')}${g(b.mag)}</b></div>
@@ -6632,8 +6638,8 @@ function renderEquip(){
   ${col(['neck1','neck2','cape','shoulder'])}${col(['body','bottom','glove','shoes'])}
  </div>
  <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">${['wpn','sub','belt'].map(cell).join('')}</div>
- <div class="ci eqsum"><b class="eqh">装備で上がっている分</b>${[['hp','mp','str','dex','int','vit'],['atk','mag','def','cri','eva',...Object.keys(OPT_N).filter(k=>b[k]&&!/^(hp|mp|str|dex|int|vit|atk|mag|def|cri|eva)$/.test(k))]].map(L=>`<div class="sec">${L.map(k=>`<div><span>${OPT_N[k]||k}</span><b class="${b[k]?'':'no'}">${b[k]?'+'+(k==='cri'||k==='eva'?Math.round(b[k]*10)/10+'%':Math.round(b[k]).toLocaleString()):'—'}</b></div>`).join('')}</div>`).join('')}</div>
- <small style="display:block;max-width:400px">持ち物から装備をつかんで、同じ部位の枠に置くと装備します。ダブルクリックや右クリックでも装備・解除できます。</small>`;
+ <div class="ci eqsum"><div class="big"><span>装備の戦闘力</span><b>+${eqCpAll().toLocaleString()}</b></div><b class="eqh">装備で上がっている分</b>${[['hp','mp','str','dex','int','vit'],['atk','mag','def','cri','eva',...Object.keys(OPT_N).filter(k=>b[k]&&!/^(hp|mp|str|dex|int|vit|atk|mag|def|cri|eva)$/.test(k))]].map(L=>`<div class="sec">${L.map(k=>`<div><span>${OPT_N[k]||k}</span><b class="${b[k]?'':'no'}">${b[k]?'+'+(k==='cri'||k==='eva'?Math.round(b[k]*10)/10+'%':Math.round(b[k]).toLocaleString()):'—'}</b></div>`).join('')}</div>`).join('')}</div>
+ <small style="display:block;max-width:400px;line-height:1.35">持ち物からつかんで枠に置くと装備。ダブルクリックや右クリックでも、装備・解除できます。</small>`;
  const x=$('eqman').getContext('2d');swapCtx(x,()=>{x.save();x.translate(96,262);x.scale(2.4,2.4);drawChibi(0,0,1,'stand',0,myLook(),1,'ch_'+p.job);x.restore()});
 }
 /* ===== 持ち物：ページ分け（24枠ずつ）／全部表示（その種類の枠を全部） ===== */
@@ -7505,6 +7511,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v183','12/25','装備の戦闘力が見えるように',['装備の窓に、付けている装備ぜんぶの「装備の戦闘力」が出ます。能力の窓の戦闘力にも「うち装備」が出ます','装備にのせた時の説明に、その装備1つの戦闘力（＋いくつ）が出ます。強化する前と後もくらべられます']],
 ['v182','12/25','ワールドマップと装備の窓を見やすく',['装備の窓の「装備で上がっている分」を、能力の窓と同じように2列にならべました。装備にのせた時の説明も、能力を1行ずつ、数字を右にそろえました','上の段で「世界」、下の段でその世界の「地方」をえらべるようになりました。地方はレベルの低い順です','今いる所に「ココ」、今のレベルに合う所に「おすすめ」の印がつきます']],
 ['v181','12/25','戦いの音を前の感じに',['戦いの音を、v176の感じに戻しました。太鼓のタムのように聞こえる所だけ、やわらかい音に入れかえています']],
 ['v180','12/25','攻撃の音を軽く',['攻撃の音から、太鼓のような低い「ドン」をなくしました。技は「シュワッ」、当たった音は短い「シャッ」と、軽い音になりました']],

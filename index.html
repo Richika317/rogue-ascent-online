@@ -404,7 +404,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v185</div>
+<div id="ver">v186</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -699,7 +699,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v185';
+const VER='v186';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -3274,8 +3274,8 @@ function updatePet(dt){
  // 自動で拾う
  PET.pk-=dt;
  const pd=PETS[PET.on]||{};
- if(PET.s.pick&&PET.pk<=0){PET.pk=pd.magnet?.12:.25;const R=pd.range||150,list=[],ox=pd.roam?PET.x:p.x,l0=PET.lx==null||Math.abs(PET.lx-ox)>600?ox:PET.lx;/* 拾う中心は自分（ころまるだけは、歩いて取りに行く） */
-  for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||c.own||c.rem||petSkip(c))continue;const pa=Math.min(l0,ox),pb=Math.max(l0,ox),nx=Math.max(pa,Math.min(pb,c.x)),d=Math.hypot(c.x-(pd.magnet?p.x:nx),(c.y-(pd.roam?PET.y:p.y))*(pd.magnet?.6:1.5));if(d<R)list.push([d,c])}PET.lx=ox;
+ if(PET.s.pick&&PET.pk<=0){PET.pk=pd.magnet?.12:.25;const R=pd.range||150,list=[];
+  for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||c.own||c.rem||petSkip(c))continue;const pa=Math.min(PET.lx??PET.x,PET.x),pb=Math.max(PET.lx??PET.x,PET.x),nx=Math.max(pa,Math.min(pb,c.x)),d=Math.hypot(c.x-(pd.magnet?p.x:nx),(c.y-PET.y)*(pd.magnet?.6:1.5));if(d<R)list.push([d,c])}PET.lx=PET.x;
   {let gd=0,k=0;pkMute=0;pkIt=0;const one=PKC.t;list.sort((a,b)=>a[0]-b[0]).slice(0,60).forEach(([,c])=>{const v=coins.includes(c)?c.v:0;if(collect(c,list.length>1)){gd+=v;k++;pkMute=1;if(pd.magnet)c.ft=.35}});pkMute=0;if(pkIt&&(PKC.t===one||pkIt.cat==='eq'&&pkIt.r>=3))pkSnd(pkIt);if(gd&&list.length>1)slog(`${gd.toLocaleString()} G を手に入れました`,'gd')}}
  // 自動回復
  if(PET.s.heal&&p.hp>0&&p.potT<=0){
@@ -6855,14 +6855,13 @@ function renderShop(){
  w.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{const g=gs[+b.dataset.b];if(g.chair)return chairAsk(g);if(b.dataset.q==='ask')buyAsk(g);else{buy(g,1);refreshWins();persist()}}));
  w.querySelectorAll('.gd').forEach((r,k)=>r.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;const g=gs[k];if(!g||g.own)return;if(g.chair)return chairAsk(g);if(!g.eq&&!g.pet)buyAsk(g);else{buy(g,1);refreshWins();persist()}}));
 }
-/* 「拾う範囲」にマウスをのせている間（スマホは押して4秒）、自分を中心に範囲を描く。形は本当に拾う計算と同じ */
+/* 「拾う範囲」にマウスをのせている間（スマホは押して4秒）、自分を中心に範囲を描く。広さを見るためだけの表示で、拾う動き（ペットが中心）は変えない */
 const PRG={id:null,t:0};
 function prgNow(){let id=null;if(isOpen('petw')){const h=document.querySelector('[data-prg]:hover');id=h&&matchMedia('(hover:hover)').matches?h.dataset.prg:performance.now()<PRG.t?PRG.id:null}const e=WIN.petw&&WIN.petw.el;if(e)e.classList.toggle('prgon',!!id);return id}
 function drawPrg(){const id=prgNow(),d=id&&PETS[id];if(!d||!P)return;const R=d.range||150,rx=d.roam?150:R,ry=d.roam?60:d.magnet?R/.6:R/1.5,x=P.x,y=P.y,t=performance.now()/1000,path=()=>{cx.beginPath();if(d.roam)cx.roundRect(x-rx,y-ry,rx*2,ry*2,14);else cx.ellipse(x,y,rx,ry,0,0,Math.PI*2)};
  cx.save();path();const g=cx.createRadialGradient(x,y,0,x,y,Math.max(rx,ry));g.addColorStop(0,'rgba(120,255,200,.10)');g.addColorStop(1,'rgba(120,255,200,.26)');cx.fillStyle=g;cx.fill();
  cx.lineWidth=5;cx.strokeStyle='rgba(6,40,34,.75)';path();cx.stroke();cx.lineWidth=2.5;cx.strokeStyle='#a8ffdc';cx.setLineDash([14,8]);cx.lineDashOffset=-t*26;path();cx.stroke();cx.setLineDash([]);
  cx.lineWidth=2;cx.strokeStyle='#fff';cx.beginPath();cx.moveTo(x-rx,y);cx.lineTo(x+rx,y);cx.globalAlpha=.45;cx.stroke();cx.globalAlpha=1;
- for(const c of [...coins,...drops]){const q=(c.y-y)*(d.magnet?.6:1.5),ok=d.roam?Math.abs(c.x-x)<=150&&Math.abs(c.y-y)<=60:Math.hypot(c.x-x,q)<R;if(!ok||c.fly||c.own||petSkip(c))continue;cx.strokeStyle='#fff6b0';cx.lineWidth=2;cx.beginPath();cx.arc(c.x,c.y-10,15,0,Math.PI*2);cx.stroke()}
  cx.font="800 14px 'Noto Sans JP',sans-serif";cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#06281f';cx.fillStyle='#d8fff0';const s=`${d.name}が拾う範囲　左右 ${rx}`,ty=Math.max(cam.y+30,y-ry-10);cx.strokeText(s,x,ty);cx.fillText(s,x,ty);cx.restore()}
 function renderPet(){
  const w=WIN.petw.body,s=PET.s;
@@ -7522,8 +7521,9 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v186','12/25','ペットの拾い方を元に戻しました',['ペットの拾い方を、前と同じ（ペットが中心）に戻しました。「◎ 拾う範囲」の表示は、広さを見るためのものです']],
 ['v185','12/25','タブの音をなくしました',['チャット・持ち物・スキル・ワールドマップなどのタブを押しても、ボタンの音が鳴らなくなりました。ふつうのボタンは今まで通りです']],
-['v184','12/25','ペットの拾う範囲が見えるように',['ペットの窓の「◎ 拾う範囲」にマウスをのせると、自分を中心に、拾う範囲が画面に出ます（スマホは押すと4秒出ます）。範囲の中の落とし物には丸がつきます','ペットが拾う範囲の中心を、ペットではなく自分にしました。広さは同じです（ころまるは、今まで通り歩いて取りに行きます）']],
+['v184','12/25','ペットの拾う範囲が見えるように',['ペットの窓の「◎ 拾う範囲」にマウスをのせると、自分を中心に、拾う範囲が画面に出ます（スマホは押すと4秒出ます）']],
 ['v183','12/25','装備の戦闘力が見えるように',['装備の窓に、付けている装備ぜんぶの「装備の戦闘力」が出ます。能力の窓の戦闘力にも「うち装備」が出ます','装備にのせた時の説明に、その装備1つの戦闘力（＋いくつ）が出ます。強化する前と後もくらべられます']],
 ['v182','12/25','ワールドマップと装備の窓を見やすく',['装備の窓の「装備で上がっている分」を、能力の窓と同じように2列にならべました。装備にのせた時の説明も、能力を1行ずつ、数字を右にそろえました','上の段で「世界」、下の段でその世界の「地方」をえらべるようになりました。地方はレベルの低い順です','今いる所に「ココ」、今のレベルに合う所に「おすすめ」の印がつきます']],
 ['v181','12/25','戦いの音を前の感じに',['戦いの音を、v176の感じに戻しました。太鼓のタムのように聞こえる所だけ、やわらかい音に入れかえています']],

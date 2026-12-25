@@ -350,7 +350,7 @@ div.trw .trr{row-gap:3px}
   </div>
   <div id="tvr"><button id="appb" style="display:none"><img src="app/icon-192.png" alt="" width="38" height="38"><span><b>アプリ版をインストール</b><small>アイコンからすぐ遊べる・全画面で広い</small></span></button><a id="secr" href="https://elevenlabs.io" target="_blank" rel="noopener">効果音：elevenlabs.io</a><button id="pnb">パッチノート</button><span id="tver"></span></div>
  </div>
- <div id="appd" role="dialog" aria-modal="true" aria-label="アプリ版の入れ方"><div><img src="app/icon-192.png" alt="" width="64" height="64"><h2>アプリ版の入れ方</h2><button id="appgo" style="display:none;margin:4px 0 12px;padding:10px 22px;border-radius:12px;border:2px solid #ffe08a;background:linear-gradient(#ffb84a,#e8842a);color:#fff;font-weight:800;font-size:16px;cursor:pointer">今すぐインストール</button><ol id="appt"></ol><p>アプリ版は、ブラウザ版とセーブが別になることがあります。先に<b>Googleでログイン</b>しておくと、同じキャラで遊べます。</p><div><button id="appok">もう入れた</button><button id="appx">閉じる</button></div></div></div>
+ <div id="appd" role="dialog" aria-modal="true" aria-label="アプリ版の入れ方"><div><img src="app/icon-192.png" alt="" width="64" height="64"><h2>アプリ版の入れ方</h2><button id="appgo" style="display:none;margin:4px 0 12px;padding:10px 22px;border-radius:12px;border:2px solid #ffe08a;background:linear-gradient(#ffb84a,#e8842a);color:#fff;font-weight:800;font-size:16px;cursor:pointer">今すぐインストール</button><ol id="appt"></ol><p>アプリ版は、ブラウザ版とセーブが別になることがあります。先に<b>Googleでログイン</b>しておくと、同じキャラで遊べます。</p><div><button id="appx">閉じる</button></div></div></div>
  <div class="scr" id="scrP">
   <h2>パッチノート</h2><p id="pnv"></p>
   <div id="pnl" tabindex="0"></div>
@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v204</div>
+<div id="ver">v205</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v204';
+const VER='v205';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7603,6 +7603,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v205','12/25','アプリ版の案内',['「もう入れた」ボタンをなくしました。タイトルの案内は、アプリで開いた時だけ出なくなります']],
 ['v204','12/25','新しい職業「忍者」',['盗賊の新しい2次職「忍者」が出ました（Lv.50から、10次まで全部あります）。先生は霧の街のシグレです','範囲はせまいかわりに、足が25%速く、移動技もすぐまた使えます','技がだれにもとどかない時は、向いている方の近くの敵の目の前へ、一瞬で移ってから斬ります（瞬身）','残りHPが3割より少なくなった雑魚は、その場で倒します','転職する前に「試す」「技を体験する」で遊べます']],
 ['v203','12/25','アプリ版のインストール',['「アプリ版をインストール」を押すと、すぐにインストールの確認が出るようになりました（新しいChrome・Edge・Android）。iPhoneは入れ方が出ます','入れ方の画面を閉じると、キャラ画面に進んでしまうのを直しました']],
 ['v202','12/25','アプリ版の案内',['タイトルの右下の「アプリ版をインストール」が、出ないことがあったのを直しました（もう入れた人には出ません）']],
@@ -8378,30 +8379,25 @@ if(!SKN[OPT.dskin])OPT.dskin='def';
 document.addEventListener('scroll',e=>{const w=e.target;if(w.classList&&w.classList.contains('win'))w.classList.toggle('scd',w.scrollTop>3)},{capture:true,passive:true});
 /* v196 からくり弓士・精霊弓士・兵団・暗殺者の系統：全スキルの範囲（横・高さ・背中側）を広げる */
 for(const[e,x]of Object.entries({kikai10:1.15,serei10:1.25,hei10:1.15,shi10:1.18}))for(const k of new Set(lineage(e).filter(j=>JOBS[j].tier>=2).flatMap(j=>JOBS[j].skills)))for(const q of['r','h','bk'])if(SK[k][q]>0)SK[k][q]=Math.round(SK[k][q]*x);
-/* ===== v196 アプリ版（ホーム画面に入れる）の案内。タイトルの右下。
-   アプリで開いている人・もう入れた人には出さない。ブラウザが「入れられる」と知らせた時（＝まだ入っていない時）だけ出す。
-   iPhone・iPadとMacのSafariは知らせが来ないので、入れ方を説明する ===== */
+/* ===== v196 アプリ版（ホーム画面に入れる）の案内。タイトルの右下。アプリで開いている時だけ出さない ===== */
 {const b=$('appb'),ua=navigator.userAgent,isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1\b/.test(location.search);
- const get=()=>{try{return localStorage.getItem('ra_app')}catch(e){return null}},set=v=>{try{v?localStorage.setItem('ra_app',v):localStorage.removeItem('ra_app')}catch(e){}};
  const ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,mac=!ios&&/Macintosh/.test(ua)&&/Version\/(1[7-9]|[2-9]\d).*Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua);
  /* v202 Chromeの「入れられる」の知らせは、1回さわって30秒ほどたたないと来ない。だから待たずに最初から出し、知らせが来ていない時は入れ方を説明する */
- let ev=window.__bip||null;const show=v=>{b.style.display=v?'flex':'none'},gone=()=>{set('1');ev=null;show(0);$('appd').style.display='none'};
- const ask=async()=>{const e=ev;ev=null;try{e.prompt();if((await e.userChoice).outcome==='accepted')gone()}catch(q){$('appd').style.display='flex'}};
- if(isApp)set('1');
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(isApp)return;ev=e;set('');show(1);$('appgo').style.display='inline-block'});
- addEventListener('appinstalled',()=>{gone();toast('アプリを入れました！ 次からはアイコンから開けます。')});
- if(!isApp&&(ev||!get()))show(1);
- if(!isApp&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(L=>{if(L&&L.length)gone()}).catch(()=>{});
+ let ev=window.__bip||null;const show=v=>{b.style.display=v?'flex':'none'},shut=()=>{ev=null;$('appd').style.display='none'};
+ const ask=async()=>{const e=ev;ev=null;try{e.prompt();if((await e.userChoice).outcome==='accepted')shut()}catch(q){$('appd').style.display='flex'}};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(isApp)return;ev=e;$('appgo').style.display='inline-block'});
+ addEventListener('appinstalled',()=>{shut();toast('アプリを入れました！ 次からはアイコンから開けます。')});
+ /* v205 開くたびに、アプリで開いているかだけを見る。アプリなら出さない、ブラウザなら出す（消したことは覚えない） */
+ show(!isApp);
  /* v203 押したらすぐ「インストールしますか？」を出す。知らせがまだでも、新しいChrome・Edgeは直接たのめる。どちらもできない時だけ入れ方を出す */
  const how=()=>{$('appgo').style.display='none';$('appd').style.display='flex'};let busy=0;
- const go=async()=>{if(busy)return;if(ev)return ask();if(typeof navigator.install!=='function')return how();busy=1;try{await navigator.install();gone()}catch(e){if(!e||e.name!=='AbortError')ev?($('appgo').style.display='inline-block',$('appd').style.display='flex'):how()}busy=0};
+ const go=async()=>{if(busy)return;if(ev)return ask();if(typeof navigator.install!=='function')return how();busy=1;try{await navigator.install();shut()}catch(e){if(!e||e.name!=='AbortError')ev?($('appgo').style.display='inline-block',$('appd').style.display='flex'):how()}busy=0};
  /* 後ろのタイトル（どこを押しても始まる）へ、クリックとキーを伝えない */
  for(const el of[b,$('appd')])for(const k of['click','pointerdown','mousedown','touchstart'])el.addEventListener(k,e=>e.stopPropagation());
  addEventListener('keydown',e=>{if($('appd').style.display==='flex'){e.stopImmediatePropagation();if(e.key==='Escape')$('appd').style.display='none'}else if(document.activeElement===b)e.stopImmediatePropagation()},true);
  {const h=window.__esc;window.__esc=e=>{if($('appd').style.display==='flex'){$('appd').style.display='none';return}return h&&h(e)}}
  b.addEventListener('click',go);$('appgo').addEventListener('click',go);
  const close=()=>{$('appd').style.display='none'};$('appx').addEventListener('click',close);$('appd').addEventListener('click',e=>{if(e.target===$('appd'))close()});
- $('appok').addEventListener('click',()=>{set('1');show(0);close()});
  const and=/Android/.test(ua),ff=/Firefox/.test(ua),edge=/Edg\//.test(ua);
  $('appt').innerHTML=mac?'<li>メニューの<b>「ファイル」</b>を押す</li><li><b>「Dockに追加」</b>をえらぶ</li>'
   :ios?'<li>画面の<b>共有ボタン</b>（四角から上矢印が出ているマーク）を押す</li><li><b>「ホーム画面に追加」</b>をえらぶ</li><li>右上の<b>「追加」</b>を押す</li>'

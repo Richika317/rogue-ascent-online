@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v217</div>
+<div id="ver">v218</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v217';
+const VER='v218';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -5841,7 +5841,7 @@ const mvDir=()=>({dx:(keys.right?1:0)-(keys.left?1:0),dy:(keys.down?1:0)-(keys.u
 function settle(p){// 着いた場所が足場の上なら立ち、空中なら少しだけ止まる
  const s=onSurf(p.x,p.y);p.rope=null;p.knock=0;p.vx=0;if(s){p.ground=true;p.vy=0}else{p.ground=false;p.vy=-150}p.mvL=.22}
 function doMove(id,s,lv){
- const p=P,k=s.mv,x0=p.x,y0=p.y,{dx,dy}=mvDir();if(dx)p.dir=dx;const d=p.dir;p.actT=Math.min(p.actT,.16);p.mvU=p.mvU||{};
+ let AL=0;{const q=mvDir();if(s.alt&&(q.dx||q.dy>0)){AL=s.alt.cd;s={...s,...s.alt}}}const p=P,k=s.mv,x0=p.x,y0=p.y,{dx,dy}=mvDir();if(AL)p.cd[id]=Math.min(p.cd[id]||AL,AL);if(dx)p.dir=dx;const d=p.dir;p.actT=Math.min(p.actT,.16);p.mvU=p.mvU||{};
  const cancel=t=>{popText(p.x,p.y-90,t,'#cfe',13);p.cd[id]=.15;p.mp=Math.min(p.mmp,p.mp+(s.mp||0));return false};
  if(k==='chain'){const q=M.plats.filter(q=>p.x>=q.x&&p.x<=q.x+q.w&&p.y-q.y>16&&p.y-q.y<=620).sort((a,b)=>b.y-a.y)[0];if(!q)return cancel('上に足場がない');p.rope=null;p.pull={y:q.y,t:0};p.ground=false;if(s.gd)p.inv=Math.max(p.inv,.3);p.mvL=.5;mvFx(s,x0,y0,x0,q.y,d);return true}
  if(p.rope){p.rope=null;p.ground=false}
@@ -7988,6 +7988,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v218','12/26','移動技とバランス',['全部の職業に、自分が動く移動技がつきました。星詠みと人形使いの「引きよせる技」は、左右（または下）を押しながら使うと、その方向へ移動します。','全部の職業を同じ条件で測って、ボスと狩りの強さをそろえました。得意・苦手の差は残しています。']],
 ['v217','12/26','職業ごとの個性・魔装の姿',['全部の2次職に、得意・苦手・その職業だけの力をつけました。スキルの窓と、職業を体験する窓で見られます。','範囲・攻撃の速さ・足の速さ・受けるダメージが、職業ごとに変わります。ゆっくりな職業は、そのぶん1発が重くなります。','竜騎士・暗黒騎士・魔装士・吟遊詩人・人形使い・忍者・剣聖・兵団の移動技を、職業らしい動きに変えました。','魔装士の変身した姿を描き直しました。頭が小さく背の高いよろいになり、走る・斬る・跳ぶ動きもつきました。']],
 ['v216','12/26','新しい職業「魔装士」',['戦士の新しい2次職「魔装士」を追加しました。レベル50から、鋼の砦のハガネに話すと転職できます。','「魔装展開」を使うと、よろいに変身します。転職するたびに、魔装の形が変わります（6つの形）。','メイン武器は「魔剣」、サブ武器は「魔装核」。装備の絵も魔装士だけのものです。']],
 ['v215','12/26','新しい職業「吟遊詩人」',['弓使いの新しい2次職「吟遊詩人」を追加しました。レベル50から、風鳴りの村のカノンに話すと転職できます。','音符と五線の波で、前や広い範囲の敵をまとめて攻撃します。','メイン武器は「竪琴」、サブ武器は「楽譜」。装備の絵も吟遊詩人だけのものです。']],
@@ -8848,28 +8849,28 @@ for(const k in DOLLX){const s=SK[k],[z,x]=DOLLX[k],Z=z&&SK[z],T=Z?Z.m*(Z.hits||1
    r＝範囲 h＝高さ cd＝技の間かく（大きいほどゆっくり。そのぶん1発が重い） mv＝足の速さ dr＝受けるダメージ（＋でへる） hu＝雑魚 bo＝ボス
    st＝[範囲,速さ,狩り,ボス,移動,守り]（5段階） */
 const TRAIT={
-paladin:{r:1.08,cd:1.16,mv:.92,dr:.12,hu:.98,bo:1.05,st:[3,2,3,3,2,5],g:'かたい守りと、落ちて広くたたく技',b:'攻撃も足もゆっくり',s:['聖なる盾','いつも受けるダメージがへる。']},
-valkyrie:{cd:.94,mv:1.05,hu:.95,bo:.95,st:[3,4,3,4,4,3],g:'とぎれない連続攻撃',b:'最初の一発は軽い',s:['たたみかけ','同じ敵に当てつづけるほど、威力が上がる（最大15%）。']},
-kensei:{r:.92,cd:.8,mv:1.04,hu:.93,bo:.98,st:[2,5,3,4,4,3],g:'すばやい斬り。会心の一発が大きい',b:'範囲がせまい',s:['見切り','会心の時、威力がさらに15%上がる。']},
-ryu2:{h:1.4,dr:.03,hu:.93,bo:.97,st:[4,3,4,3,4,3],g:'高く跳んで落ちる。上下の範囲が広い',b:'弱った敵へのとどめは苦手',s:['竜の一番槍','HPが8割より多い敵に、威力が25%上がる。']},
-ank2:{r:1.12,cd:1.32,mv:.9,dr:-.03,hu:.95,bo:1.08,st:[4,1,3,4,2,3],g:'大剣の重い一撃と、広いリーチ',b:'足がおそく、すきが大きい',s:['血のちぎり','自分のHPがへるほど、威力が上がる（最大25%）。当てるとHPが回復する。']},
-mas2:{r:1.22,h:1.1,cd:1.36,mv:.93,hu:.95,bo:0.93,st:[5,1,3,3,3,4],g:'変身して、いちばん長いリーチで重くなぎはらう',b:'次の攻撃までが長い',s:['魔装','変身しているあいだ、威力が10%上がり、受けるダメージが10%へる。']},
-majokko:{cd:.82,mv:1.06,dr:-.04,hu:.97,bo:.97,st:[3,5,4,3,4,2],g:'軽くてはやい魔法を、次々に出す',b:'打たれ弱い',s:['ときめき','MPが7割より多い時、威力が12%上がる。']},
-shoukan:{dr:.02,hu:.95,bo:0.86,st:[4,3,5,3,3,3],g:'獣たちにまかせて狩る',b:'自分の技だけだと弱い',s:['獣のきずな','呼んでいる獣1体につき、威力が3%上がる（最大15%）。']},
+paladin:{r:1.16,cd:1.12,mv:.92,dr:.12,hu:1.1,bo:1.12,st:[3,2,3,3,2,5],g:'かたい守りと、落ちて広くたたく技',b:'攻撃も足もゆっくり',s:['聖なる盾','いつも受けるダメージがへる。']},
+valkyrie:{cd:.94,mv:1.05,hu:.95,bo:0.9,st:[3,4,3,4,4,3],g:'とぎれない連続攻撃',b:'最初の一発は軽い',s:['たたみかけ','同じ敵に当てつづけるほど、威力が上がる（最大15%）。']},
+kensei:{n:3,r:1.08,cd:.8,mv:1.04,hu:1.1,bo:1.05,st:[2,5,3,4,4,3],g:'すばやい斬り。会心の一発が大きい',b:'範囲がせまい',s:['見切り','会心の時、威力がさらに15%上がる。']},
+ryu2:{h:1.4,dr:.03,hu:.93,bo:1,st:[4,3,4,3,4,3],g:'高く跳んで落ちる。上下の範囲が広い',b:'弱った敵へのとどめは苦手',s:['竜の一番槍','HPが8割より多い敵に、威力が25%上がる。']},
+ank2:{r:1.2,cd:1.24,mv:.9,dr:-.03,hu:1.1,bo:1.13,st:[4,1,3,4,2,3],g:'大剣の重い一撃と、広いリーチ',b:'足がおそく、すきが大きい',s:['血のちぎり','自分のHPがへるほど、威力が上がる（最大25%）。当てるとHPが回復する。']},
+mas2:{r:1.22,h:1.1,cd:1.36,mv:.93,hu:.95,bo:0.83,st:[5,1,3,3,3,4],g:'変身して、いちばん長いリーチで重くなぎはらう',b:'次の攻撃までが長い',s:['魔装','変身しているあいだ、威力が10%上がり、受けるダメージが10%へる。']},
+majokko:{r:1.06,cd:.82,mv:1.06,dr:-.04,hu:1.06,bo:0.86,st:[3,5,4,3,4,2],g:'軽くてはやい魔法を、次々に出す',b:'打たれ弱い',s:['ときめき','MPが7割より多い時、威力が12%上がる。']},
+shoukan:{r:0.92,dr:.02,hu:0.7,bo:0.75,st:[4,3,5,3,3,3],g:'獣たちにまかせて狩る',b:'自分の技だけだと弱い',s:['獣のきずな','呼んでいる獣1体につき、威力が3%上がる（最大15%）。']},
 sage:{r:1.22,h:1.2,cd:1.16,mv:.93,dr:-.08,hu:1.1,bo:.93,st:[5,1,5,2,3,1],g:'とても広い大魔法で、まとめてふきとばす',b:'唱えるのがおそく、打たれ弱い',s:['大魔法','雑魚への威力が10%上がる。']},
-hoshiyomi:{h:1.25,mv:.98,hu:.97,bo:1.08,st:[4,3,4,4,2,3],g:'敵を引きよせて集める',b:'自分が速く動く技がない',s:['星のしるし','引きよせたり止めたりした敵に、威力が20%上がる。']},
-bishop:{r:1.05,cd:1.1,mv:.97,dr:.07,hu:.96,bo:.92,st:[4,2,3,2,3,5],g:'たおれにくい。なかまを助ける',b:'ボスへの攻撃は弱め',s:['祈り','攻撃が当たると、自分のHPが少しずつ回復する。']},
+hoshiyomi:{h:1.25,mv:.98,hu:.97,bo:1.04,st:[4,3,4,4,2,3],g:'敵を引きよせて集める',b:'自分が速く動く技がない',s:['星のしるし','引きよせたり止めたりした敵に、威力が20%上がる。']},
+bishop:{r:1.1,cd:1.1,mv:.97,dr:.07,hu:1.06,bo:0.95,st:[4,2,3,2,3,5],g:'たおれにくい。なかまを助ける',b:'ボスへの攻撃は弱め',s:['祈り','攻撃が当たると、自分のHPが少しずつ回復する。']},
 sniper:{r:1.16,h:.92,cd:1.12,mv:.95,dr:-.06,hu:.84,bo:1.04,st:[5,2,2,5,3,2],g:'とても遠くから、1体をねらいうつ',b:'まとめて倒すのは苦手',s:['遠当て','遠い敵ほど、威力が上がる（最大22%）。']},
-spiritarcher:{h:1.1,mv:1.14,hu:1.03,bo:0.87,st:[4,3,4,2,5,3],g:'足がはやく、空も飛べる',b:'ボスに少し時間がかかる',s:['風の足','足がはやい。攻撃が当たると、MPが少しずつもどる。']},
-karakuri:{cd:.8,r:.9,mv:.9,dr:.03,hu:.88,bo:.95,st:[3,5,5,3,2,3],g:'砲台を置いて、連射する',b:'足がおそい',s:['仕掛け師','砲台や機兵が出ているあいだ、威力が12%上がる。']},
-makyu:{cd:.86,mv:1.02,dr:-.08,hu:.92,bo:1.22,st:[3,4,3,5,3,1],g:'1体の強い敵',b:'打たれ弱く、狩りは少しおそい',s:['月の矢','ボスへの威力が22%上がる。']},
-uta2:{r:1.08,h:1.1,mv:1.05,hu:.92,bo:0.84,st:[5,3,4,3,4,3],g:'五線の波で、前も広くまとめて攻撃',b:'拍子に合わない時は弱め',s:['拍子','2秒ごとの拍子に当てた攻撃は、威力が1.6倍になる。']},
-assassin:{r:.88,cd:.88,mv:1.08,dr:-.08,hu:.9,bo:1.12,st:[1,4,2,5,4,1],g:'うしろへ回りこんで、1体をしとめる',b:'範囲がせまく、打たれ弱い',s:['背後の一突き','敵のうしろから当てると、威力が20%上がる。']},
-entertainer:{r:1.08,hu:.92,bo:.9,st:[3,3,4,3,4,3],g:'大当たりが出ると強い',b:'強さにむらがある',s:['くじ引き','6%の確率で、威力が3倍になる。']},
-kaitou:{r:1.08,cd:.9,mv:1.12,dr:-.05,hu:1,bo:.95,st:[3,4,3,3,5,2],g:'足がはやく、お金がよくたまる',b:'打たれ弱い',s:['いただきます','敵が落とすお金が20%ふえる。']},
-hei2:{h:1.25,cd:.9,mv:1.12,dr:-.05,hu:.95,bo:.95,st:[3,4,3,3,5,2],g:'空を飛びまわって斬る。上下にも強い',b:'地面に立っていると弱め',s:['立体の刃','空中にいるあいだ、威力が15%上がる。']},
-nui2:{mv:.92,hu:1,bo:0.89,st:[4,2,5,3,2,3],g:'人形を6体まで置いて、その場をまもる',b:'足がおそく、動きまわる戦いは苦手',s:['人形たち','置いてある人形1体につき、自分の技の威力が3%上がる。']},
-nin2:{cd:.9,mv:1,dr:-.08,hu:1,bo:1,st:[1,5,3,4,5,1],g:'いちばん足がはやい。敵の目の前へ一瞬で移る',b:'範囲がせまく、打たれ弱い',s:['しとめ','残りHPが3割より少なくなった雑魚を、その場で倒す。']}};
+spiritarcher:{h:1.1,mv:1.14,hu:1.03,bo:0.93,st:[4,3,4,2,5,3],g:'足がはやく、空も飛べる',b:'ボスに少し時間がかかる',s:['風の足','足がはやい。攻撃が当たると、MPが少しずつもどる。']},
+karakuri:{cd:.8,r:.9,mv:.9,dr:.03,hu:0.95,bo:.95,st:[3,5,5,3,2,3],g:'砲台を置いて、連射する',b:'足がおそい',s:['仕掛け師','砲台や機兵が出ているあいだ、威力が12%上がる。']},
+makyu:{cd:.86,mv:1.02,dr:-.08,hu:1,bo:1.1,st:[3,4,3,5,3,1],g:'1体の強い敵',b:'打たれ弱く、狩りは少しおそい',s:['月の矢','雑魚より、ボスへの威力が10%高い。']},
+uta2:{r:1.08,h:1.1,mv:1.05,hu:.92,bo:0.79,st:[5,3,4,3,4,3],g:'五線の波で、前も広くまとめて攻撃',b:'拍子に合わない時は弱め',s:['拍子','2秒ごとの拍子に当てた攻撃は、威力が1.6倍になる。']},
+assassin:{n:4,r:1.12,cd:.88,mv:1.08,dr:-.08,hu:1.08,bo:1.25,st:[1,4,2,5,4,1],g:'うしろへ回りこんで、1体をしとめる',b:'範囲がせまく、打たれ弱い',s:['背後の一突き','敵のうしろから当てると、威力が20%上がる。']},
+entertainer:{r:1.26,hu:1,bo:0.92,st:[4,3,3,3,4,3],g:'大当たりが出ると強い',b:'強さにむらがある',s:['くじ引き','6%の確率で、威力が3倍になる。']},
+kaitou:{r:1.08,cd:.9,mv:1.12,dr:-.05,hu:1.1,bo:1.07,st:[3,4,3,3,5,2],g:'足がはやく、お金がよくたまる',b:'打たれ弱い',s:['いただきます','敵が落とすお金が20%ふえる。']},
+hei2:{h:1.25,cd:.9,mv:1.12,dr:-.05,hu:.95,bo:1.06,st:[3,4,3,3,5,2],g:'空を飛びまわって斬る。上下にも強い',b:'地面に立っていると弱め',s:['立体の刃','空中にいるあいだ、威力が15%上がる。']},
+nui2:{mv:.92,hu:1,bo:0.93,st:[4,2,5,3,2,3],g:'人形を6体まで置いて、その場をまもる',b:'足がおそく、動きまわる戦いは苦手',s:['人形たち','置いてある人形1体につき、自分の技の威力が3%上がる。']},
+nin2:{n:4,r:1.42,cd:.9,mv:1,dr:-.08,hu:1.25,bo:1.13,st:[1,5,3,4,5,1],g:'いちばん足がはやい。敵の目の前へ一瞬で移って斬る',b:'範囲がせまく、打たれ弱い',s:['しとめ','残りHPが3割より少なくなった雑魚を、その場で倒す。']}};
 TRAIT.nin2.fast=1;
 const trLn=j=>{const l=lineage(j||P.job);return l[2]||''},trOf=j=>TRAIT[trLn(j)];
 let trB=0,trR=0;
@@ -8917,11 +8918,14 @@ for(const k of['tsubame','hiten','kamiayumi','setsuna'])if(SK[k]){SK[k].cd=+(SK[
 /* 範囲・速さ */
 {const done=new Set();for(const e in JOBS)if(JOBS[e].tier===10){const T=TRAIT[lineage(e)[2]];if(!T)continue;for(const j of lineage(e).slice(2)){const J=JOBS[j];
  for(const k of J.skills){const s=SK[k];if(done.has(k)||!s.m||s.ult||s.uk||!/^(melee|zone|proj|dash)$/.test(s.t))continue;done.add(k);const c=T.cd||1;if(c!==1){s.cd=+(s.cd*c).toFixed(3);s.m=+(s.m*c).toFixed(6)}
-  if(T.r)for(const q of['r','bk'])if(s[q]>0)s[q]=Math.round(s[q]*T.r);if(T.r&&s.dist&&s.t==='dash')s.dist=Math.round(s.dist*T.r);if(T.r&&s.fz)s.fz=+(s.fz*T.r).toFixed(2);if(T.h&&s.h>0)s.h=Math.round(s.h*T.h)}
+  if(T.r)for(const q of['r','bk'])if(s[q]>0)s[q]=Math.round(s[q]*T.r);if(T.r&&s.dist&&s.t==='dash')s.dist=Math.round(s.dist*T.r);if(T.r&&s.fz)s.fz=+(s.fz*T.r).toFixed(2);if(T.h&&s.h>0)s.h=Math.round(s.h*T.h);if(T.n&&!s.bs&&s.n>2)s.n+=T.n}
  const b=J.basic;if(b&&!done.has(b)){done.add(b);const c=T.cd||1;b.cd=+(b.cd*Math.sqrt(c)).toFixed(3);b.m=+(b.m*Math.sqrt(c)).toFixed(5);if(T.r)b.r=Math.round(b.r*T.r)}}}}
 /* 職業の説明に出す */
 const TRN=['範囲','速さ','狩り','ボス','移動','守り'],trHtml=j=>{const T=TRAIT[lineage(j)[2]];if(!T)return'';return`<div class="trx"><div class="trxb">${T.st.map((v,i)=>`<span><i>${TRN[i]}</i><b>${[1,2,3,4,5].map(n=>`<u class="${n<=v?'on':''}"></u>`).join('')}</b></span>`).join('')}</div><p><em class="g">得意</em>${T.g}</p><p><em class="w">苦手</em>${T.b}</p><p><em class="s">${T.s[0]}</em>${T.s[1]}</p></div>`};
 {const s=document.createElement('style');s.textContent=`.trx{background:rgba(4,16,20,.45);border-radius:8px;padding:7px 11px;margin:6px 0;font-size:12.5px;line-height:1.55}.trx p{margin:2px 0}.trx em{font-style:normal;font-weight:800;border-radius:5px;padding:1px 7px;margin-right:7px;font-size:11.5px;color:#10202a}.trx em.g{background:#8ae08a}.trx em.w{background:#ffae9a}.trx em.s{background:#ffe08a}.trxb{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 14px;margin-bottom:5px}.trxb span{display:flex;align-items:center;gap:7px}.trxb i{font-style:normal;width:28px;color:#cfe8e4}.trxb b{display:flex;gap:2px}.trxb u{width:11px;height:9px;border-radius:2px;background:rgba(255,255,255,.14)}.trxb u.on{background:#ffd24a}`;document.head.append(s)}
+/* v218 引きよせるだけだった職業にも、自分が動く技を：左右を押しながら使うと移動、押さなければ引きよせ */
+for(const[k,src,o,t]of[['hoshihiki','leafwarp',{dist:270},'前の敵を目の前まで引きよせる。左右（または下）を押しながら使うと、星の光に乗って、その方向へ一瞬で移る。ボスは引きよせられない。'],['stardraw','moonroad',{dist:315},'前の敵を目の前まで一気に引きよせる。左右（または下）を押しながら使うと、流れ星になって、その方向へ一瞬で移る。ボスは引きよせられない。'],['gravitywell','moonwarp',{dist:335},'前の敵を重力で一気に引きよせる。左右（または下）を押しながら使うと、空間をまげて、その方向へ一瞬で移る。ボスは引きよせられない。'],['nui2f','leafwarp',{dist:250},'前の敵に糸をからめて、目の前まで引きよせる。左右（または下）を押しながら使うと、糸をたぐって、その方向へ一瞬で移る。ボスは引きよせられない。'],['nui4d','moonroad',{dist:300},'たくさんの糸で、前の敵をまとめて引きよせる。左右（または下）を押しながら使うと、糸をたぐって、その方向へ一瞬で移る。ボスは引きよせられない。']]){const s=SK[k],q=SK[src];s.alt={mv:'warp',dist:o.dist,r:q.r,h:q.h,n:q.n,hits:q.hits,m:q.m,cd:.45};s.tip=t}
+TRAIT.hoshiyomi.b='足は少しおそめ';TRAIT.hoshiyomi.st[4]=3;
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

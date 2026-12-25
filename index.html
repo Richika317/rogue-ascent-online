@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v202</div>
+<div id="ver">v203</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v202';
+const VER='v203';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7546,6 +7546,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v203','12/25','アプリ版のインストール',['「アプリ版をインストール」を押すと、すぐにインストールの確認が出るようになりました（新しいChrome・Edge・Android）。iPhoneは入れ方が出ます','入れ方の画面を閉じると、キャラ画面に進んでしまうのを直しました']],
 ['v202','12/25','アプリ版の案内',['タイトルの右下の「アプリ版をインストール」が、出ないことがあったのを直しました（もう入れた人には出ません）']],
 ['v201','12/25','雑魚をもっと早く倒せるように',['Lv60より先の雑魚のHPを下げました。平均的な装備で狩り用マクロを使うと、約9割が0.5秒以内に倒れます']],
 ['v200','12/25','雑魚のHPと攻撃力',['雑魚のHPを、平均的な装備で狩り用マクロを使うとワンパンくらいになるように、レベルごとに合わせ直しました','雑魚の攻撃は、全部のレベルで、1発で最大HPの約3割へります（平均的な装備の時）。Lv30までは少しずつ上がります。防御が低いともっとへるので、装備をそろえましょう']],
@@ -8328,8 +8329,14 @@ for(const[e,x]of Object.entries({kikai10:1.15,serei10:1.25,hei10:1.15,shi10:1.18
  addEventListener('appinstalled',()=>{gone();toast('アプリを入れました！ 次からはアイコンから開けます。')});
  if(!isApp&&(ev||!get()))show(1);
  if(!isApp&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(L=>{if(L&&L.length)gone()}).catch(()=>{});
- b.addEventListener('click',()=>{if(ev)ask();else{$('appgo').style.display='none';$('appd').style.display='flex'}});
- $('appgo').addEventListener('click',()=>{if(ev)ask()});
+ /* v203 押したらすぐ「インストールしますか？」を出す。知らせがまだでも、新しいChrome・Edgeは直接たのめる。どちらもできない時だけ入れ方を出す */
+ const how=()=>{$('appgo').style.display='none';$('appd').style.display='flex'};let busy=0;
+ const go=async()=>{if(busy)return;if(ev)return ask();if(typeof navigator.install!=='function')return how();busy=1;try{await navigator.install();gone()}catch(e){if(!e||e.name!=='AbortError')ev?($('appgo').style.display='inline-block',$('appd').style.display='flex'):how()}busy=0};
+ /* 後ろのタイトル（どこを押しても始まる）へ、クリックとキーを伝えない */
+ for(const el of[b,$('appd')])for(const k of['click','pointerdown','mousedown','touchstart'])el.addEventListener(k,e=>e.stopPropagation());
+ addEventListener('keydown',e=>{if($('appd').style.display==='flex'){e.stopImmediatePropagation();if(e.key==='Escape')$('appd').style.display='none'}else if(document.activeElement===b)e.stopImmediatePropagation()},true);
+ {const h=window.__esc;window.__esc=e=>{if($('appd').style.display==='flex'){$('appd').style.display='none';return}return h&&h(e)}}
+ b.addEventListener('click',go);$('appgo').addEventListener('click',go);
  const close=()=>{$('appd').style.display='none'};$('appx').addEventListener('click',close);$('appd').addEventListener('click',e=>{if(e.target===$('appd'))close()});
  $('appok').addEventListener('click',()=>{set('1');show(0);close()});
  const and=/Android/.test(ua),ff=/Firefox/.test(ua),edge=/Edg\//.test(ua);

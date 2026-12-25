@@ -45,6 +45,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wmx .wmb button b{display:block;font-size:14px}.wmx .wmb button small{font-size:10.5px;color:#8fa6c0!important}
 .wmx .wmb button.on{background:linear-gradient(#ffe08a,#e8b04a);color:#2a1c08;border-color:#fff0c0}.wmx .wmb button.on small{color:#5a3e10!important}
 .ci.eqsum{width:auto;max-width:400px;margin:24px 0 6px}.eqsum .eqh{display:block;font-size:13px;color:#ffe08a;margin-bottom:2px}.eqsum .sec{margin-top:5px}.eqsum .sec b{color:#9af0a0!important}.eqsum .sec b.no{color:#7f93a0!important;font-weight:400}
+button.prg{display:block;width:fit-content;height:auto;margin:3px 0;padding:2px 10px;border-radius:12px;border:1px solid #58c8a0;background:#12453c;color:#c8ffe8;font-size:11.5px;font-weight:800;line-height:1.5;cursor:help}button.prg:hover{background:#1f7a64;color:#fff}.prgon{opacity:.2;transition:opacity .15s}
 .itcp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:5px 0;padding:3px 7px;border-radius:6px;border:1px solid #e8b04a;background:rgba(232,176,74,.16);font-weight:800;color:#ffe9b0}#tip .itcp b{font-size:15px;color:#ffe08a}.cpe{display:block;text-align:right;font-size:12px;line-height:1.3;color:#9af0a0!important}.eqsum .big{margin:0 0 8px}.eqsum .big b{color:#ffe08a}
 #wequip .eqs{width:54px;height:54px}#wequip .eqs .ic.pic{width:45px;height:45px}#wequip .eqsum{margin:20px 0 4px}#wequip .eqsum .big{padding:3px 12px;margin-bottom:5px}#wequip .eqsum .big b{font-size:18px}#wequip .eqsum .sec{padding:4px 10px;margin-top:4px;gap:1px 18px}.ci .big b:has(.cpe){text-align:right}
 .itr{margin:4px 0;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.07);min-width:180px}.itr em{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--c)}.itr div{display:flex;justify-content:space-between;gap:14px;line-height:1.45}#tip .itr b{font-size:12.5px;color:var(--c)}
@@ -403,7 +404,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v183</div>
+<div id="ver">v184</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -698,7 +699,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v183';
+const VER='v184';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -3273,8 +3274,8 @@ function updatePet(dt){
  // 自動で拾う
  PET.pk-=dt;
  const pd=PETS[PET.on]||{};
- if(PET.s.pick&&PET.pk<=0){PET.pk=pd.magnet?.12:.25;const R=pd.range||150,list=[];
-  for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||c.own||c.rem||petSkip(c))continue;const pa=Math.min(PET.lx??PET.x,PET.x),pb=Math.max(PET.lx??PET.x,PET.x),nx=Math.max(pa,Math.min(pb,c.x)),d=Math.hypot(c.x-(pd.magnet?p.x:nx),(c.y-PET.y)*(pd.magnet?.6:1.5));if(d<R)list.push([d,c])}PET.lx=PET.x;
+ if(PET.s.pick&&PET.pk<=0){PET.pk=pd.magnet?.12:.25;const R=pd.range||150,list=[],ox=pd.roam?PET.x:p.x,l0=PET.lx==null||Math.abs(PET.lx-ox)>600?ox:PET.lx;/* 拾う中心は自分（ころまるだけは、歩いて取りに行く） */
+  for(const c of [...coins,...drops]){if(c.fly||c.t<.5||c.full||c.own||c.rem||petSkip(c))continue;const pa=Math.min(l0,ox),pb=Math.max(l0,ox),nx=Math.max(pa,Math.min(pb,c.x)),d=Math.hypot(c.x-(pd.magnet?p.x:nx),(c.y-(pd.roam?PET.y:p.y))*(pd.magnet?.6:1.5));if(d<R)list.push([d,c])}PET.lx=ox;
   {let gd=0,k=0;pkMute=0;pkIt=0;const one=PKC.t;list.sort((a,b)=>a[0]-b[0]).slice(0,60).forEach(([,c])=>{const v=coins.includes(c)?c.v:0;if(collect(c,list.length>1)){gd+=v;k++;pkMute=1;if(pd.magnet)c.ft=.35}});pkMute=0;if(pkIt&&(PKC.t===one||pkIt.cat==='eq'&&pkIt.r>=3))pkSnd(pkIt);if(gd&&list.length>1)slog(`${gd.toLocaleString()} G を手に入れました`,'gd')}}
  // 自動回復
  if(PET.s.heal&&p.hp>0&&p.potT<=0){
@@ -6854,11 +6855,20 @@ function renderShop(){
  w.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{const g=gs[+b.dataset.b];if(g.chair)return chairAsk(g);if(b.dataset.q==='ask')buyAsk(g);else{buy(g,1);refreshWins();persist()}}));
  w.querySelectorAll('.gd').forEach((r,k)=>r.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;const g=gs[k];if(!g||g.own)return;if(g.chair)return chairAsk(g);if(!g.eq&&!g.pet)buyAsk(g);else{buy(g,1);refreshWins();persist()}}));
 }
+/* 「拾う範囲」にマウスをのせている間（スマホは押して4秒）、自分を中心に範囲を描く。形は本当に拾う計算と同じ */
+const PRG={id:null,t:0};
+function prgNow(){let id=null;if(isOpen('petw')){const h=document.querySelector('[data-prg]:hover');id=h&&matchMedia('(hover:hover)').matches?h.dataset.prg:performance.now()<PRG.t?PRG.id:null}const e=WIN.petw&&WIN.petw.el;if(e)e.classList.toggle('prgon',!!id);return id}
+function drawPrg(){const id=prgNow(),d=id&&PETS[id];if(!d||!P)return;const R=d.range||150,rx=d.roam?150:R,ry=d.roam?60:d.magnet?R/.6:R/1.5,x=P.x,y=P.y,t=performance.now()/1000,path=()=>{cx.beginPath();if(d.roam)cx.roundRect(x-rx,y-ry,rx*2,ry*2,14);else cx.ellipse(x,y,rx,ry,0,0,Math.PI*2)};
+ cx.save();path();const g=cx.createRadialGradient(x,y,0,x,y,Math.max(rx,ry));g.addColorStop(0,'rgba(120,255,200,.10)');g.addColorStop(1,'rgba(120,255,200,.26)');cx.fillStyle=g;cx.fill();
+ cx.lineWidth=5;cx.strokeStyle='rgba(6,40,34,.75)';path();cx.stroke();cx.lineWidth=2.5;cx.strokeStyle='#a8ffdc';cx.setLineDash([14,8]);cx.lineDashOffset=-t*26;path();cx.stroke();cx.setLineDash([]);
+ cx.lineWidth=2;cx.strokeStyle='#fff';cx.beginPath();cx.moveTo(x-rx,y);cx.lineTo(x+rx,y);cx.globalAlpha=.45;cx.stroke();cx.globalAlpha=1;
+ for(const c of [...coins,...drops]){const q=(c.y-y)*(d.magnet?.6:1.5),ok=d.roam?Math.abs(c.x-x)<=150&&Math.abs(c.y-y)<=60:Math.hypot(c.x-x,q)<R;if(!ok||c.fly||c.own||petSkip(c))continue;cx.strokeStyle='#fff6b0';cx.lineWidth=2;cx.beginPath();cx.arc(c.x,c.y-10,15,0,Math.PI*2);cx.stroke()}
+ cx.font="800 14px 'Noto Sans JP',sans-serif";cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#06281f';cx.fillStyle='#d8fff0';const s=`${d.name}が拾う範囲　左右 ${rx}`,ty=Math.max(cam.y+30,y-ry-10);cx.strokeText(s,x,ty);cx.fillText(s,x,ty);cx.restore()}
 function renderPet(){
  const w=WIN.petw.body,s=PET.s;
  const slot=(k,lab)=>{const id=s[k];return`<div class="eqs" style="width:64px;height:64px" data-drop="pet${k}">${id?icon({cat:'use',id},`<em style="position:absolute;right:2px;bottom:0;font-style:normal;font-size:11px;font-weight:800">${countItem(id)}</em>`):`<small>${lab}</small>`}<span>${lab}</span></div>`};
  w.innerHTML=`<div style="width:min(400px,90vw)">
- ${s.owned.length?`<div class="skl">${[...s.owned].sort((a,b)=>PETS[b].price-PETS[a].price).map(id=>`<div>${petIcon(id)}<div class="tx"><b>${PETS[id].name}</b><small><b style="color:#ffe08a">${PETS[id].price?'買値 '+PETS[id].price.toLocaleString()+' G':'はじめからいる'}</b></small><small>拾う範囲 ${PETS[id].range||150}${PETS[id].magnet?'・一度に何個も':''}</small><small>${PETS[id].tip}</small></div><button class="pl" style="width:auto;padding:0 12px" data-pet="${id}">${s.active===id?'戻す':'呼ぶ'}</button></div>`).join('')}</div>`:'<p><small>ペットはまだいません。ペット屋モモ（ルミナの町など）で買えます。</small></p>'}
+ ${s.owned.length?`<div class="skl">${[...s.owned].sort((a,b)=>PETS[b].price-PETS[a].price).map(id=>`<div>${petIcon(id)}<div class="tx"><b>${PETS[id].name}</b><small><b style="color:#ffe08a">${PETS[id].price?'買値 '+PETS[id].price.toLocaleString()+' G':'はじめからいる'}</b></small><button class="prg" data-prg="${id}">◎ 拾う範囲 ${PETS[id].roam?150:PETS[id].range||150}${PETS[id].magnet?'・一度に何個も':''}</button><small>${PETS[id].tip}</small></div><button class="pl" style="width:auto;padding:0 12px" data-pet="${id}">${s.active===id?'戻す':'呼ぶ'}</button></div>`).join('')}</div>`:'<p><small>ペットはまだいません。ペット屋モモ（ルミナの町など）で買えます。</small></p>'}
  <h3 style="margin:14px 0 6px;font:800 15px 'Shippori Mincho B1',serif;color:var(--gold)">自動で拾う</h3>
  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ppick" ${s.pick?'checked':''} style="width:20px;height:20px"> 近くのお金とアイテムを拾う</label>
  <div class="prs"><small>拾う装備のレア度（押して切りかえ）</small>${RAR.map((x,k)=>{const on=!petNo().includes(k);return`<button data-pr="${k}" class="${on?'on':''}" style="--c:${x.c}" aria-pressed="${on}"><i>${on?'✓':''}</i>${x.n}</button>`}).join('')}</div><p style="margin:4px 0 0;font-size:12px;opacity:.8">消したレア度の装備は、ペットが拾いません。自分で「拾う」キーを押せば拾えます。</p>
@@ -6872,6 +6882,7 @@ function renderPet(){
  </div>
  <p style="margin:18px 0 0"><small>持ち物の「消費」から薬をつかんで、上の枠に置きます。枠を押すと外れます。ペットを呼んでいるときだけ働きます。</small></p></div>`;
  w.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.pet;if(PET.s.active===id){PET.s.active=null;PET.on=null;persist();sendPresence(true)}else summon(id);renderPet()}));
+ w.querySelectorAll('[data-prg]').forEach(b=>b.addEventListener('click',()=>{PRG.id=b.dataset.prg;PRG.t=performance.now()+4000}));
  w.querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.pr,L=petNo(),i=L.indexOf(k);if(i<0)L.push(k);else L.splice(i,1);sfx('btn');persist();const st=w.scrollTop;renderPet();w.scrollTop=st}));
  $('ppick').addEventListener('change',e=>{PET.s.pick=e.target.checked?1:0;persist()});
  $('pbuff').addEventListener('change',e=>{PET.s.buff=e.target.checked?1:0;persist()});
@@ -7432,7 +7443,7 @@ function frame(now){
   olSet('olOt');for(const o of others.values())if(o.m===mapId){cnt++;if(!OPT.others)continue;const obk=o.pose==='climb';if(!obk)drawPet(o.pet,o.px??o.x-30,o.y,o.dir);if(o.pose==='sit'&&o.cr){if(o.x>cam.x-260&&o.x<cam.x+VW+260)CHR.draw(o.cr,o.x,o.y,o.dir,(a,b,d)=>DOT.draw(a,b,d,'sit',0,lookOf(o.job,o.look,o.ev),1,'ch_'+o.job))}else draw8(o,()=>{wingDraw(o);drawChibi(o.x,o.y,o.dir,o.pose,o.walkT,lookOf(o.job,o.look,o.ev),1,'ch_'+o.job)});if(obk){drawPet(o.pet,o.x,o.y-13,o.dir,1);o.px=o.x}nameTag(o.name,o.x,o.y,false,'Lv.'+o.lv+' '+JOBS[o.job].name);if(myParty&&o.pty===myParty){{const w=60,h=Math.max(0,Math.min(1,o.hp/100)),x=o.x-w/2,y=o.y-100;cx.fillStyle='#fff';rr(x-2,y-2,w+4,11,4);cx.fill();cx.fillStyle='#2a2030';rr(x-1,y-1,w+2,9,3);cx.fill();if(h>0){cx.fillStyle=h<=.25?'#ff8a3a':'#ff5060';cx.fillRect(x,y,w*h,7);cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(x,y,w*h,2)}}}if(o.pv)pvTag(o);if(o.msgT>0)bubble(o.msg,o.x,o.y-90-(o.pose==='sit'&&o.cr?CHR.up(o.cr):0))}
   olSet('');const blink=P.inv>0&&Math.floor(P.inv*14)%2;
   drawDomes();drawSums();
-  const pbk=P.pose==='climb';if(PET.on&&!pbk)drawPet(PET.on,PET.x,PET.y,PET.dir);
+  drawPrg();const pbk=P.pose==='climb';if(PET.on&&!pbk)drawPet(PET.on,PET.x,PET.y,PET.dir);
   if(PET.on&&PET.s.heal&&!pbk){const a=PET.s.hp?potWait(PET.s.hp):0,b=PET.s.mp?potWait(PET.s.mp):0;if(a>0||b>0){cx.save();cx.font='800 12px "M PLUS Rounded 1c"';cx.textAlign='center';cx.lineWidth=3.5;cx.strokeStyle='#14202e';let y=PET.y-46;for(const[t,v,c]of[['MP薬',b,'#8ac0ff'],['HP薬',a,'#ff9a8a']])if(v>0){const q=t+' '+Math.ceil(v)+'秒';cx.strokeText(q,PET.x,y);cx.fillStyle=c;cx.fillText(q,PET.x,y);y-=14}cx.restore()}}
   olSet('olMe');if(P.pose==='sit'&&P.chair)CHR.draw(P.chair,P.x,P.y,P.dir,(a,b,d)=>DOT.draw(a,b,d,'sit',0,myLook(),blink?.45:1,'ch_'+P.job));else draw8(P,()=>{wingDraw(P,1);drawChibi(P.x,P.y,P.dir,P.pose,P.walkT,myLook(),blink?.45:1,'ch_'+P.job);wingBar()});olSet('');if(PET.on&&pbk)drawPet(PET.on,PET.x,PET.y,PET.dir,1);nameTag(P.name,P.x,P.y,true);if(pvOn())pvTag(P,1);if(P.msgT>0)bubble(P.msg,P.x,P.y-90-(P.pose==='sit'&&P.chair?CHR.up(P.chair):0));
   drawGZ(true);
@@ -7511,6 +7522,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v184','12/25','ペットの拾う範囲が見えるように',['ペットの窓の「◎ 拾う範囲」にマウスをのせると、自分を中心に、拾う範囲が画面に出ます（スマホは押すと4秒出ます）。範囲の中の落とし物には丸がつきます','ペットが拾う範囲の中心を、ペットではなく自分にしました。広さは同じです（ころまるは、今まで通り歩いて取りに行きます）']],
 ['v183','12/25','装備の戦闘力が見えるように',['装備の窓に、付けている装備ぜんぶの「装備の戦闘力」が出ます。能力の窓の戦闘力にも「うち装備」が出ます','装備にのせた時の説明に、その装備1つの戦闘力（＋いくつ）が出ます。強化する前と後もくらべられます']],
 ['v182','12/25','ワールドマップと装備の窓を見やすく',['装備の窓の「装備で上がっている分」を、能力の窓と同じように2列にならべました。装備にのせた時の説明も、能力を1行ずつ、数字を右にそろえました','上の段で「世界」、下の段でその世界の「地方」をえらべるようになりました。地方はレベルの低い順です','今いる所に「ココ」、今のレベルに合う所に「おすすめ」の印がつきます']],
 ['v181','12/25','戦いの音を前の感じに',['戦いの音を、v176の感じに戻しました。太鼓のタムのように聞こえる所だけ、やわらかい音に入れかえています']],

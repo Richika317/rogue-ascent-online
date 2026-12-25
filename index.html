@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v213</div>
+<div id="ver">v214</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v213';
+const VER='v214';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1906,7 +1906,7 @@ let SEOUT=null,seReady=0;/* 何回当たっても、技1つにつき「はじめ
 const WSF={slash:'ws',lance:'wl',crystal:'wc',flame:'wf',star:'wt'},WSG={t:0,l:''};
 /* 自分の攻撃技：ひとつながりの広い音を1回。何個も一斉に出しても、重ねすぎない */
 function washSnd(id,sk){if(!sk.m||sk.ult)return;const n=performance.now(),big=(sk.hits||1)>=3||(sk.n||1)>=4;if(!big||n-WSG.t<560)return;const k=WSF[PXK[id]]||'ws';if(!sfOk[k])return;WSG.t=n;sfx(k,sk.n>1?.7:.6,.95+Math.random()*.1)}
-const HSF={slash:'hs',lance:'hl',crystal:'hc',flame:'hf',star:'ht'},HSK={},HSG={t:0,c:0,i:0,f:-1e9};
+const HSF={slash:'hs',lance:'hs',crystal:'hs',flame:'hs',star:'hs'},HSK={},HSG={t:0,c:0,i:0,f:-1e9};
 /* v207 当たるたびに鳴らす。1発目はしっかり、続きは短く歯切れよく。同じ瞬間に何体に当たっても1回、1秒に最大22回。たくさん続く時は少しずつ小さくして、うるさくならないようにする */
 function hitSnd(sk,cr,idx){const now=performance.now(),id=sk&&sk.id||'basic',h=HSK[id]=HSK[id]||{t:0,n:0};if(now-h.t>420)h.n=0;const first=!h.n&&now-HSG.f>200;if(now-HSG.t<(first?30:45))return;h.n++;h.t=now;HSG.t=now;if(first)HSG.f=now;
  const Q=HSG.q=(HSG.q||[]).filter(t=>now-t<900);Q.push(now);const f=HSF[typeof PXK!=='undefined'&&PXK[id]]||'hs',k=f+(1+(HSG.i++&1));if(!sfOk[k]){sfx(cr?'crit':'hit',.5);return}
@@ -7749,6 +7749,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v214','12/26','当たる音',['攻撃が続けて当たる時の「ぽぽぽ」という音を、するどい「ザザザ」という音に変えました。全部の職業で同じです。']],
 ['v213','12/26','新しい職業「人形使い」と、忍者だけの装備',['盗賊の新しい2次職「人形使い」を追加しました。レベル50から、霧の街のコヨリに話すと転職できます。','人形をその場に置くと、自動で攻撃しつづけます。人形は6種類あって、全部いっしょに置けます。','メイン武器は「人形」、サブ武器は「操り糸」。装備の絵も人形使いだけのものです。','忍者の装備の絵を、忍者だけのものに変えました（武器・頭・服・腰下・靴・手・サブ・マント・肩・ベルト）。強さは変わりません。']],
 ['v212','12/26','ペットの自動バフ',['ペットが自動でバフをかける時に、体が一瞬止まるのを直しました。歩きながらでもそのまま動けます']],
 ['v211','12/25','エフェクトの位置',['技の絵が、当たっている敵より手前に出ていたのを直しました（全職業・全部の技を1つずつ測りました）']],

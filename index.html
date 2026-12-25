@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v197</div>
+<div id="ver">v198</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v197';
+const VER='v198';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7546,6 +7546,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v198','12/25','下のほうのグループボス',['Lv120〜840のグループボスのHPを多くして、もう少し長く戦えるようにしました。とくにLv155〜490のボスが長くなりました']],
 ['v197','12/25','敵とボスの強さの見直し',['Lv200より先の敵とボスのHPを、レベルが上がるほど多くしました。2〜3段前のレジェンド装備に、緑の能力をそろえたくらいで、ちょうどいい手ごたえです','後半ほど、装備の強化・上限・緑の能力をそろえないと勝てません。サイコロで、攻撃力や魔力、自分の職業の能力をねらうのがおすすめです','ボス用の技の強さを、職業どうしで近づけました','「技を体験する」の装備も強くなりました']],
 ['v196','12/25','範囲アップ・アプリ版',['アプリとして入れられるようになりました。タイトルの右下から入れられます（もう入れた人には出ません）','からくり弓士・兵団の系統は、全スキルの範囲が15%広くなりました','精霊弓士の系統は25%、暗殺者の系統は18%広くなりました']],
 ['v195','12/25','おじさん構文スキン',['ダメージのスキンに「おじさん構文」が出ました。おじさん構文でよく見る絵文字だけがならびます']],
@@ -8334,6 +8335,8 @@ for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||!(d.exp>0))
 /* 同じ装備の時に、ボスへの強さが職業でずれないように（5次からのボス用の技） */
 const BAL197={"yume10": 1.121, "rei10": 1.194, "kikai10": 0.938, "mugen10": 0.827, "seijo10": 1.168, "sei10": 0.976, "muk10": 1.066, "kon10": 1.161, "gin10": 1.074, "ten10": 1.187, "gou10": 0.839, "serei10": 0.817, "shi10": 0.897, "kai10": 0.884, "gek10": 1.039, "ryu10": 0.996, "ank10": 1.048, "hei10": 0.909};
 for(const e in BAL197)for(const k of new Set(lineage(e).flatMap(j=>JOBS[j].skills)))if(SK[k].bs&&SK[k].m)SK[k].m=+(SK[k].m*BAL197[e]).toFixed(5);
+/* v198 Lv120〜840のグループボスのHP。ふつうに育てた装備のひとりで、Lv130の約80秒からLv890の約4分まで、なめらかに長くなるように */
+{const T=[[110,1],[120,1.15],[130,1.2],[140,1.5],[155,1.9],[240,1.75],[300,1.55],[380,1.65],[440,1.5],[490,1.43],[540,1.33],[590,1.24],[690,1.15],[790,1.1],[840,1.04],[890,1]];for(const k in MOBS){const d=MOBS[k];if(d.room)d.hp=Math.round(d.hp*hp197(T,d.lv))}}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

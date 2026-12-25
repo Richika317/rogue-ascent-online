@@ -414,7 +414,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v194</div>
+<div id="ver">v195</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -709,7 +709,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v194';
+const VER='v195';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7540,6 +7540,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v195','12/25','おじさん構文スキン',['ダメージのスキンに「おじさん構文」が出ました。おじさん構文でよく見る絵文字だけがならびます']],
 ['v194','12/25','ど派手をもっと派手に・うんち・絵文字',['ど派手スキンが大きくなり、出た瞬間に爆発します。大きな炎・いなずま・翼・コイン・花火なども出ます','0〜9が全部ちがう顔の「うんち」スキンが出ました。会心は金色です','「絵文字」スキンが8種類出ました。「いろいろ」は、出るたびにちがう絵文字になります','設定の「ダメージの数字」にプレビューが付きました。今の組み合わせが、戦っている時と同じ動きで見られます']],
 ['v193','12/25','ダメージのスキンを34種類追加',['動く「ど派手」（インフェルノ・スーパーノヴァ・まおうなど）、「シンプル」、柄や文房具などの「いろいろ」が増えて、全部で65種類になりました','設定の「数字のスキン」は、種類ごとのタブで選べます']],
 ['v192','12/25','ダメージの位が分かるように',['ダメージの数字が「5271万0613」のように、万・億で区切られるようになりました','設定の「位の区切り」で、「万・億」「カンマ」「短く」「なし」からえらべます']],
@@ -8088,7 +8089,7 @@ function sknG(id,ch,k,i=0,fn=OPT.dfont,fr=0){
  const mk=f=>{const c=document.createElement('canvas');c.width=c.height=Math.ceil(40*S1);const x=c.getContext('2d');x.scale(S1,S1);x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';f(x);return c};
  const ph=s.an?fr/s.an:0,C=s.anc?s.anc(ph,cr):cr?(s.cr&&s.vc?s.vc[(v+3)%s.v]:s.c):s.vc?s.vc[v]:s.n,o=s.o[cr],fam=s.f&&!/^(pix|seg)$/.test(s.f)&&!/[万億兆]/.test(ch)?s.f:FR,ico=ch==='★'&&SKI[s.k],un=/[万億兆]/.test(ch),fz=un?17:s.f===FM?26:s.f===FA?22:25,F=x=>{if(fo){x.font=`${fo.z}px ${fo.fam}`;x.FO=fo;return}x.font=`900 ${fz}px ${fam}`;if(s.s){x.translate(20,20);x.transform(1,0,s.s,1,0,0);x.translate(-20,-20)}},pad=s.ow!=null?s.ow:s.f==='pix'?3.2:s.f==='seg'?4:6.5;let w=14.6,pc=null;
  const gr=x=>{if(un)return s.d==='brush'||id==='galaxy'?C[1]:C[0];const g=ico?x.createLinearGradient(0,-8,0,8):x.createLinearGradient(0,11,0,30);g.addColorStop(0,C[0]);g.addColorStop(.5,C[1]);g.addColorStop(1,C[2]);return g};
- if(s.dg&&/[\d万億兆,]/.test(ch)){const em=s.em&&id!=='emokey',M={'万':'✨','億':'🔥','兆':'👑'}[ch];if(/\d/.test(ch)||em&&M){const f=mk(x=>{if(/\d/.test(ch))s.dg(x,+ch,cr,fr);else{x.font='14px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textBaseline='middle';x.fillText(M,20,23)}});return DST.g[q]={e:document.createElement('canvas'),f,w:/\d/.test(ch)?s.adv:14,no:1}}}
+ if(s.dg&&/[\d万億兆,]/.test(ch)){const em=s.em&&id!=='emokey',M=(s.um||{'万':'✨','億':'🔥','兆':'👑'})[ch];if(/\d/.test(ch)||em&&M){const f=mk(x=>{if(/\d/.test(ch))s.dg(x,+ch,cr,fr);else{x.font='14px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textBaseline='middle';x.fillText(M,20,23)}});return DST.g[q]={e:document.createElement('canvas'),f,w:/\d/.test(ch)?s.adv:14,no:1}}}
  const e=mk(x=>{if(s.sd&&!ico){x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=2*S1;x.shadowOffsetY=1.6*S1}else if(s.ow===0&&!s.pl){x.shadowColor='rgba(0,0,0,.95)';x.shadowBlur=2.6*S1;x.shadowOffsetX=.8*S1;x.shadowOffsetY=1.2*S1}
   F(x);x.strokeStyle=x.fillStyle=o;if(s.g){x.shadowColor=s.g[cr];x.shadowBlur=7*S1}
   if(ico){x.translate(23,22);x.beginPath();SKI[s.k](x);x.lineWidth=s.k==='snow'?3.2:4.4;x.stroke();x.fill();return}sknOut(x,s,o,0);sknOut2(x,s,o,0,ph,cr);x.fillStyle=x.strokeStyle=o;w=x.measureText(ch).width;if(s.pl&&/\d/.test(ch)){pc=sknPl(x,s,i%6,cr);return}if(s.pl){x.strokeStyle='#ffffff';sknCh(x,ch,s.f,5);return}
@@ -8107,7 +8108,7 @@ function sknG(id,ch,k,i=0,fn=OPT.dfont,fr=0){
  return DST.g[q]={e,f,w:s.adv&&/\d/.test(ch)?s.adv:fo?fo.w:/\d/.test(ch)?14.6:ico?14:un?16.5:ch===','||ch==='.'?6.5:Math.max(6,w-.5)}}
 /* 文字のならびを描く。h＝字の大きさ（ふつう25） */
 function sknDraw(x,id,s,cx0,y0,k,h=25,fn=OPT.dfont){
- const D0=SKN[id]||SKN.def,T=RMO.matches?0:performance.now()/1000,an=D0.an>1?D0.an:0,f0=an?Math.floor(T*D0.fps):0,fr=i=>D0.pool?1+Math.floor(Math.abs(Math.sin(i*78.23+s.length*3.1+(+s.replace(/\D/g,'')%9973)*12.9898)*43758.5453)%1*(D0.pool-1)):an?((f0-i*D0.st)%an+an)%an:0;
+ const D0=SKN[id]||SKN.def,T=RMO.matches?0:performance.now()/1000,an=D0.an>1?D0.an:0,f0=an?Math.floor(T*D0.fps):0,hs=i=>Math.abs(Math.sin(i*78.23+s.length*3.1+(+s.replace(/\D/g,'')%9973)*12.9898)*43758.5453)%1,nd=i=>s.slice(0,i).replace(/\D/g,'').length,fr=i=>D0.pick?/\d/.test(s[i])?D0.pick(nd(i),hs(i)):0:D0.pool?1+Math.floor(hs(i)*(D0.pool-1)):an?((f0-i*D0.st)%an+an)%an:0;
  const SZ=1,z=h/25,A=[...s].map((q,i)=>sknG(id,q,k,i,fn,fr(i))),w=A.reduce((a,g)=>a+g.w,0)*z,X=cx0-w/2,Y=y0-30*z,D=40*z,hk=D0.bf||D0.af,b=hk&&{x:cx0,y:y0-9.5*z,w,z,t:T,cr:k==='c'?1:0,s:((s.charCodeAt(0)*7+s.charCodeAt(s.length-1)*13+s.length*5+Math.abs(Math.round(y0))*3)%97)/97};
  if(D0.bf&&DST.ps!==2)D0.bf(x,b);if(DST.ps===1)return;
  if(k==='c'){const g=sknG(id,'★','c',0,fn,0);x.drawImage(g.e,X-32*z,Y-2*z,D,D);x.drawImage(g.f,X-32*z,Y-2*z,D,D)}
@@ -8277,6 +8278,9 @@ Object.assign(SKN,{
 for(const[k,t]of[['emoheart','絵文字 ハート'],['emomon','絵文字 おばけ'],['emocar','絵文字 のりもの']])SKN[k]={...SKN.emoface,t};
 /* いろいろ：出るたびに、たくさんの絵文字の中からちがう組み合わせになる */
 SKN.emomix={...SKN.emoface,t:'絵文字 いろいろ',pool:EMIX.length,dg:(x,n,cr,f)=>emoTx(x,EMIX[f%EMIX.length],cr)};
+/* おじさん構文：顔→かざり→顔→かざり、の順でならぶ */
+const OJF=['😅','😘','😍','😁','😃','🤗','😚','😂','🥺','😭','😉','😋','🤔','😱','😎','😴'],OJD=['💦','💕','❗️','✨','🎵','💓','⁉️','👍','💋','🍺','🍣','🚗','💤','🌃','♨️','🙏','❓','💗','☀️','🌸'];
+SKN.emooji={...SKN.emoface,t:'おじさん構文',pool:2,pick:(i,h)=>i%2?1+OJF.length+Math.floor(h*OJD.length):1+Math.floor(h*OJF.length),um:{'万':'❗️','億':'💕','兆':'💋'},dg:(x,n,cr,f)=>emoTx(x,f>OJF.length?OJD[f-1-OJF.length]:OJF[Math.max(0,f-1)],cr)};
 const emoTx=(x,c,cr)=>{x.font='17px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';if(cr){x.shadowColor='#ffd02a';x.shadowBlur=6*DST.s;x.fillText(c,20,22)}x.fillText(c,20,22)};
 for(const id in EMO)SKN[id].dg=(x,n,cr)=>emoTx(x,EMO[id][n],cr);
 SK_K.length=0;SK_K.push(...Object.keys(SKN).filter(k=>k[0]!=='_'));

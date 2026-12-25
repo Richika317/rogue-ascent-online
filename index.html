@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v200</div>
+<div id="ver">v201</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v200';
+const VER='v201';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7546,6 +7546,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v201','12/25','雑魚をもっと早く倒せるように',['Lv60より先の雑魚のHPを下げました。平均的な装備で狩り用マクロを使うと、約9割が0.5秒以内に倒れます']],
 ['v200','12/25','雑魚のHPと攻撃力',['雑魚のHPを、平均的な装備で狩り用マクロを使うとワンパンくらいになるように、レベルごとに合わせ直しました','雑魚の攻撃は、全部のレベルで、1発で最大HPの約3割へります（平均的な装備の時）。Lv30までは少しずつ上がります。防御が低いともっとへるので、装備をそろえましょう']],
 ['v199','12/25','雑魚はワンパン・ボスは長く',['全部の狩場の雑魚を、順に進めて強化した平均的な装備なら、主な技1回くらいで倒せるHPにしました','Lv120からのボスのHPをさらに多くしました。下のほうのボスほど長く戦えます']],
 ['v198','12/25','下のほうのグループボス',['Lv120〜840のグループボスのHPを多くして、もう少し長く戦えるようにしました。とくにLv155〜490のボスが長くなりました']],
@@ -8344,8 +8345,8 @@ for(const e in BAL197)for(const k of new Set(lineage(e).flatMap(j=>JOBS[j].skill
 f:[[110,1],[120,1.5],[155,1.6],[200,2],[250,1.8],[300,1.8],[395,1.6],[495,1.5],[595,1.25],[695,1.15],[795,1.1],[895,1]],
 r:[[110,1],[120,1.5],[155,1.55],[240,1.6],[300,1.55],[380,1.4],[440,1.28],[490,1.18],[590,1.13],[690,1.1],[790,1.07],[890,1.08],[940,1]]};
 for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||!(d.exp>0))continue;d.hp=Math.max(1,Math.round(d.hp*hp197(T[d.room?'r':d.boss?'f':'m'],d.lv)))}}
-/* v200 雑魚のHP：順に育てた平均的な装備で、狩り用マクロを押しっぱなしにした時に、約9割が1秒以内に倒れる強さ。転職で強くなる所で段がつく。Lv60より下はv199のまま */
-{const T=[[60,3390],[80,4500],[95,7000],[100,15000],[130,26000],[160,38000],[195,55000],[200,130000],[250,235000],[290,290000],[300,340000],[390,520000],[400,900000],[490,1450000],[500,2600000],[590,3600000],[600,6000000],[690,8200000],[700,11500000],[790,15500000],[800,22000000],[890,30000000],[900,40000000],[1000,48000000]];
+/* v200 雑魚のHP：順に育てた平均的な装備で、狩り用マクロを押しっぱなしにした時に、約9割が0.5秒以内に倒れる強さ。転職で強くなる所で段がつく。Lv60より下はv199のまま */
+{const T=[[60,2000],[80,2450],[95,5000],[100,11000],[130,18500],[160,22000],[195,35000],[200,72000],[250,90000],[290,99000],[300,106000],[390,150000],[400,340000],[490,560000],[500,980000],[590,1350000],[600,2050000],[690,2800000],[700,3850000],[790,5000000],[800,7000000],[890,8700000],[900,11500000],[1000,12500000]];
 for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||d.boss||!(d.exp>0)||d.lv<=60)continue;d.hp=Math.round(hp197([[59,1],...T],d.lv))}}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */

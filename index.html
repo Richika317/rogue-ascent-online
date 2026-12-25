@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v210</div>
+<div id="ver">v211</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v210';
+const VER='v211';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -4525,10 +4525,7 @@ const DR={
 };
 let FXA=1;const drkC=c=>{const h=/^#([0-9a-f]{6})/i.exec(c);if(!h)return false;const n=parseInt(h[1],16);return(.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))<120};
 
-/* v210 絵が当たる範囲の先まで届くようにする倍率（全部の技を1つずつ撮って測った） */
-const FXS=globalThis.FXS={"gravity":1.32,"spiritrain":1.36,"skylance":1.33,"meteor":1.37,"judgment":1.35,"bigsmile":1.18,"judgehammer":1.27,"hyakka":1.39,"heavengate":1.39,"bigevent":1.56,"heartrain":1.2,"timebomb":1.31,"missilerain":1.49,"royalflush":1.38,"joker":1.22,"lightfort":1.21,"dawnrain":1.58,"senjin":1.19,"fourworlds":1.54,"orrery":1.24,"dawnray":1.37,"windflower":1.26,"darkfang":1.26,"bigservice":1.2,"starthorn":1.28,"eternalgrove":1.45,"miraclesword":1.2,"starcarnival":1.21,"ninefox":1.17,"serei8h":1.13,"serei9h":1.32,"gou10h":1.22,"serei10h":1.42,"ryu4b":1.15,"hei10b":1.27,"starrain":1.33,"frost":1.14,"sacred":1.36,"meteorlance":1.47,"starfall":1.49,"supernova":1.15,"divinestorm":1.52,"stormspirits":1.54,"jackpot":1.37,"starsword":1.33,"hoshiken":1.33,"jewelrain":1.15,"starhammer":1.14,"dawndance":1.29,"starriver":1.14,"holywaltz":1.16,"kingstorm":1.18,"ancienttree":1.51,"shadowbind":1.59,"fireworks":1.35,"moonpillar":1.37,"heavencastle":1.16,"kamuiran":1.21,"kikai9h":1.15,"shi9h":1.17,"kikai10h":1.29,"gin10h":1.16,"shi10h":1.28};
-/* 手前だけ派手だった技：先のほうの敵と地面にも光を足す */
-const FXFAR=new Set(['gravity','spiritrain','meteorlance','starfall','stormspirits','royalflush','dawnrain','ancienttree','starthorn','eternalgrove','serei9h','judgment','hyakka','divinestorm','bigevent','missilerain','shadowbind','fireworks','moonpillar','serei10h']);
+const FXS=globalThis.FXS={};
 /* 足もとを、当たる範囲のはしまで走る光 */
 function rngWave(C,sk){if(!PXF.on)return;if(sk.ult){const b=C.bx,c=sk.ic||'#a8d0ff',n=C.rem?2:4;for(const[e,s]of[[b.l,-1],[b.r,1]])for(let i=0;i<n;i++){const f=(i+1)/n,X=C.x+(e-s*16-C.x)*(.3+.7*f),t=.1+f*.3;C.a(t,.62,k=>DR.pillar(X,C.y,34+f*20,Math.min(560,(b.b-b.t)*.98),k,i%2?pR(c)[1]:c)).a(t+.04,.36,k=>DR.burst(X,C.y-26,46+f*22,k,c,11,i))}}const b=C.bx,c=sk.ic||'#a8d0ff',u=sk.ult,H=u?92:Math.min(56,24+(b.r-b.l)*.035),y=C.y;C.a(0,u?.62:.4,k=>{const R=pR(c),q=eo(Math.min(1,k*2.1)),a=k>.5?1-(k-.5)*2:1;if(a<=0)return;cx.save();for(const[e,s]of[[b.l,-1],[b.r,1]]){const X=C.x+(e-C.x)*q,L=Math.abs(X-C.x);if(L<8)continue;const x0=C.x+(X-C.x)*Math.max(0,k*1.5-.35);
   let g=cx.createLinearGradient(x0,0,X,0);g.addColorStop(0,R[2]+'00');g.addColorStop(.7,R[2]+'90');g.addColorStop(1,R[1]);cx.globalAlpha=a*.85;cx.fillStyle=g;cx.beginPath();cx.moveTo(x0,y+3);cx.lineTo(X,y+4);cx.lineTo(X,y-5);cx.lineTo(x0,y);cx.fill();
@@ -4675,7 +4672,7 @@ const SFXD={
 /* 技の範囲内の敵（いなければ前方の3か所）に向けて再生 */
 function skFx(id,x,y,d,sk,rem){if((rem?OPT.fxOther:1)<=0)return;const r=sk.r||110,h=sk.h||80;let T=[];const dn=zDn(sk,x,y);
  if(sk.t==='zone'){const xb=x-d*(sk.bk||0),l=Math.min(xb,x+d*r)-10,q=Math.max(xb,x+d*r)+10;T=(rem?mobs:tg()).filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>l&&m.x-m.d.w/2<q&&m.y>y-h&&m.y-m.d.h<y+6+dn).sort((a,c)=>Math.abs(a.x-x)-Math.abs(c.x-x)).slice(0,sk.n||6).map(m=>({x:m.x,y:m.y,h:Math.min(150,m.d.h)}));if(!T.length)T=(sk.ult?[-.8,-.5,-.22,.22,.5,.8]:[.32,.6,.88]).map(k=>({x:x+d*r*k,y,h:46}))}
- const C=stage(x,y,d,{r:r/(sk.fz||1),h,T,rem,z:sk.fz}),f=SFXD[id];C.ty=PXK[id]||null;C.cl=sk.ic||null;if(/^(melee|zone|dash)$/.test(sk.t)){const da=sk.t==='dash',e=x+d*(da?(sk.dist||0)+r*.5:r),k0=x-d*(sk.bk||0);C.bx={l:Math.min(k0,e)-10,r:Math.max(k0,e)+10,t:y-h,b:y+6+dn,x,y};if(PXF.on){rngFit(C,sk);if(da){const b=C.bx,l=d>0?b.l+16:b.r-16,e=d>0?b.r-20:b.l+20,c=sk.ic||'#a8d0ff',H=Math.min(60,h*.5);C.ln(l,y-H*.55,e,y-H*.8,c,26,.02,.34).ln(l,y-H*.9,e,y-H*.55,'#ffffff',10,.05,.3).ln(l,y-H*.25,e,y-H*.4,c,14,.08,.3)}if(FXFAR.has(id)){const c=sk.ic||'#a8d0ff',L=[...C.T].sort((a,b)=>Math.abs(b.x-x)-Math.abs(a.x-x)).slice(0,10),e=C.bx,E0=d>0?e.r:e.l;L.forEach((q,i)=>C.b(q.x,q.y-28,58,i%2?'#ffffff':c,.12+i*.025,11,.34).pil(q.x,q.y,34,Math.min(260,h),c,.1+i*.025,.4));for(let i=0;i<4;i++)C.b(x+(E0-x)*(.62+i*.11),y-30-(i*37)%60,50,i%2?c:'#ffffff',.1+i*.05,10,.34).pil(x+(E0-x)*(.66+i*.1),y,30,Math.min(280,h),c,.1+i*.05,.42)}}rngWave(C,sk)}if(!rem&&PXF.on!==undefined&&/^(melee|zone|dash|proj)$/.test(sk.t))washSnd(id,sk);const fs=FXS[id];if(fs&&PXF.on)C.r*=fs;
+ /* v211 絵の大きさの倍率（fz）が敵の位置にもかかり、絵が敵より手前に出ていたのを直す */if(sk.fz&&sk.fz!==1)T=T.map(m=>({...m,x:x+(m.x-x)/sk.fz,y:y+(m.y-y)/sk.fz}));const C=stage(x,y,d,{r:r/(sk.fz||1),h,T,rem,z:sk.fz}),f=SFXD[id];C.ty=PXK[id]||null;C.cl=sk.ic||null;if(/^(melee|zone|dash)$/.test(sk.t)){const da=sk.t==='dash',e=x+d*(da?(sk.dist||0)+r*.5:r),k0=x-d*(sk.bk||0);C.bx={l:Math.min(k0,e)-10,r:Math.max(k0,e)+10,t:y-h,b:y+6+dn,x,y};if(PXF.on){rngFit(C,sk);if(da){const b=C.bx,Z=sk.fz||1,l=x+((d>0?b.l+16:b.r-16)-x)/Z,e=x+((d>0?b.r-20:b.l+20)-x)/Z,c=sk.ic||'#a8d0ff',H=Math.min(60,h*.5);C.ln(l,y-H*.55,e,y-H*.8,c,26,.02,.34).ln(l,y-H*.9,e,y-H*.55,'#ffffff',10,.05,.3).ln(l,y-H*.25,e,y-H*.4,c,14,.08,.3)}}rngWave(C,sk)}if(!rem&&PXF.on!==undefined&&/^(melee|zone|dash|proj)$/.test(sk.t))washSnd(id,sk);const fs=FXS[id];if(fs&&PXF.on)C.r*=fs;
  if(f)f(C);else if(sk.t==='melee'||sk.t==='dash')C.sw(sk.ic||'#fff',[0]).s('slash');else if(sk.t==='zone')C.each(t=>C.pil(t.x,t.y,50,260,sk.fx||sk.ic)).s('magic');else if(sk.t==='heal')SFXD.groupheal(C);else if(/buff/.test(sk.t)){aura(C,sk.ic,'spark');C.s('buffA')}else if(sk.t==='proj')C.s('zap')}
 const FALLS=/^(meteor|starfall|arrowrain|starrain|skylance|spiritrain|barrage|meteorlance|supernova|heavengate)$/;
 /* 飛び道具 */
@@ -7619,6 +7616,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v211','12/25','エフェクトの位置',['技の絵が、当たっている敵より手前に出ていたのを直しました（全職業・全部の技を1つずつ測りました）']],
 ['v210','12/25','エフェクトの途切れ・ずれ',['魔法陣や衝撃波が、範囲のはしで切れて見えるのを直しました（全職業）','絵が当たる範囲の先まで届いていなかった技を、範囲に合わせました']],
 ['v209','12/25','ポータル',['ポータルで移動すると、かならず「戻るポータル」の前に出るようになりました','戻る入口がなかった所（都と狩場のあいだなど31か所）に、入口を足しました。都では台の上にあります','名前の頭が欠けていたポータル（血染めの薔薇園など）を直しました']],
 ['v208','12/25','忍者の技・当たった音',['忍者の技の絵を新しくしました。クナイの輪が一点を貫いたり、光の筋が敵から敵へ走っていっせいに斬れたりします','攻撃が当たった音を、半分くらいの大きさにしました']],

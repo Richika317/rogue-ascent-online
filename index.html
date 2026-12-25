@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v196</div>
+<div id="ver">v197</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v196';
+const VER='v197';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -5572,7 +5572,7 @@ function trialSave(job){
  const T=JOBS[job].tier,lv=TRLV[T],lin=lineage(job),s=newSave(P.name,{...P.look});s.job=job;s.lv=lv;
  for(let l=2;l<=lv;l++){const jj=jobAtLv(lin,l),J=JOBS[jj],a=J.auto||JOBS.beginner.auto;s.bhp+=J.hpL;s.bmp+=J.mpL;for(const k in a)s.st[k]+=a[k]}
  const own=P;P={...P,job,lv,iid:1};s.eq={};
- for(const k of['wpn','head','body','bottom','shoes','glove','cape','sub','shoulder','belt']){const it=makeCls(makeItem(lv,{slot:k,lv,opt:false}),lin[2]||lin[1]);s.eq[k]=it}s.iid=P.iid;P=own;
+ for(const k of['wpn','head','body','bottom','shoes','glove','cape','sub','shoulder','belt']){const it=makeCls(makeItem(lv,{slot:k,lv,opt:false}),lin[2]||lin[1]);if(lv>200){/* v197 体験の装備も、ふつうに育てたくらいに */const mn=useMag(job)?'mag':'atk',ms=mainSt(job);it.r=3;it.enh=10;it.lim=3;let b=null,n=-1;for(let i=0;i<8;i++){const o=rollOpts(lv,3),c=o.filter(x=>x.k===mn||x.k===ms).length;if(c>n){n=c;b=o}}it.opt=b}s.eq[k]=it}s.iid=P.iid;P=own;
  s.pouch.use[0]={cat:'use',id:'pot',n:99};s.pouch.use[1]={cat:'use',id:'mpot',n:99};s.gold=0;return s}
 const trActs=job=>lineage(job).reverse().flatMap(j=>JOBS[j].skills).filter(k=>SK[k].t!=='pas'&&SK[k].t!=='move'&&k!=='bash');
 const TRKEYS=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','KeyD','KeyF','KeyG','KeyH','ShiftLeft','ControlLeft','Insert','Home','PageUp','Delete','End','PageDown'];
@@ -7546,6 +7546,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v197','12/25','敵とボスの強さの見直し',['Lv200より先の敵とボスのHPを、レベルが上がるほど多くしました。2〜3段前のレジェンド装備に、緑の能力をそろえたくらいで、ちょうどいい手ごたえです','後半ほど、装備の強化・上限・緑の能力をそろえないと勝てません。サイコロで、攻撃力や魔力、自分の職業の能力をねらうのがおすすめです','ボス用の技の強さを、職業どうしで近づけました','「技を体験する」の装備も強くなりました']],
 ['v196','12/25','範囲アップ・アプリ版',['アプリとして入れられるようになりました。タイトルの右下から入れられます（もう入れた人には出ません）','からくり弓士・兵団の系統は、全スキルの範囲が15%広くなりました','精霊弓士の系統は25%、暗殺者の系統は18%広くなりました']],
 ['v195','12/25','おじさん構文スキン',['ダメージのスキンに「おじさん構文」が出ました。おじさん構文でよく見る絵文字だけがならびます']],
 ['v194','12/25','ど派手をもっと派手に・うんち・絵文字',['ど派手スキンが大きくなり、出た瞬間に爆発します。大きな炎・いなずま・翼・コイン・花火なども出ます','0〜9が全部ちがう顔の「うんち」スキンが出ました。会心は金色です','「絵文字」スキンが8種類出ました。「いろいろ」は、出るたびにちがう絵文字になります','設定の「ダメージの数字」にプレビューが付きました。今の組み合わせが、戦っている時と同じ動きで見られます']],
@@ -8325,6 +8326,14 @@ for(const[e,x]of Object.entries({kikai10:1.15,serei10:1.25,hei10:1.15,shi10:1.18
  $('appok').addEventListener('click',()=>{set('1');show(0);close()});
  $('appt').innerHTML=mac?'<li>メニューの<b>「ファイル」</b>を押す</li><li><b>「Dockに追加」</b>をえらぶ</li>':'<li>画面の<b>共有ボタン</b>（四角から上矢印が出ているマーク）を押す</li><li><b>「ホーム画面に追加」</b>をえらぶ</li><li>右上の<b>「追加」</b>を押す</li>';
 }
+/* v197 敵のHP：レベル1から順に育てた時の装備（ほとんどレジェンド、2〜3段前、使える緑が1個に約4行、強化10・上限5〜8。インフィニティなし）を基準に決めた倍率。
+   m＝雑魚、f＝狩場のボス、r＝ボス部屋。Lv200までは変えない */
+const HP197={m:[[200,1],[300,1.4],[400,1.8],[500,2.1],[600,2.4],[700,2.7],[800,2.9],[900,3.1],[1000,3.3]],f:[[200,1],[300,1.9],[400,2.7],[500,4],[600,5.7],[700,7],[800,10],[900,13.5],[901,4.4],[950,5],[1000,6.5]],r:[[200,1],[300,2.1],[400,2.7],[500,3.1],[600,4.5],[700,6.4],[800,8.5],[900,11],[901,4],[950,4.4],[1000,5.9]]};
+const hp197=(T,l)=>{if(l<=T[0][0])return 1;let i=1;while(i<T.length-1&&T[i][0]<l)i++;const[a,x]=T[i-1],[b,y]=T[i];return x*Math.pow(y/x,Math.max(0,Math.min(1,(l-a)/(b-a))))};
+for(const k in MOBS){const d=MOBS[k];if(k==='dummy'||/^sm_/.test(k)||!(d.exp>0))continue;d.hp=Math.round(d.hp*hp197(HP197[d.room?'r':d.boss?'f':'m'],d.lv))}
+/* 同じ装備の時に、ボスへの強さが職業でずれないように（5次からのボス用の技） */
+const BAL197={"yume10": 1.121, "rei10": 1.194, "kikai10": 0.938, "mugen10": 0.827, "seijo10": 1.168, "sei10": 0.976, "muk10": 1.066, "kon10": 1.161, "gin10": 1.074, "ten10": 1.187, "gou10": 0.839, "serei10": 0.817, "shi10": 0.897, "kai10": 0.884, "gek10": 1.039, "ryu10": 0.996, "ank10": 1.048, "hei10": 0.909};
+for(const e in BAL197)for(const k of new Set(lineage(e).flatMap(j=>JOBS[j].skills)))if(SK[k].bs&&SK[k].m)SK[k].m=+(SK[k].m*BAL197[e]).toFixed(5);
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

@@ -1,0 +1,3 @@
+/* v087 職業ごとの火力の偏りを直す：その職業で覚える技の威力に掛ける（bal3.py で計算） */
+const JOBF={"warrior":0.84,"mage":1.42,"archer":0.76,"thief":1.09,"hoshiyomi":0.86,"spiritarcher":1.21,"paladin":0.76,"shoukan":0.84,"karakuri":1.33,"makyu":0.88,"bastion":0.62,"tensohime":0.78,"kengo":0.82,"daikenja":0.68,"seishuku":1.36,"takame":1.39,"shinra":1.51,"manager":0.92,"kikou":1.09,"daikaitou":1.06,"gekkou":1.36,"seiten":1.6,"tenki":1.12,"kaitouou":1.18,"tenjun":0.6,"sekijo":0.66,"musou":1.21,"bansho":1.21,"tenkyu":1.33,"gyoukou":0.9,"hasha":1.12,"seireiou":0.9,"tokoyami":1.09,"yukyu":1.54};
+for(const j in JOBF)for(const k of JOBS[j].skills)if(SK[k].m)SK[k].m=+(SK[k].m*JOBF[j]).toFixed(4);

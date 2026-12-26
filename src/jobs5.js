@@ -1,0 +1,112 @@
+/* ===== v124 5次職15種（Lv.400）。like＝4次のどの技を土台にするか。威力・クールタイム・MPは grow124.js で土台から決める ===== */
+{const BASE=k=>{const{name,max,ic,tip,mp,cd,gr,m,p,sp,...r}=SK[k];return r};
+const L5=(id,like,name,ic,tip,x={})=>[id,name,SK[like].t,{...BASE(like),...x,like},ic,tip];
+const V5=(id,like,name,ic,tip,x={})=>{const s=SK[like],dt={fly:'しばらくの間、空を自由に飛ぶ。↑で上、↓で下へ。'}[s.mv];return[id,name,'mv',{...BASE(like),...x,like},ic,tip+(dt||'')]};
+const J5=(id,from,name,cape,desc,sk)=>{const f=JOBS[from];job(id,{name,tier:5,from,req:400,tc:f.tc,hpL:Math.round(f.hpL*1.25),mpL:Math.round(f.mpL*1.2),wpn:f.wpn,cape,auto:{...f.auto},...(f.cri?{cri:+(f.cri+.02).toFixed(2)}:{}),...(f.eva?{eva:+(f.eva+.01).toFixed(2)}:{}),...(f.magbow?{magbow:1}:{}),...(f.ear?{ear:1}:{}),desc},sk);
+ for(const k of JOBS[id].skills){const s=SK[k];for(const q in s)if(s[q]===undefined)delete s[q];if(s.t!=='pas'&&s.t!=='pbuff')s.gr=.03}};
+J5('kiseki','seiten','奇跡のマジカルクイーン','#fff0fa','泣き虫だった女の子が、みんなの奇跡になった姿。',[
+ L5('miraclesword','hoshiken','奇跡の星剣','#ffd0f0','願いを束ねた光の剣で、1体の敵を14回斬る。',{hits:14}),
+ L5('wonderland','parade','マジカルワンダーランド','#ffb0e8','あたり一面が夢の国になり、星とハートが降りそそぐ。',{hits:14}),
+ L5('galaxybeam','heartbeam','ギャラクシーシャイン','#c8a0ff','銀河の光をまとめて放ち、並んだ敵を貫く。'),
+ V5('starwing','waltz','星の羽ばたき','#ffe8a0','星の羽で、押している方向へ飛び抜ける。空中では8回まで。',{ch:8}),
+ U('kisekinight','奇跡の夜','#ffd86a','夜空いっぱいの流れ星が、いちどに願いをかなえる。',{mag:1}),
+ A('neverend','終わらない夢',{magP:.006},'#ffe0f0'),A('queenheart','女王のハート',{mg:.004,hpP:.005},'#ff8ac0'),B('everyone','みんなの奇跡','mag','#ffc0e0',5)]);
+J5('shinju','banrei','神獣の召喚皇','#e8dcff','雷の神獣にも認められた、契約者の頂。',[
+ L5('smraijuu','smdragon','契約獣・雷神獣','#d8c8ff','雷をまとう白き神獣を呼び出す。ほかの獣と一緒に呼べる。',{beast:'sm_raijuu'}),
+ L5('hundredbeasts','beastmarch','神獣大行進','#c8b0ff','狼・炎鳥・竜・雷獣が、空と地を埋めて駆け抜ける。',{hits:14}),
+ L5('thunderroar','dragonbreath','雷獣の咆哮','#a8c8ff','雷の咆哮を、1体の敵にぶつける。'),
+ V5('beastwind','dragonride','神獣の背','#e0d0ff','雷の神獣の背にのる。',{dur:2.9}),
+ U('shinjukourin','神獣降臨','#e0c8ff','すべての神獣が天から降り、地上をならす。',{mag:1}),
+ A('trueoath','真の契約',{magP:.006},'#ffe08a'),A('beastblood','神獣の血',{hpP:.006,dr:.002},'#b8a0ff'),B('kingparade','皇の号令','mag','#d8b0ff',5)]);
+J5('soushin','tenki','創機の神匠','#c8d8e8','自分で考えて動く機械を作り上げた、技師の神。',[
+ L5('smtitan','skycannon','自動機兵タイタン','#a8c0d8','歩いてついて来る鋼の機兵を呼び出す。敵を見つけて叩きつぶす。',{beast:'sm_titan',fix:0}),
+ L5('plasma','railarrow','プラズマ徹甲弾','#8affff','雷の弾を、1体の敵に撃ちこむ。'),
+ L5('orbital','missilerain','天空一斉射','#ffb06a','空に並べた砲台が、いっせいに火を吹く。',{hits:14}),
+ V5('jetwing','flygear','噴射翼','#8ad8ff','鋼の翼で飛ぶ。',{dur:2.9}),
+ U('tenchizouki','天地創機','#ffd08a','空をおおう大からくりが動き出し、光の柱を落とす。'),
+ A('godhand','神の手',{atkP:.006},'#ffe8b0'),A('perfectgear','完全な歯車',{cri:.002,hpP:.004},'#b8c8d8'),B('hyperdrive','超過駆動','atk','#ff9a6a',5)]);
+J5('genyou','kaitouou','幻夜の怪盗皇','#d0c0ff','だれも本当の顔を知らない、夜の皇帝。',[
+ L5('royaljoker','joker','ロイヤルジョーカー','#ff7ab0','切り札が舞い、敵を15回斬る。',{hits:15}),
+ L5('treasurerain','jewelrain','大秘宝の雨','#ffe06a','金貨と宝石が、滝のように降りそそぐ。',{hits:14}),
+ L5('fullhouse','fourcard','フルハウス','#ff9a8a','5枚のカードが、1体の敵を追いかける。',{hits:5}),
+ V5('nightglide','phantomwalk','月影渡り','#c0b0ff','月影のように、押している方向へ駆け抜ける。空中では9回まで。',{ch:9}),
+ U('grandheist','世紀の大仕掛け','#ffb0e0','夜空ごと盗み出し、星のかわりに花火を残す。'),
+ A('mastermind','稀代の頭脳',{atkP:.005,cri:.0015},'#ffd06a'),A('thousandface','千の素顔',{eva:.003,hpP:.004},'#c8c0ff'),B('goldenshow','黄金の夜','atk','#ffd86a',5)]);
+J5('tenjou','tenjun','天城の守護神','#fff0c0','その背中より後ろには、だれも傷を負わせられない。',[
+ L5('godhammer','starhammer','天地鳴動','#ffd86a','1体の敵に、大地を割る一撃。割れ目から光があふれ出す。',{hits:9}),
+ L5('heavencastle','lightfort','天城顕現','#fff4b8','光の城が地面からせり上がり、敵を打ち上げる。',{hits:12}),
+ L5('lionmarch','kingmarch','獅子王の進撃','#ffc86a','光の獅子とともに突き進む。',{hits:10}),
+ V5('meteorshield','skyfall','隕盾落とし','#ffe0a0','空高く跳び、流れ星の盾となって落ちる。'),
+ U('fumetsu','不滅の天城','#ffe9a0','天の城が降り立ち、悪しきものを押しつぶす。'),
+ A('guardgod','守護神の威光',{atkP:.005,hpP:.006},'#ffe0a0'),A('immovable','不動の心',{dr:.003,defP:.007,kbr:.005},'#d8dcf0'),B('godoath','神の誓い','dr','#fff0b8',5)]);
+J5('gyousei','sekijo','暁星の戦女神','#ffe0e8','夜明けの一番星となって、仲間を勝利へ導く。',[
+ L5('stardance','dawndance','暁星槍舞','#ffb8a8','星のきらめきを残しながら、15回舞い斬る。',{hits:15}),
+ L5('valkyries','dawnrain','戦乙女の軍勢','#ffe0c0','光の戦乙女たちが、空から槍とともに舞い降りる。',{hits:12}),
+ L5('lightspear','whitelance','光速の神槍','#fff8f0','光の速さで神の槍を放ち、1体の敵を貫く。'),
+ V5('starflight','dawnwing','暁星の翼','#ffd0c0','星の翼で、押している方向へ翔ける。空中では9回まで。',{ch:9}),
+ U('ragnarise','神々の夜明け','#ffc88a','戦女神の軍勢が夜を終わらせ、朝を連れてくる。'),
+ A('victorygod','勝利の神性',{atkP:.006,magP:.002},'#ff7a6a'),A('starbless','暁星の加護',{hpP:.006,eva:.002},'#fff0e0'),B('goddesshymn','戦女神の讃歌','atk','#ffb098',5)]);
+J5('kamui','musou','神威の剣皇','#eef4ff','剣を抜いたことに、だれも気づけない。',[
+ L5('kamuiran','senjin','神威乱舞','#d8e8ff','神の速さで、1体の敵を20回斬る。',{hits:20}),
+ L5('jigen','dankai','次元断','#b8d0ff','空間ごと斬り裂いて駆け抜ける。割れた空が、遅れて敵をのみこむ。',{hits:9}),
+ L5('tensworld','kenran','万剣天落','#c8dcff','空を埋める剣が、いっせいに落ちてくる。',{hits:14}),
+ V5('setsuna','kamiayumi','刹那','#f0f8ff','まばたきの間に、押している方向へ斬り抜ける。空中では11回まで。',{ch:11}),
+ U('tenchikaibyaku','天地開闢','#e0f0ff','はじまりの一太刀。世界が割れて、また生まれる。'),
+ A('swordgod','剣皇の理',{atkP:.006},'#c0d0e8'),A('mirrorwater','水鏡の心',{cri:.002,eva:.0015},'#d8f0ff'),B('kamuiki','神威解放','atk','#a8c8ff',5)]);
+J5('kotowari','bansho','理の大魔導皇','#c8a0ff','世界の決まりごとを、書きかえることができる。',[
+ L5('elementsix','fourworlds','六界創造','#d0a8ff','炎・氷・雷・風・光・闇。六つの世界が、いちどに敵を襲う。',{hits:14}),
+ L5('blacksun','primalfire','黒き太陽','#ff6a4a','黒い太陽を放つ。当たった1体を吸いこんで爆発する。'),
+ L5('absolute','icecage','零界の氷獄','#b8f0ff','時まで凍る冷たさで、広い範囲の敵を閉じこめる。',{hits:10}),
+ V5('rulewarp','banshowarp','理渡り','#c8b0ff','理を書きかえて、押している方向へ移る。前と後の場所で大爆発が起きる。'),
+ U('genesisspell','創世の呪文','#d8b0ff','世界を一度白紙にもどし、もう一度書きはじめる。',{mag:1}),
+ A('omniscience','全知',{magP:.006},'#a08aff'),A('manacosmos','魔力の宇宙',{mpP:.006,mpr:.0015},'#6aa0ff'),B('worldtruth','世界の真理','mag','#e0d0ff',5)]);
+J5('seikai','tenkyu','星界の導主','#2a3a9a','星が生まれる場所を、その手で決める。',[
+ L5('supernebula','starriver','超新星雨','#ffb08a','生まれたばかりの星が、次々に弾ける。',{hits:14}),
+ L5('zodiacbow','cometarrow','十二星座の矢','#a8c0ff','星座の力を宿した4本の矢が、1体の敵を追いかける。',{hits:4}),
+ L5('blackhole','orrery','事象の輪','#8a7aff','小さな黒い星を回し、まわりの敵を巻き込む。',{hits:12}),
+ V5('gravitywell','stardraw','重力の井戸','#a08aff','前方の敵を、目の前まで一気に引き寄せる。ボスは引き寄せられない。'),
+ U('bigbang','宇宙開闢','#ffd0a0','宇宙のはじまりをここに呼び、光で満たす。',{mag:1}),
+ A('starlaw','星界の掟',{magP:.005,cri:.0015},'#6a8aff'),A('cosmicrobe','宇宙の衣',{dr:.002,mpP:.005},'#c8a8ff'),B('northstar','不動の一等星','dr','#c8d0ff',5)]);
+J5('shinkou','gyoukou','神光の大聖者','#ffffff','その歩いた跡には、必ず朝が来る。',[
+ L5('godray','dawnray','神の光条','#fff4b0','空が開き、神の光がまっすぐ降りる。',{hits:14}),
+ L5('angelring','holywaltz','天使の輪舞','#fff0d0','天使たちが1体の敵を囲んで舞い、いっせいに清める。',{hits:12}),
+ L5('miracle','goddess','奇跡の祈り','#b8ffd0','自分と近くの仲間を、とても大きく回復する。',{amt:.45,r:450}),
+ V5('holystep','lightstep','聖翼転移','#fff8d8','光の翼で、押している方向へ移る。前と後の場所で光が弾ける。'),
+ U('lastjudge','最後の福音','#fff4c8','天の門が開き、すべてを光で包む。',{mag:1}),
+ A('saintgod','大聖者の祈り',{magP:.005,healP:.006},'#fff0b8'),A('everlast','永遠の光輪',{hpP:.006,dr:.002},'#fffbe0'),B('godveil','神のとばり','dr','#fff0a8',5)]);
+J5('tenkyuushin','hasha','天穹の弓神','#ffe0a0','放った矢は、空が続くかぎり止まらない。',[
+ L5('lightvolley','godspeed','光速六連','#ffe89a','6本の矢を、1体の敵へ光の速さで放つ。',{hits:6}),
+ L5('skyfallbow','skyarrow','落星の大矢','#ffb07a','星を撃ち落とすほどの大矢。並んだ敵をまとめて貫く。'),
+ L5('heavenarrows','kingstorm','天穹の矢雨','#ffe0a0','空そのものが矢になって降りそそぐ。',{hits:16}),
+ V5('eaglegod','takagake','神鷹翔け','#fff0c8','神の鷹のように、押している方向の敵のもとへ一瞬で飛ぶ。'),
+ U('sunshot','射日','#ffb84a','太陽を射抜いた一矢。落ちた太陽が、大地を焼く。'),
+ A('bowgod','弓神の構え',{atkP:.006},'#c8904a'),A('endlesssky','果てなき空',{cri:.0022},'#d8f0ff'),B('godsign','弓神の号令','atk','#ffc07a',5)]);
+J5('sekaiju','seireiou','世界樹の射手','#a0f0b0','世界樹の枝から作った弓を持つ、森の化身。',[
+ L5('yggarrow','kingarrow','世界樹の神矢','#a8ffb0','世界樹の力が宿る7本の矢が、1体の敵を追いかける。',{hits:7}),
+ L5('worldroot','ancienttree','世界樹の根','#8ad87a','世界樹の根が大地を突き破り、花を咲かせる。',{hits:12}),
+ L5('fourseason','windflower','四季の舞','#ffd0e0','春夏秋冬の風をまとって舞う14連撃。',{hits:14}),
+ V5('leafroad','spiritroad','木の葉の道','#b8f0b8','木の葉の舞う風にのる。',{dur:2.9}),
+ U('yggdrasil','世界樹顕現','#9affa8','天までとどく世界樹が現れ、命の光を降らせる。'),
+ A('greenheart','世界樹の心',{atkP:.005,magP:.002},'#6ac07a'),A('lifeseed','命の種',{hpP:.006,eva:.002},'#a0e8a0'),B('worldsong','世界樹の子守歌','atk','#b0f0b8',5)]);
+J5('meiya','tokoyami','冥夜の影帝','#2a1040','光があるかぎり、影は死なない。',[
+ L5('shadowclaw','darkfang','冥帝の爪','#9a6aff','影の巨大な爪で、1体の敵を14回引き裂く。',{hits:14}),
+ L5('abyssbind','shadowbind','冥府の鎖','#7a4ad0','冥府から伸びる鎖で縛り上げる。敵はしばらく動けない。',{hits:11}),
+ L5('legion','thousandblade','影の軍団','#b08aff','影の分身たちが、いっせいに駆け抜ける。',{hits:12}),
+ V5('nightstep','darkwalk','冥夜渡り','#8a6ae0','影から影へ飛び移りながら、まわりの敵を斬る。'),
+ U('eclipse5','終わらぬ冥夜','#a070ff','月も星も飲みこむ夜が来て、影だけが動く。'),
+ A('shadowgod','影帝の極み',{atkP:.005,cri:.0015},'#8a5ae0'),A('nobody','だれでもない者',{eva:.0045},'#5a4a8a'),B('nightvow','冥夜の契約','cri','#b090ff',5)]);
+J5('kaichou','soushihai','夢の国の会長','#ffd040','「俺より上？ いるわけないでしょ」と言いつづけた人の終着点。',[
+ L5('bonusfist','bigservice','会長の大盤振る舞い','#ffe06a','札束と花束を両手に、1体の敵を16回どつく。',{hits:16}),
+ L5('nightparade','fireworks','エレクトリックパレード','#8ae0ff','光る山車が行進し、花火が打ち上がる。',{hits:14}),
+ L5('spacecoaster','coaster','宇宙コースター','#ff8ad0','星空のレールを走るコースターで突っこむ。',{hits:10}),
+ V5('privatejet','express','自家用ジェット','#c8e8ff','自家用ジェットで、押している方向へ飛んでいく。'),
+ U('dreamworld','夢の国、年中無休','#ffe04a','園内の乗り物が全部動きだす、いちばん長い一日。'),
+ A('chairman','会長の貫禄',{atkP:.005,hpP:.005},'#ffd86a'),A('dividend','配当金',{cri:.0015,eva:.0015},'#ffe8a0'),B('allstaff','全社員集合','atk','#ffc04a',5)]);
+J5('getten','yukyu','月天の魔弓神','#dcecff','月そのものを弓にした、最も古きエルフ。',[
+ L5('lunarrain','thousandmoon','万の月矢','#c8e4ff','三日月の矢が7本、1体の敵を追いかける。',{hits:7}),
+ L5('moonforest','eternalgrove','月下の聖林','#a8f0e0','月の光を浴びた森が、敵を包みこむ。',{hits:14}),
+ L5('moonpierce','starpierce','月穿ちの神弓','#e8d0ff','月を射抜いた一矢。並んだ敵をまとめて貫く。'),
+ V5('moonwarp','moonroad','月の抜け道','#d0e8ff','月明かりの道を通って、押している方向へ移る。前と後の場所で光が弾ける。'),
+ U('twinmoon','双月の夜','#d8e0ff','ふたつの月が空に並び、すべてを白く染める。',{mag:1}),
+ A('moonwisdom','月神の叡智',{magP:.006},'#b0d0ff'),A('firstelf','はじまりのエルフ',{cri:.0015,mpP:.005},'#d0ffd8'),B('moonvow','月天の祈り','mag','#c8d8ff',5)]);
+}

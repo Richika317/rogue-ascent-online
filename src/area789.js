@@ -1,0 +1,54 @@
+/* ===== v129 常夜の国（600〜700）・天上界（700〜800）・終極の宇宙（800〜900） ===== */
+const REG9=[
+{t:7,lv:600,prev:'dragongrave',town:['noctia','月灯りの都ノクティア',{hill:'#4a4a78'},['#6a5aa8','#4a6a9a','#a85a7a']],back:['rootia','根の都ルーティア'],
+ maps:[['ghostroad','幽霊街道',501,[['wispling','迷い火',600,62,62,'slime',96],['nightimp','夜走りの小鬼',606,72,76,'humanoid',104],['nightowl','夜鳴き鳥',612,100,84,'bug',116],['hauntarmor','さまよう鎧',618,96,108,'golem',56]]],
+  ['bonecrypt','骸の王墓',509,[['bonehound','骨の猟犬',625,92,72,'beast',118],['tombimp','墓石こぞう',631,74,72,'golem',52],['gravestatue','墓守の像',637,92,106,'golem',46],['headless','首なし騎士',643,88,104,'humanoid',84]]],
+  ['bloodrose','血染めの薔薇園',521,[['vamprose','血染めの花鹿',650,84,88,'beast',90],['thornsnake','いばらの蛇',656,92,86,'beast',88],['redbat','紅コウモリ',662,84,60,'bug',122],['redharpy','紅爪のハーピー',668,96,94,'bug',112]]],
+  ['shadowchapel','影の大聖堂',523,[['fallenidol','堕ちた聖像',675,88,104,'humanoid',70],['duskorgan','夜葬のオルガン',681,98,108,'golem',44],['shadowpriest','影の司祭',687,82,106,'humanoid',74],['nightrider','夜駆けの騎士',694,112,112,'beast',114]]]],
+ fb:[['bonecrypt','grimdo','骸王グリムド',633,230,240,'humanoid',66],['bloodrose','selenea','月喰みのセレネア',658,260,230,'humanoid',78],['shadowchapel','obsidor','黒曜の巨神オブシドル',698,250,240,'golem',54]],
+ rb:[['boneopera','骸骨の大劇場','velgr','紅骸帝ヴェルグ',640,230,240,'humanoid',72,'紅蓮の終幕','vela'],['moonaltar','月なき祭壇','noxlia','夜天使ノクスリア',690,280,230,'humanoid',82,'月蝕の祈り','noxa']],
+ npc:{lunette:{name:'リュネット',role:'月灯りの案内人',hair:'#c8c0ff',hs:2,fc:1,col:'#3a3a6a',cape:'#8a7ad8',wpn:'staff',wl:12,hi:'ノクティアへようこそ。ここは朝が来ない国。……でも、あなたの足音は、朝みたいに明るいのね。'},
+  bonjo:{name:'ボンジョ',role:'墓掘りの学者',hair:'#8a8a9a',hs:0,fc:3,col:'#5a4a4a',cape:'#6a6a7a',wpn:'staff',wl:8,hi:'骨はうそをつかねえ。生きてるやつより、ずっと話が合うんだ。'},
+  vela:{name:'ヴェラ',role:'劇場の支配人',hair:'#c83a4a',hs:4,fc:4,col:'#2a1a24',cape:'#c83a4a',wpn:'dagger',wl:12,hi:'開演のお時間です。赤い照明には、けっして入らないこと。大鎌の振り子は、跳んでかわすのが当劇場の作法でございます。'},
+  noxa:{name:'ノクサ',role:'祭壇の灯り守り',hair:'#2a2a4a',hs:3,fc:2,col:'#4a4a7a',cape:'#1a1a34',wpn:'spear',wl:12,hi:'あの天使は、光を消す。残った月明かりの中にいるんだ。それから……自分の影に、追いつかれるな。'}},
+ pet:['yamimaru',{name:'やみまる',price:4000000,range:560,at:'noctia',body:'#4a4a7a',ear:'#8a7ad8',eye:'#ffe98a',sh:'blob',tip:'夜の切れはしから生まれた子。暗い所に落ちた物ほど、すぐ見つける。'}],
+ qs:[['lunette',600,'帰り道の灯り',{kill:{wispling:100}},{gold:3000000,it:[['opot',70]]},'迷い火たちが、道をまちがえて人を連れていってしまうの。100体、帰してあげて。','ありがとう。今夜は、みんな迷わずに帰れるわ。'],['bonjo',625,'骨の辞書',{get:{bonehound:60}},{gold:4200000,eq:{slot:'ring',lv:630}},'骨の猟犬のかけらを60個くれ。並べりゃ、昔の言葉が読めるんだ。','「待て」「おすわり」……飼い犬のしつけ帳だったか。いい話じゃねえか。'],['lunette',650,'月を返して',{kill:{selenea:1}},{gold:8000000},'月喰みのセレネアが、月を少しずつ食べているの。お願い、止めて。','……見て。欠けていた月が、まるくなった。'],['bonjo',675,'影の聖歌集',{get:{shadowpriest:80}},{gold:7000000,eq:{slot:'neck',lv:680}},'影の司祭が持つ楽譜を80枚頼む。あの大聖堂、昔は何を歌ってたんだろうな。','子守歌だ。……あそこは、こわい場所じゃなかったんだな。'],['lunette',690,'夜の終わり',{kill:{obsidor:1}},{gold:16000000,eq:{slot:'head',lv:680}},'黒曜の巨神が、上の世界への扉をふさいでいるわ。あなたなら、きっと。','扉が開いた……。あれが朝なの？ きれいね。']],
+ reg:['nightland','常夜の国','#b8a0ff']},
+{t:8,lv:700,prev:'shadowchapel',town:['asterio','星門の都アステリオ',{hill:'#e8e0f8'},['#ffd86a','#8ac8ff','#ffb0c8']],back:['noctia','月灯りの都ノクティア'],
+ maps:[['cloudgarden','雲上の庭園',531,[['goldsheep','金毛の雲羊',700,88,74,'beast',74],['lightfairy','光の妖精',706,66,70,'bug',118],['prismwing','七彩鳥',712,92,74,'bug',122],['cloudkeeper','雲の番人',718,110,114,'golem',50]]],
+  ['thunderhall','雷鳴の回廊',541,[['sparkram','雷角ヒツジ',725,94,82,'beast',98],['voltfang','雷牙オオカミ',731,96,74,'beast',126],['bluebolt','青雷獣',737,104,88,'beast',118],['thundercore','雷核',743,78,80,'slime',68]]],
+  ['crystalpalace','氷晶の宮殿',547,[['icestar','氷の星',750,76,72,'slime',74],['crystalbear','氷晶グマ',756,104,98,'beast',86],['iceguard','氷晶の近衛',762,88,108,'humanoid',84],['icecolossus','氷晶の巨兵',768,110,112,'golem',46]]],
+  ['sanctum','光の聖域',557,[['sanctsinger','聖域の歌い手',775,84,104,'humanoid',74],['sunbeast','聖域の守り獣',781,100,100,'beast',98],['platinum','白金の聖騎士',787,90,108,'humanoid',84],['relicguard','聖遺物の番人',794,98,108,'golem',48]]]],
+ fb:[['thunderhall','ragnos','雷獣王ラグノス',735,270,230,'beast',92],['crystalpalace','celesti','天翼のセレスティ',771,260,230,'humanoid',84],['sanctum','solga','陽炎の騎士ソルガ',798,240,240,'humanoid',80]],
+ rb:[['frostthrone','凍星の間','glaciera','凍星の女帝グラシエラ',740,230,240,'humanoid',70,'永遠の凍星','frosta'],['lightcourt','光の大法廷','seraphiel','大天使セラフィエル',790,260,240,'humanoid',80,'最終判決','lawra']],
+ npc:{astro:{name:'アストロ',role:'星門の案内人',hair:'#ffe9a0',hs:5,fc:0,col:'#fff8e8',cape:'#8ab0ff',wpn:'staff',wl:12,hi:'星門の都アステリオです！ 下の世界の人が来るのは、えーと……はい、初めてです！ 記念にスタンプ押しますね！'},
+  mirei:{name:'ミレイ',role:'天気の調律師',hair:'#a8d8ff',hs:6,fc:3,col:'#e8f0ff',cape:'#ffd86a',wpn:'staff',wl:10,hi:'世界の天気は、ここで決めているの。昨日の夕立？ ……ごめんなさい、くしゃみをしちゃって。'},
+  frosta:{name:'フロスタ',role:'氷の門番',hair:'#d8f0ff',hs:3,fc:2,col:'#5a8ab8',cape:'#d8f0ff',wpn:'spear',wl:12,hi:'女帝の間では、立ち止まった者から凍る。歩け。走れ。氷の波が来たら跳べ。止まるな。'},
+  lawra:{name:'ロウラ',role:'法廷の書記',hair:'#f0d8a0',hs:7,fc:4,col:'#fffaf0',cape:'#c8a03a',wpn:'staff',wl:12,hi:'大天使さまの「まなざし」と目を合わせてはいけません。光る瞬間は、背中を向けること。回る光は、いっしょに歩けば当たりません。'}},
+ pet:['pikarin',{name:'ぴかりん',price:6000000,range:600,at:'asterio',body:'#fff8d8',ear:'#8ac8ff',eye:'#3a3a5a',sh:'blob',tip:'雷の卵からかえった子。まばたきの間に、落ちた物を集めてくる。'}],
+ qs:[['astro',700,'毛刈りの季節',{kill:{goldsheep:100}},{gold:6000000,it:[['opot',80]]},'雲羊の毛がのびすぎて、下の世界がずーっとくもりなんです！ 100体、お願いします！','晴れました！ 下の人たち、せんたく物を干してますよ！'],['mirei',725,'雷のもと',{get:{thundercore:60}},{gold:8500000,eq:{slot:'ring',lv:730}},'雷核を60個集めてほしいの。夏の夕立が、足りなくなりそうで。','これで、ちゃんと夏が来るわ。……くしゃみ、がまんするね。'],['astro',750,'天翼のまいご',{kill:{celesti:1}},{gold:16000000},'天翼のセレスティが、自分の空を忘れて暴れているんです。思い出させてあげてください！','飛んでいきました。まっすぐ、自分の空へ！'],['mirei',775,'聖域の楽譜',{get:{sanctsinger:80}},{gold:14000000,eq:{slot:'neck',lv:780}},'聖域の歌い手が持つ譜面を80枚。朝焼けの色は、その歌で決まるの。','明日の朝焼けは、あなたの色にしておくね。'],['astro',790,'いちばん上の門',{kill:{solga:1}},{gold:32000000,eq:{slot:'head',lv:780}},'陽炎の騎士ソルガが守っているのは……星門の、さらに先です。行くんですね？','スタンプ、押しておきました。「いってらっしゃい」って。']],
+ reg:['upperheaven','天上界','#ffe9b8']},
+{t:9,lv:800,prev:'sanctum',town:['omeria','終端の都オメリア',{hill:'#6a4a8a'},['#ff9ad8','#8a8aff','#6ad8e8']],back:['asterio','星門の都アステリオ'],
+ maps:[['stardesert','星屑の荒野',563,[['stardustcrab','星屑ガニ',800,88,66,'beast',90],['starfluff','綿星',806,72,78,'slime',76],['starflame','星炎の精',812,82,88,'humanoid',92],['starmimic','星喰いミミック',818,88,80,'slime',72]]],
+  ['timerift','時の裂け目',571,[['timebug','刻虫',825,86,68,'bug',116],['timeguard','時の番兵',831,86,104,'humanoid',86],['timesage','刻の導師',837,80,104,'humanoid',74],['cogtitan','時岩の巨兵',843,108,114,'golem',48]]],
+  ['voidsea','虚空の海',577,[['voidjelly','虚空クラゲ',850,80,88,'slime',70],['voidangler','虚空の灯魚',856,102,82,'beast',94],['voidshade','虚空の影',862,86,92,'humanoid',98],['voidturtle','虚空ガメ',868,110,92,'golem',46]]],
+  ['lastgate','終焉の門前',587,[['endmaiden','終焉の巫女',875,80,104,'humanoid',84],['endbird','終焉の鳥',881,112,96,'bug',120],['sixarm','六腕の門番',887,104,110,'humanoid',78],['endcolossus','終焉の巨像',894,112,118,'golem',46]]]],
+ fb:[['timerift','drageia','竜戦士ドラガイア',833,240,240,'humanoid',84],['voidsea','xenovia','虚星の王ゼノヴィア',871,300,220,'humanoid',78],['lastgate','azrei','双翼のアズレイ',898,290,230,'humanoid',88]],
+ rb:[['clockvoid','止まった時計塔','eterna','刻喰いのエタルナ',840,230,240,'humanoid',74,'終わらない一秒','tiktak'],['endthrone','終極の玉座','ordia','終極の神オルディア',890,320,240,'humanoid',84,'終極','finella']],
+ npc:{omer:{name:'オメル',role:'終端の案内人',hair:'#e8d0ff',hs:4,fc:1,col:'#4a2a6a',cape:'#ff9ad8',wpn:'staff',wl:12,hi:'やあ、ここが世界のいちばん端っこ。この先？ 何もないよ。だから、好きなものを置いていける。'},
+  corda:{name:'コルダ',role:'最後の司書',hair:'#8ae0e8',hs:7,fc:3,col:'#2a2a5a',cape:'#6ad8e8',wpn:'staff',wl:10,hi:'世界の本の、最後の一冊を守っています。結末は……まだ、白いページです。あなたが来たので。'},
+  tiktak:{name:'チクタク',role:'時計塔の番人',hair:'#d8b05a',hs:0,fc:2,col:'#5a4a3a',cape:'#a8783a',wpn:'dagger',wl:12,hi:'時間が止まる前に、すき間へ入れ。止まったら、指一本動かせん。順番の技は「巻き戻し」だ。覚えた逆に動くんだぞ。'},
+  finella:{name:'フィネラ',role:'終わりを見る者',hair:'#ffffff',hs:2,fc:4,col:'#1a1a2a',cape:'#ffb0e0',wpn:'spear',wl:12,hi:'足元の世界が、番号の順に消えます。最後まで残る場所へ。星が転がってきたら、台の上へ。……どうか、終わらせないで。'}},
+ pet:['owarin',{name:'おわりん',price:9000000,range:640,at:'omeria',body:'#e8c8ff',ear:'#ff9ad8',eye:'#2a1a3a',sh:'blob',tip:'世界の端っこに住む子。どんなに遠くの物も、もう手の中にある。'}],
+ qs:[['omer',800,'端っこのそうじ',{kill:{starfluff:100}},{gold:12000000,it:[['opot',99]]},'綿星が積もって、世界の端が見えないんだ。100体、はらってくれるかい？','うん、いい眺め。何もないって、きれいだろう？'],['corda',825,'止まったしおり',{get:{timebug:60}},{gold:17000000,eq:{slot:'ring',lv:830}},'刻虫が、本のしおりを食べて時間を止めてしまうの。60個、取り返してください。','ページがめくれました。……次の章は、あなたの名前から始まっています。'],['omer',850,'王さまのいない星',{kill:{xenovia:1}},{gold:32000000},'虚星の王ゼノヴィアは、もうない星を今も治めている。終わりを教えてやってくれないか。','あの人、最後に「ありがとう」って言ったよ。'],['corda',875,'白いページ',{get:{endmaiden:80}},{gold:28000000,eq:{slot:'neck',lv:880}},'終焉の巫女が持つ白紙を80枚。結末を書くための紙が、足りないの。','これで、書けます。……どんな結末にしますか？'],['omer',890,'おわりのつづき',{kill:{azrei:1}},{gold:64000000,eq:{slot:'head',lv:880}},'双翼のアズレイを越えたら、本当に何もない。それでも行くかい？','何もなかったろう？ ……だから、ここからは、君が作るんだ。']],
+ reg:['finalsky','終極の宇宙','#ffb8e8']}];
+const HPM9={7:1,8:1,9:1};
+{let qn=40;const wt=BR4.judgehall.tip;for(const G of REG9){const at=lv=>({7:.46,8:.39,9:.33}[G.t])-(lv-G.lv)/100*.06,[tn,tnm,hc,cs]=G.town;
+ for(const[,,,ms]of G.maps)for(const[id,n,lv,w,h,sh,spd]of ms)MOBS[id]=mk(n,lv,{w,h,col:'#a8a0c8',sh,spd,atm:at(lv),hpm:HPM9[G.t]});
+ const nm={[tn]:tnm},min={},L=[tn,...G.maps.map(a=>a[0])];G.maps.forEach(a=>{nm[a[0]]=a[1];min[a[0]]=a[3][0][2]});
+ G.maps.forEach(([id,n,seed,ms],i)=>{const pv=L[i],nx=L[i+2];MAPS[id]=field(n,3600,seed,{hill:hc.hill},ms.map(m=>m[0]),[{x:70,to:pv,tx:pv===tn?1840:3440,label:'← '+nm[pv]+'へ'},nx?{x:3530,to:nx,tx:160,label:`${nm[nx]}（Lv.${min[nx]}〜） →`}:{x:3530,to:tn,tx:1000,label:tnm+'へ →'}])});
+ for(const[m,id,n,lv,w,h,sh,spd]of G.fb){MOBS[id]=mk(n,lv,{hpm:29,exm:20,gm:24,atm:1.28*at(lv),w,h,col:'#6a5a9a',sh,spd,boss:1,resp:150});MAPS[m].spawns.push([id,-3,1])}
+ const ks=Object.keys(G.npc);MAPS[tn]=townMap(tnm,hc,[['shop',420],['petshop',640],[ks[0],860],[ks[1],1070],[ks[2],1270],[ks[3],1450],['salon',250],['ware',1640]],[{x:70,to:G.back[0],tx:1000,label:'← '+G.back[1].replace(/^.*の都/,'')+'へ'},{x:1930,to:G.maps[0][0],tx:160,label:G.maps[0][1]+' →'},{x:1790,to:G.maps[2][0],tx:160,label:'↑ '+G.maps[2][1].slice(-4)}],[{x:260,w:240,h:220,c:cs[0]},{x:760,w:280,h:260,c:cs[1]},{x:1300,w:240,h:230,c:cs[2]}]);
+ MAPS[G.prev].portals.push({x:3270,to:tn,tx:1000,label:`${tnm}（Lv.${G.lv}〜） →`});
+ G.rb.forEach(([rm,rn,id,n,lv,w,h,sh,spd,wipe,gate],i)=>{MOBS[id]=mk(n,lv,{hpm:33,exm:20,gm:24,atm:1.28*at(lv),w,h,col:'#6a5a9a',sh,spd,boss:1,resp:1e9,room:1,wipe});const gx=i?1450:1270;MAPS[rm]={name:rn,w:1700,h:900,ground:820,sky:['#446','#113'],hill:'#4a4a8a',grass:'#8a9ad8',dirt:'#2a2a4a',bossRoom:1,plats:[],ropes:[],portals:[{x:70,to:tn,tx:gx,label:'出口'}],spawns:[[id,-4,1]]};BR4[rm]={gate,boss:id,min:G.lv+i*50,exit:[tn,gx],tip:wt}});
+ Object.assign(NPCL,G.npc);PETS_NEW[G.pet[0]]=G.pet[1];G.Q=G.qs.map(([npc,lv,name,go,rw,say,done])=>({id:'q'+qn++,npc,lv,name,...go,rw:{exp:1,...rw},say,done}))}}

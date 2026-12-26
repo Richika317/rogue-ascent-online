@@ -1,0 +1,2 @@
+/* v073 ボスのHPの基準：推奨レベル・全部位に専用装備・強化10・上限解放7の人が、1人で約5分（技の回し方の平均×85%）。部屋のボスは人数ぶん×0.8されるので割り増し。計算は boss8.py */
+const BOSSHP={horn:3080000,golem:14400000,volga:61400000,lilith:70600000,roc:66200000,shadowking:66200000,champion:49200000,sylvia:63100000,volt:65600000,goldguard:60500000,elder:38900000,chronoa:245000000,valgas:296000000,zephard:354000000,ende:413000000,melvia:289000000,fiore:378000000,vaisu:514000000};for(const k in BOSSHP){const b=MOBS[k];b.hp=BOSSHP[k];b.atk=Math.round(b.atk*(b.lv<115?1.3:1.7));b.exp=Math.round(b.exp*3);b.g=b.g.map(v=>v*3)}

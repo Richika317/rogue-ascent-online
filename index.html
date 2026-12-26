@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v224</div>
+<div id="ver">v225</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v224';
+const VER='v225';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -4963,7 +4963,7 @@ function projHit(pr,x,y){const id=pr.sk.id,C=stage(x,y+36,pr.dir,{rem:pr.o});if(
  else if(id==='starlance'||id==='arcanebolt')C.p({k:id==='starlance'?'star':'shard',c:['#c8b8ff','#fff'],n:8,x,y}).b(x,y,38,'#b49aff')
  else if(id==='flowerarrow')C.p({k:'petal',c:['#ffb0d0','#ff7aa8'],n:7,x,y});else if(id==='onehundred'||id==='snipe')C.b(x,y,56,'#ffd84a',0,12)}
 /* 当たったときの火花 */
-function hitFx(m,cr,sk){if(sk&&LFK[sk.id]&&Math.random()<.22){const q=LFK[sk.id][0],x=m.x+rnd(-20,20),y=m.y-m.d.h*.5+rnd(-20,20);q==='v'?lfAdd({k:'pet',i:Math.random()*3|0,p:0,x,y,vx:rnd(-160,160),vy:rnd(-200,-40),g:120,sw:30,L:1.1}):q==='t'?lfAdd({k:'gls',c:0,x,y,vx:rnd(-160,160),vy:rnd(-220,-50),g:260,vr:6,L:.6,s:1}):q==='h'?lfAdd({k:'bld',x,y,vx:rnd(-260,260),vy:rnd(-300,-80),g:420,vr:rnd(-14,14),L:.7,s:.7}):q==='s'?lfAdd({k:'cut',x,y,r:rnd(-1.2,1.2),vr:0,L:.22,s:.75}):lfAdd({k:'str',x,y,vy:-90,dr:.5,L:.7,s:1.1,r:0,vr:0})}const x=m.x+(Math.random()-.5)*m.d.w*.4,y=m.y-m.d.h*(.35+Math.random()*.3),C=stage(x,y+36,1),c=cr&&!PXF.on?'#ff8ae0':(sk&&sk.ic)||'#ffe0a0',hd=P&&m.x<P.x?Math.PI:0;PTC.emit({x,y,n:cr?22:9,c,a:[hd-.75,hd+.75],v:[90,cr?460:300],l:cr?.6:.42,g:380,s:cr?2.4:1.8});if(cr){PTC.emit({x,y,n:4,c:PXF.on?'#ffffff':'#ffd0f4',v:[20,110],l:.6,g:0,ty:2})}C.b(x,y,cr?46:27,c,0,cr?11:7,cr?.26:.2);if(cr)C.p({k:'spark',c:PXF.on?'#ffffff':'#ffd0f4',n:6,x,y,v:[120,280],l:.4})}
+function hitFx(m,cr,sk){if(sk===TSK){const x=m.x+rnd(-.35,.35)*m.d.w,y=m.y-m.d.h*rnd(.25,.8),a=rnd(-.7,.7),c=TSC[2+(Math.random()*(JOBS[P.job].tier-1)|0)]||'#a8d0ff',X=Math.cos(a)*30,Y=Math.sin(a)*30;stage(x,y,1).ln(x-X,y-Y,x+X,y+Y,c,cr?9:6,0,.14).ln(x-X,y-Y,x+X,y+Y,'#ffffff',cr?4:2.5,0,.12);if(Math.random()<.4)lfAdd({k:'gls',c:Math.random()*3|0,x,y,vx:rnd(-190,190),vy:rnd(-220,-40),g:280,vr:6,L:.5,s:1});return}if(sk&&LFK[sk.id]&&Math.random()<.22){const q=LFK[sk.id][0],x=m.x+rnd(-20,20),y=m.y-m.d.h*.5+rnd(-20,20);q==='v'?lfAdd({k:'pet',i:Math.random()*3|0,p:0,x,y,vx:rnd(-160,160),vy:rnd(-200,-40),g:120,sw:30,L:1.1}):q==='t'?lfAdd({k:'gls',c:0,x,y,vx:rnd(-160,160),vy:rnd(-220,-50),g:260,vr:6,L:.6,s:1}):q==='h'?lfAdd({k:'bld',x,y,vx:rnd(-260,260),vy:rnd(-300,-80),g:420,vr:rnd(-14,14),L:.7,s:.7}):q==='s'?lfAdd({k:'cut',x,y,r:rnd(-1.2,1.2),vr:0,L:.22,s:.75}):lfAdd({k:'str',x,y,vy:-90,dr:.5,L:.7,s:1.1,r:0,vr:0})}const x=m.x+(Math.random()-.5)*m.d.w*.4,y=m.y-m.d.h*(.35+Math.random()*.3),C=stage(x,y+36,1),c=cr&&!PXF.on?'#ff8ae0':(sk&&sk.ic)||'#ffe0a0',hd=P&&m.x<P.x?Math.PI:0;PTC.emit({x,y,n:cr?22:9,c,a:[hd-.75,hd+.75],v:[90,cr?460:300],l:cr?.6:.42,g:380,s:cr?2.4:1.8});if(cr){PTC.emit({x,y,n:4,c:PXF.on?'#ffffff':'#ffd0f4',v:[20,110],l:.6,g:0,ty:2})}C.b(x,y,cr?46:27,c,0,cr?11:7,cr?.26:.2);if(cr)C.p({k:'spark',c:PXF.on?'#ffffff':'#ffd0f4',n:6,x,y,v:[120,280],l:.4})}
 function killFx(m){const y=m.y-m.d.h*.5,b=m.d.boss,C=stage(m.x,m.y,1);C.gl(m.x,y,m.d.w*1.1,'#fff6d0').p({k:'smoke',c:['#ffffff','#e4dcf4'],n:b?22:8,x:m.x,y,w:m.d.w*.6,hh:m.d.h*.5,v:[30,b?220:110],l:b?1:.6,s:b?1.6:1,grow:1,g:-60}).p({k:'spark',c:['#ffe98a','#ffffff'],n:b?34:7,x:m.x,y,v:[90,b?480:230],l:b?1.2:.6,s:b?1:.55}).s(b?'bossdie':'kill',b?1:.55,.92+Math.random()*.16);if(b)C.fl('#fff6d8',.5).b(m.x,y,m.d.w*.9,'#ffd86a',.05,14,.6).sh(m.x,m.y,m.d.w*2,'#ffe98a',.05,.8,16).quake(.5)}
 /* 昔の呼び出し名はこの場面に読みかえる */
 function spr(k,x,y,w){const C=stage(x,y+30,1);if(k==='heal')C.pil(x,y+30,64,120,'#ff9ab0',0,.45).p({k:'plus',c:'#ff8aa8',n:8,x,y:y+10,w:60,a:[-1.8,-1.34],v:[60,150],l:.7,s:.5,spin:0});else if(k==='cast')aura(C,'#ffe08a','spark')}
@@ -6075,28 +6075,36 @@ function swDraw(){bldDraw();
   cx.save();cx.translate(gx,gy);cx.rotate(Math.atan2(gy-my,gx-mx));for(const[W,c]of[[5,'#22303c'],[2.2,'#cfdce8']]){cx.strokeStyle=c;cx.lineWidth=W;cx.beginPath();cx.moveTo(-5,-8);cx.lineTo(8,0);cx.lineTo(-5,8);cx.stroke()}cx.restore()}}
  cx.restore()}
 /* ===== v224 飛剣士：体のまわりの剣と、剣を投げてそこへ飛ぶ移動 =====
-   剣の数＝2次3本 … 10次30本。戦っている間、1本ずつ飛んで敵をつらぬき、また帰ってくる */
+   剣の数＝2次3本 … 10次30本。敵が近くにいる間、それぞれが敵をつらぬいて帰ってくるのを、ずっとくり返す */
 const TSN=[0,0,3,5,8,11,15,19,23,27,30],TSB=[],TSK={id:'tsublade',name:'飛剣',ic:'#a8d0ff',t:'melee',r:60,h:60,n:1,kb:20};
 const tsKind=i=>{for(let t=2;t<11;t++)if(i<TSN[t])return t;return 10},tsUi=o=>lineage(o.job)[2]==='tsu2'?TSN[JOBS[o.job].tier]:0;
-let tsC=0,tsL=0,tsV=0,tsVt=0,tsH=0,tsQ=0;
+let tsV=0,tsVt=0,tsH=0,tsQ=0;
 /* 1秒あたりの威力の目安：覚えている技でいちばん強いもの */
 function tsPow(){const n=performance.now();if(tsV&&n>=tsVt&&n-tsVt<900)return tsV;tsVt=n;const p=P;let v=0;const f=(s,l)=>{if(s&&s.m)v=Math.max(v,s.m*(s.hits||1)*(s.mh||1)*(1+(s.gr||.06)*(l-1))/s.cd)};f(JOBS[p.job].basic,1);for(const j of lineage(p.job).slice(1))for(const k of JOBS[j].skills){const s=SK[k],l=p.sk[k]||0;if(l&&!s.ult&&/^(melee|zone)$/.test(s.t))f(s,l)}return tsV=v||.1}
 /* 剣の輪の中の場所：10本ずつ3つの輪。奥の剣は体のうしろを通る */
 function tsPos(o,i,n,T){const r=i%3,m=Math.ceil((n-r)/3)||1,j=(i-r)/3,a=j*6.2832/m+T*(r===1?-1.15:1.35-r*.2)+r*.9,R=38+r*(12+n*.62)+n*.55;return[o.x+Math.cos(a)*R,o.y-42+Math.sin(a)*R*.36-r*7,Math.sin(a),Math.cos(a)]}
-function tsTick(dt){const p=P,n=p&&p.hp>0?tsUi(p):0;if(!n){TSB.length=0;return}while(TSB.length<n)TSB.push({s:0,t:0,c:Math.random()*.3});TSB.length=n;
- if(p.actT>0&&!p.rope)tsC=2.6;tsC=Math.max(0,tsC-dt);const T=performance.now()/1000,t=JOBS[p.job].tier,R=330+t*30,CY=1.15;tsL-=dt;
- if(tsC>0&&tsL<=0&&!M.safe){const i=TSB.findIndex(b=>!b.s&&b.c<=0);if(i>=0){const c=tg().filter(m=>alive(m)&&Math.abs(m.x-p.x)<R+m.d.w*.5&&m.y>p.y-300&&m.y-m.d.h<p.y+150);if(c.length){const bs=c.filter(m=>m.d.boss),L=(bs.length?bs:c).sort((a,b)=>(a._ts||0)-(b._ts||0)||Math.abs(a.x-p.x)-Math.abs(b.x-p.x)),m=L[0];m._ts=(m._ts||0)+1;const b=TSB[i],q=tsPos(p,i,n,T);Object.assign(b,{s:1,t:0,x:q[0],y:q[1],x0:q[0],y0:q[1],m,cv:(Math.random()-.5)*150,d:.17+Math.random()*.05,px:q[0],py:q[1]});tsL=CY/n;if(T-tsQ>.09||T<tsQ){tsQ=T;sfx('blade',.16,1.5+Math.random()*.25)}}else tsL=.1}}
- for(let i=0;i<n;i++){const b=TSB[i];b.c-=dt;if(!b.s)continue;b.t+=dt;b.px=b.x;b.py=b.y;
-  if(b.s===1){const m=b.m,ok=m&&alive(m);if(ok){b.tx=m.x;b.ty=m.y-m.d.h*(.35+(i%4)*.1)}const u=Math.min(1,b.t/b.d),e=u*u*(1.6-.6*u),nx=-(b.ty-b.y0),ny=b.tx-b.x0,L=Math.hypot(nx,ny)||1,w=Math.sin(u*3.14)*b.cv;b.x=b.x0+(b.tx-b.x0)*e+nx/L*w;b.y=b.y0+(b.ty-b.y0)*e+ny/L*w;b.a=Math.atan2(b.y-b.py,b.x-b.px);
-   if(u>=1){if(ok){damage(m,TSK,.43*tsPow()*CY/n,(tsH=(tsH+1)%8));m._ts=Math.max(0,(m._ts||1)-1)}b.s=2;b.t=0;b.vx=Math.cos(b.a)*900;b.vy=Math.sin(b.a)*900}}
-  else{const q=tsPos(p,i,n,T),u=Math.min(1,b.t/.42);b.x+=b.vx*dt*(1-u);b.y+=b.vy*dt*(1-u);const k=Math.min(1,u*u*1.05);b.x+=(q[0]-b.x)*k;b.y+=(q[1]-b.y)*k;b.a=Math.atan2(b.y-b.py,b.x-b.px);if(u>=1){b.s=0;b.c=CY*.36}}}}
+/* v225 剣は1本ずつ別々に動く：敵をまっすぐつらぬいて通りぬけ、弧を描いて帰り、すぐまた飛ぶ。範囲に敵がいる間、ずっとくり返す */
+function tsAim(b,i,c,q){/* ほかの剣があまり向かっていない敵をえらぶ */const N=new Map();for(const o of TSB)if(o.s===1&&o.m)N.set(o.m,(N.get(o.m)||0)+1);const bs=c.filter(m=>m.d.boss);let best=null,v=1e9;for(const m of bs.length?bs:c){const z=(N.get(m)||0)*150+Math.abs(m.x-q[0])*.5+Math.abs(m.y-q[1])*.5+Math.random()*130;if(z<v){v=z;best=m}}const m=best;
+ Object.assign(b,{s:1,t:0,x:q[0],y:q[1],px:q[0],py:q[1],x0:q[0],y0:q[1],m,oy:.2+Math.random()*.55,ov:95+Math.random()*75,h:new Set()});tsEnd(b);b.d=.09+Math.hypot(b.x1-b.x0,b.y1-b.y0)/(1500+Math.random()*350)}
+function tsEnd(b){const m=b.m,tx=m.x,ty=m.y-m.d.h*b.oy,L=Math.hypot(tx-b.x0,ty-b.y0)||1,e=b.ov+m.d.w*.3;b.x1=tx+(tx-b.x0)/L*e;b.y1=Math.min(M.ground-8,ty+(ty-b.y0)/L*e*.6);b.hu=L/(L+e)}
+function tsTick(dt){const p=P,n=p&&p.hp>0?tsUi(p):0;if(!n){TSB.length=0;return}while(TSB.length<n)TSB.push({s:0,t:0,c:Math.random()*.35,l:0});TSB.length=n;
+ const N=performance.now(),T=N/1000,t=JOBS[p.job].tier,R=330+t*30;let c=null;const V=M.safe?0:.43*tsPow()/n;
+ const hit=(b,m)=>{if(b.h.has(m)||b.h.size>2||!alive(m))return;const cy=b.h.size?b.cy:b.cy=b.l&&N>b.l?Math.max(.45,Math.min(1.1,(N-b.l)/1000)):.75;if(!b.h.size)b.l=N;b.h.add(m);damage(m,TSK,V*cy,(tsH=(tsH+1)%8))};
+ for(let i=0;i<n;i++){const b=TSB[i];
+  if(!b.s){if(!V||(b.c-=dt)>0)continue;c=c||tg().filter(m=>alive(m)&&Math.abs(m.x-p.x)<R+m.d.w*.5&&m.y>p.y-300&&m.y-m.d.h<p.y+150);if(!c.length){b.c=.08+Math.random()*.1;continue}tsAim(b,i,c,tsPos(p,i,n,T));if(T-tsQ>.16||T<tsQ){tsQ=T;sfx('blade',.12,1.5+Math.random()*.25)}continue}
+  b.t+=dt;b.px=b.x;b.py=b.y;const u=Math.min(1,b.t/b.d);
+  if(b.s===1){if(alive(b.m)&&!b.h.size)tsEnd(b);const e=u*(.55+.45*u);b.x=b.x0+(b.x1-b.x0)*e;b.y=b.y0+(b.y1-b.y0)*e;if(e>=b.hu)hit(b,b.m);
+   if(c||(c=tg().filter(m=>alive(m)&&Math.abs(m.x-p.x)<R+m.d.w*.5&&m.y>p.y-300&&m.y-m.d.h<p.y+150)))for(const m of c)if(m!==b.m&&b.h.size<3&&Math.abs(m.x-b.x)<m.d.w*.5+Math.abs(b.x-b.px)*.5&&b.y>m.y-m.d.h&&b.y<m.y)hit(b,m);
+   if(u>=1){hit(b,b.m);const q=tsPos(p,i,n,T),D=Math.hypot(q[0]-b.x,q[1]-b.y);b.s=2;b.t=0;b.x0=b.x;b.y0=b.y;b.d=.2+D/2300;const k=(i%2?1:-1)*(85+D*.34);b.cx=b.x+(b.x-b.px)/(dt||.016)*.07;b.cy2=b.y-Math.abs(k)*(i%3?1:-.35)}}
+  else{const q=tsPos(p,i,n,T),e=u*u*(3-2*u)*.6+u*.4,a=(1-e)*(1-e),k=2*e*(1-e),z=e*e;b.x=a*b.x0+k*b.cx+z*q[0];b.y=Math.min(M.ground-6,a*b.y0+k*b.cy2+z*q[1]);if(u>=1){b.s=0;b.c=.02+Math.random()*.1}}
+  if(Math.abs(b.x-b.px)+Math.abs(b.y-b.py)>.5)b.a=Math.atan2(b.y-b.py,b.x-b.px)}}
 /* 剣の小さな絵（2ドット単位） */
 const TSI={};function tsImg(t){if(TSI[t])return TSI[t];const n=76,c=document.createElement('canvas');c.width=c.height=n/2;const x=c.getContext('2d',{willReadFrequently:true}),a=PXF.act;PXF.act=0;PXF.sp=1;try{swapCtx(x,()=>{x.translate(n/4,n/4);x.scale(.27,.27);x.lineJoin='round';MO['xt'+t](0)})}catch(e){}PXF.act=a;PXF.sp=0;const im=x.getImageData(0,0,n/2,n/2),q=im.data;for(let i=0;i<q.length;i+=4){if(q[i+3]<105)q[i+3]=0;else{q[i+3]=255;for(let j=0;j<3;j++)q[i+j]=Math.min(255,Math.round(q[i+j]/32)*32)}}x.setTransform(1,0,0,1,0,0);x.putImageData(im,0,0);return TSI[t]=c}
 const TSC=[,,'#8ac8ff','#ff8a9a','#ffd86a','#8ae8ff','#8ae8a8','#c08aff','#ff9a4a','#dce6ff','#ffb8f0'];
 function tsPut(t,x,y,r,s,al){const g=tsImg(t);cx.save();cx.globalAlpha=al;cx.translate(Math.round(x),Math.round(y));if(r)cx.rotate(Math.round(r*12)/12);cx.imageSmoothingEnabled=false;const z=g.width*2*s;cx.drawImage(g,-z/2,-z/2,z,z);cx.restore()}
 /* fr＝手前の半分 */
 function tsDraw(o,me,fr){const n=tsUi(o);if(!n||o.hp<=0||o.pose==='climb'||o.pose==='sit')return;const T=performance.now()/1000,A=me?1:Math.min(1,OPT.fxOther+.3);for(let i=0;i<n;i++){const b=me&&TSB[i];if(b&&b.s)continue;const q=tsPos(o,i,n,T),f=q[2]>0;if(f!==!!fr)continue;tsPut(tsKind(i),q[0],q[1]+Math.sin(T*2.6+i)*2,q[3]*.32,.78+q[2]*.1,(f?1:.82)*A)}
- if(!me||!fr)return;for(let i=0;i<n;i++){const b=TSB[i];if(!b||!b.s)continue;const c=TSC[tsKind(i)],L=b.s===1?58:30,x=Math.cos(b.a),y=Math.sin(b.a);if(OPT.fxMe>0){cx.save();cx.lineCap='round';for(const[w,q,a]of[[7,c,.55],[2.6,'#ffffff',.9]]){cx.globalAlpha=a*(b.s===1?1:.5);cx.strokeStyle=q;cx.lineWidth=w;cx.beginPath();cx.moveTo(b.x-x*L,b.y-y*L);cx.lineTo(b.x,b.y);cx.stroke()}cx.restore()}tsPut(tsKind(i),b.x,b.y,b.a+1.571,.86,1)}
+ if(!me||!fr)return;for(let i=0;i<n;i++){const b=TSB[i];if(!b||!b.s)continue;if(b.a===undefined)continue;const c=TSC[tsKind(i)],L=b.s===1?70:38,x=Math.cos(b.a),y=Math.sin(b.a);if(OPT.fxMe>0){cx.save();cx.lineCap='round';for(const[w,q,a]of[[7,c,.55],[2.6,'#ffffff',.9]]){cx.globalAlpha=a*(b.s===1?1:.5);cx.strokeStyle=q;cx.lineWidth=w;cx.beginPath();cx.moveTo(b.x-x*L,b.y-y*L);cx.lineTo(b.x,b.y);cx.stroke()}cx.restore()}tsPut(tsKind(i),b.x,b.y,b.a+1.571,.86,1)}
  const w=P.tp;if(w){const u=Math.min(1,w.t/w.d),x=w.x0+(w.x1-w.x0)*u,y=w.y0-34+(w.y1-w.y0)*u,c=TSC[w.k],a=Math.atan2(w.y1-w.y0,w.x1-w.x0);cx.save();cx.lineCap='round';for(const[W,q]of[[12,c],[4,'#ffffff']]){cx.strokeStyle=q;cx.lineWidth=W;cx.globalAlpha=.8;cx.beginPath();cx.moveTo(w.x0+(x-w.x0)*.35,w.y0-34+(y-w.y0+34)*.35);cx.lineTo(x,y);cx.stroke()}cx.restore();tsPut(w.k,x,y,a+1.571+w.t*0,1.5,1)}}
 /* 剣を投げて、剣の所へ一瞬で飛ぶ */
 const TSW={tsu2f:1,tsu3g:1,tsu4d:1,tsu5d:1};
@@ -8214,6 +8222,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v225','12/26','飛剣士の剣の動き',['まわりの剣が1本ずつ順番に飛ぶのをやめて、全部の剣が別々に、敵をつらぬいて帰ってくるのをずっとくり返すようになりました。','剣は敵をつらぬいて通りぬけ、とちゅうの敵にも当たります。弧を描いて帰り、すぐまた飛んでいきます。']],
 ['v224','12/26','新しい職業「飛剣士」',['戦士の新しい2次職「飛剣士」を追加しました。レベル50から、鋼の砦のサヤに話すと転職できます。','体のまわりを剣が回り、戦っている間、1本ずつ飛んで敵をつらぬきます。転職するたびに剣がふえて、2次の3本から10次の30本になります。','移動技は、剣を投げて、剣の所へ一瞬で飛びます。敵に剣をつき立てて、そこへ飛ぶこともできます。','剣の形は次数ごとに9種類。奥義も7つ全部ちがう動きです。装備の絵も飛剣士だけのものです（メイン武器は「飛剣」、サブ武器は「剣環」）。']],
 ['v223','12/26','戦乙女・暗殺者・パラディン',['戦乙女の系統は、全部の技のヒット数が2倍、1回の威力が半分になりました（合計の強さは同じです）。技を使うと、バラと白い羽が舞い散ります。','暗殺者の系統は、黒い刃と黒い煙、赤い光のダークな見た目になりました。','パラディンの系統は、天からの光、光の輪、金の羽が出る、神々しい見た目になりました。','兵団のボス用の技から、光の柱と波紋をなくして、落ち着いた斬り跡にしました。','この4つの職業では、ほかの職業と同じだった光の柱・波紋・魔法陣をやめて、その職業だけのエフェクトにしました。']],
 ['v222','12/26','兵団の飛び散る刃',['兵団の「立体連斬」は「散刃滑空」に変わりました。「英雄の軌跡」といっしょに、敵を追いかけるのをやめて、押している方向へ滑りながら、折れた刃をまわりへ飛び散らせる技になりました。','滑り終わったあとも勢いが残り、そのまま前へ滑りぬけます。転職するほど遠くまで滑ります。','ふつうのワイヤー移動でも、敵を斬りぬけると刃のかけらが飛び散ります。','5次からのボス用の技は、敵へワイヤーで飛びこんで、勢いのまま斬りぬけるようになりました。続けて使うと、折り返して何度も斬ります。','兵団の系統は、全部の技の範囲がとても広くなりました。']],
@@ -9086,7 +9095,7 @@ valkyrie:{cd:.94,mv:1.05,hu:.95,bo:0.9,st:[3,4,3,4,4,3],g:'とぎれない連続
 kensei:{n:3,r:1.08,cd:.8,mv:1.04,hu:1.1,bo:1.05,st:[2,5,3,4,4,3],g:'すばやい斬り。会心の一発が大きい',b:'範囲がせまい',s:['見切り','会心の時、威力がさらに15%上がる。']},
 ryu2:{h:1.4,dr:.03,hu:.93,bo:1,st:[4,3,4,3,4,3],g:'高く跳んで落ちる。上下の範囲が広い',b:'弱った敵へのとどめは苦手',s:['竜の一番槍','HPが8割より多い敵に、威力が25%上がる。']},
 ank2:{r:1.2,cd:1.24,mv:.9,dr:-.03,hu:1.1,bo:1.13,st:[4,1,3,4,2,3],g:'大剣の重い一撃と、広いリーチ',b:'足がおそく、すきが大きい',s:['血のちぎり','自分のHPがへるほど、威力が上がる（最大25%）。当てるとHPが回復する。']},
-tsu2:{r:1.1,cd:1,mv:1.08,dr:-.05,hu:.98,bo:.95,st:[4,5,4,4,5,2],g:'体のまわりの剣が、勝手に次々と敵をつらぬく。剣を投げて、どこへでも飛べる',b:'剣が帰ってくるまで、自分の一撃は軽め。打たれ弱い',s:['ひとりでに飛ぶ剣','戦っているあいだ、まわりの剣が1本ずつ飛んで攻撃する。転職するたびに剣がふえる（2次3本→10次30本）。']},
+tsu2:{r:1.1,cd:1,mv:1.08,dr:-.05,hu:.98,bo:.95,st:[4,5,4,4,5,2],g:'体のまわりの剣が、それぞれ休まずに敵をつらぬきつづける。剣を投げて、どこへでも飛べる',b:'剣が帰ってくるまで、自分の一撃は軽め。打たれ弱い',s:['ひとりでに飛ぶ剣','敵が近くにいると、まわりの剣がそれぞれ敵をつらぬいて帰ってくるのを、ずっとくり返す。転職するたびに剣がふえる（2次3本→10次30本）。']},
 mas2:{r:1.22,h:1.1,cd:1.36,mv:.93,hu:.95,bo:0.83,st:[5,1,3,3,3,4],g:'変身して、いちばん長いリーチで重くなぎはらう',b:'次の攻撃までが長い',s:['魔装','変身しているあいだ、威力が10%上がり、受けるダメージが10%へる。']},
 majokko:{r:1.06,cd:.82,mv:1.06,dr:-.04,hu:1.06,bo:0.86,st:[3,5,4,3,4,2],g:'軽くてはやい魔法を、次々に出す',b:'打たれ弱い',s:['ときめき','MPが7割より多い時、威力が12%上がる。']},
 shoukan:{r:0.92,dr:.02,hu:0.92,bo:0.75,st:[4,3,5,3,3,3],g:'獣たちにまかせて狩る',b:'自分の技だけだと弱い',s:['獣のきずな','呼んでいる獣1体につき、威力が3%上がる（最大15%）。']},

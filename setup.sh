@@ -1,7 +1,7 @@
 #!/bin/bash
 # 新しい環境で、開発できる状態を作る（1回だけ）。場所は決まっているので変えない
 #   git clone -b handover https://github.com/Richika317/rogue-ascent-online.git /home/claude/handover && bash /home/claude/handover/setup.sh
-set -e
+set -eo pipefail
 H=/home/claude/handover; M=/home/claude/rogue-ascent-online; S=/home/claude/ra-online; G=/home/claude/gh; A=/home/claude/audit
 [ -d $M ] || git clone -b main "$(git -C $H remote get-url origin)" $M
 mkdir -p $S $G/audio $A /home/claude/out

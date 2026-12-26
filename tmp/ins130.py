@@ -1366,3 +1366,51 @@ R("if(LFK[id])lineFx(id,x,y,d,sk,rem)}","if(LFK[id])lineFx(id,x,y,d,sk,rem);else
 R("case'hei2':if(!p.ground)v*=1.15;break;","case'hei2':if(!p.ground)v*=1.15;break;\n case'kaitou':if(m.d.boss)v*=[1,1,1,1,1,1,1,1,1,1.16,1.17][JOBS[p.job].tier];break;")
 # v229 飛剣士：8〜9次の雑魚への威力を少しおさえる
 R("*=[1,1,.95,.93,.95,.87,.93,.98,1.02,1.06,1.11][JOBS[p.job].tier];break;","*=[1,1,.95,.93,.95,.87,.93,.98,1.02,1.06,1.11][JOBS[p.job].tier];else v*=[1,1,1,1,1,1,.95,.95,.9,.8,1][JOBS[p.job].tier];break;")
+
+# ===== v230 巨刃士（戦士の新しい2次職・広い範囲へ、光の大剣の一撃） =====
+R("/* ===== v224 飛剣士：体のまわりの剣が1本ずつ飛ぶ ===== */","/* ===== v230 巨刃士：光の大剣を振り下ろす ===== */\nObject.assign(N8,{"+F('kyo230.js').strip()+"});\n/* ===== v224 飛剣士：体のまわりの剣が1本ずつ飛ぶ ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif230.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" saya:{name:'サヤ',"," iwao:{name:'イワオ',role:'巨刃士の師',hair:'#8a5a3a',hs:3,fc:2,col:'#7a4a2a',cape:'#ffb648',wpn:'kyoken',wl:8,hi:'剣が大きすぎる、だと？ 敵のほうが遠すぎるのだ。だから、とどく剣にした。',low:'まだ持ち上がらんだろう。はは、わしも最初は柄だけ持って帰った。',ok:'よし、振ってみろ。……待て、町の中ではだめだ。外で振れ。'},\n saya:{name:'サヤ',")
+R("MAPS.warrior_town.npcs.push(['saya',175]);","MAPS.warrior_town.npcs.push(['saya',175]);MAPS.warrior_town.npcs.push(['iwao',800]);")
+R("mas2:'kou',tsu2:'ken'}","mas2:'kou',tsu2:'ken',kyo2:'dai'}")
+R("mas2:'魔装',tsu2:'飛剣'}","mas2:'魔装',tsu2:'飛剣',kyo2:'巨刃'}")
+R("const CPT2={","const CPT2={kyo2:{head:'鉢金',body:'剛衣',bottom:'脚衣',shoes:'踏靴',glove:'剛腕甲',sub:'光柄',cape:'陣羽織',shoulder:'大肩当て',belt:'力帯'},")
+R("blade:'硬質剣',doll:'人形',harp:'竪琴',maken:'魔剣',hiken:'飛剣'};","blade:'硬質剣',doll:'人形',harp:'竪琴',maken:'魔剣',hiken:'飛剣',kyoken:'光大剣'};")
+R("blade:'硬質剣（両手）',doll:'人形',harp:'竪琴',maken:'魔剣',hiken:'飛剣'};","blade:'硬質剣（両手）',doll:'人形',harp:'竪琴',maken:'魔剣',hiken:'飛剣',kyoken:'光大剣（両手）'};")
+R("hiken:[-13,49]}[w]","hiken:[-13,49],kyoken:[-14,62]}[w]")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear230.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear230.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("ken:['pants','boot2'],","ken:['pants','boot2'],dai:['pants','boot2'],")
+R("hatK=c=>/^(nin|nui|uta|mas|tsu)2$/","hatK=c=>/^(nin|nui|uta|mas|tsu|kyo)2$/")
+R("'mas2','tsu2'].includes(E.hj)","'mas2','tsu2','kyo2'].includes(E.hj)")
+R("hiken(t,n){return W.sword(t,n)},","hiken(t,n){return W.sword(t,n)},kyoken(t,n){return W.sword(t,n)},")
+R("mas:'lance',tsu:'lance',","mas:'lance',tsu:'lance',kyo:'slash',")
+R("const DOTI=/^(nin|nui|uta|mas|tsu)\\d/","const DOTI=/^(nin|nui|uta|mas|tsu|kyo)\\d/")
+R("xtbigd:1,xtfin:1}","xtbigd:1,xtfin:1,xg2:1,xg3:1,xg4:1,xg5:1,xg6:1,xg7:1,xg8:1,xg9:1,xg10:1,xghilt:1,xgshd:1,xgmark:1,xgfly:1,xgfin:1,xga2:1,xgb2:1,xgc2:1,xgd2:1,xge2:1,xgu2:1,xga3:1,xgb3:1,xgc3:1,xgd3:1,xge3:1,xgu3:1,xga4:1,xgb4:1,xgc4:1,xgd4:1,xge4:1,xgu4:1,xga5:1,xgb5:1,xgc5:1,xgd5:1,xge5:1,xgu5:1,xga6:1,xgb6:1,xgc6:1,xgd6:1,xge6:1,xgu6:1,xga7:1,xgb7:1,xgc7:1,xgd7:1,xge7:1,xgu7:1,xga8:1,xgb8:1,xgc8:1,xgd8:1,xge8:1,xgu8:1,xga9:1,xgb9:1,xgc9:1,xgd9:1,xge9:1,xgu9:1,xga10:1,xgb10:1,xgc10:1,xgd10:1,xge10:1,xgu10:1}")
+R("tsu2:{r:1.1,cd:1,mv:1.08,","""kyo2:{r:1.3,h:1.3,cd:1.62,mv:.92,dr:.05,hu:.82,bo:.83,st:[5,1,5,3,2,4],g:'光の大剣で、とても広い範囲を一撃で断つ。1回の数字が、どの職業よりも大きい',b:'次のひと振りまでが、いちばん長い',s:['三の太刀','技を3回振るごとに、大剣が金色にかがやき、威力が1.6倍になる。']},
+tsu2:{r:1.1,cd:1,mv:1.08,""")
+R("case'tsu2':if(m.d.boss)","case'kyo2':if(sk.k3)v*=1.6;if(!m.d.boss)v*=[1,1,1,1,1,.72,.85,.85,.85,.8,.72][JOBS[p.job].tier];break;\n case'tsu2':if(m.d.boss)")
+R("/* 飛剣士：剣を投げて、剣の所へ飛ぶ */","""/* 巨刃士：大剣をかまえて跳び、剣ごと落ちる。4次からは大剣の上に立って飛ぶ */
+mvAs('kyo2f','tatetobi',{dist:300,r:150,h:150,cd:.7,hits:1,m:1.1,tip:'大きく跳び、足もとへ向けた大剣ごと落ちて、まわりの敵をたたき割る。左右を押すと、その方向へ跳ぶ。'});mvAs('kyo3g','tatetobi',{dist:345,r:185,h:175,cd:.62,hits:1,m:1.4,tip:'滝をのぼるように高く跳び、水の大剣ごと落ちる。左右を押すと、その方向へ遠く跳ぶ。'});mvAs('kyo4d','flygear',{dur:2.4,cd:1.9,tip:'大剣の上に立って、しばらくの間空をすべる。飛びながら技も使える。'+Z});mvAs('kyo5d','jetwing',{dur:3.2,cd:1.7,tip:'嵐の大剣の上に立って、しばらくの間空を自由にすべる。飛びながら技も使える。'+Z});
+/* 飛剣士：剣を投げて、剣の所へ飛ぶ */""")
+R("let selSlot=0;","""/* v230 巨刃士：範囲は前の次より必ず大きく。何回も当てるかわりに、1回でぜんぶの威力を出す */
+const KYD={};
+{const UR={kyo2a:[265],kyo2b:[235,150],kyo3a:[305],kyo3b:[280,180],kyo3c:[390,140],kyo4a:[350],kyo4b:[325,210],kyo4c:[460,170],kyo5b:[420],kyo5c:[530,200],kyo6b:[430,430],kyo7b:[600,340],kyo8b:[510,510],kyo9b:[730,370],kyo10b:[620,620],kyo5a:[350],kyo6a:[380],kyo7a:[410],kyo8a:[440],kyo9a:[475],kyo10a:[515]},UH={2:240,3:270,4:300,5:325,6:350,7:375,8:400,9:425,10:450},TM={ofu:.2,ohan:.2,ojou:.28,owari:.24,oitto:.22};
+ for(const j of lineage('kyo10').slice(2))for(const k of JOBS[j].skills){const s=SK[k];if(!s.m||s.uk||s.t==='mv')continue;const T=JOBS[j].tier,u=UR[k],an=SK7[k]?.an;if(u){s.r=u[0];if(u[1]){s.t='zone';s.bk=u[1]}else delete s.bk;s.h=UH[T];delete s.fz}
+  const H=(s.hits||1)*(s.mh||1),n=s.u5?10:1;delete s.mh;s.hits=n;s.m=+(s.m*H/n).toFixed(5);KYD[k]=s.u5?0:s.ult?.84:(TM[an]||.2)-(s.t==='zone'?.06:0)}
+ for(const j of lineage('kyo10').slice(2)){const b=JOBS[j].basic;if(b&&b.hits>1){b.m=+(b.m*b.hits).toFixed(5);b.hits=1}}}
+let kyN=0;
+/* 振り下ろした瞬間に当てる：場所は、振った時のまま */
+function kyLate(s){const p=P,x=p.x,y=p.y,d=p.dir,mp=mapId;setTimeout(()=>{if(mapId!==mp||P.hp<=0)return;const a=[P.x,P.y,P.dir];P.x=x;P.y=y;P.dir=d;try{s.t==='melee'?doMelee(s):doZone(s)}finally{[P.x,P.y,P.dir]=a}},KYD[s.id]*1000)}
+let selSlot=0;""")
+R("pushCast(id);act8(p,id);skFx(sk.id,p.x,p.y,p.dir,s,0);","pushCast(id);act8(p,id);if(KYD[sk.id]!==undefined&&!sk.ult){kyN=(kyN+1)%3;s.k3=kyN?0:1}KY3=s.k3||0;skFx(sk.id,p.x,p.y,p.dir,s,0);KY3=0;if(KYD[sk.id]>0){kyLate(s);return}")
+R("function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;",F('blade230.js')+"function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;if(KYM[s.id])return kyMv(s,x0,y0,d,rem);")
+R("c=s.ic,big=s.r>200;C.b(p.x,p.y-14","c=s.ic,big=!KYM[s.id]&&s.r>200;if(KYM[s.id])kyLand(s);C.b(p.x,p.y-14")
+R("else tsDraw(P,1,0),","else kyDraw(P),tsDraw(P,1,0),")
+# 専用の粒：断つものの、かけら
+R("tsu2:'t',kaitou:'k'}","tsu2:'t',kaitou:'k',kyo2:'g'}")
+R("const LFG={};","""Object.assign(PAT,{kg2:{g:420,vr:8,p:[['..xxx..','.xwwxx.','xwwxxxx','xwxxxxx','.xxxxx.','..xx...']],c:['#c89858','#8a5a30','#ffd078']},kg3:{g:380,vr:0,p:[['...x...','..xx...','..xxx..','.xwxxx.','.xwxxx.','..xxx..'],['.xx.','xwxx','xxxx','.xx.']],c:['#58d0f0','#c8f8ff','#3a98e0']},kg4:{g:60,vr:3,sw:40,p:[['....xx.','..xxwx.','.xxwxx.','xxwxxx.','xwxxx..','xxxx...','x......']],c:['#58c860','#b0e868','#e4ffb0']},kg5:{g:0,vr:0,p:[['...xxx.','..xwx..','.xwx...','xwwwxx.','..xwx..','.xwx...','xx.....']],c:['#ffd830','#b890ff','#fffbc8']},kg6:{g:-60,vr:0,sw:24,p:[['...x...','..xxx..','..xxx..','.xwxxx.','xwxxxxx','xwxxxxx','.xxxxx.','..xxx..']],c:['#58a0ff','#b0e0ff','#ffffff']},kg7:{g:40,vr:1,p:[['...x...','...x...','..xwx..','xxwwwxx','..xwx..','...x...','...x...'],['.x.','xwx','.x.']],c:['#a888ff','#fff0a0','#ffffff']},kg8:{g:-20,vr:2,p:[['..xxx..','.xxw...','xxw....','xxw....','xxw....','.xxw...','..xxx..']],c:['#d8e4ff','#fff4c8','#a8b8f0']},kg9:{g:-160,vr:0,p:[['...x...','..xx...','..xxx.x','.xxwx.x','xxwwxxx','xxwwwxx','.xwwwx.','..xxx..']],c:['#ff7a2a','#ffc83a','#ff4a2a']},kg10:{g:30,sw:40,vr:1,p:[['.....xx','...xxwx','..xwwx.','.xwwx..','xwxx...','xx.....'],['...x...','..xwx..','.xwwwx.','..xwx..','...x...']],c:['#ffffff','#8ad0ff','#b8e870','#ffd86a']}});
+const LFG={};""")
+R("else if(ty==='t'){if(mv||buff)return;","""else if(ty==='g'){if(mv||buff)return;/* 巨刃士：断ったもののかけら。振り下ろした時に、範囲のすみまで飛ぶ */const L='kg'+t,Q=PAT[L],m=Q.p.length*Q.c.length,N=Math.round(Math.max(10,n*.9)),T0=sk.ult?.9:.2;for(let i=0;i<N;i++){const u=(i+.5)/N;lfAdd({k:'pat',c:L,i:(i*5+(Math.random()*3|0))%m,x:l+w*u,y:y-8-(h-16)*((i*.618+.2)%1),vx:rnd(-90,90)+d*30,vy:rnd(-190,-20),g:Q.g,sw:Q.sw||0,vr:rnd(-1,1)*(Q.vr||0),r:Q.vr?rnd(-3,3):0,L:rnd(.55,1),s:rnd(.9,1.35)*(1+t*.03),dl:T0+Math.abs(l+w*u-x)/Math.max(200,w)*.14,o})}}
+ else if(ty==='t'){if(mv||buff)return;""")
+R("q==='t'?lfAdd({k:'gls',c:0,x,y,","q==='g'?lfAdd({k:'pat',c:'kg'+LFK[sk.id].slice(1),i:Math.random()*3|0,x,y,vx:rnd(-200,200),vy:rnd(-260,-60),g:300,vr:4,L:.6,s:1.2}):q==='t'?lfAdd({k:'gls',c:0,x,y,")

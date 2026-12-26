@@ -1617,3 +1617,48 @@ R("else inDraw(),inRide(P),","else inDraw(),inRide(P),ltDraw(),")
 R("sen2:'z',ins2:'i'}","sen2:'z',ins2:'i',tom2:'l'}")
 R("else if(ty==='i'){","else if(ty==='l'){/* 遠灯師：光は技の絵の中で出す */}\n else if(ty==='i'){")
 R("if(sk&&(sk===INSK||","if(sk&&(LFK[sk.id]||'')[0]==='l'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.4,.4)*m.d.w,y=m.y-m.d.h*rnd(.15,.85),c=LC[t]||LC[2];if(Math.random()<.4)stage(x,y,1).b(x,y,cr?26:16,cr?'#ffffff':c[1],0,8,.15);return}if(sk&&(sk===INSK||")
+
+# ===== v237 影刈士（盗賊の新しい2次職・大鎌で広く刈り、影を食べて回復する） =====
+R("/* ===== v236 遠灯師：どこまでもとどく光 ===== */","/* ===== v237 影刈士：大鎌 ===== */\nObject.assign(N8,{"+F('kam237.js').strip()+"});\n/* ===== v236 遠灯師：どこまでもとどく光 ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif237.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" akari:{name:'アカリ',"," kurone:{name:'クロネ',role:'影刈士の師',hair:'#8a8098',hs:4,fc:3,col:'#241a30',cape:'#b01a3a',wpn:'ogama',wl:8,hi:'……あんたの影、うまそうだな。いや、食わねえよ。たぶん。',low:'まだ影がうすい。レベルが上がったら、また来な。',ok:'なら、この鎌を持ってみな。重いだろ。それ、今まで食った影の重さだ。'},\n akari:{name:'アカリ',")
+R("MAPS.archer_town.npcs.push(['akari',1300]);","MAPS.archer_town.npcs.push(['akari',1300]);MAPS.thief_town.npcs.push(['kurone',910]);")
+R("tom2:'tobi'}","tom2:'tobi',kam2:'karu'}")
+R("tom2:'遠灯'}","tom2:'遠灯',kam2:'影刈'}")
+R("const CPT2={","const CPT2={kam2:{head:'影頭巾',body:'やぶれ長衣',bottom:'裂け袴',shoes:'爪靴',glove:'爪手甲',sub:'影の小びん',cape:'夜裂き布',shoulder:'牙肩当て',belt:'髑髏帯'},")
+RA("touro:'大灯'}","touro:'大灯',ogama:'大鎌'}")
+R("touro:[-15,50]}[w]","touro:[-15,50],ogama:[-29,58]}[w]")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear237.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear237.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("tobi:['tight','boot2'],","tobi:['tight','boot2'],karu:['tight','boot2'],")
+R("hou|sen|ins|tom)2$/","hou|sen|ins|tom|kam)2$/")
+R("'ins2','tom2'].includes(E.hj)","'ins2','tom2','kam2'].includes(E.hj)")
+R("touro(t,n){return W.sword(t,n)},","touro(t,n){return W.sword(t,n)},ogama(t,n){return W.spear(t,n)},")
+R("ins:'star',tom:'lance',","ins:'star',tom:'lance',kam:'slash',")
+R("hou|sen|ins|tom)\\d/","hou|sen|ins|tom|kam)\\d/")
+R("const PXN={","const PXN={xj2:1,xja2:1,xjb2:1,xjc2:1,xjd2:1,xje2:1,xju2:1,xj3:1,xja3:1,xjb3:1,xjc3:1,xjd3:1,xje3:1,xju3:1,xj4:1,xja4:1,xjb4:1,xjc4:1,xjd4:1,xje4:1,xju4:1,xj5:1,xja5:1,xjb5:1,xjc5:1,xjd5:1,xje5:1,xju5:1,xj6:1,xja6:1,xjb6:1,xjc6:1,xjd6:1,xje6:1,xju6:1,xj7:1,xja7:1,xjb7:1,xjc7:1,xjd7:1,xje7:1,xju7:1,xj8:1,xja8:1,xjb8:1,xjc8:1,xjd8:1,xje8:1,xju8:1,xj9:1,xja9:1,xjb9:1,xjc9:1,xjd9:1,xje9:1,xju9:1,xj10:1,xja10:1,xjb10:1,xjc10:1,xjd10:1,xje10:1,xju10:1,xjfoot:1,xjwhet:1,xjroar:1,xjmv:1,")
+R("const U=/^x[ml]\\d/.test(n)?","const U=/^x[mlj]\\d/.test(n)?")
+R("q=/^x[hml]\\d/.test(n)&&s<.5?","q=/^x[hmlj]\\d/.test(n)&&s<.5?")
+R("p[i+j]=/^x(h|[ml]\\d)/.test(n)?","p[i+j]=/^x(h|[mlj]\\d)/.test(n)?");R("&&!/^x(h|[ml]\\d)/.test(n)&&s>1.75)","&&!/^x(h|[mlj]\\d)/.test(n)&&s>1.75)")
+R("tom2:{cd:1.2,mv:1,","""kam2:{cd:1.3,mv:1.02,dr:.04,hu:1,bo:1,st:[4,2,4,3,3,4],g:'大きな鎌で、前もうしろも広く刈りとる。敵の影を食べてHPが回復する',b:'鎌が重く、次の技までが少し長い。敵に当てないと回復できない',s:['影食い','敵を刈ると影を食べ、HPが回復する。10食べると5秒のあいだ「荒ぶる影」になり、影の大鎌がひとりでにまわりを刈りつづけ、回復も1.5倍になる。']},
+tom2:{cd:1.2,mv:1,""")
+R("case'tom2':v*=","case'kam2':v*=(m.d.boss?[1,1,1,1,1,.95,1,1,1,1.03,1]:[1,1,1.08,1.12,1.14,1.12,1.12,1.12,1.14,1.16,1.22])[JOBS[p.job].tier];break;\n case'tom2':v*=")
+R("/* 遠灯師：光になって、押している方向へ。長さは全職業でいちばん */","""/* 影刈士：影になって跳び、鎌ごと落ちる。3次は鎌を引きずって走る。4次からは鎌の柄に立って飛ぶ */
+mvAs('kam2f','tatetobi',{dist:300,r:130,cd:.66,tip:'影になって高く跳び、落ちた場所を大鎌で刈りとる。'});mvAs('kam3g','beastride',{dist:355,cd:.66,h:100,n:12,tip:'鎌を地面に引きずりながら走り、ぶつかった敵を刈りとばす。空中でも使える。'});mvAs('kam4d','flygear',{dur:2.9,cd:1.8,tip:'大鎌の柄に立って、しばらくの間空を飛ぶ。飛びながら技も使える。'+Z});mvAs('kam5d','jetwing',{dur:3.7,cd:1.7,tip:'黒い炎をひく大鎌に立って、長い間空を自由に飛ぶ。飛びながら技も使える。'+Z});
+/* 遠灯師：光になって、押している方向へ。長さは全職業でいちばん */""")
+R("let selSlot=0;","""/* v237 影刈士：前もうしろも広い */
+{const UR={kam2a:[245,85],kam2b:[225,225],kam3a:[285,105],kam3b:[262,262],kam3c:[350,55],kam4a:[330,125],kam4b:[430,130],kam4c:[330,330],kam5a:[340,0],kam5b:[350,350],kam5c:[490,170],kam6a:[370,0],kam6b:[410,410],kam7a:[400,0],kam7b:[455,455],kam8a:[430,0],kam8b:[610,330],kam9a:[465,0],kam9b:[540,540],kam10a:[500,0],kam10b:[600,600]},UH={2:195,3:220,4:248,5:276,6:302,7:328,8:354,9:384,10:420},TM={jnag:.14,jmaw:.16,jsak:.16,jtob:.14,jhik:.12};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],an=SK7[k].an;s.r=UR[k][0];s.bk=UR[k][1];if(!s.bk)delete s.bk;s.h=UH[T];s.t='zone';for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<4){s.m=+(s.m*(s.hits||1)/4).toFixed(5);s.hits=4}if(an==='jhik'){const c=1;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}else if(s.n<8)s.n=8;KYD[k]=TM[an]-.06}
+ for(const[k,r]of[['kam4e',560],['kam5e',580],['kam6c',600],['kam7c',620],['kam8c',640],['kam9c',660],['kam10c',720]]){const s=SK[k];s.r=r;if(s.bk||s.t==='zone')s.bk=r;s.h=Math.max(s.h,430)}
+ const done=new Set();for(const j of lineage('kam10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=150;b.h=110;b.n=3;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_kam'}}
+let selSlot=0;""")
+R("m.mine=1;m.hitT=.18;drain8(m);","m.mine=1;m.hitT=.18;drain8(m);kmEat(m,sk);")
+R("/* ===== v236 遠灯師：横はどこまでも。",F('blade237.js')+"/* ===== v236 遠灯師：横はどこまでも。")
+R("if(LTV[s.id])return ltMv(","if(KMV[s.id])return kmMv(s,x0,y0,x1,y1,d,rem);if(LTV[s.id])return ltMv(")
+R("function updateSums(dt){tsTick(dt);hoTick(dt);inTick(dt);","function updateSums(dt){tsTick(dt);hoTick(dt);inTick(dt);kmTick(dt);")
+R("else inDraw(),inRide(P),ltDraw(),","else inDraw(),inRide(P),kmDraw(P),kmRide(P),ltDraw(),")
+R("ins2:'i',tom2:'l'}","ins2:'i',tom2:'l',kam2:'j'}")
+R("else if(ty==='l'){","else if(ty==='j'){/* 影刈士：刈り跡は技の絵の中で出す */}\n else if(ty==='l'){")
+R("if(sk&&(LFK[sk.id]||'')[0]==='l'){","if(sk&&(sk===KMSK||(LFK[sk.id]||'')[0]==='j')){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),a=rnd(-.9,.9),L=30+t*2,c=JC[t]||JC[2];if(Math.random()<.5)stage(x,y,1).ln(x-Math.cos(a)*L,y-Math.sin(a)*L,x+Math.cos(a)*L,y+Math.sin(a)*L,c[1],cr?11:8,0,.15).ln(x-Math.cos(a)*L*.8,y-Math.sin(a)*L*.8,x+Math.cos(a)*L*.8,y+Math.sin(a)*L*.8,cr?'#ffffff':'#140c20',cr?5:4,0,.15);return}if(sk&&(LFK[sk.id]||'')[0]==='l'){")
+# 影とびの着地に、大鎌の一刈りを合わせる
+R("if(KYM[s.id])kyLand(s);C.b(","if(KYM[s.id])kyLand(s);if(s.id==='kam2f'){kmLand(s,p.x,p.y,p.dir);return}C.b(")

@@ -1478,7 +1478,7 @@ R("*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,1,1.05,1.1,1.15,1.1,
 # ===== v233 閃駆士（盗賊の新しい2次職・本当に走って切り抜ける） =====
 R("/* ===== v231 衛砲士：飛ぶ砲台と光線 ===== */","/* ===== v233 閃駆士：線になって切り抜ける ===== */\nObject.assign(N8,{"+F('sen233.js').strip()+"});\n/* ===== v231 衛砲士：飛ぶ砲台と光線 ===== */")
 R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif233.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
-R(" natsume:{name:'ナツメ',"," hayate:{name:'ハヤテ',role:'閃駆士の師',hair:'#3ac8a0',hs:3,fc:2,col:'#1c2438',cape:'#3affb0',wpn:'sento',wl:8,hi:'おっと、ぶつかるところだった。……いや、もうぶつかって、あやまって、帰るところだった。',low:'まだ足より先に、頭が出てる。レベルが上がったら、また来い。すぐ来い。',ok:'よし、走れ！ ……もう走ったのか？ 気に入った。'},\n natsume:{name:'ナツメ',")
+R(" natsume:{name:'ナツメ',"," hayate:{name:'ソウマ',role:'閃駆士の師',hair:'#3ac8a0',hs:3,fc:2,col:'#1c2438',cape:'#3affb0',wpn:'sento',wl:8,hi:'おっと、ぶつかるところだった。……いや、もうぶつかって、あやまって、帰るところだった。',low:'まだ足より先に、頭が出てる。レベルが上がったら、また来い。すぐ来い。',ok:'よし、走れ！ ……もう走ったのか？ 気に入った。'},\n natsume:{name:'ナツメ',")
 R("MAPS.archer_town.npcs.push(['natsume',1825]);","MAPS.archer_town.npcs.push(['natsume',1825]);MAPS.thief_town.npcs.push(['hayate',1350]);")
 R("kyo2:'dai',hou2:'kou'}","kyo2:'dai',hou2:'kou',sen2:'hay'}")
 R("kyo2:'巨刃',hou2:'衛砲'}","kyo2:'巨刃',hou2:'衛砲',sen2:'閃駆'}")
@@ -1526,7 +1526,7 @@ R("q=Math.max(.4,Math.round(s*5)/5),K=n+q","q=/^xh\\d/.test(n)&&s<.5?Math.max(.1
 # ===== v235 隕星師（魔法使いの新しい2次職・隕石を落としつづける） =====
 R("/* ===== v233 閃駆士：線になって切り抜ける ===== */","/* ===== v235 隕星師：隕石を落とす ===== */\nObject.assign(N8,{"+F('ins235.js').strip()+"});\n/* ===== v233 閃駆士：線になって切り抜ける ===== */")
 R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif235.js')+"globalThis.inPut=(t,z,r)=>pxNinPut('xm'+t,0,0,z,r,0,1);\n/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
-R(" hayate:{name:'ハヤテ',"," tsubute:{name:'ツブテ',role:'隕星師の師',hair:'#b8683a',hs:5,fc:3,col:'#3a2a34',cape:'#ff7a2a',wpn:'metst',wl:8,hi:'そこ、立たないほうがいいよ。……うん、もう一歩右。よし、今落ちた。',low:'空はまだ、あなたの声を聞いてないみたい。レベルが上がったら、もう一度よんでみて。',ok:'ほら、手をあげて。……来るよ。首は、すくめてね。'},\n hayate:{name:'ハヤテ',")
+R(" hayate:{name:'ソウマ',"," tsubute:{name:'ツブテ',role:'隕星師の師',hair:'#b8683a',hs:5,fc:3,col:'#3a2a34',cape:'#ff7a2a',wpn:'metst',wl:8,hi:'そこ、立たないほうがいいよ。……うん、もう一歩右。よし、今落ちた。',low:'空はまだ、あなたの声を聞いてないみたい。レベルが上がったら、もう一度よんでみて。',ok:'ほら、手をあげて。……来るよ。首は、すくめてね。'},\n hayate:{name:'ソウマ',")
 R("MAPS.thief_town.npcs.push(['hayate',1350]);","MAPS.thief_town.npcs.push(['hayate',1350]);MAPS.mage_town.npcs.push(['tsubute',1585]);")
 R("hou2:'kou',sen2:'hay'}","hou2:'kou',sen2:'hay',ins2:'inse'}")
 R("hou2:'衛砲',sen2:'閃駆'}","hou2:'衛砲',sen2:'閃駆',ins2:'隕星'}")
@@ -1570,3 +1570,50 @@ R("else krDraw(P),kyDraw(P),","else inDraw(),inRide(P),krDraw(P),kyDraw(P),")
 R("hou2:'o',sen2:'z'}","hou2:'o',sen2:'z',ins2:'i'}")
 R("else if(ty==='z'){","else if(ty==='i'){/* 隕星師：岩のかけらは技の絵の中で出す */}\n else if(ty==='z'){")
 R("if(sk&&(LFK[sk.id]||'')[0]==='z'){","if(sk&&(sk===INSK||(LFK[sk.id]||'')[0]==='i')){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.4,.4)*m.d.w,y=m.y-m.d.h*rnd(.15,.85),c=MC[t]||MC[2];if(Math.random()<.45)stage(x,y,1).b(x,y,cr?26:17,cr?'#ffffff':c[0],0,8,.15);if(Math.random()<.3)stage(x,y,1).p({k:'rock',c:[c[0],c[1],c[2]],n:2,x,y,a:[-2.6,-.5],v:[160,420],g:1100,l:.45});return}if(sk&&(LFK[sk.id]||'')[0]==='z'){")
+
+# ===== v236 遠灯師（弓使いの新しい2次職・横にどこまでもとどく光） =====
+R("/* ===== v235 隕星師：隕石を落とす ===== */","/* ===== v236 遠灯師：どこまでもとどく光 ===== */\nObject.assign(N8,{"+F('tom236.js').strip()+"});\n/* ===== v235 隕星師：隕石を落とす ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif236.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" tsubute:{name:'ツブテ',"," akari:{name:'アカリ',role:'遠灯師の師',hair:'#e8a04a',hs:3,fc:2,col:'#2c4468',cape:'#ffb84a',wpn:'touro',wl:8,hi:'あ、ちょっと待って。今そっちを照らすから。……うん、ちゃんと顔が見えた。いらっしゃい。',low:'この灯はまだ重たいと思う。レベルが上がったら、また照らしに来て。',ok:'じゃあ、火をわけてあげる。遠くのだれかが見つけてくれるように、大きくね。'},\n tsubute:{name:'ツブテ',")
+R("MAPS.mage_town.npcs.push(['tsubute',1585]);","MAPS.mage_town.npcs.push(['tsubute',1585]);MAPS.archer_town.npcs.push(['akari',1300]);")
+R("ins2:'inse'}","ins2:'inse',tom2:'tobi'}")
+R("ins2:'隕星'}","ins2:'隕星',tom2:'遠灯'}")
+R("const CPT2={","const CPT2={tom2:{head:'灯台帽',body:'夜海の上着',bottom:'作業ズボン',shoes:'岬靴',glove:'レンズ手袋',sub:'予備の灯',cape:'灯台外套',shoulder:'丸窓肩当て',belt:'灯さげ帯'},")
+RA("metst:'隕杖'}","metst:'隕杖',touro:'大灯'}")
+R("metst:[-25,48]}[w]","metst:[-25,48],touro:[-15,50]}[w]")
+R("const thr=/spear|fist|dagger|ninto|doll|gatl/","const thr=/spear|fist|dagger|ninto|doll|gatl|touro/")
+R("w==='doll'||w==='gatl';","w==='doll'||w==='gatl'||w==='touro';")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear236.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear236.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("inse:['tight','boot'],","inse:['tight','boot'],tobi:['tight','boot2'],")
+R("tsu|kyo|hou|sen|ins)2$/","tsu|kyo|hou|sen|ins|tom)2$/")
+R("'sen2','ins2'].includes(E.hj)","'sen2','ins2','tom2'].includes(E.hj)")
+R("metst(t,n){return W.staff(t,n)},","metst(t,n){return W.staff(t,n)},touro(t,n){return W.sword(t,n)},")
+R("sen:'slash',ins:'star',","sen:'slash',ins:'star',tom:'lance',")
+R("tsu|kyo|hou|sen|ins)\\d/","tsu|kyo|hou|sen|ins|tom)\\d/")
+R("const PXN={","const PXN={xl2:1,xla2:1,xlb2:1,xlt2:1,xln2:1,xle2:1,xlu2:1,xl3:1,xla3:1,xlb3:1,xlt3:1,xln3:1,xle3:1,xlu3:1,xl4:1,xla4:1,xlb4:1,xlt4:1,xln4:1,xle4:1,xlu4:1,xl5:1,xla5:1,xlb5:1,xlt5:1,xln5:1,xle5:1,xlu5:1,xl6:1,xla6:1,xlb6:1,xlt6:1,xln6:1,xle6:1,xlu6:1,xl7:1,xla7:1,xlb7:1,xlt7:1,xln7:1,xle7:1,xlu7:1,xl8:1,xla8:1,xlb8:1,xlt8:1,xln8:1,xle8:1,xlu8:1,xl9:1,xla9:1,xlb9:1,xlt9:1,xln9:1,xle9:1,xlu9:1,xl10:1,xla10:1,xlb10:1,xlt10:1,xln10:1,xle10:1,xlu10:1,xleye:1,xlgear:1,xlsig:1,xlgo:1,")
+R("const U=/^xm\\d/.test(n)?","const U=/^x[ml]\\d/.test(n)?")
+R("q=/^x[hm]\\d/.test(n)&&s<.5?","q=/^x[hml]\\d/.test(n)&&s<.5?")
+R("p[i+j]=/^x(h|m\\d)/.test(n)?","p[i+j]=/^x(h|[ml]\\d)/.test(n)?");R("&&!/^x(h|m\\d)/.test(n)&&s>1.75)","&&!/^x(h|[ml]\\d)/.test(n)&&s>1.75)")
+R("ins2:{cd:1.6,mv:.95,","""tom2:{cd:1.2,mv:1,dr:-.03,hu:1,bo:1,st:[5,3,4,3,4,2],g:'横にどこまでもとどく光。遠くはなれた敵にも、うしろの敵にも当たる',b:'遠い敵ほど、光は少し弱くなる。光は横にまっすぐなので、上や下の足場にいる敵には当たりにくい。打たれ弱い',s:['焦点','同じ向きにうちつづけると、焦点が5つまでたまる。1つにつき、光が9%太くなり、威力が5%上がる。ふり向くか、3.5秒うたないと消える。']},
+ins2:{cd:1.6,mv:.95,""")
+R("case'ins2':v*=","case'tom2':v*=(1+.05*(LTK[sk.id]?ltN():0))*(m.d.boss?[1,1,1,1,.95,.84,.8,.76,.74,.73,.72][JOBS[p.job].tier]:[1,1,.85,.88,.98,1.05,1,.98,.93,.84,.68][JOBS[p.job].tier]*Math.max(.5,1.1-Math.abs(m.x-p.x)/1600));break;\n case'ins2':v*=")
+R("/* 隕星師：隕石に乗って突っこむ。4次からは隕石に立って飛ぶ */","""/* 遠灯師：光になって、押している方向へ。長さは全職業でいちばん */
+mvAs('tom2f','leafwarp',{dist:270,cd:.62,tip:'光になって、押している方向へ一瞬で移る。上や下の足場へも行ける。'});mvAs('tom4d','moonroad',{dist:350,r:130,h:140,cd:.55,tip:'鏡から鏡へうつり、もっと遠くへ一瞬で移る。上や下の足場へも行ける。'});mvAs('tom5d','moonwarp',{dist:410,r:140,h:150,cd:.5,tip:'虹をわたって、とても遠くへ一瞬で移る。上や下の足場へも行ける。'});
+/* 隕星師：隕石に乗って突っこむ。4次からは隕石に立って飛ぶ */""")
+R("let selSlot=0;","""/* v236 遠灯師：横はマップのはしまで。hは光の太さ */
+{const UH={2:[92],3:[112,140,200],4:[165,128,235],5:[110,190,265],6:[125,165],7:[135,300],8:[150,195],9:[165,260],10:[180,330]},FAR=8000;
+ for(const t in UH)UH[t].forEach((h,i)=>{const k='tom'+t+'abc'[i],s=SK[k],an=SK7[k].an;s.t='zone';s.h=h;s.r=FAR;if(an==='lryo')s.bk=FAR;else delete s.bk;for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<5){s.m=+(s.m*(s.hits||1)/5).toFixed(5);s.hits=5}if(an==='lten'){const c=1.05;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}LTK[k]=1});
+ for(const[k,n]of Object.entries({tom2a:5,tom2b:5,tom3a:5,tom3b:5,tom3c:6,tom4a:6,tom4b:6,tom4c:6,tom5b:7,tom5c:7,tom6b:7,tom7b:8,tom8b:8,tom9b:8,tom10b:9})){const s=SK[k],T=+k.match(/\\d+/)[0];s.n=n;s.cd=+(s.cd*[0,0,1.5,1.6,1.3,1.3,1.5,1.6,1.8,2,2.2][T]).toFixed(3)}
+ {const s=SK.tom2b;s.t='zone';s.h=86;s.r=s.bk=FAR;LTK.tom2b=1;for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<5){s.m=+(s.m*(s.hits||1)/5).toFixed(5);s.hits=5}}
+ for(const k of['tom4e','tom5e','tom6c','tom7c','tom8c','tom9c','tom10c']){const s=SK[k];s.r=s.bk=FAR;s.h=Math.max(s.h,430)}
+ const done=new Set();for(const j of lineage('tom10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=300;b.h=110;b.n=2;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_tom'}}
+let selSlot=0;""")
+R("t:p.y-sk.h,b:p.y+6+zDn(sk,p.x,p.y)}}","t:p.y-sk.h*ltH(sk),b:p.y+6+zDn(sk,p.x,p.y)}}")
+R("if(HGT[id])p.gat=p.actT=HGL;","if(HGT[id])p.gat=p.actT=HGL;ltFocus(id);")
+R("/* ===== v235 隕星師：くぼ地に、小さい隕石が落ちつづける ===== */",F('blade236.js')+"/* ===== v235 隕星師：くぼ地に、小さい隕石が落ちつづける ===== */")
+R("if(INM[s.id])return inMv(","if(LTV[s.id])return ltMv(s,x0,y0,x1,y1,d,rem);if(INM[s.id])return inMv(")
+R("else inDraw(),inRide(P),","else inDraw(),inRide(P),ltDraw(),")
+R("sen2:'z',ins2:'i'}","sen2:'z',ins2:'i',tom2:'l'}")
+R("else if(ty==='i'){","else if(ty==='l'){/* 遠灯師：光は技の絵の中で出す */}\n else if(ty==='i'){")
+R("if(sk&&(sk===INSK||","if(sk&&(LFK[sk.id]||'')[0]==='l'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.4,.4)*m.d.w,y=m.y-m.d.h*rnd(.15,.85),c=LC[t]||LC[2];if(Math.random()<.4)stage(x,y,1).b(x,y,cr?26:16,cr?'#ffffff':c[1],0,8,.15);return}if(sk&&(sk===INSK||")

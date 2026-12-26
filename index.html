@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v218</div>
+<div id="ver">v219</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v218';
+const VER='v219';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1873,7 +1873,7 @@ const SEP=(()=>{
  fireball:[.5,()=>{N(0,.42,.8,'bandpass',300,1500,.8,.06);T('sawtooth',160,420,0,.24,.13,.05);N(.1,.3,.2,'highpass',3000,5200)}],boom:[1.1,()=>{T('sine',130,28,0,.75,1);N(0,.7,.9,'lowpass',2600,90,.6,.004,1);N(.02,.16,.5,'bandpass',1500,500,.7);for(let i=0;i<6;i++)N(.12+i*.07,.05,.16,'bandpass',900+i*200,500,2)}],
  bolt:[1,()=>{for(let i=0;i<7;i++)N(i*.022,.05,.8-i*.07,'highpass',2200+Math.random()*3500,1500,.7);N(.05,.75,.7,'lowpass',1700,70,.5,.004,1);T('sawtooth',1500,60,0,.13,.3);T('sine',85,34,.05,.6,.6)}],
  ice:[1.1,()=>{N(0,.4,.35,'highpass',4200,9000,.8,.1);[96,100,103,107,110,112].forEach((n,i)=>bell(n-(i%2?12:0),.03+i*.055,.5,.16));T('triangle',1900,3400,0,.18,.12)}],glass:[.7,()=>{N(0,.1,.6,'highpass',5000,8000);for(let i=0;i<9;i++)T('sine',2400+Math.random()*4200,2200,.015+i*.032,.16,.13,.001,1)}],
- harp:[1.1,()=>{[67,72,76,79,84,88].forEach((n,i)=>{pluck(n,i*.032,.55,.34,'triangle');bell(n+12,i*.032+.004,.4,.05)})}],wave:[.9,()=>{N(0,.75,.5,'bandpass',500,2600,1.6,.12);N(.05,.6,.22,'highpass',3000,6500,1,.15);pad([55,62,67],0,.7,.12,'triangle',1500)}],
+ harp:[1.1,()=>{[67,72,76,79,84,88].forEach((n,i)=>{pluck(n,i*.032,.55,.34,'triangle');bell(n+12,i*.032+.004,.4,.05)})}],wave:[.9,()=>{N(0,.75,.5,'bandpass',500,2600,1.6,.12);N(.05,.6,.22,'highpass',3000,6500,1,.15)}],
  magic:[.7,()=>{T('sine',620,1500,0,.24,.24,.02,1);[79,84,88].forEach((n,i)=>pluck(n,.05+i*.05,.36,.2,'sine'));N(0,.32,.12,'highpass',5200,8800)}],zap:[.28,()=>{T('triangle',1500,420,0,.18,.4,.003,1);T('sine',2300,900,.01,.13,.18);N(0,.09,.14,'highpass',4000,6000)}],
  holy:[1.7,()=>{pad([60,67,72,76],0,1.5,.2,'sawtooth',1900);[84,88,91,96].forEach((n,i)=>bell(n,.06+i*.08,1,.17));N(0,.9,.06,'highpass',6000,9000,.6,.3)}],bell:[1.6,()=>{bell(79,0,1.4,.45);bell(84,.02,1.2,.2)}],
  wind:[1,()=>{N(0,.95,.7,'bandpass',420,1500,2.2,.22);N(.1,.8,.4,'bandpass',900,2600,3.4,.25)}],dark:[1.1,()=>{pad([36,37,43],0,.95,.32,'sawtooth',620);T('sine',240,52,0,.8,.5,.09,1);N(0,.7,.16,'bandpass',1600,260,3,.3)}],
@@ -1882,7 +1882,7 @@ const SEP=(()=>{
  bow:[.26,()=>{T('triangle',330,120,0,.09,.6);T('sawtooth',660,250,0,.05,.16);N(.02,.18,.45,'bandpass',4200,1700,2.4,.01)}],bowH:[.5,()=>{T('triangle',240,72,0,.15,.8);N(.01,.36,.7,'bandpass',6200,900,1.7,.008,1);T('sine',1500,700,.02,.2,.12,.004,1)}],volley:[.75,()=>{for(let i=0;i<8;i++){T('triangle',300+i*14,120,i*.03,.06,.24);N(.05+i*.055,.14,.34,'bandpass',4600-i*230,1500,2.6,.01)}}],ping:[.3,()=>{T('sine',2500,2300,0,.24,.3,.001,1);T('square',3700,3500,0,.06,.07)}],throw:[.3,()=>{for(let i=0;i<4;i++)N(i*.05,.06,.5,'bandpass',2600+i*380,1800,3.6,.015)}],
  dash:[.34,()=>{N(0,.3,.85,'bandpass',480,3600,1.1,.07);T('sine',190,520,0,.2,.16,.03)}],psn:[.6,()=>{for(let i=0;i<7;i++)T('sine',260+Math.random()*340,620+Math.random()*420,i*.06,.07,.32,.008)}],
  nature:[.9,()=>{[67,72,74,79,84].forEach((n,i)=>pluck(n,i*.055,.4,.28));N(0,.6,.14,'bandpass',2800,4600,1.2,.2)}],flower:[1,()=>[91,95,98,102,98].forEach((n,i)=>bell(n,i*.08,.5,.18))],song:[1.5,()=>{[[67,71,74],[69,72,76],[71,74,79]].forEach((c,i)=>c.forEach(n=>pluck(n,i*.19,.6,.17)));pad([55,62,67],0,1.2,.12,'triangle',1500);bell(91,.4,.9,.17)}],
- horn:[1.1,()=>{pad([50,57,62],0,.32,.4,'sawtooth',1500);pad([55,62,67],.26,.76,.42,'sawtooth',1900)}],taiko:[.8,()=>{thud(0,120,1,.34);thud(.17,120,.75,.28);thud(.3,96,1,.45);N(.3,.2,.3,'lowpass',900,150)}],
+ horn:[.9,()=>{N(0,.3,.42,'bandpass',700,4600,1.6,.16);N(.24,.3,.3,'highpass',5200,8200,.8,.01);[79,84,88,91].forEach((n,i)=>bell(n,.22+i*.035,.6,.2))}],taiko:[.8,()=>{thud(0,120,1,.34);thud(.17,120,.75,.28);thud(.3,96,1,.45);N(.3,.2,.3,'lowpass',900,150)}],
  buffA:[.9,()=>{[60,64,67,72].forEach((n,i)=>pluck(n,i*.06,.3,.26,'sawtooth'));bell(84,.26,.55,.2)}],buffM:[1.1,()=>{[72,76,79,83,88].forEach((n,i)=>pluck(n,i*.06,.46,.2,'sine'));pad([60,67,71],0,.95,.12,'triangle',2200)}],buffD:[1.1,()=>{pad([55,62,67],0,.9,.2,'sawtooth',1200);bell(79,.12,.8,.24);bell(83,.22,.7,.18);metal(.02,700,.3,.1)}],buffS:[.7,()=>{T('sine',420,1700,0,.24,.2,.03,1);[76,81,84,88].forEach((n,i)=>pluck(n,.05+i*.04,.22,.22));N(0,.4,.24,'bandpass',900,3800,1.8,.12)}],
  heal:[1.3,()=>{[72,76,79,84,88,91].forEach((n,i)=>bell(n,i*.075,.7,.19));pad([60,64,67],0,1.1,.11,'triangle',1800)}],drink:[.5,()=>{for(let i=0;i<4;i++)T('sine',300+i*70,520+i*90,i*.065,.06,.4,.01);bell(88,.27,.26,.16)}],
  dice:[.8,()=>{for(let i=0;i<9;i++)N(i*.045+(i>5?.05:0),.028,.6-i*.03,'bandpass',2300+(i%3)*700,1600,4);bell(86,.5,.26,.2)}],jackpot:[1.5,()=>{for(let i=0;i<14;i++)bell([84,88,91,96][i%4],i*.055,.24,.17);[72,76,79,84].forEach(n=>pluck(n,.78,.6,.2,'square'));for(let i=0;i<8;i++)metal(.8+i*.05,2100+i*130,.1,.05)}],
@@ -1928,7 +1928,7 @@ function seMeas(k){const b=BUF[k];let m=SEM.get(b);if(m)return m;const x=b.getCh
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();SEOUT=seBus(AC);loadSE()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 async function loadSE(){seFiles();const first=['btn','hit','swing','slash','jump','coin','item','hurt'];for(const k of [...first,...Object.keys(SEP.D).filter(k=>!first.includes(k))])try{if(sfOk[k])continue;const b=await SEP.render(k);if(!sfOk[k])BUF[k]=b}catch(e){}seReady=1}
 /* v169 効果音ファイル（ElevenLabsで作ったもの）。読めたものから入れかえる */
-const SEF='ws wl wc wf wt kira1 kira2 kiraR hs1 hs2 hl1 hl2 hc1 hc2 hf1 hf2 ht1 ht2 hit2 hit3 hit4 crit2 air bell blade bolt boom bossdie bow bowH buffA buffD buffM buffS buy chain charge cheer clang clock coin crit crit2 dark dash dead dice dodge door drink enh fail fall fan fireball firework flower glass gravity hammer hc1 hc2 heal hf1 hf2 hit hit2 hit3 hit4 hl1 hl2 holy horn hs1 hs2 ht1 ht2 hurt ice item jackpot jump kill kira1 kira2 kiraR limit lvup magic nature pick ping psn punch quest screech slam slash slash2 song stars swing taiko tele throw thrust volley warn wc wf wind wl ws wt zap'.split(' ');
+const SEF='ws wl wc wf wt kira1 kira2 kiraR hs1 hs2 hl1 hl2 hc1 hc2 hf1 hf2 ht1 ht2 hit2 hit3 hit4 crit2 air bell blade bolt boom bossdie bow bowH buffA buffD buffM buffS buy chain charge cheer clang clock coin crit crit2 dark dash dead dice dodge door drink enh fail fall fan fireball firework flower glass gravity hammer hc1 hc2 heal hf1 hf2 hit hit2 hit3 hit4 hl1 hl2 holy hs1 hs2 ht1 ht2 hurt ice item jackpot jump kill kira1 kira2 kiraR limit lvup magic nature pick ping psn punch quest screech slam slash slash2 song stars swing taiko tele throw thrust volley warn wc wf wind wl ws wt zap'.split(' ');
 const sfOk={};let sfP=0;async function seFiles(){if(sfP)return;sfP=1;const Q=[...SEF];await Promise.all([1,2,3,4].map(async()=>{while(Q.length){const k=Q.shift();try{const r=await fetch('audio/se/'+k+'.mp3?v='+VER);if(!r.ok)continue;const b=await r.arrayBuffer(),u=await new Promise((o,x)=>AC.decodeAudioData(b,o,x));BUF[k]=u;sfOk[k]=1}catch(e){}}}));sfP=2}
 /* ===== v153 ボタンを押した音：本物のマウスのクリック音（押す「カ」・はなす「チ」） ===== */
 let ckT=-1e9;
@@ -2346,11 +2346,11 @@ const KBST={smfawn:2,smwolf:2,smbird:3,smdragon:4,smraijuu:5};
   const V=b.m*(b.hits||1)*(b.mh||1)*(1+(b.gr||.06)*(b.max-1))/b.cd,life=120,per=1.1,hits=4,gr=.02,B=V*{6:.4,7:.5,8:.6,9:.64,10:.68}[t]/(1+.7*(t-1));
   SK[k]={id:k,name:'契約獣・'+n,max:30,t:'summon',mp:Math.round(b.mp*4)||400,cd:3,ic,tip,beast:be,life,per,r:520+(t-6)*30,n:10+(t-6),hits,mag:1,sp:[3,.3],gr,m:+(B*per/hits/(1+gr*29)).toFixed(4),...(t===7?{gd:1}:{})};
   L.splice(L.indexOf(k),1);L.splice(3,0,k);KBST[k]=t}
- for(const k in KBST){SK[k].kb=1;SK[k].tip+='この技を使うと、覚えた契約獣が全部いっしょに出る。弱い獣も、いちばん強い獣の7割の強さまで上がる。'}}
+ for(const k in KBST){SK[k].kb=1;SK[k].tip+='この技を使うと、覚えた契約獣が全部いっしょに出て、1体ずつ自由に飛び回って攻撃する。強い獣ほど遠くまで飛んでいく。弱い獣も、いちばん強い獣の7割の強さまで上がる。'}}
 const kbDps=(k,lv)=>{const s=SK[k];return s.m*(s.hits||1)*(1+(s.gr||.06)*(lv-1))/s.per};
 /* いっしょに出す獣：o=ほかの人なら、その職業で覚えられる獣を全部 */
 function callBeasts(x,y,dir,o){const J=o?o.job:P.job,L=lineage(J).flatMap(j=>JOBS[j].skills).filter(k=>KBST[k]&&(o||P.sk[k]>0)),lvOf=k=>k==='smfawn'?Math.max(1,P.sk.smwolf||1):P.sk[k]||1,mx=o?0:Math.max(...L.map(k=>kbDps(k,lvOf(k)))),life=Math.max(...L.map(k=>SK[k].life));
- SUMS=SUMS.filter(s=>s.o!==o||!KBST[s.id]);L.forEach((k,i)=>{const base=o?SK[k]:skUp(k)||SK[k];addSummon(k,{...base,life},lvOf(k),x,y,dir,o);const s=SUMS[SUMS.length-1];s.o=o;if(!o)s.pw*=Math.max(1,.7*mx/kbDps(k,lvOf(k)));s.at=.3+i*.09;s.t=-i*.05})}
+ SUMS=SUMS.filter(s=>s.o!==o||!KBST[s.id]);L.forEach((k,i)=>{const base=o?SK[k]:skUp(k)||SK[k];addSummon(k,{...base,life},lvOf(k),x,y,dir,o);const s=SUMS[SUMS.length-1];s.o=o;if(!o)s.pw*=Math.max(1,.7*mx/kbDps(k,lvOf(k)));s.at=.3+i*.09;s.t=-i*.05;s.n=i;s.an=i*2.4;s.vx=(i%2?-1:1)*(200+i*50);s.vy=-260-i*30})}
 /* 並び方：地面の獣は後ろに一列、飛ぶ獣は上に。[後ろへ, 上へ] */
 const KPOS={sm_fawn:[48,0],sm_wolf:[104,0],sm_pegasus:[176,0],sm_raijuu:[262,0],sm_leo:[356,0],sm_bird:[62,96],sm_seiryudragon:[150,130],sm_dragon:[250,112],sm_griffonbird:[356,140],sm_paperdragon:[210,196]};
 for(const j in JOBS){const J=JOBS[j];if(J.tier<6)continue;const line=Object.keys(JOBS).filter(q=>lineage(q).includes(j)||lineage(j).includes(q)),all=[...new Set(line.flatMap(q=>JOBS[q].skills))].filter(k=>SK[k].m),mg=lineage(j).includes('mage')||J.magbow;
@@ -3189,13 +3189,30 @@ const sumPow=s=>({...s.sk,m:s.sk.m*s.pw,id:'summ'});
 function addSummon(id,sk,lv,x,y,dir,o){
  const key=(o?o.peer:'me')+':'+id;SUMS=SUMS.filter(s=>s.key!==key);if(sk.fix){const same=SUMS.filter(s=>s.o===o&&s.sk.fix);if(same.length>(/pdoll/.test(sk.beast)?5:2))SUMS.splice(SUMS.indexOf(same[0]),1)}
  SUMS.push({key,id,sk,o,x:x+dir*(sk.fix?44:-40),y,dir,t:0,at:.4,pw:o?0:1+(sk.gr||.06)*(lv-1),n:SUMS.filter(s=>s.o===o&&!s.sk.fix).length,lunge:0})}
+/* ===== v219 契約獣：1体ずつ、呼んだ人を中心に飛び回って攻撃する。強い獣ほど遠くまで飛ぶ ===== */
+const BRK={sm_fawn:0,sm_wolf:1,sm_bird:2,sm_dragon:3,sm_raijuu:4,sm_pegasus:5,sm_seiryudragon:6,sm_griffonbird:7,sm_leo:8,sm_paperdragon:9},bR=s=>190+BRK[s.sk.beast]*52;
+/* 攻撃に行く相手：呼んだ人から届く敵のうち、ほかの獣がねらっていない所を先に */
+function bPick(s,w){const R=bR(s)+70,n=performance.now(),L=(s.o?mobs:tg()).filter(m=>alive(m)&&Math.abs(m.x-w.x)<R&&Math.abs(m.y-m.d.h*.5-(w.y-40))<Math.max(260,R*.62));let b=null,v=1e9;for(const m of L){const age=n-(m._bt||-1e9),q=Math.abs(m.x-s.x)*.5+Math.abs(m.y-s.y)*.5+(age>=0&&age<500?700:0)-Math.abs(m.x-w.x)*BRK[s.sk.beast]*.16+Math.random()*160;if(q<v){v=q;b=m}}if(b)b._bt=n;return b}
+function beastFly(s,w,dt){const R=bR(s),k=BRK[s.sk.beast],x0=s.x,y0=s.y;
+ if(Math.abs(s.x-w.x)>R+950||Math.abs(s.y-w.y)>900){s.x=w.x-w.dir*50;s.y=w.y-60;s.go=null;s.vx=s.vy=0}
+ let hit=null;
+ if(s.go){const g=s.go;g.t+=dt;const u=Math.min(1,g.t/g.d),e=u*u*(3-2*u);if(alive(g.m)){g.x1=g.m.x-g.s*Math.min(46,g.m.d.w*.4);g.y1=g.m.y-Math.min(30,g.m.d.h*.3)}
+  s.x=(1-e)*(1-e)*g.x0+2*(1-e)*e*g.cx+e*e*g.x1;s.y=(1-e)*(1-e)*g.y0+2*(1-e)*e*g.cy+e*e*g.y1;
+  if(u>=1){hit=g.m;s.go=null;const V=430+k*42;s.vx=g.s*V;s.vy=-V*(.35+Math.random()*.4);s.wt=0}}
+ else{s.wt=(s.wt||0)-dt;if(s.wt<=0){s.an=(s.an??s.n*2.4)+(s.n%2?-1:1)*(1.1+Math.random()*1.5);const r=R*Math.min(1,.34+k*.045+Math.random()*(.5-k*.012));s.wx=Math.cos(s.an)*r;s.wy=-44-(Math.sin(s.an)*.5+.5)*r*.62;s.wt=.55+Math.random()*.6}
+  const mw=M.w||4000,tx=Math.max(30,Math.min(mw-30,w.x+s.wx)),ty=Math.max(60,w.y+s.wy),dx=tx-s.x,dy=ty-s.y,q=Math.hypot(dx,dy)||1,V=Math.min(340+k*78,q*3.8+60);s.vx=(s.vx||0)+(dx/q*V-(s.vx||0))*Math.min(1,dt*4.6);s.vy=(s.vy||0)+(dy/q*V-(s.vy||0))*Math.min(1,dt*4.6);s.x+=s.vx*dt;s.y+=s.vy*dt}
+ const mx=s.x-x0,my=s.y-y0;s.sp=Math.hypot(mx,my)/Math.max(dt,.001);if(Math.abs(mx)>.5)s.dir=mx>0?1:-1;s.tl=(s.tl||0)+((s.sp>60?Math.max(-.55,Math.min(.55,Math.atan2(my,Math.abs(mx)+1)*.7)):0)-(s.tl||0))*Math.min(1,dt*9);
+ (s.tr=s.tr||[]).push([s.x,s.y]);if(s.tr.length>9)s.tr.shift();return hit}
+/* 飛んだあとの光の筋 */
+function beastTrail(s){const T=s.tr;if(!T||T.length<3||!(s.sp>150))return;const c=s.sk.ic,k=BRK[s.sk.beast],h=(MOBS[s.sk.beast]?.h||80)*.42;cx.save();cx.lineCap='round';cx.globalAlpha=Math.min(.6,s.sp/1100)*(s.o?.6:1);for(let i=1;i<T.length;i++){const u=i/T.length;for(const[w,q]of[[(6+k*1.5)*u,c],[(2+k*.5)*u,'#ffffff']]){cx.strokeStyle=q;cx.lineWidth=w;cx.beginPath();cx.moveTo(T[i-1][0],T[i-1][1]-h);cx.lineTo(T[i][0],T[i][1]-h);cx.stroke()}}cx.restore()}
 function updateSums(dt){
  for(const s of SUMS){s.t+=dt;const w=s.o||P;if(s.t>s.sk.life||(s.o?(!others.has(s.o.peer)||s.o.m!==mapId):P.hp<=0)){s.done=1;continue}
   const fly=/bird|dragon/.test(s.sk.beast);
-  if(!s.sk.fix){const kp=KPOS[s.sk.beast],nk=kp?Math.min(1,.55+.05*SUMS.filter(q=>q.o===s.o&&KBST[q.id]).length):1,tx=w.x-w.dir*(kp?kp[0]*nk:({sm_titan:84}[s.sk.beast]||66)+s.n*58),ty=w.y-(fly?(kp?kp[1]:62)+Math.sin(s.t*2.4+(kp?kp[0]:0))*8:0);if(Math.abs(tx-s.x)>900){s.x=tx;s.y=ty}s.x+=(tx-s.x)*Math.min(1,dt*4.5);s.y+=(ty-s.y)*Math.min(1,dt*6);if(!s.lunge)s.dir=Math.abs(tx-s.x)>6?(tx>s.x?1:-1):w.dir}
-  s.lunge=Math.max(0,s.lunge-dt*3.4);s.at-=dt;if(s.at>0)continue;s.at=s.sk.per;
-  const ts=(s.o?mobs:tg()).filter(m=>alive(m)&&Math.abs(m.x-s.x)<s.sk.r&&Math.abs(m.y-m.d.h*.5-(s.y-30))<340).sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x)).slice(0,s.sk.n);if(!ts.length){s.at=.25;continue}
-  s.dir=ts[0].x>s.x?1:-1;s.lunge=1;const al=s.o?OPT.fxOther:1,C=stage(s.x,s.y,s.dir,{rem:s.o?1:0}),b=s.sk.beast,Y=s.y-34;
+  const KB=KBST[s.id]&&BRK[s.sk.beast]!==undefined,bh=KB&&s.t>0?beastFly(s,w,dt):null;
+  if(!KB&&!s.sk.fix){const kp=KPOS[s.sk.beast],nk=kp?Math.min(1,.55+.05*SUMS.filter(q=>q.o===s.o&&KBST[q.id]).length):1,tx=w.x-w.dir*(kp?kp[0]*nk:({sm_titan:84}[s.sk.beast]||66)+s.n*58),ty=w.y-(fly?(kp?kp[1]:62)+Math.sin(s.t*2.4+(kp?kp[0]:0))*8:0);if(Math.abs(tx-s.x)>900){s.x=tx;s.y=ty}s.x+=(tx-s.x)*Math.min(1,dt*4.5);s.y+=(ty-s.y)*Math.min(1,dt*6);if(!s.lunge)s.dir=Math.abs(tx-s.x)>6?(tx>s.x?1:-1):w.dir}
+  s.lunge=Math.max(0,s.lunge-dt*3.4);s.at-=dt;if(KB){if(!bh){if(s.at<=0&&!s.go&&s.t>0){const m=bPick(s,w);if(!m){s.at=.2;continue}const x1=m.x,y1=m.y-30,D=Math.hypot(x1-s.x,y1-s.y),sg=x1>s.x?1:-1;s.go={m,x0:s.x,y0:s.y,x1,y1,cx:(s.x+x1)/2+(Math.random()-.5)*120,cy:Math.min(s.y,y1)-30-Math.random()*D*.32,t:0,d:Math.max(.12,Math.min(.3,D/1900)),s:sg};s.at=s.sk.per}continue}}else{if(s.at>0)continue;s.at=s.sk.per}const hR=KB?150+BRK[s.sk.beast]*17:s.sk.r;
+  const ts=(s.o?mobs:tg()).filter(m=>alive(m)&&Math.abs(m.x-s.x)<hR&&Math.abs(m.y-m.d.h*.5-(s.y-30))<(KB?hR*.8+40:340)).sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x)).slice(0,s.sk.n);if(!ts.length){if(!KB)s.at=.25;continue}
+  if(!KB)s.dir=ts[0].x>s.x?1:-1;s.lunge=1;const al=s.o?OPT.fxOther:1,C=stage(s.x,s.y,s.dir,{rem:s.o?1:0}),b=s.sk.beast,Y=s.y-34;
   if(al>0)ts.forEach((m,i)=>{const my=m.y-m.d.h*.5;
    if(/pdoll/.test(b)){if(i>5)return;const q=s.sk.ic,c2=tint(q,.5),z=+b.slice(8),D=i*.03,X=s.x+s.dir*22,W=C.rs||1;
     if(z===1)C.a(D,.3,k=>DR.swoosh(m.x,my,46,.3+i,s.dir,k,c2,1.3)).b(m.x,my,38,q,D+.05,9);
@@ -3228,7 +3245,7 @@ function sumDraw(t,s=1,run=0){const q=SUMQ[t],T=performance.now()/1000,o=cx.imag
 function dollDraw(s){const n=+s.sk.beast.slice(8),k=s.t*(s.lunge>0?2.2:.55),S=.74+n*.045,g=pxNin('pdoll'+n,S,Math.floor(((k%1)+1)%1*5.99)),z=g.width*g._u,b=Math.sin(s.t*2.2+n)*2-s.lunge*7,o=cx.imageSmoothingEnabled;
  cx.save();cx.globalAlpha*=.6;cx.strokeStyle='#fff';cx.lineWidth=1.6;for(const x of[-18,0,18]){cx.beginPath();cx.moveTo(x*.75,b-S*104);cx.lineTo(x,-S*104-58);cx.stroke()}cx.fillStyle='#b87a4a';cx.fillRect(-24,-S*104-62,48,5);cx.fillRect(-3,-S*104-68,6,16);cx.restore();
  cx.imageSmoothingEnabled=false;cx.save();cx.translate(0,b);cx.rotate(s.lunge*-.16);cx.drawImage(g,-z/2,-z/2-58*S,z,z);cx.restore();cx.imageSmoothingEnabled=o}
-function drawSums(){for(const s of SUMS){if(s.o&&!OPT.others)continue;const d=MOBS[s.sk.beast],im=/pdoll/.test(s.sk.beast)?0:MOBART.sprite(s.sk.beast,d,Math.floor(s.t*(s.lunge?9:4))%2),a=Math.min(1,s.t*4,(s.sk.life-s.t)*1.5);cx.save();cx.globalAlpha=Math.max(0,a)*(s.o?.75:1);if(!/bird|dragon/.test(s.sk.beast))E(s.x,s.y,d.w*.34,6,'rgba(30,20,40,.25)',null);cx.translate(s.x+s.dir*s.lunge*(s.sk.fix?-5:16),s.y);cx.scale(-s.dir,1);if(/pdoll/.test(s.sk.beast))dollDraw(s);else if(sumOk(s.sk.beast)){const w=s.o||P;sumDraw(s.sk.beast,KPOS[s.sk.beast]&&SUMS.filter(q=>q.o===s.o).length>5?.78:1,s.lunge>0||Math.abs((s.lx??s.x)-s.x)>.6);s.lx=s.x}else cx.drawImage(im,-im.lw/2,-im.lh+d.h*.12,im.lw,im.lh);cx.restore()}}
+function drawSums(){for(const s of SUMS){if(s.o&&!OPT.others)continue;const d=MOBS[s.sk.beast],im=/pdoll/.test(s.sk.beast)?0:MOBART.sprite(s.sk.beast,d,Math.floor(s.t*(s.lunge?9:4))%2),a=Math.min(1,s.t*4,(s.sk.life-s.t)*1.5);cx.save();cx.globalAlpha=Math.max(0,a)*(s.o?.75:1);if(KBST[s.id])beastTrail(s);else if(!/bird|dragon/.test(s.sk.beast))E(s.x,s.y,d.w*.34,6,'rgba(30,20,40,.25)',null);cx.translate(s.x+s.dir*s.lunge*(s.sk.fix?-5:16),s.y);cx.scale(-s.dir,1);if(KBST[s.id]&&s.tl)cx.rotate(-s.tl);if(/pdoll/.test(s.sk.beast))dollDraw(s);else if(sumOk(s.sk.beast)){const w=s.o||P;sumDraw(s.sk.beast,KPOS[s.sk.beast]&&SUMS.filter(q=>q.o===s.o).length>5?.78:1,s.lunge>0||Math.abs((s.lx??s.x)-s.x)>.6);s.lx=s.x}else cx.drawImage(im,-im.lw/2,-im.lh+d.h*.12,im.lw,im.lh);cx.restore()}}
 /* 護りの陣：中にいる人は受けるダメージが減り、全体攻撃を完全に防ぐ */
 function addDome(x,y,lv,o){DOMES.push({x,y,r:200,t:0,life:4+lv*.15,o})}
 const inDome=(x,y)=>DOMES.some(d=>Math.abs(x-d.x)<d.r&&y>d.y-190&&y<d.y+60);
@@ -7988,6 +8005,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v219','12/26','飛び回る契約獣',['召喚士の契約獣が、1体ずつ自由に飛び回って攻撃するようになりました。自分を中心に動き、強い獣ほど遠くまで飛んでいきます。','号令などの技で鳴っていた、角笛（トロンボーンのような音）をやめて、光がはじける音に変えました。']],
 ['v218','12/26','移動技とバランス',['全部の職業に、自分が動く移動技がつきました。星詠みと人形使いの「引きよせる技」は、左右（または下）を押しながら使うと、その方向へ移動します。','全部の職業を同じ条件で測って、ボスと狩りの強さをそろえました。得意・苦手の差は残しています。']],
 ['v217','12/26','職業ごとの個性・魔装の姿',['全部の2次職に、得意・苦手・その職業だけの力をつけました。スキルの窓と、職業を体験する窓で見られます。','範囲・攻撃の速さ・足の速さ・受けるダメージが、職業ごとに変わります。ゆっくりな職業は、そのぶん1発が重くなります。','竜騎士・暗黒騎士・魔装士・吟遊詩人・人形使い・忍者・剣聖・兵団の移動技を、職業らしい動きに変えました。','魔装士の変身した姿を描き直しました。頭が小さく背の高いよろいになり、走る・斬る・跳ぶ動きもつきました。']],
 ['v216','12/26','新しい職業「魔装士」',['戦士の新しい2次職「魔装士」を追加しました。レベル50から、鋼の砦のハガネに話すと転職できます。','「魔装展開」を使うと、よろいに変身します。転職するたびに、魔装の形が変わります（6つの形）。','メイン武器は「魔剣」、サブ武器は「魔装核」。装備の絵も魔装士だけのものです。']],
@@ -8856,7 +8874,7 @@ ryu2:{h:1.4,dr:.03,hu:.93,bo:1,st:[4,3,4,3,4,3],g:'高く跳んで落ちる。�
 ank2:{r:1.2,cd:1.24,mv:.9,dr:-.03,hu:1.1,bo:1.13,st:[4,1,3,4,2,3],g:'大剣の重い一撃と、広いリーチ',b:'足がおそく、すきが大きい',s:['血のちぎり','自分のHPがへるほど、威力が上がる（最大25%）。当てるとHPが回復する。']},
 mas2:{r:1.22,h:1.1,cd:1.36,mv:.93,hu:.95,bo:0.83,st:[5,1,3,3,3,4],g:'変身して、いちばん長いリーチで重くなぎはらう',b:'次の攻撃までが長い',s:['魔装','変身しているあいだ、威力が10%上がり、受けるダメージが10%へる。']},
 majokko:{r:1.06,cd:.82,mv:1.06,dr:-.04,hu:1.06,bo:0.86,st:[3,5,4,3,4,2],g:'軽くてはやい魔法を、次々に出す',b:'打たれ弱い',s:['ときめき','MPが7割より多い時、威力が12%上がる。']},
-shoukan:{r:0.92,dr:.02,hu:0.7,bo:0.75,st:[4,3,5,3,3,3],g:'獣たちにまかせて狩る',b:'自分の技だけだと弱い',s:['獣のきずな','呼んでいる獣1体につき、威力が3%上がる（最大15%）。']},
+shoukan:{r:0.92,dr:.02,hu:0.92,bo:0.75,st:[4,3,5,3,3,3],g:'獣たちにまかせて狩る',b:'自分の技だけだと弱い',s:['獣のきずな','呼んでいる獣1体につき、威力が3%上がる（最大15%）。']},
 sage:{r:1.22,h:1.2,cd:1.16,mv:.93,dr:-.08,hu:1.1,bo:.93,st:[5,1,5,2,3,1],g:'とても広い大魔法で、まとめてふきとばす',b:'唱えるのがおそく、打たれ弱い',s:['大魔法','雑魚への威力が10%上がる。']},
 hoshiyomi:{h:1.25,mv:.98,hu:.97,bo:1.04,st:[4,3,4,4,2,3],g:'敵を引きよせて集める',b:'自分が速く動く技がない',s:['星のしるし','引きよせたり止めたりした敵に、威力が20%上がる。']},
 bishop:{r:1.1,cd:1.1,mv:.97,dr:.07,hu:1.06,bo:0.95,st:[4,2,3,2,3,5],g:'たおれにくい。なかまを助ける',b:'ボスへの攻撃は弱め',s:['祈り','攻撃が当たると、自分のHPが少しずつ回復する。']},

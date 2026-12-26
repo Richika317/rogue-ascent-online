@@ -1662,3 +1662,46 @@ R("else if(ty==='l'){","else if(ty==='j'){/* 影刈士：刈り跡は技の絵�
 R("if(sk&&(LFK[sk.id]||'')[0]==='l'){","if(sk&&(sk===KMSK||(LFK[sk.id]||'')[0]==='j')){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),a=rnd(-.9,.9),L=30+t*2,c=JC[t]||JC[2];if(Math.random()<.5)stage(x,y,1).ln(x-Math.cos(a)*L,y-Math.sin(a)*L,x+Math.cos(a)*L,y+Math.sin(a)*L,c[1],cr?11:8,0,.15).ln(x-Math.cos(a)*L*.8,y-Math.sin(a)*L*.8,x+Math.cos(a)*L*.8,y+Math.sin(a)*L*.8,cr?'#ffffff':'#140c20',cr?5:4,0,.15);return}if(sk&&(LFK[sk.id]||'')[0]==='l'){")
 # 影とびの着地に、大鎌の一刈りを合わせる
 R("if(KYM[s.id])kyLand(s);C.b(","if(KYM[s.id])kyLand(s);if(s.id==='kam2f'){kmLand(s,p.x,p.y,p.dir);return}C.b(")
+
+# ===== v238 滑走士（戦士の新しい2次職・地面を滑り、真上へ噴き上げる） =====
+R("/* ===== v237 影刈士：大鎌 ===== */","/* ===== v238 滑走士：滑る板 ===== */\nObject.assign(N8,{"+F('sbe238.js').strip()+"});\n/* ===== v237 影刈士：大鎌 ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif238.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" kurone:{name:'クロネ',"," nagi:{name:'ナギ',role:'滑走士の師',hair:'#4ab8e8',hs:3,fc:1,col:'#22406a',cape:'#8ae0f8',wpn:'suita',wl:8,hi:'よっ、とと。……ふう、止まるのだけは今でも苦手なんだ。で、すべりに来たの？',low:'今すべったら、町の外まで行っちゃうよ。レベルが上がったら、またおいで。',ok:'はい、板。乗ったら、こわがらないこと。ころぶ前に、もう進んでるからね。'},\n kurone:{name:'クロネ',")
+R("MAPS.thief_town.npcs.push(['kurone',910]);","MAPS.thief_town.npcs.push(['kurone',910]);MAPS.warrior_town.npcs.push(['nagi',600]);")
+R("kam2:'karu'}","kam2:'karu',sbe2:'suba'}")
+R("kam2:'影刈'}","kam2:'影刈',sbe2:'滑走'}")
+R("const CPT2={","const CPT2={sbe2:{head:'風切り帽',body:'風よけ着',bottom:'すべり袴',shoes:'刃靴',glove:'つりあい手袋',sub:'速さ計',cape:'風のたすき',shoulder:'流線肩当て',belt:'留め帯'},")
+RA("ogama:'大鎌'}","ogama:'大鎌',suita:'滑刃板'}")
+R("ogama:[-29,58]}[w]","ogama:[-29,58],suita:[-19,62]}[w]")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear238.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear238.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("karu:['tight','boot2'],","karu:['tight','boot2'],suba:['tight','boot2'],")
+R("sen|ins|tom|kam)2$/","sen|ins|tom|kam|sbe)2$/")
+R("'tom2','kam2'].includes(E.hj)","'tom2','kam2','sbe2'].includes(E.hj)")
+R("ogama(t,n){return W.spear(t,n)},","ogama(t,n){return W.spear(t,n)},suita(t,n){return W.sword(t,n)},")
+R("tom:'lance',kam:'slash',","tom:'lance',kam:'slash',sbe:'slash',")
+R("sen|ins|tom|kam)\\d/","sen|ins|tom|kam|sbe)\\d/")
+R("const PXN={","const PXN={xz2:1,xza2:1,xzb2:1,xzc2:1,xze2:1,xzu2:1,xz3:1,xza3:1,xzb3:1,xzc3:1,xze3:1,xzu3:1,xz4:1,xza4:1,xzb4:1,xzc4:1,xze4:1,xzu4:1,xz5:1,xza5:1,xzb5:1,xzc5:1,xze5:1,xzu5:1,xz6:1,xza6:1,xzb6:1,xzc6:1,xze6:1,xzu6:1,xz7:1,xza7:1,xzb7:1,xzc7:1,xze7:1,xzu7:1,xz8:1,xza8:1,xzb8:1,xzc8:1,xze8:1,xzu8:1,xz9:1,xza9:1,xzb9:1,xzc9:1,xze9:1,xzu9:1,xz10:1,xza10:1,xzb10:1,xzc10:1,xze10:1,xzu10:1,xzwax:1,xzdod:1,xzwhi:1,xzmv:1,")
+R("const U=/^x[mlj]\\d/.test(n)?","const U=/^x[mljz]\\d/.test(n)?")
+R("q=/^x[hmlj]\\d/.test(n)&&s<.5?","q=/^x[hmljz]\\d/.test(n)&&s<.5?")
+R("p[i+j]=/^x(h|[mlj]\\d)/.test(n)?","p[i+j]=/^x(h|[mljz]\\d)/.test(n)?");R("&&!/^x(h|[mlj]\\d)/.test(n)&&s>1.75)","&&!/^x(h|[mljz]\\d)/.test(n)&&s>1.75)")
+R("kam2:{cd:1.3,mv:1.02,","""sbe2:{cd:1.15,mv:1.12,dr:0,hu:1,bo:1,st:[4,5,4,3,5,3],g:'地面を高速で滑り、攻撃しながらでも止まらない。真上の範囲は全職業でいちばん広く、上の足場の敵にもとどく',b:'横の範囲はひかえめ。いきおいがつくと、すぐには止まれない',s:['滑った跡','滑ると勢いがついて、どんどん速くなる。敵の近くを滑ると、通った跡から真上へひとりでに噴き上がって、敵に当たる。速いほど強い。']},
+kam2:{cd:1.3,mv:1.02,""")
+R("case'kam2':v*=","case'sbe2':v*=(m.d.boss?[1,1,1,1,1,1,1,1,1,1.04,1.04]:[1,1,.9,.74,.86,.8,.88,.92,.96,1,1.08])[JOBS[p.job].tier];break;\n case'kam2':v*=")
+R("/* 影刈士：影になって跳び、鎌ごと落ちる。","""/* 滑走士：一気に滑りぬける。4次からは板に乗って空も滑る */
+mvAs('sbe2f','beastride',{dist:360,cd:.5,h:120,tip:'板に乗って、一気に滑りぬける。通った跡から噴き上がる。空中でも使える。'});mvAs('sbe3g','beastride',{dist:440,cd:.45,h:140,n:12,tip:'もっと遠くまで、一気に滑りぬける。通った跡から噴き上がる。空中でも使える。'});mvAs('sbe4d','flygear',{dur:3,cd:1.7,tip:'板に乗って、しばらくの間空を滑る。飛びながら技も使える。'+Z});mvAs('sbe5d','jetwing',{dur:3.9,cd:1.6,tip:'風をつかんで、長い間空を自由に滑る。飛びながら技も使える。'+Z});
+/* 影刈士：影になって跳び、鎌ごと落ちる。""")
+R("let selSlot=0;","""/* v238 滑走士：hがとても高い。横はひかえめ */
+{const UR={sbe2a:[230,40],sbe2b:[135,135],sbe3a:[260,45],sbe3b:[155,155],sbe3c:[210,210],sbe4a:[290,50],sbe4b:[175,175],sbe4c:[240,240],sbe5a:[300,0],sbe5b:[325,55],sbe5c:[265,265],sbe6a:[325,0],sbe6b:[215,215],sbe7a:[350,0],sbe7b:[320,320],sbe8a:[375,0],sbe8b:[255,255],sbe9a:[400,0],sbe9b:[370,370],sbe10a:[430,0],sbe10b:[300,300]},UH={2:430,3:475,4:520,5:565,6:610,7:655,8:700,9:750,10:820},TM={zsub:.14,zmaw:.16,zkab:.14,zten:.1};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],an=SK7[k].an;s.r=UR[k][0];s.bk=UR[k][1];if(!s.bk)delete s.bk;s.h=UH[T];s.t='zone';for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<4){s.m=+(s.m*(s.hits||1)/4).toFixed(5);s.hits=4}if(an==='zten'){const c=.95;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}else if(s.n<8||!s.n)s.n=8+T;if(T<6&&an!=='zten')s.n=[0,0,4,4,6,6][T];KYD[k]=TM[an]-.06}
+ for(const[k,r]of[['sbe4e',560],['sbe5e',580],['sbe6c',600],['sbe7c',620],['sbe8c',640],['sbe9c',660],['sbe10c',720]]){const s=SK[k];s.r=r;if(s.bk||s.t==='zone')s.bk=r;s.h=Math.max(s.h,560)}
+ const done=new Set();for(const j of lineage('sbe10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=140;b.h=190;b.n=3;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_sbe'}}
+let selSlot=0;""")
+R("p.vx=((R?1:0)-(L?1:0))*SPD*(isLine('nin2')?1.25:trOf()?.mv||1)*(1+pbv('spd'))*(acting||p.crouch?0:1);","p.vx=sbIs(p)?sbRun(p,dt,L,R,acting):((R?1:0)-(L?1:0))*SPD*(isLine('nin2')?1.25:trOf()?.mv||1)*(1+pbv('spd'))*(acting||p.crouch?0:1);")
+R("/* ===== v237 影刈士：影を食べてHPを回復し、",F('blade238.js')+"/* ===== v237 影刈士：影を食べてHPを回復し、")
+R("if(KMV[s.id])return kmMv(","if(SBV[s.id])return sbMv(s,x0,y0,x1,y1,d,rem);if(KMV[s.id])return kmMv(")
+R("inTick(dt);kmTick(dt);","inTick(dt);kmTick(dt);sbTick(dt);")
+R("inRide(P),kmDraw(P),","inRide(P),sbDraw(P),kmDraw(P),")
+R("tom2:'l',kam2:'j'}","tom2:'l',kam2:'j',sbe2:'y'}")
+R("else if(ty==='j'){","else if(ty==='y'){/* 滑走士：柱は技の絵の中で出す */}\n else if(ty==='j'){")
+R("if(sk&&(sk===KMSK||","if(sk&&(sk===SBSK||(LFK[sk.id]||'')[0]==='y')){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),L=26+t*2,c=VC[t]||VC[2];if(Math.random()<.45)stage(x,y,1).ln(x-6,y+L,x+6,y-L*1.3,c[1],cr?11:8,0,.14).ln(x-5,y+L*.8,x+5,y-L*1.1,'#ffffff',cr?5:3,0,.14);return}if(sk&&(sk===KMSK||")

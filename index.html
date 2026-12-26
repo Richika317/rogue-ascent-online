@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v220</div>
+<div id="ver">v221</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v220';
+const VER='v221';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -5864,14 +5864,14 @@ function doMove(id,s,lv){
  if(p.rope){p.rope=null;p.ground=false}
  if(k==='rush'){const D=s.dist+lv*3;p.knock=d*D*4.2;p.vy=Math.min(p.vy,p.ground?0:-90);if(s.gd)p.inv=Math.max(p.inv,.35);p.mvL=.2;mvFx(s,x0,y0,Math.max(20,Math.min(M.w-20,x0+d*D)),y0,d);comboHit(boxMobs(x0-d*20,x0+d*(D+30),y0-s.h,y0+6,s.n),s,40);return true}
  if(k==='back'){p.knock=-d*s.dist*4.2;p.vy=-430;p.ground=false;if(s.gd)p.inv=Math.max(p.inv,.3);p.mvL=.2;mvFx(s,x0,y0,x0-d*s.dist,y0-60,d);for(let i=0;i<s.hits;i++)setTimeout(()=>projs.push({x:x0+d*16,y:y0-26-i*14,vx:d*s.spd,dist:0,sk:s,dir:d,hit:new Set()}),i*55);return true}
- if(k==='flash'){const u=p.mvU[id]||0;if(!p.ground&&u>=s.ch)return cancel('空中では'+s.ch+'回まで');
+ if(k==='flash'){const u=p.mvU[id]||0;{const ch=WIRE8[id]?swCh(s):s.ch;if(!p.ground&&u>=ch)return cancel('空中では'+ch+'回まで')}
   let a=dx,b=dy;if(!a&&!b)a=d;if(p.ground&&b>0){const f=onSurf(p.x,p.y);if(f==='g'&&(!a||WIRE8[id])){b=0;a=a||d}}if(WIRE8[id])return swGo(id,s,lv,a,b);const L=Math.hypot(a,b)||1,D=s.dist+lv*1.5;let x=Math.max(20,Math.min(M.w-20,x0+a/L*D)),y=y0+b/L*D*.8;
   if(b>0){let ly=null;for(const q of M.plats)if(x>=q.x&&x<=q.x+q.w&&q.y>y0+4&&q.y<=y&&(ly===null||q.y<ly))ly=q.y;y=Math.min(ly??y,M.ground)}else if(b<0)y=Math.max(60,y);
   p.x=x;p.y=y;settle(p);if(!b&&!p.ground)p.vy=-110;if(s.gd)p.inv=Math.max(p.inv,.08);const ts=boxMobs(Math.min(x0,x)-30,Math.max(x0,x)+30,Math.min(y0,y)-s.h,Math.max(y0,y)+8,s.n);p.mvU[id]=p.ground?0:ts.length&&!s.norf?Math.max(0,u-1):u+1;comboHit(ts,s,30);mvFx(s,x0,y0,x,y,d);return true}
  if(k==='blink'||k==='far'){const c=tg().filter(m=>alive(m)&&Math.abs(m.x-x0)<=s.r&&Math.abs(m.y-y0)<=s.h&&(k==='far'?(m.x-x0)*d>0:(!dx||(m.x-x0)*dx>-20)&&(!dy||Math.abs(m.y-y0)<40||(m.y-y0)*dy>0)));
   if(!c.length){const x=Math.max(20,Math.min(M.w-20,x0+d*240));p.x=x;settle(p);if(s.gd)p.inv=Math.max(p.inv,.25);mvFx(s,x0,y0,x,y0,d);return true}
   c.sort((m,n)=>(Math.hypot(m.x-x0,(m.y-y0)*1.4)-Math.hypot(n.x-x0,(n.y-y0)*1.4))*(k==='far'?-1:1));let t=c[0];if(k==='blink'&&c[1]&&t===p.lastB)t=c[1];p.lastB=t;const sd=t.x>=x0?1:-1;p.x=Math.max(20,Math.min(M.w-20,t.x+sd*(t.d.w/2+30)));p.y=t.y;p.dir=-sd;settle(p);if(s.gd)p.inv=Math.max(p.inv,.45);comboHit(k==='far'?boxMobs(t.x-170,t.x+170,t.y-s.h*.6,t.y+8,s.n):[t],s,30);mvFx(s,x0,y0,p.x,p.y,sd);return true}
- if(k==='multi'){if(s.gd)p.god=1.3;const c=tg().filter(m=>alive(m)&&Math.abs(m.x-x0)<=s.r&&Math.abs(m.y-y0)<=s.h);if(!c.length)return cancel('近くに敵がいない');const seq=[];let cx0=x0,cy0=y0,l=[...c];while(l.length&&seq.length<s.n){l.sort((a,b)=>Math.hypot(a.x-cx0,a.y-cy0)-Math.hypot(b.x-cx0,b.y-cy0));const m=l.shift();seq.push(m);cx0=m.x;cy0=m.y}while(seq.length<4)seq.push(...c.slice(0,4-seq.length));if(s.gd)p.inv=Math.max(p.inv,seq.length*.075+.5);p.actT=seq.length*.075;const map=mapId;seq.forEach((m,i)=>setTimeout(()=>{if(mapId!==map||P.hp<=0)return;const a=P.x,b=P.y,sd=i%2?-1:1;const X=Math.max(20,Math.min(M.w-20,m.x+sd*(m.d.w/2+24))),Y=m.y;P.dir=-sd;if(WIRE8[id])swHop(X,Y,i);else{P.x=X;P.y=Y;settle(P)}if(alive(m))comboHit([m],s,0);mvFx(s,a,b,X,Y,sd,0,i)},i*75));return true}
+ if(k==='multi'){if(s.gd)p.god=1.3;const c=tg().filter(m=>alive(m)&&Math.abs(m.x-x0)<=s.r&&Math.abs(m.y-y0)<=s.h);if(!c.length)return cancel('近くに敵がいない');const seq=[];let cx0=x0,cy0=y0,l=[...c];while(l.length&&seq.length<s.n){l.sort((a,b)=>Math.hypot(a.x-cx0,a.y-cy0)-Math.hypot(b.x-cx0,b.y-cy0));const m=l.shift();seq.push(m);cx0=m.x;cy0=m.y}while(seq.length<4)seq.push(...c.slice(0,4-seq.length));{const g=WIRE8[id]?.075/Math.sqrt(SWX()):.075;if(s.gd)p.inv=Math.max(p.inv,seq.length*g+.5);p.actT=seq.length*g}const map=mapId;seq.forEach((m,i)=>setTimeout(()=>{if(mapId!==map||P.hp<=0)return;const a=P.x,b=P.y,sd=i%2?-1:1;const X=Math.max(20,Math.min(M.w-20,m.x+sd*(m.d.w/2+24))),Y=m.y;P.dir=-sd;if(WIRE8[id])swHop(X,Y,i);else{P.x=X;P.y=Y;settle(P)}if(alive(m))comboHit([m],s,0);mvFx(s,a,b,X,Y,sd,0,i)},i*(WIRE8[id]?75/Math.sqrt(SWX()):75)));return true}
  if(k==='warp'){let a=dx,b=dy;if(!a&&!b)a=d;const D=s.dist+lv*2;let x=x0,y=y0;if(b&&!a){const cand=[...M.plats.filter(q=>x0>=q.x&&x0<=q.x+q.w).map(q=>q.y),M.ground].filter(v=>b<0?y0-v>16&&y0-v<=420:v-y0>16&&v-y0<=520).sort((v,w)=>b<0?w-v:v-w);if(!cand.length)return cancel(b<0?'上に足場がない':'下に足場がない');y=cand[0]}else{x=Math.max(20,Math.min(M.w-20,x0+a*D));if(b<0)y=y0-120}
   p.x=x;p.y=y;settle(p);if(s.gd)p.inv=Math.max(p.inv,.35);const A1=boxMobs(x0-s.r,x0+s.r,y0-s.h,y0+8,s.n),A2=boxMobs(x-s.r,x+s.r,y-s.h,y+8,s.n).filter(m=>!A1.includes(m));comboHit(A1,s,60);comboHit(A2,s,120);mvFx(s,x0,y0,x,y,d);return true}
  if(k==='pull'){const ts=boxMobs(x0-60,x0+d*s.r,y0-s.h,y0+30,s.n);ts.forEach((m,i)=>{if(!m.d.boss){m._pT=performance.now();m.pl={x:Math.max(m.x0,Math.min(m.x1,x0+d*(70+(i%4)*16))),t:.24};m.frz=Math.max(m.frz,.5)}});comboHit(ts,s,190);mvFx(s,x0,y0,x0+d*s.r,y0,d);return true}
@@ -5901,42 +5901,49 @@ function wire8(C,x0,y0,x1,y1,d,c,i){const vx=x1-x0,s=vx?Math.sign(vx):d,ax=x1+s*
  C.gl(ax,ay,30,'#ffffff',.06,.22).p({k:'spark',c:['#ffe0a0','#fff'],n:7,x:ax,y:ay,v:[60,200],l:.4,dl:.05}).p({k:'smoke',c:['#ffffff','#d8ecf4'],n:9,x:x0,y:h+14,v:[40,150],a:s>0?[2.4,3.9]:[-.8,.8],l:.6,s:1,grow:1}).p({k:'smoke',c:'#f4fbff',n:7,x:(x0+x1)/2,y:(h+b)/2,w:Math.abs(vx),v:[10,60],l:.7,s:.9,grow:1}).s('chain',.45,1.7).s('wind',.4,1.7,.03)}
 /* 移動スキルの絵と音 */
 /* ===== v220 兵団のワイヤー：瞬間移動ではなく、ワイヤーに引かれて空中を滑る。巻き取った勢いが残り、次のワイヤーへそのままつながる ===== */
-const SWT=.5,wireL=[]; /* wireL＝今はっているワイヤー（絵だけ） */
+/* v221 転職するたびに速くなる：速さの倍率 */
+const SWX=()=>[1,1,1,1.12,1.28,1.46,1.64,1.82,2,2.18,2.4][JOBS[P.job].tier]||1,swCh=s=>JOBS[P.job].tier>8?1e9:Math.round(s.ch*SWX());
+const trlL=[];let swSp=0; /* trlL＝2本の刃が引く光の線、swSp＝回転斬りの残り時間 */
+const wireL=[]; /* wireL＝今はっているワイヤー（絵だけ） */
 const swStop=()=>{if(P)P.sw=P.tw=null;for(const w of wireL)if(w.e<0)w.e=w.t};
 function swWire(ax,ay,T,quiet){for(const w of wireL)if(w.e<0)w.e=w.t;if(wireL.length>5)wireL.shift();wireL.push({ax,ay,t:0,T,e:-1,m:mapId});if(quiet)return;
  stage(P.x,P.y,P.dir).gl(ax,ay,26,'#ffffff',.05,.2).p({k:'spark',c:['#ffe0a0','#fff'],n:6,x:ax,y:ay,v:[60,190],l:.35,dl:.05}).p({k:'smoke',c:['#ffffff','#d8ecf4'],n:8,y:P.y-26,v:[50,170],a:P.dir>0?[2.5,3.8]:[-.7,.7],l:.55,s:.9,grow:1}).s('chain',.4,1.7).s('wind',.4,1.6,.03)}
 /* 押している方向へワイヤーを撃つ */
-function swGo(id,s,lv,a,b){const p=P,x0=p.x,y0=p.y,L=Math.hypot(a,b)||1,D=s.dist+lv*1.5,g=p.ground;
- p.sw={id,s,t:0,a:a/L,b:b/L,V:D/.42,lift:g&&b<=0?1:0,dive:b>0?1:0,hit:new Set(),n:p.mvU[id]=g?1:(p.mvU[id]||0)+1};
+function swGo(id,s,lv,a,b){const p=P,x0=p.x,y0=p.y,L=Math.hypot(a,b)||1,X=SWX(),T=.5/(1+(X-1)*.5),D=(s.dist+lv*1.5)*X*T/.5,g=p.ground;p.cd[id]*=T/.5;
+ p.sw={id,s,T,X,t:0,a:a/L,b:b/L,V:D/T*1.19,lift:g&&b<=0?1:0,dive:b>0?1:0,hit:new Set(),n:p.mvU[id]=g?1:(p.mvU[id]||0)+1};
  p.ground=false;p.airT=.1;p.mvL=.15;p.slide=0;p.drop=b>0?.09:.12;if(s.gd)p.inv=Math.max(p.inv,.08);if(p.vy>200&&b<=0)p.vy*=.4;
- swWire(x0+a/L*(D*1.35)+(a?0:p.dir*60),Math.max(-40,b>0?Math.min(M.ground,y0+D*.9):y0-(b<0?D*1.15:215)),SWT);return true}
+ swWire(x0+a/L*(D*1.35)+(a?0:p.dir*60),Math.max(-40,b>0?Math.min(M.ground,y0+D*.9):y0-(b<0?D*1.15:215)),T);return true}
 /* ワイヤーなしで、勢いのまま滑る */
-function swGlide(){P.sw={id:'',s:null,t:SWT,a:0,b:0,V:600,hit:new Set()};for(const w of wireL)if(w.e<0)w.e=w.t}
+function swGlide(){P.sw={id:'',s:null,T:.5,X:SWX(),t:.5,a:0,b:0,V:600,hit:new Set()};for(const w of wireL)if(w.e<0)w.e=w.t}
 /* 敵から敵へ：飛びうつる間も、線をえがいて動く */
-function swHop(x,y,i){const p=P;p.sw=null;p.tw={x0:p.x,y0:p.y,x1:x,y1:y,t:0,d:.07,k:i%2?1:-1};p.ground=false;p.rope=null;p.knock=0;swWire(x+(x-p.x)*.25,Math.min(p.y,y)-150-(i%3)*34,.12,i%2)}
+function swHop(x,y,i){const p=P;p.sw=null;p.tw={x0:p.x,y0:p.y,x1:x,y1:y,t:0,d:.07/Math.sqrt(SWX()),k:i%2?1:-1};swSp=.3;p.ground=false;p.rope=null;p.knock=0;swWire(x+(x-p.x)*.25,Math.min(p.y,y)-150-(i%3)*34,.12,i%2)}
 function swTick(dt){const p=P;
  for(let i=wireL.length;i--;){const w=wireL[i];w.t+=dt;if(w.e<0&&w.t>=w.T)w.e=w.t;if(w.m!==mapId||w.e>=0&&w.t-w.e>.2)wireL.splice(i,1)}
- const tw=p.tw;if(tw){tw.t+=dt;const u=Math.min(1,tw.t/tw.d),X=tw.x1-tw.x0;p.x=tw.x0+X*u;p.y=tw.y0+(tw.y1-tw.y0)*u-Math.sin(u*3.14)*18;p.vx=p.vy=0;p.pose='attack';p.swA=X*.004;if(u>=1){p.tw=null;settle(p);if(!p.ground){swGlide();p.vx=Math.sign(X||p.dir)*300;p.vy=-240}}else return true}
- const q=p.sw;if(!q){p.swA=(p.swA||0)*Math.max(0,1-dt*14);return false}
+ const tw=p.tw;if(tw){tw.t+=dt;const u=Math.min(1,tw.t/tw.d),X=tw.x1-tw.x0;p.x=tw.x0+X*u;p.y=tw.y0+(tw.y1-tw.y0)*u-Math.sin(u*3.14)*18;p.vx=p.vy=0;p.pose='attack';p.swA=X*.004;swTrl();if(u>=1){p.tw=null;settle(p);if(!p.ground){swGlide();p.vx=Math.sign(X||p.dir)*300;p.vy=-240}}else return true}
+ swSp=Math.max(0,swSp-dt);{const n=performance.now();while(trlL.length&&(n-trlL[0][2]>170||n<trlL[0][2]||trlL[0][3]!==mapId))trlL.shift()}const q=p.sw;if(!q){p.swA=(p.swA||0)*Math.max(0,1-dt*14);return false}
  if(p.rope||p.pull||p.slam||p.flyT>0||p.hp<=0){swStop();return false}
  if(p.ground&&q.t>.06){p.slide=p.vx*.9;swStop();return false}
- if(pressed.jump&&q.t<SWT){q.t=SWT;for(const w of wireL)if(w.e<0)w.e=w.t}
- q.t+=dt;const dn=keys.down&&!keys.up,h=(keys.right?1:0)-(keys.left?1:0);p.airT=.1;p.mvL=Math.max(p.mvL,.05);
- if(q.t<SWT){const u=q.t/SWT;p.vx+=(q.a*q.V-p.vx)*Math.min(1,dt*13);if(q.t>.12&&(q.a&&(keys.left||keys.right)&&!(q.a>0?keys.right:keys.left)))q.t=SWT;
+ if(pressed.jump&&q.t<q.T){q.t=q.T;for(const w of wireL)if(w.e<0)w.e=w.t}
+ q.t+=dt;if(Math.hypot(p.vx,p.vy)>420)swTrl();const dn=keys.down&&!keys.up,h=(keys.right?1:0)-(keys.left?1:0);p.airT=.1;p.mvL=Math.max(p.mvL,.05);
+ if(q.t<q.T){const u=q.t/q.T;p.vx+=(q.a*q.V-p.vx)*Math.min(1,dt*13*q.X);if(q.t>.12*q.T/.5&&(q.a&&(keys.left||keys.right)&&!(q.a>0?keys.right:keys.left)))q.t=q.T;
   const vy=q.b<0?q.b*q.V*.95*(1-u*.35):q.b>0?q.b*q.V:q.lift?-430*(1-u*.95):340*Math.cos(u*3.14)-88;
-  p.vy+=(vy-p.vy)*Math.min(1,dt*(q.b?16:12));p.vy-=GRAV*dt;if(!q.dive)p.drop=Math.max(p.drop,.03);
+  p.vy+=(vy-p.vy)*Math.min(1,dt*(q.b?16:12)*q.X);p.vy-=GRAV*dt;if(!q.dive)p.drop=Math.max(p.drop,.03);
   if(p.y<70){p.y=70;p.vy=Math.max(0,p.vy)}
-  const s=q.s;if(q.hit.size<s.n){const ts=boxMobs(p.x-48,p.x+48,p.y-s.h,p.y+10,99).filter(m=>!q.hit.has(m)).slice(0,s.n-q.hit.size);if(ts.length){if(!q.hit.size&&!s.norf)p.mvU[q.id]=Math.max(0,p.mvU[q.id]-(q.n>1?2:1));for(const m of ts)q.hit.add(m);comboHit(ts,s,0)}}
+  const s=q.s;if(q.hit.size<s.n){const ts=boxMobs(p.x-48-Math.max(0,p.vx*dt),p.x+48-Math.min(0,p.vx*dt),p.y-s.h,p.y+10,99).filter(m=>!q.hit.has(m)).slice(0,s.n-q.hit.size);if(ts.length){if(!q.hit.size&&!s.norf)p.mvU[q.id]=Math.max(0,p.mvU[q.id]-(q.n>1?2:1));swSp=Math.max(swSp,.3);for(const m of ts)q.hit.add(m);comboHit(ts,s,0)}}
   if(Math.random()<dt*46)stage(p.x-p.dir*12,p.y-24,p.dir).p({k:'smoke',c:['#ffffff','#e4f2f8'],n:1,v:[10,50],a:p.vx>0?[2.7,3.6]:[-.45,.45],l:.5,s:.75,grow:1})
  }else{ /* 巻き取ったあと：重さが軽くなり、勢いのまま滑る */
   if(!dn){p.vy-=GRAV*dt*.55;p.vy=Math.min(p.vy,430)}
-  const v=Math.abs(p.vx);if(h&&h*p.vx<0)p.vx+=h*4200*dt;else if(h)p.vx=h*Math.max(270,v*(1-dt*.9));else p.vx*=1-Math.min(1,dt*5)}
+  const v=Math.abs(p.vx);if(h&&h*p.vx<0)p.vx+=h*4200*dt;else if(h)p.vx=h*Math.max(270,v*(1-dt*(v>850?2.4:.9)));else p.vx*=1-Math.min(1,dt*5)}
  p.swA=(p.swA||0)+((p.vx*.00125+(p.vx>0?1:-1)*p.vy*.0004)-(p.swA||0))*Math.min(1,dt*13);return false}
-/* 体を進む方へたおす */
+const swTrl=()=>{trlL.push([P.x,P.y-32,performance.now(),mapId]);if(trlL.length>40)trlL.shift()};
+/* 体を進む方へたおす。斬る時は、体ごと回る */
 function swTilt(o,me,fn){let a=0;if(me)a=P.swA||0;else if(o.pose==='jump'&&lineage(o.job).includes('hei2')){a=o.swA=(o.swA||0)+(((o.tx-o.x)*.011)-(o.swA||0))*.2}else if(o.swA)o.swA=0;
- a=Math.max(-1.15,Math.min(1.15,a));if(Math.abs(a)<.03||o.pose==='climb'||o.pose==='sit'||(o.pose==='stand'||o.pose==='walk'))return fn();cx.save();cx.translate(o.x,o.y-34);cx.rotate(a);cx.translate(-o.x,-o.y+34);fn();cx.restore()}
+ a=Math.max(-1.15,Math.min(1.15,a));if(me&&swSp>0&&(P.sw||P.tw))a+=(P.vx<0||P.tw&&P.dir<0?-1:1)*(performance.now()%200)/200*6.283;if(Math.abs(a)<.03||o.pose==='climb'||o.pose==='sit'||(o.pose==='stand'||o.pose==='walk'))return fn();cx.save();cx.translate(o.x,o.y-34);cx.rotate(a);cx.translate(-o.x,-o.y+34);fn();cx.restore()}
 /* 腰の2か所から出る鋼線。もどる時は、たるみながら巻きもどる */
-function swDraw(){if(!wireL.length)return;const X=P.x,Y=P.y-28;cx.save();cx.lineCap='round';for(const w of wireL){const f=w.e>=0?Math.min(1,(w.t-w.e)/.2):0,u=eo(w.t/.09)*(1-f*f);for(const[ox,oy,hx]of[[0,0,7],[-P.dir*50,-30,-7]]){const x0=X+hx,gx=x0+(w.ax+ox-x0)*u,gy=Y+(w.ay+oy-Y)*u,mx=(x0+gx)/2,my=(Y+gy)/2+f*70;cx.globalAlpha=1-f*.75;for(const[W,c]of[[4.2,'#22303c'],[1.8,'#e8f4ff']]){cx.strokeStyle=c;cx.lineWidth=W;cx.beginPath();cx.moveTo(x0,Y);cx.quadraticCurveTo(mx,my,gx,gy);cx.stroke()}
+function swDraw(){
+ if(trlL.length>2){const n=performance.now();if(P.sw||P.tw){const z=trlL[trlL.length-1];if(z[0]!==P.x)trlL.push([P.x,P.y-32,n,mapId])}const N=trlL.length;cx.save();cx.lineCap='round';for(const[o,c,w]of[[-11,'#7ad8ff',9],[11,'#7ad8ff',9],[-11,'#ffffff',3.6],[11,'#ffffff',3.6]]){cx.strokeStyle=c;for(let i=1;i<N;i++){const A=trlL[i-1],B=trlL[i],k=Math.max(0,1-(n-B[2])/170)*i/N;if(Math.hypot(B[0]-A[0],B[1]-A[1])>260)continue;cx.globalAlpha=k*.85;cx.lineWidth=w*k+.6;cx.beginPath();cx.moveTo(A[0],A[1]+o);cx.lineTo(B[0],B[1]+o);cx.stroke()}}cx.restore()}
+ if(swSp>0&&(P.sw||P.tw)){const d=P.vx<0||P.tw&&P.dir<0?-1:1,a0=(performance.now()%200)/200*6.283*d,R=54+JOBS[P.job].tier*2.4;cx.save();cx.translate(P.x,P.y-34);cx.globalAlpha=Math.min(1,swSp*7);for(const h of[0,3.1416])for(const[rr,w,c]of[[R,17,'#5ac8ff'],[R-2,9,'#c8f2ff'],[R-3,3.6,'#ffffff']])for(let j=0;j<9;j++){cx.strokeStyle=c;cx.lineWidth=w*(1-j/9)+.4;cx.beginPath();cx.ellipse(0,0,rr,rr*.8,0,a0+h-d*j*.2,a0+h-d*(j+1.15)*.2,d>0);cx.stroke()}cx.restore()}
+ if(!wireL.length)return;const X=P.x,Y=P.y-28;cx.save();cx.lineCap='round';for(const w of wireL){const f=w.e>=0?Math.min(1,(w.t-w.e)/.2):0,u=eo(w.t/.09)*(1-f*f);for(const[ox,oy,hx]of[[0,0,7],[-P.dir*50,-30,-7]]){const x0=X+hx,gx=x0+(w.ax+ox-x0)*u,gy=Y+(w.ay+oy-Y)*u,mx=(x0+gx)/2,my=(Y+gy)/2+f*70;cx.globalAlpha=1-f*.75;for(const[W,c]of[[4.2,'#22303c'],[1.8,'#e8f4ff']]){cx.strokeStyle=c;cx.lineWidth=W;cx.beginPath();cx.moveTo(x0,Y);cx.quadraticCurveTo(mx,my,gx,gy);cx.stroke()}
   cx.save();cx.translate(gx,gy);cx.rotate(Math.atan2(gy-my,gx-mx));for(const[W,c]of[[5,'#22303c'],[2.2,'#cfdce8']]){cx.strokeStyle=c;cx.lineWidth=W;cx.beginPath();cx.moveTo(-5,-8);cx.lineTo(8,0);cx.lineTo(-5,8);cx.stroke()}cx.restore()}}
  cx.restore()}
 function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;const C=stage(x0,y0,d,{rem}),c=s.ic,k=s.mv,id=s.id,a=y0-36,b=y1-36,mx=(x0+x1)/2,my=(a+b)/2;
@@ -7954,7 +7961,7 @@ function frame(now){
   uiT+=dt;if(uiD&&uiT>.3){uiD=0;uiT=0;badges();refreshWins();persist()}
   sendPresence();saveT+=dt;if(saveT>5){saveT=0;persist()}
   const tx=Math.max(0,Math.min(M.w-VW,P.x-VW/2)),ty=Math.max(Math.min(0,M.h-VH),Math.min(M.h-VH,P.y-VH*.64));
-  cam.x+=(tx-cam.x)*Math.min(1,dt*6);cam.y+=(ty-cam.y)*Math.min(1,dt*6);if(M.w<VW)cam.x=(M.w-VW)/2;shake=Math.max(0,shake-dt);
+  {const cf=P.sw||P.tw?6+Math.hypot(P.vx,P.vy)/190:6;cam.x+=(tx-cam.x)*Math.min(1,dt*cf);cam.y+=(ty-cam.y)*Math.min(1,dt*cf)}if(M.w<VW)cam.x=(M.w-VW)/2;shake=Math.max(0,shake-dt);
  }
  cx.setTransform(S,0,0,S,0,0);
  if(!playing)drawTitleBG(now/1000);
@@ -8044,6 +8051,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v221','12/26','兵団、最高速へ',['兵団のワイヤーが、転職するたびに速くなるようになりました。10次では、2次の2倍をこえる速さで滑ります。続けて使える間かくも短くなります。','敵を斬りぬける時、体ごと高速で回って斬ります。刃の光が、飛んだあとに線になって残ります。','空中で使える回数も転職のたびに増えて、9次からは限りなしになりました。']],
 ['v220','12/26','兵団のワイヤー',['兵団の「ワイヤー移動」と「翔刃」が、一瞬で移る動きから、ワイヤーに引かれて空中を滑る動きに変わりました。左右・上・下・ななめへ飛べて、勢いは次のワイヤーへつながります。滑りながら攻撃もできます。','「立体連斬」と「英雄の軌跡」も、敵から敵へ滑るように飛びうつります。','兵団の系統は、空中ジャンプのあとも、ゆっくり落ちながら滑れます。']],
 ['v219','12/26','飛び回る契約獣',['召喚士の契約獣が、1体ずつ自由に飛び回って攻撃するようになりました。自分を中心に動き、強い獣ほど遠くまで飛んでいきます。','号令などの技で鳴っていた、角笛（トロンボーンのような音）をやめて、光がはじける音に変えました。']],
 ['v218','12/26','移動技とバランス',['全部の職業に、自分が動く移動技がつきました。星詠みと人形使いの「引きよせる技」は、左右（または下）を押しながら使うと、その方向へ移動します。','全部の職業を同じ条件で測って、ボスと狩りの強さをそろえました。得意・苦手の差は残しています。']],
@@ -8984,7 +8992,7 @@ const TRN=['範囲','速さ','狩り','ボス','移動','守り'],trHtml=j=>{con
 /* v218 引きよせるだけだった職業にも、自分が動く技を：左右を押しながら使うと移動、押さなければ引きよせ */
 for(const[k,src,o,t]of[['hoshihiki','leafwarp',{dist:270},'前の敵を目の前まで引きよせる。左右（または下）を押しながら使うと、星の光に乗って、その方向へ一瞬で移る。ボスは引きよせられない。'],['stardraw','moonroad',{dist:315},'前の敵を目の前まで一気に引きよせる。左右（または下）を押しながら使うと、流れ星になって、その方向へ一瞬で移る。ボスは引きよせられない。'],['gravitywell','moonwarp',{dist:335},'前の敵を重力で一気に引きよせる。左右（または下）を押しながら使うと、空間をまげて、その方向へ一瞬で移る。ボスは引きよせられない。'],['nui2f','leafwarp',{dist:250},'前の敵に糸をからめて、目の前まで引きよせる。左右（または下）を押しながら使うと、糸をたぐって、その方向へ一瞬で移る。ボスは引きよせられない。'],['nui4d','moonroad',{dist:300},'たくさんの糸で、前の敵をまとめて引きよせる。左右（または下）を押しながら使うと、糸をたぐって、その方向へ一瞬で移る。ボスは引きよせられない。']]){const s=SK[k],q=SK[src];s.alt={mv:'warp',dist:o.dist,r:q.r,h:q.h,n:q.n,hits:q.hits,m:q.m,cd:.45};s.tip=t}
 TRAIT.hoshiyomi.b='足は少しおそめ';TRAIT.hoshiyomi.st[4]=3;
-{ACT8.hei2f=ACT8.hei4d='';const Z='回まで。敵に当てると回数が戻る。空中ジャンプからも、そのまま滑れる。';
+{ACT8.hei2f=ACT8.hei4d='';const Z='回まで。敵に当てると回数が戻る。転職するたびに速くなり、9次からは回数の限りなく滑れる。';
 SK.hei2f.tip='ワイヤーを撃ちこみ、巻き取る勢いで空中を滑る。押している方向（左右・上・下・ななめ）へ飛び、勢いは次のワイヤーへつながる。滑りながら攻撃できる。空中では'+SK.hei2f.ch+Z;
 SK.hei4d.tip='もっと速く、もっと長く、ワイヤーで空中を滑りつづける。左右・上・下・ななめへ自由に飛べて、滑りながら攻撃できる。空中では'+SK.hei4d.ch+Z;
 SK.hei3g.tip='敵から敵へワイヤーで滑るように飛びうつり、次々に斬る。最後は勢いのまま空中を滑る。';SK.hei5d.tip='敵から敵へ、目にも止まらない速さで滑りぬける。最後は勢いのまま空中を滑る。';

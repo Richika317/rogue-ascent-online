@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v225</div>
+<div id="ver">v226</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v225';
+const VER='v226';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -6084,19 +6084,19 @@ function tsPow(){const n=performance.now();if(tsV&&n>=tsVt&&n-tsVt<900)return ts
 /* 剣の輪の中の場所：10本ずつ3つの輪。奥の剣は体のうしろを通る */
 function tsPos(o,i,n,T){const r=i%3,m=Math.ceil((n-r)/3)||1,j=(i-r)/3,a=j*6.2832/m+T*(r===1?-1.15:1.35-r*.2)+r*.9,R=38+r*(12+n*.62)+n*.55;return[o.x+Math.cos(a)*R,o.y-42+Math.sin(a)*R*.36-r*7,Math.sin(a),Math.cos(a)]}
 /* v225 剣は1本ずつ別々に動く：敵をまっすぐつらぬいて通りぬけ、弧を描いて帰り、すぐまた飛ぶ。範囲に敵がいる間、ずっとくり返す */
-function tsAim(b,i,c,q){/* ほかの剣があまり向かっていない敵をえらぶ */const N=new Map();for(const o of TSB)if(o.s===1&&o.m)N.set(o.m,(N.get(o.m)||0)+1);const bs=c.filter(m=>m.d.boss);let best=null,v=1e9;for(const m of bs.length?bs:c){const z=(N.get(m)||0)*150+Math.abs(m.x-q[0])*.5+Math.abs(m.y-q[1])*.5+Math.random()*130;if(z<v){v=z;best=m}}const m=best;
- Object.assign(b,{s:1,t:0,x:q[0],y:q[1],px:q[0],py:q[1],x0:q[0],y0:q[1],m,oy:.2+Math.random()*.55,ov:95+Math.random()*75,h:new Set()});tsEnd(b);b.d=.09+Math.hypot(b.x1-b.x0,b.y1-b.y0)/(1500+Math.random()*350)}
+function tsAim(b,i,c,q){/* ほかの剣があまり向かっていない敵をえらぶ */const N=new Map();for(const o of TSB)if(o.s===1&&o.m)N.set(o.m,(N.get(o.m)||0)+1);const bs=c.filter(m=>m.d.boss);let best=null,v=1e9;for(const m of bs.length?bs:c){const z=(N.get(m)||0)*190+Math.abs(m.x-q[0])*.28+Math.abs(m.y-q[1])*.34+Math.random()*190;if(z<v){v=z;best=m}}const m=best;
+ Object.assign(b,{s:1,t:0,x:q[0],y:q[1],px:q[0],py:q[1],x0:q[0],y0:q[1],m,oy:.2+Math.random()*.55,ov:95+Math.random()*75,h:new Set()});tsEnd(b);b.d=.05+Math.hypot(b.x1-b.x0,b.y1-b.y0)/(2700+JOBS[P.job].tier*90+Math.random()*600)}
 function tsEnd(b){const m=b.m,tx=m.x,ty=m.y-m.d.h*b.oy,L=Math.hypot(tx-b.x0,ty-b.y0)||1,e=b.ov+m.d.w*.3;b.x1=tx+(tx-b.x0)/L*e;b.y1=Math.min(M.ground-8,ty+(ty-b.y0)/L*e*.6);b.hu=L/(L+e)}
 function tsTick(dt){const p=P,n=p&&p.hp>0?tsUi(p):0;if(!n){TSB.length=0;return}while(TSB.length<n)TSB.push({s:0,t:0,c:Math.random()*.35,l:0});TSB.length=n;
- const N=performance.now(),T=N/1000,t=JOBS[p.job].tier,R=330+t*30;let c=null;const V=M.safe?0:.43*tsPow()/n;
- const hit=(b,m)=>{if(b.h.has(m)||b.h.size>2||!alive(m))return;const cy=b.h.size?b.cy:b.cy=b.l&&N>b.l?Math.max(.45,Math.min(1.1,(N-b.l)/1000)):.75;if(!b.h.size)b.l=N;b.h.add(m);damage(m,TSK,V*cy,(tsH=(tsH+1)%8))};
+ const N=performance.now(),T=N/1000,t=JOBS[p.job].tier,R=520+t*52,UP=360+t*26,DN=180+t*20;let c=null;const V=M.safe?0:.43*tsPow()/n;
+ const hit=(b,m)=>{if(b.h.has(m)||b.h.size>2||!alive(m))return;const cy=b.h.size?b.cy:b.cy=b.l&&N>b.l?Math.max(.2,Math.min(1.1,(N-b.l)/1000)):.45;if(!b.h.size)b.l=N;b.h.add(m);damage(m,TSK,V*cy,(tsH=(tsH+1)%8))};
  for(let i=0;i<n;i++){const b=TSB[i];
-  if(!b.s){if(!V||(b.c-=dt)>0)continue;c=c||tg().filter(m=>alive(m)&&Math.abs(m.x-p.x)<R+m.d.w*.5&&m.y>p.y-300&&m.y-m.d.h<p.y+150);if(!c.length){b.c=.08+Math.random()*.1;continue}tsAim(b,i,c,tsPos(p,i,n,T));if(T-tsQ>.16||T<tsQ){tsQ=T;sfx('blade',.12,1.5+Math.random()*.25)}continue}
+  if(!b.s){if(!V||(b.c-=dt)>0)continue;c=c||tg().filter(m=>alive(m)&&Math.abs(m.x-p.x)<R+m.d.w*.5&&m.y>p.y-UP&&m.y-m.d.h<p.y+DN);if(!c.length){b.c=.08+Math.random()*.1;continue}tsAim(b,i,c,tsPos(p,i,n,T));if(T-tsQ>.16||T<tsQ){tsQ=T;sfx('blade',.12,1.5+Math.random()*.25)}continue}
   b.t+=dt;b.px=b.x;b.py=b.y;const u=Math.min(1,b.t/b.d);
   if(b.s===1){if(alive(b.m)&&!b.h.size)tsEnd(b);const e=u*(.55+.45*u);b.x=b.x0+(b.x1-b.x0)*e;b.y=b.y0+(b.y1-b.y0)*e;if(e>=b.hu)hit(b,b.m);
-   if(c||(c=tg().filter(m=>alive(m)&&Math.abs(m.x-p.x)<R+m.d.w*.5&&m.y>p.y-300&&m.y-m.d.h<p.y+150)))for(const m of c)if(m!==b.m&&b.h.size<3&&Math.abs(m.x-b.x)<m.d.w*.5+Math.abs(b.x-b.px)*.5&&b.y>m.y-m.d.h&&b.y<m.y)hit(b,m);
-   if(u>=1){hit(b,b.m);const q=tsPos(p,i,n,T),D=Math.hypot(q[0]-b.x,q[1]-b.y);b.s=2;b.t=0;b.x0=b.x;b.y0=b.y;b.d=.2+D/2300;const k=(i%2?1:-1)*(85+D*.34);b.cx=b.x+(b.x-b.px)/(dt||.016)*.07;b.cy2=b.y-Math.abs(k)*(i%3?1:-.35)}}
-  else{const q=tsPos(p,i,n,T),e=u*u*(3-2*u)*.6+u*.4,a=(1-e)*(1-e),k=2*e*(1-e),z=e*e;b.x=a*b.x0+k*b.cx+z*q[0];b.y=Math.min(M.ground-6,a*b.y0+k*b.cy2+z*q[1]);if(u>=1){b.s=0;b.c=.02+Math.random()*.1}}
+   if(c||(c=tg().filter(m=>alive(m)&&Math.abs(m.x-p.x)<R+m.d.w*.5&&m.y>p.y-UP&&m.y-m.d.h<p.y+DN)))for(const m of c)if(m!==b.m&&b.h.size<3&&Math.abs(m.x-b.x)<m.d.w*.5+Math.abs(b.x-b.px)*.5&&b.y>m.y-m.d.h&&b.y<m.y)hit(b,m);
+   if(u>=1){hit(b,b.m);const q=tsPos(p,i,n,T),D=Math.hypot(q[0]-b.x,q[1]-b.y);b.s=2;b.t=0;b.x0=b.x;b.y0=b.y;b.d=.1+D/(3300+t*110);const k=(i%2?1:-1)*(85+D*.34);b.cx=b.x+(b.x-b.px)/(dt||.016)*.07;b.cy2=b.y-Math.abs(k)*(i%3?1:-.35)}}
+  else{const q=tsPos(p,i,n,T),e=u*u*(3-2*u)*.6+u*.4,a=(1-e)*(1-e),k=2*e*(1-e),z=e*e;b.x=a*b.x0+k*b.cx+z*q[0];b.y=Math.min(M.ground-6,a*b.y0+k*b.cy2+z*q[1]);if(u>=1){b.s=0;b.c=Math.random()*.05}}
   if(Math.abs(b.x-b.px)+Math.abs(b.y-b.py)>.5)b.a=Math.atan2(b.y-b.py,b.x-b.px)}}
 /* 剣の小さな絵（2ドット単位） */
 const TSI={};function tsImg(t){if(TSI[t])return TSI[t];const n=76,c=document.createElement('canvas');c.width=c.height=n/2;const x=c.getContext('2d',{willReadFrequently:true}),a=PXF.act;PXF.act=0;PXF.sp=1;try{swapCtx(x,()=>{x.translate(n/4,n/4);x.scale(.27,.27);x.lineJoin='round';MO['xt'+t](0)})}catch(e){}PXF.act=a;PXF.sp=0;const im=x.getImageData(0,0,n/2,n/2),q=im.data;for(let i=0;i<q.length;i+=4){if(q[i+3]<105)q[i+3]=0;else{q[i+3]=255;for(let j=0;j<3;j++)q[i+j]=Math.min(255,Math.round(q[i+j]/32)*32)}}x.setTransform(1,0,0,1,0,0);x.putImageData(im,0,0);return TSI[t]=c}
@@ -6104,7 +6104,7 @@ const TSC=[,,'#8ac8ff','#ff8a9a','#ffd86a','#8ae8ff','#8ae8a8','#c08aff','#ff9a4
 function tsPut(t,x,y,r,s,al){const g=tsImg(t);cx.save();cx.globalAlpha=al;cx.translate(Math.round(x),Math.round(y));if(r)cx.rotate(Math.round(r*12)/12);cx.imageSmoothingEnabled=false;const z=g.width*2*s;cx.drawImage(g,-z/2,-z/2,z,z);cx.restore()}
 /* fr＝手前の半分 */
 function tsDraw(o,me,fr){const n=tsUi(o);if(!n||o.hp<=0||o.pose==='climb'||o.pose==='sit')return;const T=performance.now()/1000,A=me?1:Math.min(1,OPT.fxOther+.3);for(let i=0;i<n;i++){const b=me&&TSB[i];if(b&&b.s)continue;const q=tsPos(o,i,n,T),f=q[2]>0;if(f!==!!fr)continue;tsPut(tsKind(i),q[0],q[1]+Math.sin(T*2.6+i)*2,q[3]*.32,.78+q[2]*.1,(f?1:.82)*A)}
- if(!me||!fr)return;for(let i=0;i<n;i++){const b=TSB[i];if(!b||!b.s)continue;if(b.a===undefined)continue;const c=TSC[tsKind(i)],L=b.s===1?70:38,x=Math.cos(b.a),y=Math.sin(b.a);if(OPT.fxMe>0){cx.save();cx.lineCap='round';for(const[w,q,a]of[[7,c,.55],[2.6,'#ffffff',.9]]){cx.globalAlpha=a*(b.s===1?1:.5);cx.strokeStyle=q;cx.lineWidth=w;cx.beginPath();cx.moveTo(b.x-x*L,b.y-y*L);cx.lineTo(b.x,b.y);cx.stroke()}cx.restore()}tsPut(tsKind(i),b.x,b.y,b.a+1.571,.86,1)}
+ if(!me||!fr)return;for(let i=0;i<n;i++){const b=TSB[i];if(!b||!b.s)continue;if(b.a===undefined)continue;const c=TSC[tsKind(i)],L=b.s===1?96:54,x=Math.cos(b.a),y=Math.sin(b.a);if(OPT.fxMe>0){cx.save();cx.lineCap='round';for(const[w,q,a]of[[7,c,.55],[2.6,'#ffffff',.9]]){cx.globalAlpha=a*(b.s===1?1:.5);cx.strokeStyle=q;cx.lineWidth=w;cx.beginPath();cx.moveTo(b.x-x*L,b.y-y*L);cx.lineTo(b.x,b.y);cx.stroke()}cx.restore()}tsPut(tsKind(i),b.x,b.y,b.a+1.571,.86,1)}
  const w=P.tp;if(w){const u=Math.min(1,w.t/w.d),x=w.x0+(w.x1-w.x0)*u,y=w.y0-34+(w.y1-w.y0)*u,c=TSC[w.k],a=Math.atan2(w.y1-w.y0,w.x1-w.x0);cx.save();cx.lineCap='round';for(const[W,q]of[[12,c],[4,'#ffffff']]){cx.strokeStyle=q;cx.lineWidth=W;cx.globalAlpha=.8;cx.beginPath();cx.moveTo(w.x0+(x-w.x0)*.35,w.y0-34+(y-w.y0+34)*.35);cx.lineTo(x,y);cx.stroke()}cx.restore();tsPut(w.k,x,y,a+1.571+w.t*0,1.5,1)}}
 /* 剣を投げて、剣の所へ一瞬で飛ぶ */
 const TSW={tsu2f:1,tsu3g:1,tsu4d:1,tsu5d:1};
@@ -8222,6 +8222,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v226','12/26','もっと遠く、もっと速い剣',['飛剣士のまわりの剣が、もっと遠くの敵まで飛ぶようになりました（10次は約1.7倍）。上や下の足場の敵にも届きます。','剣が行ったり来たりする速さも、約2倍になりました。']],
 ['v225','12/26','飛剣士の剣の動き',['まわりの剣が1本ずつ順番に飛ぶのをやめて、全部の剣が別々に、敵をつらぬいて帰ってくるのをずっとくり返すようになりました。','剣は敵をつらぬいて通りぬけ、とちゅうの敵にも当たります。弧を描いて帰り、すぐまた飛んでいきます。']],
 ['v224','12/26','新しい職業「飛剣士」',['戦士の新しい2次職「飛剣士」を追加しました。レベル50から、鋼の砦のサヤに話すと転職できます。','体のまわりを剣が回り、戦っている間、1本ずつ飛んで敵をつらぬきます。転職するたびに剣がふえて、2次の3本から10次の30本になります。','移動技は、剣を投げて、剣の所へ一瞬で飛びます。敵に剣をつき立てて、そこへ飛ぶこともできます。','剣の形は次数ごとに9種類。奥義も7つ全部ちがう動きです。装備の絵も飛剣士だけのものです（メイン武器は「飛剣」、サブ武器は「剣環」）。']],
 ['v223','12/26','戦乙女・暗殺者・パラディン',['戦乙女の系統は、全部の技のヒット数が2倍、1回の威力が半分になりました（合計の強さは同じです）。技を使うと、バラと白い羽が舞い散ります。','暗殺者の系統は、黒い刃と黒い煙、赤い光のダークな見た目になりました。','パラディンの系統は、天からの光、光の輪、金の羽が出る、神々しい見た目になりました。','兵団のボス用の技から、光の柱と波紋をなくして、落ち着いた斬り跡にしました。','この4つの職業では、ほかの職業と同じだった光の柱・波紋・魔法陣をやめて、その職業だけのエフェクトにしました。']],

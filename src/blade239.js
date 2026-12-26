@@ -1,0 +1,17 @@
+/* ===== v239 巨腕士：押しつづけると拳をためて、はなすとなぐる ===== */
+const KBC={},KBS={n:0,p:0,s:1,l:0},KBT=[.32,.66,1],KBM=[1,1.4,1.85,2.5],KBN=8;let KBF=0,KBL=0;
+const kbIs=o=>lineage(o.job)[2]==='kob2',kbLv=t=>t>=KBT[2]?3:t>=KBT[1]?2:t>=KBT[0]?1:0;
+/* 技を出す前：キーを押している間は、ため始める。trueなら、まだ出さない */
+function kbHold(id){const p=P;if(!KBC[id]||KBF)return false;if(!keys['sk:'+id])return false;p.az={id,t:0,l:0,mp:mapId};p.actT=Math.max(p.actT,.05);sfx('charge',.16,1.5);return true}
+/* 技を出す時：ためた分だけ、強く大きくする */
+function kbSet(id,s){KBL=0;if(!KBC[id])return;if(KBF)KBL=KBF-1;else if(++KBS.n>KBN){KBS.n=0;KBL=3}const z=1+KBL*.1;s.m*=KBM[KBL];s.r*=z;if(s.bk)s.bk*=z;s.h*=1+KBL*.07;KBS.p=.26;KBS.s*=-1;KBS.l=KBL}
+function kbTick(dt){const p=P;KBL=0;KBS.p=Math.max(0,KBS.p-dt);if(!kbIs(p)){p.az=null;return}const a=p.az;if(!a)return;if(p.hp<=0||p.rope||p.pull||a.mp!==mapId){p.az=null;return}a.t+=dt;p.actT=Math.max(p.actT,.05);const l=kbLv(a.t);if(l>a.l){a.l=l;sfx(l>2?'kira2':'clang',l>2?.24:.14,1.1+l*.15);if(OPT.fxMe>0){const c=BCL[JOBS[p.job].tier];stage(p.x,p.y,p.dir).b(p.x-p.dir*34,p.y-46,34+l*9,l>2?'#ffffff':c.g[1],0,9,.22)}}if(!keys['sk:'+a.id]||a.t>=KBT[2]+.12){p.az=null;p.actT=0;KBF=l+1;try{useSkill(a.id)}finally{KBF=0}}}
+/* 体の両わきにうかぶ大きな腕。fr＝手前 */
+function kbDraw(o,fr){if(!kbIs(o)||o.hp<=0||o.rope||o.pose==='climb')return;const me=o===P,t=JOBS[o.job].tier,c=BCL[t],T=performance.now()/1000,d=o.dir||1,z=.4+t*.012,a=me&&o.az,fl=o.flyT>0,b=Math.sin(T*2.6+(fr?0:1.4))*2.4,pu=me&&KBS.p>0&&(KBS.s>0)===!!fr?Math.sin(KBS.p/.26*3.14):0;let x=o.x+d*(fr?37:-31),y=o.y-(fr?25:36)+b,r=d*(fr?.3:.42),q=z;if(fl){r=-d*.5;y+=8;x=o.x+d*(fr?30:-32)}if(pu){x+=d*pu*34;r*=1-pu}
+ if(a&&fr){const l=a.l,k=Math.min(1,a.t/KBT[2]);q=z*(1+k*.62);x=o.x-d*(30+k*18)+Math.sin(T*88)*(1+l*1.1);y=o.y-46-k*6+Math.cos(T*77)*(.6+l*.8);r=-d*.1;cx.save();for(let i=0;i<9;i++){const u=(T*2.6+i/9)%1,e=i*2.4,R=(70+l*14)*(1-u),X=x+d*18+Math.cos(e)*R,Y=y+Math.sin(e)*R*.8;cx.globalAlpha=u;cx.fillStyle=i%2?c.g[1]:c.g[2];cx.fillRect(Math.round(X/2)*2,Math.round(Y/2)*2,3+l,3+l)}cx.globalAlpha=1;for(let i=0;i<l;i++){cx.strokeStyle=i===2?'#ffffff':i?c.g[2]:c.g[1];cx.lineWidth=3.2;const R=35+i*9+Math.sin(T*22+i)*1.6;cx.beginPath();cx.ellipse(x+d*20,y,R*.34,R,0,T*(5+i),T*(5+i)+4.4);cx.stroke()}cx.restore()}
+ if(fl||pu>.2||a&&fr&&a.l>1){cx.save();cx.translate(x,y);cx.rotate(r);const h=9*q/.45,L=(26+Math.sin(T*60)*7)*(fl?1.2:1);for(const[w,g]of[[1,c.g[0]],[.66,c.g[1]],[.3,'#ffffff']]){cx.fillStyle=g;cx.beginPath();cx.moveTo(-d*72*q,-h*w);cx.lineTo(-d*(72*q+L*w),0);cx.lineTo(-d*72*q,h*w);cx.fill()}cx.restore()}
+ kbPut(t===6&&!fr?'xv6b':'xv'+t,x,y,q,r,d);if(fr&&me&&!a&&KBS.n>0&&OPT.fxMe>0){for(let i=0;i<KBS.n;i++){const X=o.x-14+i*4,Y=o.y-88;cx.fillStyle='#14101c';cx.fillRect(X-1,Y-1,4,6);cx.fillStyle=KBS.n>=KBN?'#ffffff':c.g[1];cx.fillRect(X,Y,2,4)}}}
+/* 移動：打ち出した拳にひっぱられて飛ぶ */
+const KBV={kob2f:1,kob3g:1,kob4d:1,kob5d:1};
+function kbMv(s,x0,y0,x1,y1,d,rem){const t=+/\d+/.exec(s.id)[0],c=BCL[t],C=stage(x0,y0,d,{rem});C.p({k:'smoke',c:[c.g[2],'#d8d0c8'],n:12,x:x0,y:y0-14,w:40,v:[50,190],l:.5,s:.9,grow:1}).s('firework',.2,1.3).s('swing',.35,.9);if(s.mv==='fly'){C.sh(x0,y0,95,c.g[1]);return}
+ C.a(0,.4,k=>{const x=rem?x0+(x1-x0)*eo(k*1.6):P.x,f=Math.min(1,(1-k)*4),X=x+d*58,Y=y0-36;cx.save();cx.globalAlpha*=f;for(const[w,g]of[[30,c.g[0]],[20,c.g[1]],[9,'#ffffff']]){cx.fillStyle=g;cx.beginPath();cx.moveTo(X-d*40,Y-w);cx.lineTo(X-d*(110+110*(1-k)),Y);cx.lineTo(X-d*40,Y+w);cx.fill()}kbPut(t===6?'xv6b':'xv'+t,X,Y,.8,0,d);cx.restore()}).quake(.12,.1).s('punch',.35,1,.12)}

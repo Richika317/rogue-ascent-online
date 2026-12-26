@@ -1,4 +1,4 @@
-# ローグ・アセント オンライン 引き継ぎ書（v234 時点・2026-12-26）
+# ローグ・アセント オンライン 引き継ぎ書（v235 時点・2026-12-26）
 
 ブラウザで遊ぶ横スクロールMMO。りちかさん（リポジトリの持ち主）が作っていて、Claude が開発を手伝っている。
 この文書は、次に担当する Claude のためのもの。**最初に全部読んでから始めること。**
@@ -80,7 +80,7 @@ index.html は手で書かず、次の順で作る：
 
 ## 4. 版を上げる手順
 1. 変更して `bash /tmp/mk130.sh`
-2. `/tmp/mk130.sh` の `'v234'` と `ra-online/version.json`（改行なし）を次の版に。patch142.js の PNOTE 先頭に追記。もう一度作る
+2. `/tmp/mk130.sh` の `'v235'` と `ra-online/version.json`（改行なし）を次の版に。patch142.js の PNOTE 先頭に追記。もう一度作る
 3. 確認：`python3 /tmp/bugs.py`（正常は `6  []` と `7 [82, []] []`）＋バランス＋範囲
 4. `cd /home/claude/audit; timeout 170 /home/claude/gh/deploy.sh "v235 説明" </dev/null`
 5. `git -C /home/claude/rogue-ascent-online fetch -q; git -C /home/claude/rogue-ascent-online show origin/main:version.json` で版を確認

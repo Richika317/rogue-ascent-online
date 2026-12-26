@@ -1474,3 +1474,49 @@ R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&sk!==HOSK&&(LFK[sk.
 R("const U=/^[pux]/.test(n)?s>3?5:","const U=/^xh(\\d|m|gat)/.test(n)?s>2?2.4:s>1.2?2:1.8:/^[pux]/.test(n)?s>3?5:")
 R("p[i+j]=Math.min(255,Math.round(p[i+j]/36)*36)}if(/^[pux]/.test(n)&&s>1.75)","p[i+j]=/^xh/.test(n)?Math.min(255,Math.round(p[i+j]/18)*18):Math.min(255,Math.round(p[i+j]/36)*36)}if(/^[pux]/.test(n)&&!/^xh/.test(n)&&s>1.75)")
 R("*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,1,1.05,1.1,1.15,1.1,1.05,1,.95,.85])","*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,.95,1.05,1.1,1,.75,.78,.72,.75,.68])")
+
+# ===== v233 閃駆士（盗賊の新しい2次職・本当に走って切り抜ける） =====
+R("/* ===== v231 衛砲士：飛ぶ砲台と光線 ===== */","/* ===== v233 閃駆士：線になって切り抜ける ===== */\nObject.assign(N8,{"+F('sen233.js').strip()+"});\n/* ===== v231 衛砲士：飛ぶ砲台と光線 ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif233.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" natsume:{name:'ナツメ',"," hayate:{name:'ハヤテ',role:'閃駆士の師',hair:'#3ac8a0',hs:3,fc:2,col:'#1c2438',cape:'#3affb0',wpn:'sento',wl:8,hi:'おっと、ぶつかるところだった。……いや、もうぶつかって、あやまって、帰るところだった。',low:'まだ足より先に、頭が出てる。レベルが上がったら、また来い。すぐ来い。',ok:'よし、走れ！ ……もう走ったのか？ 気に入った。'},\n natsume:{name:'ナツメ',")
+R("MAPS.archer_town.npcs.push(['natsume',1825]);","MAPS.archer_town.npcs.push(['natsume',1825]);MAPS.thief_town.npcs.push(['hayate',1350]);")
+R("kyo2:'dai',hou2:'kou'}","kyo2:'dai',hou2:'kou',sen2:'hay'}")
+R("kyo2:'巨刃',hou2:'衛砲'}","kyo2:'巨刃',hou2:'衛砲',sen2:'閃駆'}")
+R("const CPT2={","const CPT2={sen2:{head:'風切り面',body:'疾装',bottom:'脚衣',shoes:'迅靴',glove:'駆け手甲',sub:'加速輪',cape:'長襟巻き',shoulder:'流線肩当て',belt:'鞘帯'},")
+R("kyoken:'光大剣',gatl:'回転砲'};","kyoken:'光大剣',gatl:'回転砲',sento:'閃刀'};")
+R("kyoken:'光大剣（両手）',gatl:'回転砲（両手）'};","kyoken:'光大剣（両手）',gatl:'回転砲（両手）',sento:'閃刀'};")
+R("gatl:[-14,49]}[w]","gatl:[-14,49],sento:[-14,53]}[w]")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear233.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear233.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("dai:['pants','boot2'],","dai:['pants','boot2'],hay:['tight','boot2'],")
+R("function cape(b,lk,sw){const a=lk.cape;","function cape(b,lk,sw){const a=lk.cape;if(b==='hay'){const c=a||'#3affb0',w=sw;S(`M-3 -30Q-14 -27 ${-22-w} ${-21+w}Q${-28-w*1.400} ${-17-w} ${-36-w*1.500} ${-22+w*1.500}L${-33-w} ${-14+w}Q${-22-w} ${-12-w} -3 -24Z`,t3(c,-.25));S(`M-3 -32Q-15 -36 ${-24-w} ${-30-w}Q${-32-w*1.300} ${-26+w} ${-41-w*1.600} ${-33-w*1.500}L${-38-w} ${-24-w}Q${-24-w} ${-19+w} -3 -27Z`,c);L(`M-6 -30Q-17 -32 ${-26-w} ${-27-w*.6}Q${-31-w} ${-24} ${-36-w*1.300} ${-28-w}`,mix(c,'#ffffff',.5),.9);return}")
+R("hatK=c=>/^(nin|nui|uta|mas|tsu|kyo|hou)2$/","hatK=c=>/^(nin|nui|uta|mas|tsu|kyo|hou|sen)2$/")
+R("'kyo2','hou2'].includes(E.hj)","'kyo2','hou2','sen2'].includes(E.hj)")
+R("gatl(t,n){return W.sword(t,n)},","gatl(t,n){return W.sword(t,n)},sento(t,n){return W.sword(t,n)},")
+R("kyo:'slash',hou:'lance',","kyo:'slash',hou:'lance',sen:'slash',")
+R("const DOTI=/^(nin|nui|uta|mas|tsu|kyo|hou)\\d/","const DOTI=/^(nin|nui|uta|mas|tsu|kyo|hou|sen)\\d/")
+R("const PXN={","const PXN={xsa2:1,xsb2:1,xsc2:1,xsd2:1,xse2:1,xsu2:1,xsa3:1,xsb3:1,xsc3:1,xsd3:1,xse3:1,xsu3:1,xsa4:1,xsb4:1,xsc4:1,xsd4:1,xse4:1,xsu4:1,xsa5:1,xsb5:1,xsc5:1,xsd5:1,xse5:1,xsu5:1,xsa6:1,xsb6:1,xsc6:1,xsd6:1,xse6:1,xsu6:1,xsa7:1,xsb7:1,xsc7:1,xsd7:1,xse7:1,xsu7:1,xsa8:1,xsb8:1,xsc8:1,xsd8:1,xse8:1,xsu8:1,xsa9:1,xsb9:1,xsc9:1,xsd9:1,xse9:1,xsu9:1,xsa10:1,xsb10:1,xsc10:1,xsd10:1,xse10:1,xsu10:1,xsfoot:1,xsgrip:1,xseye:1,xsmv:1,")
+R("hou2:{h:1.1,cd:1.22,","""sen2:{cd:1,mv:1.22,dr:-.07,hu:1,bo:1,st:[1,5,4,3,5,1],g:'自分が線になって、敵から敵へ次々に切り抜ける。ありえない速さ',b:'当たるのは、走った線の上だけ。とても打たれ弱い',s:['加速','敵を切り抜けるほど速くなり、威力が上がる（20回で最大20%）。2.6秒斬らないと、もとにもどる。']},
+hou2:{h:1.1,cd:1.22,""")
+R("case'hou2':v*=","case'sen2':v*=(1+krSt()*.01)*(m.d.boss?[1,1,1.24,1.26,1.27,1.27,1.34,1.73,2.05,2.38,2.32]:[1,1,.85,.85,.88,1.05,.85,.8,.8,.8,.85])[JOBS[p.job].tier];break;\n case'hou2':v*=")
+R("/* 衛砲士：反動で飛ぶ。4次からは砲台に乗って飛ぶ */","""/* 閃駆士：8方向へ、すぐまた走れる */
+{const K='左右・上・下・ななめへ、一瞬で駆けぬける。すぐまた使える。空中では',E='回まで。敵に当てると回数が戻る。';mvAs('sen2f','tsubame',{dist:310,ch:6,cd:.2,h:80,tip:K+'6'+E});mvAs('sen3g','tsubame',{dist:355,ch:10,cd:.17,h:84,tip:'風の上を走る。'+K+'10'+E});mvAs('sen4d','tsubame',{dist:400,ch:16,cd:.14,h:88,tip:'音より先に着く。'+K+'16'+E});mvAs('sen5d','tsubame',{dist:450,ch:30,cd:.11,h:92,tip:'いなずまより速く走る。'+K+'30'+E})}
+/* 衛砲士：反動で飛ぶ。4次からは砲台に乗って飛ぶ */""")
+R("let selSlot=0;","""/* v233 閃駆士：r＝次の敵をさがす広さ（または走る長さ） h＝上下。当たるのは走った線の上だけ */
+{const UR={sen2a:[250,90],sen2b:[250,150],sen3a:[300,94],sen3b:[300,175],sen3c:[340,195],sen4a:[350,98],sen4b:[350,210],sen4c:[385,225],sen5a:[330,230],sen5b:[400,245],sen5c:[430,102],sen6a:[360,250],sen6b:[440,270],sen7a:[390,270],sen7b:[480,295],sen8a:[420,290],sen8b:[525,320],sen9a:[450,310],sen9b:[570,345],sen10a:[485,335],sen10b:[620,375]};
+ for(const k in UR){const s=SK[k];s.r=UR[k][0];s.h=UR[k][1];if(s.t==='zone')s.bk=s.r;else delete s.bk;delete s.fz;delete s.shake;if(!s.bs)s.cd=+(s.cd*(/a$/.test(k)?1.2:1.45)).toFixed(3)}
+ for(const j of lineage('sen10').slice(2)){const b=JOBS[j].basic;b.id=b.fxid='b_sen'}}
+let selSlot=0;""")
+R("const p=P,sk=skillDef(id);if(p.gat>0)return;","const p=P,sk=skillDef(id);if(p.gat>0||p.kr)return;")
+R("pushCast(id);act8(p,id);if(KYD[sk.id]!==undefined","pushCast(id);act8(p,id);if(krAn(sk.id)){krGo(sk.id,s);return}if(KYD[sk.id]!==undefined")
+R("tsWarp(dt);if(swTick(dt))return true;","tsWarp(dt);if(krTick(dt))return true;if(swTick(dt))return true;")
+R("if(HOM[s.id])return hoMv(s,x0,y0,x1,y1,d,rem);","if(KRM[s.id]){if(!rem&&s.id)krAdd(0);return krMv(s,x0,y0,x1,y1,d,rem)}if(HOM[s.id])return hoMv(s,x0,y0,x1,y1,d,rem);")
+R("/* ===== v231 衛砲士：ひとりでに飛んで撃つ砲台。",F('blade233.js')+"/* ===== v231 衛砲士：ひとりでに飛んで撃つ砲台。")
+R("else kyDraw(P),hoDraw(P,1,0),","else krDraw(P),kyDraw(P),hoDraw(P,1,0),")
+R("P.walkT,myLook(),blink?.45:1,'ch_'+P.job);wingBar()","P.walkT,myLook(),P.kr?0:blink?.45:1,'ch_'+P.job);wingBar()")
+R("kyo2:'g',hou2:'o'}","kyo2:'g',hou2:'o',sen2:'z'}")
+R("for(let t=2;t<11;t++)PAT['kh'+t]=","for(let t=2;t<11;t++)PAT['ks'+t]={p:[['xxxxxxxxxx','.wwwwwwww.'],['.......xx.','....xxxwx.','.xxxwwxx..','xxxxx.....'],['...x...','..xwx..','.xwwwx.','..xwx..','...x...']],c:[KC[t][0],KC[t][1],KC[t][2]]};for(let t=2;t<11;t++)PAT['kh'+t]=")
+R("else if(ty==='o'){","else if(ty==='z'){/* 閃駆士：走った線の光だけ。ほかの粒は出さない */if(sk.ult)for(let i=0;i<n;i++)lfAdd({k:'pat',c:'ks'+t,i:Math.random()*9|0,x:rnd(l,l+w),y:y-rnd(10,380),vx:rnd(200,600)*(i%2?1:-1),vy:0,g:0,vr:0,r:0,L:.4,s:1.2,dl:rnd(.1,1.6),o})}\n else if(ty==='o'){")
+R("if(sk&&sk!==HOSK&&(LFK[sk.id]||'')[0]==='o'){","if(sk&&(LFK[sk.id]||'')[0]==='z'){const t=+LFK[sk.id].slice(1),x=m.x+rnd(-.35,.35)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),a=rnd(-1.2,1.2),L=26+t*2,c=KC[t];if(Math.random()<.5)stage(x,y,1).ln(x-Math.cos(a)*L,y-Math.sin(a)*L,x+Math.cos(a)*L,y+Math.sin(a)*L,c[0],cr?9:6,0,.13).ln(x-Math.cos(a)*L,y-Math.sin(a)*L,x+Math.cos(a)*L,y+Math.sin(a)*L,'#ffffff',cr?4:2.5,0,.11);return}if(sk&&sk!==HOSK&&(LFK[sk.id]||'')[0]==='o'){")
+# 走っている間・ガトリング中にたおれたら、そこで止める
+R("if(p.hp<=0){p.wfOn=0;p.flyT=0;return}","if(p.hp<=0){p.wfOn=0;p.flyT=0;p.kr=null;p.gat=0;return}")

@@ -1389,7 +1389,7 @@ R("const DOTI=/^(nin|nui|uta|mas|tsu)\\d/","const DOTI=/^(nin|nui|uta|mas|tsu|ky
 R("xtbigd:1,xtfin:1}","xtbigd:1,xtfin:1,xg2:1,xg3:1,xg4:1,xg5:1,xg6:1,xg7:1,xg8:1,xg9:1,xg10:1,xghilt:1,xgshd:1,xgmark:1,xgfly:1,xgfin:1,xga2:1,xgb2:1,xgc2:1,xgd2:1,xge2:1,xgu2:1,xga3:1,xgb3:1,xgc3:1,xgd3:1,xge3:1,xgu3:1,xga4:1,xgb4:1,xgc4:1,xgd4:1,xge4:1,xgu4:1,xga5:1,xgb5:1,xgc5:1,xgd5:1,xge5:1,xgu5:1,xga6:1,xgb6:1,xgc6:1,xgd6:1,xge6:1,xgu6:1,xga7:1,xgb7:1,xgc7:1,xgd7:1,xge7:1,xgu7:1,xga8:1,xgb8:1,xgc8:1,xgd8:1,xge8:1,xgu8:1,xga9:1,xgb9:1,xgc9:1,xgd9:1,xge9:1,xgu9:1,xga10:1,xgb10:1,xgc10:1,xgd10:1,xge10:1,xgu10:1}")
 R("tsu2:{r:1.1,cd:1,mv:1.08,","""kyo2:{r:1.3,h:1.3,cd:1.62,mv:.92,dr:.05,hu:.82,bo:.83,st:[5,1,5,3,2,4],g:'光の大剣で、とても広い範囲を一撃で断つ。1回の数字が、どの職業よりも大きい',b:'次のひと振りまでが、いちばん長い',s:['三の太刀','技を3回振るごとに、大剣が金色にかがやき、威力が1.6倍になる。']},
 tsu2:{r:1.1,cd:1,mv:1.08,""")
-R("case'tsu2':if(m.d.boss)","case'kyo2':if(sk.k3)v*=1.6;if(!m.d.boss)v*=[1,1,1,1,1,.72,.85,.85,.85,.8,.72][JOBS[p.job].tier];break;\n case'tsu2':if(m.d.boss)")
+R("case'tsu2':if(m.d.boss)","case'hou2':v*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,1,1.05,1.1,1.15,1.1,1.05,1,.95,.85])[JOBS[p.job].tier];break;\n case'kyo2':if(sk.k3)v*=1.6;if(!m.d.boss)v*=[1,1,1,1,1,.72,.85,.85,.85,.8,.72][JOBS[p.job].tier];break;\n case'tsu2':if(m.d.boss)")
 R("/* 飛剣士：剣を投げて、剣の所へ飛ぶ */","""/* 巨刃士：大剣をかまえて跳び、剣ごと落ちる。4次からは大剣の上に立って飛ぶ */
 mvAs('kyo2f','tatetobi',{dist:300,r:150,h:150,cd:.7,hits:1,m:1.1,tip:'大きく跳び、足もとへ向けた大剣ごと落ちて、まわりの敵をたたき割る。左右を押すと、その方向へ跳ぶ。'});mvAs('kyo3g','tatetobi',{dist:345,r:185,h:175,cd:.62,hits:1,m:1.4,tip:'滝をのぼるように高く跳び、水の大剣ごと落ちる。左右を押すと、その方向へ遠く跳ぶ。'});mvAs('kyo4d','flygear',{dur:2.4,cd:1.9,tip:'大剣の上に立って、しばらくの間空をすべる。飛びながら技も使える。'+Z});mvAs('kyo5d','jetwing',{dur:3.2,cd:1.7,tip:'嵐の大剣の上に立って、しばらくの間空を自由にすべる。飛びながら技も使える。'+Z});
 /* 飛剣士：剣を投げて、剣の所へ飛ぶ */""")
@@ -1414,3 +1414,63 @@ const LFG={};""")
 R("else if(ty==='t'){if(mv||buff)return;","""else if(ty==='g'){if(mv||buff)return;/* 巨刃士：断ったもののかけら。振り下ろした時に、範囲のすみまで飛ぶ */const L='kg'+t,Q=PAT[L],m=Q.p.length*Q.c.length,N=Math.round(Math.max(10,n*.9)),T0=sk.ult?.9:.2;for(let i=0;i<N;i++){const u=(i+.5)/N;lfAdd({k:'pat',c:L,i:(i*5+(Math.random()*3|0))%m,x:l+w*u,y:y-8-(h-16)*((i*.618+.2)%1),vx:rnd(-90,90)+d*30,vy:rnd(-190,-20),g:Q.g,sw:Q.sw||0,vr:rnd(-1,1)*(Q.vr||0),r:Q.vr?rnd(-3,3):0,L:rnd(.55,1),s:rnd(.9,1.35)*(1+t*.03),dl:T0+Math.abs(l+w*u-x)/Math.max(200,w)*.14,o})}}
  else if(ty==='t'){if(mv||buff)return;""")
 R("q==='t'?lfAdd({k:'gls',c:0,x,y,","q==='g'?lfAdd({k:'pat',c:'kg'+LFK[sk.id].slice(1),i:Math.random()*3|0,x,y,vx:rnd(-200,200),vy:rnd(-260,-60),g:300,vr:4,L:.6,s:1.2}):q==='t'?lfAdd({k:'gls',c:0,x,y,")
+
+# ===== v231 衛砲士（弓使いの新しい2次職・ロボの体と、ひとりでに撃つ砲台） =====
+R("/* ===== v230 巨刃士：光の大剣を振り下ろす ===== */","/* ===== v231 衛砲士：飛ぶ砲台と光線 ===== */\nObject.assign(N8,{"+F('hou231.js').strip()+"});\n/* ===== v230 巨刃士：光の大剣を振り下ろす ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif231.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" iwao:{name:'イワオ',"," natsume:{name:'ナツメ',role:'衛砲士の師',hair:'#d86a4a',hs:4,fc:1,col:'#3a4460',cape:'#5ad0ff',wpn:'gatl',wl:6,hi:'あ、うごかないで。いま、この子があなたの背の高さを測ってるところ。……うん、いい機体が組めそう。',low:'まだ機体のほうが重いかな。レベルが上がったら、もう一度測らせて。',ok:'起動、よし！ ほら、砲台たちがもう、あなたのまわりをただよいはじめた。'},\n iwao:{name:'イワオ',")
+R("MAPS.warrior_town.npcs.push(['iwao',800]);","MAPS.warrior_town.npcs.push(['iwao',800]);MAPS.archer_town.npcs.push(['natsume',1825]);")
+R("tsu2:'ken',kyo2:'dai'}","tsu2:'ken',kyo2:'dai',hou2:'kou'}")
+R("tsu2:'飛剣',kyo2:'巨刃'}","tsu2:'飛剣',kyo2:'巨刃',hou2:'衛砲'}")
+R("const CPT2={","const CPT2={hou2:{head:'通信ヘルム',body:'機装',bottom:'脚部装甲',shoes:'浮遊靴',glove:'操縦手袋',sub:'操縦盤',cape:'推進翼',shoulder:'砲台肩当て',belt:'弾帯'},")
+R("hiken:'飛剣',kyoken:'光大剣'};","hiken:'飛剣',kyoken:'光大剣',gatl:'回転砲'};")
+R("hiken:'飛剣',kyoken:'光大剣（両手）'};","hiken:'飛剣',kyoken:'光大剣（両手）',gatl:'回転砲（両手）'};")
+R("kyoken:[-14,62]}[w]","kyoken:[-14,62],gatl:[-14,49]}[w]")
+R("const thr=/spear|fist|dagger|ninto|doll/","const thr=/spear|fist|dagger|ninto|doll|gatl/")
+R("w==='ninto'||w==='doll';","w==='ninto'||w==='doll'||w==='gatl';")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear231.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R("hatK=c=>/^(nin|nui|uta|mas|tsu|kyo)2$/","hatK=c=>/^(nin|nui|uta|mas|tsu|kyo|hou)2$/")
+R("'tsu2','kyo2'].includes(E.hj)","'tsu2','kyo2','hou2'].includes(E.hj)")
+R("kyoken(t,n){return W.sword(t,n)},","kyoken(t,n){return W.sword(t,n)},gatl(t,n){return W.sword(t,n)},")
+R("tsu:'lance',kyo:'slash',","tsu:'lance',kyo:'slash',hou:'lance',")
+R("const DOTI=/^(nin|nui|uta|mas|tsu|kyo)\\d/","const DOTI=/^(nin|nui|uta|mas|tsu|kyo|hou)\\d/")
+R("const PXN={","const PXN={xh2:1,xh3:1,xh4:1,xh5:1,xh6:1,xh7:1,xh8:1,xh9:1,xh10:1,xha2:1,xhb2:1,xhc2:1,xhd2:1,xhe2:1,xhn2:1,xhu2:1,xha3:1,xhb3:1,xhc3:1,xhd3:1,xhe3:1,xhn3:1,xhu3:1,xha4:1,xhb4:1,xhc4:1,xhd4:1,xhe4:1,xhn4:1,xhu4:1,xha5:1,xhb5:1,xhc5:1,xhd5:1,xhe5:1,xhn5:1,xhu5:1,xha6:1,xhb6:1,xhc6:1,xhd6:1,xhe6:1,xhn6:1,xhu6:1,xha7:1,xhb7:1,xhc7:1,xhd7:1,xhe7:1,xhn7:1,xhu7:1,xha8:1,xhb8:1,xhc8:1,xhd8:1,xhe8:1,xhn8:1,xhu8:1,xha9:1,xhb9:1,xhc9:1,xhd9:1,xhe9:1,xhn9:1,xhu9:1,xha10:1,xhb10:1,xhc10:1,xhd10:1,xhe10:1,xhn10:1,xhu10:1,xhmis:1,xhgat:1,xheye:1,xhgear:1,xhsig:1,xhjet:1,")
+# 機体：いつもロボの姿
+R("return{draw,cache,build,icon,wcv,MSF,KN}})();",F('robo231.js')+"return{draw,cache,build,icon,wcv,MSF,KN,RB}})();")
+R("return DOT.KN.draw(x,y,dir,pose,walkT,lk.at,lk.tf-1,","return DOT[lk.tf>10?'RB':'KN'].draw(x,y,dir,pose,walkT,lk.at,lk.tf>10?lk.tf-11:lk.tf-1,")
+R("return ev.tf?tfLook(L0,tfForm(job)):L0}","return lineage(job)[2]==='hou2'?hoLook(L0,JOBS[job].tier):ev.tf?tfLook(L0,tfForm(job)):L0}")
+R("function tfLook(l,f){","""function hoLook(l,t){const[m,k,g]=DOT.RB.CK[t-2]||DOT.RB.CK[0];return Object.assign(l,{tf:t+9,cs:0,col:m,cape:k,gl:g,ear:0})}
+function tfLook(l,f){""")
+R("kyo2:{r:1.3,h:1.3,cd:1.62,","""hou2:{h:1.1,cd:1.22,mv:1,dr:-.04,hu:.9,bo:.95,st:[4,4,4,4,4,2],g:'まわりの砲台が敵の所まで飛び、何体もつらぬく光線をひとりでに撃つ。極太レーザーとマルチミサイル',b:'打たれ弱い。ボス用のガトリングをうっている間は動けない',s:['ひとりでに撃つ砲台','敵が近くにいると、砲台が取りかこんで、線の上の敵みんなに当たる光線をうつ。転職するたびに砲台がふえる（2次4機→10次24機）。']},
+kyo2:{r:1.3,h:1.3,cd:1.62,""")
+R("/* 巨刃士：大剣をかまえて跳び、剣ごと落ちる。4次からは大剣の上に立って飛ぶ */","""/* 衛砲士：反動で飛ぶ。4次からは砲台に乗って飛ぶ */
+mvAs('hou2f','tsubame',{dist:290,ch:4,cd:.42,h:95,tip:'砲をうしろへうち、その反動で一瞬で飛ぶ。左右・上・下・ななめに飛べる。空中では4回まで。敵に当てると回数が戻る。'});mvAs('hou4d','flygear',{dur:2.8,cd:1.8,tip:'2機の砲台に乗って、しばらくの間空を飛ぶ。飛びながら技も使える。'+Z});mvAs('hou5d','jetwing',{dur:4,cd:1.6,tip:'推進翼を全開にして、長い間空を自由に飛ぶ。飛びながら技も使える。'+Z});
+/* 巨刃士：大剣をかまえて跳び、剣ごと落ちる。4次からは大剣の上に立って飛ぶ */""")
+R("let selSlot=0;","""/* v231 衛砲士：範囲は、前の次より必ず大きく。ガトリングは、うっている間は動けない */
+const HGT={},HGL=.66;
+{const UR={hou2a:[290],hou2b:[215,215],hou3a:[335],hou3b:[390,0,150],hou3c:[370,130],hou4a:[460,0,170],hou4b:[340,270],hou4c:[440,170],hou5b:[550,0,195],hou5c:[500,210],hou6b:[480,390],hou7b:[620,340],hou8b:[540,540],hou9b:[600,600,250],hou10b:[660,640],hou5a:[480],hou6a:[520],hou7a:[560],hou8a:[600],hou9a:[640],hou10a:[690]},UH={2:210,3:235,4:260,5:285,6:305,7:330,8:355,9:380,10:405};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],[r,b,h]=UR[k];if(b){s.t='zone';s.bk=b}else delete s.bk;s.r=r;s.h=h||UH[T];delete s.fz;if(SK7[k].an==='gatl'){HGT[k]=1;s.m=+(s.m*.7/s.cd).toFixed(5);s.cd=.7}}
+ for(const[k,c]of[['hou6b',1.12],['hou7b',1.12],['hou8b',1.15],['hou9b',1.2],['hou10b',1.4]])SK[k].cd=+(SK[k].cd*c).toFixed(3);const done=new Set();for(const j of lineage('hou10'))if(JOBS[j].tier>1){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=260;b.h=140;b.n=2;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_hou'}}
+let selSlot=0;""")
+R("const p=P,sk=skillDef(id);if(!sk||","const p=P,sk=skillDef(id);if(p.gat>0)return;if(!sk||")
+R("p.mp-=mp;p.cd[id]=sk.cd;p.actT=Math.min(.24,sk.cd*.8);","p.mp-=mp;p.cd[id]=sk.cd;p.actT=Math.min(.24,sk.cd*.8);if(HGT[id])p.gat=p.actT=HGL;")
+R(" if(mvTick(dt))return;"," if(p.gat>0){p.gat-=dt;p.vx=0;p.knock=0;p.slide=0;pressed.jump=0;if(!p.ground&&!p.rope){p.vy=-GRAV*dt;p.flyT=Math.max(p.flyT||0,0)}p.actT=Math.max(p.actT,.12);if(p.ground||!p.rope){p.pose='attack';if(p.gat>0)return}}\n if(mvTick(dt))return;")
+R("function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;if(KYM[s.id])",F('blade231.js')+"function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;if(HOM[s.id])return hoMv(s,x0,y0,x1,y1,d,rem);if(KYM[s.id])")
+R("function updateSums(dt){tsTick(dt);","function updateSums(dt){tsTick(dt);hoTick(dt);")
+R("else kyDraw(P),tsDraw(P,1,0),","else kyDraw(P),hoDraw(P,1,0),tsDraw(P,1,0),")
+R("'ch_'+P.job);wingBar()})),tsDraw(P,1,1);","'ch_'+P.job);wingBar()})),tsDraw(P,1,1),hoDraw(P,1,1);")
+R("else tsDraw(o,0,0),","else hoDraw(o,0,0),tsDraw(o,0,0),")
+R("'ch_'+o.job)})),tsDraw(o,0,1);","'ch_'+o.job)})),tsDraw(o,0,1),hoDraw(o,0,1);")
+R("if(sk===TSK){const x=m.x+rnd(-.35,.35)","if(sk===TSK||sk===HOSK){const x=m.x+rnd(-.35,.35)")
+R("c=TSC[2+(Math.random()*(JOBS[P.job].tier-1)|0)]||'#a8d0ff',X=","c=(sk===HOSK?HC[JOBS[P.job].tier][0]:TSC[2+(Math.random()*(JOBS[P.job].tier-1)|0)])||'#a8d0ff',X=")
+# 専用の粒：光の角ばったかけらと、から薬きょう
+R("kaitou:'k',kyo2:'g'}","kaitou:'k',kyo2:'g',hou2:'o'}")
+R("const LFG={};","for(let t=2;t<11;t++)PAT['kh'+t]={p:[['.xxx.','xwwwx','xwwwx','xwwwx','.xxx.'],['xxxx......','.xwwxxx...','..xwwwwxx.','.xwwxxx...','xxxx......'],['...x...','...x...','.xxwxx.','...x...','...x...']],c:[HC[t][0],HC[t][1],HC[t][2]]};\nconst LFG={};")
+R("else if(ty==='g'){if(mv||buff)return;","""else if(ty==='o'){if(mv||buff||sk.n===1)return;/* 衛砲士：光の角ばったかけらが、範囲のすみまで散る */const L='kh'+t,N=Math.round(Math.max(9,n*.8));for(let i=0;i<N;i++){const u=(i+.5)/N;lfAdd({k:'pat',c:L,i:(i*4+(Math.random()*3|0))%9,x:l+w*u,y:y-8-(h-16)*((i*.618+.2)%1),vx:rnd(40,220)*d,vy:rnd(-60,40),g:20,vr:0,r:0,L:rnd(.4,.8),s:rnd(.8,1.15),dl:rnd(.03,.25),o})}}
+ else if(ty==='g'){if(mv||buff)return;""")
+R("q==='g'?lfAdd({k:'pat',c:'kg'","q==='o'?lfAdd({k:'pat',c:'kh'+LFK[sk.id].slice(1),i:Math.random()*9|0,x,y,vx:rnd(-220,220),vy:rnd(-160,80),g:0,L:.4,s:1}):q==='g'?lfAdd({k:'pat',c:'kg'")
+R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&sk!==HOSK&&(LFK[sk.id]||'')[0]==='o'){const x=m.x+rnd(-.4,.4)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),c=HC[+LFK[sk.id].slice(1)];if(Math.random()<.45)stage(x,y,1).b(x,y,cr?24:16,cr?'#ffffff':c[0],0,6,.14);if(Math.random()<.4)lfAdd({k:'pat',c:'kh'+LFK[sk.id].slice(1),i:Math.random()*9|0,x,y,vx:rnd(-240,240),vy:rnd(-180,60),g:60,L:.4,s:1});return}")
+# 砲台は、大きくしても細かいドットで
+R("const U=/^[pux]/.test(n)?s>3?5:","const U=/^xh(\\d|m|gat)/.test(n)?s>2?2.4:s>1.2?2:1.8:/^[pux]/.test(n)?s>3?5:")
+R("p[i+j]=Math.min(255,Math.round(p[i+j]/36)*36)}if(/^[pux]/.test(n)&&s>1.75)","p[i+j]=/^xh/.test(n)?Math.min(255,Math.round(p[i+j]/18)*18):Math.min(255,Math.round(p[i+j]/36)*36)}if(/^[pux]/.test(n)&&!/^xh/.test(n)&&s>1.75)")
+R("*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,1,1.05,1.1,1.15,1.1,1.05,1,.95,.85])","*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,.95,1.05,1.1,1,.75,.78,.72,.75,.68])")

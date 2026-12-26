@@ -1522,3 +1522,51 @@ R("if(sk&&sk!==HOSK&&(LFK[sk.id]||'')[0]==='o'){","if(sk&&(LFK[sk.id]||'')[0]===
 R("if(p.hp<=0){p.wfOn=0;p.flyT=0;return}","if(p.hp<=0){p.wfOn=0;p.flyT=0;p.kr=null;p.gat=0;return}")
 # 砲台は、小さい大きさのままで描く（ふつうの絵は0.4より小さくならない）
 R("q=Math.max(.4,Math.round(s*5)/5),K=n+q","q=/^xh\\d/.test(n)&&s<.5?Math.max(.15,Math.round(s*20)/20):Math.max(.4,Math.round(s*5)/5),K=n+q")
+
+# ===== v235 隕星師（魔法使いの新しい2次職・隕石を落としつづける） =====
+R("/* ===== v233 閃駆士：線になって切り抜ける ===== */","/* ===== v235 隕星師：隕石を落とす ===== */\nObject.assign(N8,{"+F('ins235.js').strip()+"});\n/* ===== v233 閃駆士：線になって切り抜ける ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif235.js')+"globalThis.inPut=(t,z,r)=>pxNinPut('xm'+t,0,0,z,r,0,1);\n/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" hayate:{name:'ハヤテ',"," tsubute:{name:'ツブテ',role:'隕星師の師',hair:'#b8683a',hs:5,fc:3,col:'#3a2a34',cape:'#ff7a2a',wpn:'metst',wl:8,hi:'そこ、立たないほうがいいよ。……うん、もう一歩右。よし、今落ちた。',low:'空はまだ、あなたの声を聞いてないみたい。レベルが上がったら、もう一度よんでみて。',ok:'ほら、手をあげて。……来るよ。首は、すくめてね。'},\n hayate:{name:'ハヤテ',")
+R("MAPS.thief_town.npcs.push(['hayate',1350]);","MAPS.thief_town.npcs.push(['hayate',1350]);MAPS.mage_town.npcs.push(['tsubute',1585]);")
+R("hou2:'kou',sen2:'hay'}","hou2:'kou',sen2:'hay',ins2:'inse'}")
+R("hou2:'衛砲',sen2:'閃駆'}","hou2:'衛砲',sen2:'閃駆',ins2:'隕星'}")
+R("const CPT2={","const CPT2={ins2:{head:'石冠',body:'岩衣',bottom:'裾ころも',shoes:'岩靴',glove:'熱手甲',sub:'隕鉄盤',cape:'灰まとい',shoulder:'うき岩',belt:'鎖帯'},")
+R("gatl:'回転砲',sento:'閃刀'};","gatl:'回転砲',sento:'閃刀',metst:'隕杖'};")
+R("gatl:'回転砲（両手）',sento:'閃刀'};","gatl:'回転砲（両手）',sento:'閃刀',metst:'隕杖'};")
+R("sento:[-14,53]}[w]","sento:[-14,53],metst:[-25,48]}[w]")
+R("lk.wpn==='staff'?-.86:","lk.wpn==='staff'||lk.wpn==='metst'?-.86:")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear235.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear235.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("hay:['tight','boot2'],","hay:['tight','boot2'],inse:['tight','boot'],")
+R("hatK=c=>/^(nin|nui|uta|mas|tsu|kyo|hou|sen)2$/","hatK=c=>/^(nin|nui|uta|mas|tsu|kyo|hou|sen|ins)2$/")
+R("'hou2','sen2'].includes(E.hj)","'hou2','sen2','ins2'].includes(E.hj)")
+R("sento(t,n){return W.sword(t,n)},","sento(t,n){return W.sword(t,n)},metst(t,n){return W.staff(t,n)},")
+R("hou:'lance',sen:'slash',","hou:'lance',sen:'slash',ins:'star',")
+R("const DOTI=/^(nin|nui|uta|mas|tsu|kyo|hou|sen)\\d/","const DOTI=/^(nin|nui|uta|mas|tsu|kyo|hou|sen|ins)\\d/")
+R("const PXN={","const PXN={xm2:1,xma2:1,xmb2:1,xmc2:1,xmo2:1,xme2:1,xmu2:1,xm3:1,xma3:1,xmb3:1,xmc3:1,xmo3:1,xme3:1,xmu3:1,xm4:1,xma4:1,xmb4:1,xmc4:1,xmo4:1,xme4:1,xmu4:1,xm5:1,xma5:1,xmb5:1,xmc5:1,xmo5:1,xme5:1,xmu5:1,xm6:1,xma6:1,xmb6:1,xmc6:1,xmo6:1,xme6:1,xmu6:1,xm7:1,xma7:1,xmb7:1,xmc7:1,xmo7:1,xme7:1,xmu7:1,xm8:1,xma8:1,xmb8:1,xmc8:1,xmo8:1,xme8:1,xmu8:1,xm9:1,xma9:1,xmb9:1,xmc9:1,xmo9:1,xme9:1,xmu9:1,xm10:1,xma10:1,xmb10:1,xmc10:1,xmo10:1,xme10:1,xmu10:1,xmride:1,xmward:1,xmbook:1,xmsig:1,")
+R("const U=/^xh(\\d|m|gat)/.test(n)?","const U=/^xm\\d/.test(n)?s>2?3:s>1?2.4:s>.32?2:1.4:/^xh(\\d|m|gat)/.test(n)?")
+R("q=/^xh\\d/.test(n)&&s<.5?","q=/^x[hm]\\d/.test(n)&&s<.5?")
+R("p[i+j]=/^xh/.test(n)?","p[i+j]=/^x(h|m\\d)/.test(n)?");R("&&!/^xh/.test(n)&&s>1.75)","&&!/^x(h|m\\d)/.test(n)&&s>1.75)")
+R("sen2:{cd:1,mv:1.22,","""ins2:{cd:1.6,mv:.95,dr:0,hu:1,bo:1,st:[5,1,5,3,3,3],g:'とても広い範囲に、大きな隕石を落としつづける。範囲は全職業でいちばん広い',b:'落ちるまでに少し時間がかかる。次の技までも長め',s:['残るくぼ地','隕石が落ちた所に、くぼ地が3.6秒残る。くぼ地には、小さい隕石がひとりでに落ちつづける。くぼ地は2〜3次で1つ、4〜6次で2つ、7次から3つまで。']},
+sen2:{cd:1,mv:1.22,""")
+R("case'sen2':v*=","case'ins2':v*=(m.d.boss?[1,1,1,.95,.96,1,1,1,1,.98,1.07]:[1,1,.92,.92,.95,.92,.94,.94,.94,.94,.96])[JOBS[p.job].tier];break;\n case'sen2':v*=")
+R("/* 閃駆士：8方向へ、すぐまた走れる */","""/* 隕星師：隕石に乗って突っこむ。4次からは隕石に立って飛ぶ */
+mvAs('ins2c','beastride',{dist:310,cd:.72,h:90,mag:1,tip:'燃える石に乗って、まっすぐ突っこむ。ぶつかった敵をはね飛ばす。空中でも使える。'});mvAs('ins3d','beastride',{dist:365,cd:.66,h:98,n:12,mag:1,tip:'鉄の星に乗って、もっと遠くまで突っこむ。ぶつかった敵をはね飛ばす。空中でも使える。'});mvAs('ins4d','flygear',{dur:2.8,cd:1.9,mag:1,tip:'氷の星に立って、しばらくの間空を飛ぶ。飛びながら技も使える。'+Z});mvAs('ins5d','jetwing',{dur:3.6,cd:1.7,mag:1,tip:'溶岩の大岩に立って、長い間空を自由に飛ぶ。飛びながら技も使える。'+Z});
+/* 閃駆士：8方向へ、すぐまた走れる */""")
+R("let selSlot=0;","""/* v235 隕星師：範囲は全職業でいちばん広い。落ちた瞬間に当てる */
+{const UR={ins2a:[270,60],ins2b:[330,330],ins3a:[310,70],ins3b:[385,385],ins3c:[440,40],ins4a:[350,80],ins4b:[440,440],ins4c:[500,45],ins5b:[500,500],ins5c:[565,50],ins5a:[420,0],ins6b:[550,550],ins6a:[450,0],ins7b:[600,600],ins7a:[480,0],ins8b:[650,650],ins8a:[510,0],ins9b:[705,705],ins9a:[545,0],ins10b:[760,760],ins10a:[580,0]},UH={2:245,3:275,4:305,5:330,6:355,7:380,8:405,9:430,10:460},TM={okk:.3,oam:.3,ona:.24,odk:.42,ohi:.28};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],an=SK7[k].an;s.r=UR[k][0];s.bk=UR[k][1];s.h=UH[T];s.t='zone';delete s.fz;delete s.shake;delete s.spd;delete s.pierce;if(s.bs){const c=.95;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<5){s.m=+(s.m*(s.hits||1)/5).toFixed(5);s.hits=5}if(an!=='ohi'&&s.n<10)s.n=10;KYD[k]=TM[an]-.06}
+ for(const[k,r]of[['ins4e',560],['ins5e',600],['ins6c',620],['ins7c',650],['ins8c',680],['ins9c',720],['ins10c',780]]){const s=SK[k];s.r=r;if(s.bk)s.bk=r;s.h=Math.max(s.h,430)}
+ const done=new Set();for(const j of lineage('ins10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.id=b.fxid='b_ins'}}
+let selSlot=0;""")
+R("p.x=x;p.y=y;p.dir=d;try{","P.x=x;P.y=y;P.dir=d;try{") if 0 else None
+R("function kyLate(s){","function kyLate(s){if(/^ins\\d/.test(s.id))inLate(s);")
+R("/* ===== v233 閃駆士：本当に走って、敵を切り抜ける =====",F('blade235.js')+"""/* 当たる場所に、くぼ地を作る */
+function inLate(s){const d=P.dir,x=P.x,y=P.y,an=SK7[s.id].an,mp=mapId;let X=x+(an==='odk'||an==='oam'?0:d*(s.r-s.bk)/2),Y=y,w=an==='ohi'?120:an==='odk'||an==='oam'?s.r*.75:(s.r+s.bk)/2;if(an==='ohi'){const t=bsSort(mobsIn(hitBox(s)),s)[0];if(t){X=t.x;Y=t.y}else return}setTimeout(()=>{if(mapId===mp&&P.hp>0)inPit(X,Y,w,s.h)},KYD[s.id]*1000+60)}
+/* ===== v233 閃駆士：本当に走って、敵を切り抜ける =====""")
+R("if(KRM[s.id]){","if(INM[s.id])return inMv(s,x0,y0,x1,y1,d,rem);if(KRM[s.id]){")
+R("function updateSums(dt){tsTick(dt);hoTick(dt);","function updateSums(dt){tsTick(dt);hoTick(dt);inTick(dt);")
+R("else krDraw(P),kyDraw(P),","else inDraw(),inRide(P),krDraw(P),kyDraw(P),")
+R("hou2:'o',sen2:'z'}","hou2:'o',sen2:'z',ins2:'i'}")
+R("else if(ty==='z'){","else if(ty==='i'){/* 隕星師：岩のかけらは技の絵の中で出す */}\n else if(ty==='z'){")
+R("if(sk&&(LFK[sk.id]||'')[0]==='z'){","if(sk&&(sk===INSK||(LFK[sk.id]||'')[0]==='i')){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.4,.4)*m.d.w,y=m.y-m.d.h*rnd(.15,.85),c=MC[t]||MC[2];if(Math.random()<.45)stage(x,y,1).b(x,y,cr?26:17,cr?'#ffffff':c[0],0,8,.15);if(Math.random()<.3)stage(x,y,1).p({k:'rock',c:[c[0],c[1],c[2]],n:2,x,y,a:[-2.6,-.5],v:[160,420],g:1100,l:.45});return}if(sk&&(LFK[sk.id]||'')[0]==='z'){")

@@ -1,11 +1,11 @@
-J=ank10,gek10,gin10,gou10,hei10,hou10,kai10,kikai10,kon10,kyo10,mas10,mugen10,muk10,nin10,nui10,rei10,ryu10,sei10,sen10,seijo10,serei10,shi10,ten10,tsu10,uta10,yume10
+J=ank10,gek10,gin10,gou10,hei10,hou10,ins10,kai10,kikai10,kon10,kyo10,mas10,mugen10,muk10,nin10,nui10,rei10,ryu10,sei10,sen10,seijo10,serei10,shi10,ten10,tsu10,uta10,yume10
 rm -f /tmp/ah*.txt
 (for r in 1 2; do timeout 280 python3 steadyb.py 130,995 0 $J 2>/dev/null|grep "%" ; done > /tmp/ah1.txt) &
 (for r in 1 2; do timeout 280 python3 steadyb.py 495,300 0 $J 2>/dev/null|grep "%" ; done > /tmp/ah2.txt) &
 wait
 python3 - <<'P'
 import re,collections
-J="ank10,gek10,gin10,gou10,hei10,hou10,kai10,kikai10,kon10,kyo10,mas10,mugen10,muk10,nin10,nui10,rei10,ryu10,sei10,sen10,seijo10,serei10,shi10,ten10,tsu10,uta10,yume10".split(',')
+J="ank10,gek10,gin10,gou10,hei10,hou10,ins10,kai10,kikai10,kon10,kyo10,mas10,mugen10,muk10,nin10,nui10,rei10,ryu10,sei10,sen10,seijo10,serei10,shi10,ten10,tsu10,uta10,yume10".split(',')
 D=collections.defaultdict(list)
 for f in('/tmp/ah1.txt','/tmp/ah2.txt'):
   for l in open(f):

@@ -1471,7 +1471,7 @@ R("else if(ty==='g'){if(mv||buff)return;","""else if(ty==='o'){if(mv||buff||sk.n
 R("q==='g'?lfAdd({k:'pat',c:'kg'","q==='o'?lfAdd({k:'pat',c:'kh'+LFK[sk.id].slice(1),i:Math.random()*9|0,x,y,vx:rnd(-220,220),vy:rnd(-160,80),g:0,L:.4,s:1}):q==='g'?lfAdd({k:'pat',c:'kg'")
 R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&sk!==HOSK&&(LFK[sk.id]||'')[0]==='o'){const x=m.x+rnd(-.4,.4)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),c=HC[+LFK[sk.id].slice(1)];if(Math.random()<.45)stage(x,y,1).b(x,y,cr?24:16,cr?'#ffffff':c[0],0,6,.14);if(Math.random()<.4)lfAdd({k:'pat',c:'kh'+LFK[sk.id].slice(1),i:Math.random()*9|0,x,y,vx:rnd(-240,240),vy:rnd(-180,60),g:60,L:.4,s:1});return}")
 # 砲台は、大きくしても細かいドットで
-R("const U=/^[pux]/.test(n)?s>3?5:","const U=/^xh(\\d|m|gat)/.test(n)?s>2?2.4:s>1.2?2:1.8:/^[pux]/.test(n)?s>3?5:")
+R("const U=/^[pux]/.test(n)?s>3?5:","const U=/^xh(\\d|m|gat)/.test(n)?s>2?2.4:s>1.2?2:s>.32?1.8:1.1:/^[pux]/.test(n)?s>3?5:")
 R("p[i+j]=Math.min(255,Math.round(p[i+j]/36)*36)}if(/^[pux]/.test(n)&&s>1.75)","p[i+j]=/^xh/.test(n)?Math.min(255,Math.round(p[i+j]/18)*18):Math.min(255,Math.round(p[i+j]/36)*36)}if(/^[pux]/.test(n)&&!/^xh/.test(n)&&s>1.75)")
 R("*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,1,1.05,1.1,1.15,1.1,1.05,1,.95,.85])","*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,.95,1.05,1.1,1,.75,.78,.72,.75,.68])")
 
@@ -1520,3 +1520,5 @@ R("else if(ty==='o'){","else if(ty==='z'){/* 閃駆士：走った線の光だ�
 R("if(sk&&sk!==HOSK&&(LFK[sk.id]||'')[0]==='o'){","if(sk&&(LFK[sk.id]||'')[0]==='z'){const t=+LFK[sk.id].slice(1),x=m.x+rnd(-.35,.35)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),a=rnd(-1.2,1.2),L=26+t*2,c=KC[t];if(Math.random()<.5)stage(x,y,1).ln(x-Math.cos(a)*L,y-Math.sin(a)*L,x+Math.cos(a)*L,y+Math.sin(a)*L,c[0],cr?9:6,0,.13).ln(x-Math.cos(a)*L,y-Math.sin(a)*L,x+Math.cos(a)*L,y+Math.sin(a)*L,'#ffffff',cr?4:2.5,0,.11);return}if(sk&&sk!==HOSK&&(LFK[sk.id]||'')[0]==='o'){")
 # 走っている間・ガトリング中にたおれたら、そこで止める
 R("if(p.hp<=0){p.wfOn=0;p.flyT=0;return}","if(p.hp<=0){p.wfOn=0;p.flyT=0;p.kr=null;p.gat=0;return}")
+# 砲台は、小さい大きさのままで描く（ふつうの絵は0.4より小さくならない）
+R("q=Math.max(.4,Math.round(s*5)/5),K=n+q","q=/^xh\\d/.test(n)&&s<.5?Math.max(.15,Math.round(s*20)/20):Math.max(.4,Math.round(s*5)/5),K=n+q")

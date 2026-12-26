@@ -1756,3 +1756,55 @@ R("tsDraw(o,0,1),hoDraw(o,0,1);","tsDraw(o,0,1),hoDraw(o,0,1),kbDraw(o,1);")
 R("kam2:'j',sbe2:'y'}","kam2:'j',sbe2:'y',kob2:'w'}")
 R("else if(ty==='y'){","else if(ty==='w'){/* 巨腕士：かけらは技の絵の中で出す */}\n else if(ty==='y'){")
 R("if(sk&&(sk===SBSK||","if(sk&&(LFK[sk.id]||'')[0]==='w'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),c=BCL[t]||BCL[2];if(Math.random()<.45)stage(x,y,1).b(x,y,cr?30:20,cr?'#ffffff':c.g[1],0,7,.16);return}if(sk&&(sk===SBSK||")
+
+# ===== v240 操機士（魔法使いの新しい2次職・大きな人型ロボに乗る） =====
+R("/* ===== v239 巨腕士：大きな腕 ===== */","/* ===== v240 操機士：大きなロボ ===== */\nObject.assign(N8,{"+F('mec240.js').strip()+"});\n/* ===== v239 巨腕士：大きな腕 ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('mech240.js')+F('motif240.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" gantetsu:{name:'ガンテツ',"," donna:{name:'ドンナ',role:'操機士の師',hair:'#c86a3a',hs:4,fc:2,col:'#3a5a7a',cape:'#8ab868',wpn:'soujuu',wl:8,hi:'しーっ。今、この子がやっと寝たとこなの。……機体の話よ？',low:'操縦席の椅子、まだ足がとどかないみたい。レベルが上がったら、もう一度すわってみて。',ok:'はい、これがかぎ。乗ったら、まず「よろしく」って言うこと。いい子だから、ちゃんと聞いてるの。'},\n gantetsu:{name:'ガンテツ',")
+R("MAPS.warrior_town.npcs.push(['gantetsu',415]);","MAPS.warrior_town.npcs.push(['gantetsu',415]);MAPS.mage_town.npcs.push(['donna',895]);")
+R("kob2:'kowa'}","kob2:'kowa',mec2:'sosu'}")
+R("kob2:'巨腕'}","kob2:'巨腕',mec2:'操機'}")
+R("const CPT2={","const CPT2={mec2:{head:'操縦帽',body:'操縦服',bottom:'操縦ズボン',shoes:'操縦靴',glove:'計器手袋',sub:'通信機',cape:'落下傘袋',shoulder:'操縦肩当て',belt:'計器帯'},")
+RA("kyowan:'巨腕'}","kyowan:'巨腕',soujuu:'操縦桿'}")
+R("kyowan:[-25,48]}[w]","kyowan:[-25,48],soujuu:[-24,46]}[w]")
+R("gatl|touro|kyowan/","gatl|touro|kyowan|soujuu/")
+R("w==='touro'||w==='kyowan';","w==='touro'||w==='kyowan'||w==='soujuu';")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear240.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear240.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("kowa:['pants','boot2'],","kowa:['pants','boot2'],sosu:['pants','boot2'],")
+R("tom|kam|sbe|kob)2$/","tom|kam|sbe|kob|mec)2$/")
+R("'sbe2','kob2'].includes(E.hj)","'sbe2','kob2','mec2'].includes(E.hj)")
+R("kyowan(t,n){return W.fist(t,n)},","kyowan(t,n){return W.fist(t,n)},soujuu(t,n){return W.staff(t,n)},")
+R("sbe:'slash',kob:'slash',","sbe:'slash',kob:'slash',mec:'star',")
+R("tom|kam|sbe|kob)\\d/","tom|kam|sbe|kob|mec)\\d/")
+R("const PXN={","const PXN={xru2:1,xrf2:1,xrt2:1,xrs2:1,xrb2:1,xrq2:1,xrz2:1,xrh2:1,xrd2:1,xrp2:1,xrw2:1,xru3:1,xrf3:1,xrt3:1,xrs3:1,xrb3:1,xrq3:1,xrz3:1,xrh3:1,xrd3:1,xrp3:1,xrw3:1,xru4:1,xrf4:1,xrt4:1,xrs4:1,xrb4:1,xrq4:1,xrz4:1,xrh4:1,xrd4:1,xrp4:1,xrw4:1,xru5:1,xrf5:1,xrt5:1,xrs5:1,xrb5:1,xrq5:1,xrz5:1,xrh5:1,xrd5:1,xrp5:1,xrw5:1,xru6:1,xrf6:1,xrt6:1,xrs6:1,xrb6:1,xrq6:1,xrz6:1,xrh6:1,xrd6:1,xrp6:1,xrw6:1,xru7:1,xrf7:1,xrt7:1,xrs7:1,xrb7:1,xrq7:1,xrz7:1,xrh7:1,xrd7:1,xrp7:1,xrw7:1,xru8:1,xrf8:1,xrt8:1,xrs8:1,xrb8:1,xrq8:1,xrz8:1,xrh8:1,xrd8:1,xrp8:1,xrw8:1,xru9:1,xrf9:1,xrt9:1,xrs9:1,xrb9:1,xrq9:1,xrz9:1,xrh9:1,xrd9:1,xrp9:1,xrw9:1,xru10:1,xrf10:1,xrt10:1,xrs10:1,xrb10:1,xrq10:1,xrz10:1,xrh10:1,xrd10:1,xrp10:1,xrw10:1,xrka2:1,xrkb2:1,xrkc2:1,xrkd2:1,xrke2:1,xrku2:1,xrka3:1,xrkb3:1,xrkc3:1,xrkd3:1,xrke3:1,xrku3:1,xrka4:1,xrkb4:1,xrkc4:1,xrkd4:1,xrke4:1,xrku4:1,xrka5:1,xrkb5:1,xrkc5:1,xrkd5:1,xrke5:1,xrku5:1,xrka6:1,xrkb6:1,xrkc6:1,xrkd6:1,xrke6:1,xrku6:1,xrka7:1,xrkb7:1,xrkc7:1,xrkd7:1,xrke7:1,xrku7:1,xrka8:1,xrkb8:1,xrkc8:1,xrkd8:1,xrke8:1,xrku8:1,xrka9:1,xrkb9:1,xrkc9:1,xrkd9:1,xrke9:1,xrku9:1,xrka10:1,xrkb10:1,xrkc10:1,xrkd10:1,xrke10:1,xrku10:1,xrkmv:1,xrkgrd:1,xrkbook:1,xrksig:1,")
+R("const U=/^x[mljzv](\\d|palm)/.test(n)?","const U=/^x([mljzv]|r[a-z])(\\d|palm)/.test(n)?")
+R("q=/^x[hmljzv]\\d/.test(n)&&s<.5?","q=/^x([hmljzv]|r[a-z])\\d/.test(n)&&s<.5?")
+R("p[i+j]=/^x(h|[mljzv]\\d|vpalm)/.test(n)?","p[i+j]=/^x(h|([mljzv]|r[a-z])\\d|vpalm)/.test(n)?");R("&&!/^x(h|[mljzv]\\d|vpalm)/.test(n)&&s>1.75)","&&!/^x(h|([mljzv]|r[a-z])\\d|vpalm)/.test(n)&&s>1.75)")
+R("kob2:{cd:1.4,mv:.94,","""mec2:{cd:1.35,mv:.98,dr:.16,hu:1,bo:1,st:[5,2,5,3,3,3],g:'大きな人型ロボに乗って戦う。前もうしろも上も、とても広い範囲を攻撃する。装甲がかたい',b:'体が大きいので、はなれていても敵の攻撃をもらいやすい',s:['大きな機体','背の高さは、人の3倍くらい。敵に当たる大きさも、機体に合わせて大きくなる。受けるダメージは16%へる。町の中と、ロープを登る時は、機体からおりる。']},
+kob2:{cd:1.4,mv:.94,""")
+R("case'kob2':v*=","case'mec2':v*=(m.d.boss?[1,1,.97,.97,1,1.05,1,1,1,1.03,1.08]:[1,1,.88,.96,.84,.88,.9,.94,1,1.05,1.12])[JOBS[p.job].tier];break;\n case'kob2':v*=")
+R("/* 巨腕士：打ち出した拳にひっぱられて飛ぶ。4次からは腕の火で空を飛ぶ */","""/* 操機士：機体で跳ぶ・突っこむ。4次からは推進器で空を飛ぶ */
+mvAs('mec2c','tatetobi',{dist:310,r:150,h:120,cd:.76,mag:1,tip:'機体で高く跳び、落ちた場所をふみつぶす。'});mvAs('mec3d','beastride',{dist:370,cd:.68,h:190,n:12,mag:1,tip:'背中の推進器をふかして、まっすぐ突っこむ。ぶつかった敵をはね飛ばす。空中でも使える。'});mvAs('mec4d','flygear',{dur:2.9,cd:1.9,mag:1,tip:'推進器で、しばらくの間空を飛ぶ。飛びながら技も使える。'+Z});mvAs('mec5d','jetwing',{dur:3.8,cd:1.7,mag:1,tip:'推進器を全開にして、長い間空を自由に飛ぶ。飛びながら技も使える。'+Z});
+/* 巨腕士：打ち出した拳にひっぱられて飛ぶ。4次からは腕の火で空を飛ぶ */""")
+R("let selSlot=0;","""/* v240 操機士：前もうしろも上も広い */
+{const UR={mec2a:[262,95],mec2b:[262,262],mec3a:[302,115],mec3b:[302,302],mec3c:[370,20],mec4a:[345,135],mec4b:[345,345],mec4c:[425,20],mec5a:[360,0],mec5b:[392,392],mec5c:[392,160],mec6a:[390,0],mec6b:[440,440],mec7a:[420,0],mec7b:[495,495],mec8a:[450,0],mec8b:[620,400],mec9a:[485,0],mec9b:[600,600],mec10a:[520,0],mec10b:[670,670]},UH={2:262,3:290,4:318,5:345,6:370,7:395,8:420,9:448,10:480},TM={mnag:.15,mmaw:.14,mfum:.18,mhou:.14,mten:.1};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],an=SK7[k].an;s.r=UR[k][0];s.bk=UR[k][1];if(!s.bk)delete s.bk;s.h=UH[T];s.t='zone';for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<4){s.m=+(s.m*(s.hits||1)/4).toFixed(5);s.hits=4}if(an==='mten'){const c=1.02;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}else if(s.n<8||!s.n)s.n=8+T;KYD[k]=TM[an]-.06}
+ for(const[k,r]of[['mec4e',570],['mec5e',590],['mec6c',610],['mec7c',630],['mec8c',650],['mec9c',680],['mec10c',740]]){const s=SK[k];s.r=r;if(s.bk||s.t==='zone')s.bk=r;s.h=Math.max(s.h,460)}
+ const done=new Set();for(const j of lineage('mec10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=200;b.h=170;b.n=3;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_mec'}}
+let selSlot=0;""")
+R("kbSet(id,s);\n","kbSet(id,s);mcAct(id);\n")
+R("/* ===== v239 巨腕士：押しつづけると",F('blade240.js')+"/* ===== v239 巨腕士：押しつづけると")
+R("if(KBV[s.id])return kbMv(","if(MCV[s.id])return mcMv(s,x0,y0,x1,y1,d,rem);if(KBV[s.id])return kbMv(")
+R("sbTick(dt);kbTick(dt);","sbTick(dt);kbTick(dt);mcTick(dt);")
+R("if(s.id==='kam2f'){kmLand(s,p.x,p.y,p.dir);return}","if(s.id==='kam2f'){kmLand(s,p.x,p.y,p.dir);return}if(s.id==='mec2c'){mcLand(s,p.x,p.y,p.dir);return}")
+R("swTilt(P,1,()=>draw8(P,()=>{wingDraw(P,1);drawChibi(","mcDraw(P),mcSv||swTilt(P,1,()=>draw8(P,()=>{wingDraw(P,1);drawChibi(")
+R("swTilt(o,0,()=>draw8(o,()=>{wingDraw(o);drawChibi(","mcDraw(o),mcSv||swTilt(o,0,()=>draw8(o,()=>{wingDraw(o);drawChibi(")
+R("sbe2:'y',kob2:'w'}","sbe2:'y',kob2:'w',mec2:'q'}")
+R("else if(ty==='w'){","else if(ty==='q'){/* 操機士：かけらは技の絵の中で出す */}\n else if(ty==='w'){")
+R("if(sk&&(LFK[sk.id]||'')[0]==='w'){","if(sk&&(LFK[sk.id]||'')[0]==='q'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),g=(MKC[t]||MKC[2]).g,a=rnd(-.8,.8),L=28+t*2;if(Math.random()<.45)stage(x,y,1).ln(x-Math.cos(a)*L,y-Math.sin(a)*L,x+Math.cos(a)*L,y+Math.sin(a)*L,g[1],cr?11:7,0,.14).ln(x-Math.cos(a)*L*.7,y-Math.sin(a)*L*.7,x+Math.cos(a)*L*.7,y+Math.sin(a)*L*.7,'#ffffff',cr?5:3,0,.14);return}if(sk&&(LFK[sk.id]||'')[0]==='w'){")
+# 機体に乗っている間は、敵に当たる大きさが広い（しゃがめば、ほかの職業と同じ低さでよけられる）
+R("const pBox=()=>({l:P.x-10,r:P.x+10,t:P.y-(P.crouch?32:P.sit?40:60),b:P.y-2});","const pBox=()=>mcOn(P)?{l:P.x-36,r:P.x+36,t:P.y-(P.crouch?32:158),b:P.y-2}:{l:P.x-10,r:P.x+10,t:P.y-(P.crouch?32:P.sit?40:60),b:P.y-2};")
+R("const inside=p.x+10>l&&p.x-10<r&&p.y>t.y0&&p.y-60<t.y1&&","const inside=p.x+(mcOn(p)?36:10)>l&&p.x-(mcOn(p)?36:10)<r&&p.y>t.y0&&p.y-(mcOn(p)&&!p.crouch?158:60)<t.y1&&")
+R("if(Math.hypot(P.x-o.x,P.y-32-o.y)<26&&","if((Math.hypot(P.x-o.x,P.y-32-o.y)<26||mcOn(P)&&!P.crouch&&Math.abs(P.x-o.x)<42&&o.y>P.y-172&&o.y<P.y)&&")
+R("popText(p.x,p.y-104,sk.name,'#ffe9a8',15,1);","popText(p.x,p.y-(mcOn(p)?222:104),sk.name,'#ffe9a8',15,1);")

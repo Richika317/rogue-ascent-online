@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v227</div>
+<div id="ver">v228</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v227';
+const VER='v228';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -4946,7 +4946,7 @@ const aimM=C=>{const b=C.bx;if(!b)return null;const m=(C.rem?mobs:tg()).filter(m
 function skFx(id,x,y,d,sk,rem){if((rem?OPT.fxOther:1)<=0)return;const r=sk.r||110,h=sk.h||80;let T=[];const dn=zDn(sk,x,y);
  if(sk.t==='zone'){const xb=x-d*(sk.bk||0),l=Math.min(xb,x+d*r)-10,q=Math.max(xb,x+d*r)+10;T=(rem?mobs:tg()).filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>l&&m.x-m.d.w/2<q&&m.y>y-h&&m.y-m.d.h<y+6+dn).sort((a,c)=>Math.abs(a.x-x)-Math.abs(c.x-x)).slice(0,sk.n||6).map(m=>({x:m.x,y:m.y,h:Math.min(150,m.d.h)}));if(!T.length)T=(sk.ult?[-.8,-.5,-.22,.22,.5,.8]:[.32,.6,.88]).map(k=>({x:x+d*r*k,y,h:46}))}
  /* v211 絵の大きさの倍率（fz）が敵の位置にもかかり、絵が敵より手前に出ていたのを直す */if(sk.fz&&sk.fz!==1)T=T.map(m=>({...m,x:x+(m.x-x)/sk.fz,y:y+(m.y-y)/sk.fz}));const C=stage(x,y,d,{r:r/(sk.fz||1),h,T,rem,z:sk.fz}),f=SFXD[id];C.ty=PXK[id]||null;C.cl=sk.ic||null;if(/^(melee|zone|dash)$/.test(sk.t)){const da=sk.t==='dash',e=x+d*(da?(sk.dist||0)+r*.5:r),k0=x-d*(sk.bk||0);C.bx={l:Math.min(k0,e)-10,r:Math.max(k0,e)+10,t:y-h,b:y+6+dn,x,y};if(PXF.on&&!HEIB.test(id)){rngFit(C,sk);if(da){const b=C.bx,Z=sk.fz||1,l=x+((d>0?b.l+16:b.r-16)-x)/Z,e=x+((d>0?b.r-20:b.l+20)-x)/Z,c=sk.ic||'#a8d0ff',H=Math.min(60,h*.5);C.ln(l,y-H*.55,e,y-H*.8,c,26,.02,.34).ln(l,y-H*.9,e,y-H*.55,'#ffffff',10,.05,.3).ln(l,y-H*.25,e,y-H*.4,c,14,.08,.3)}}if(!LFK[id])rngWave(C,sk)}if(!rem&&PXF.on!==undefined&&/^(melee|zone|dash|proj)$/.test(sk.t))washSnd(id,sk);const fs=FXS[id];if(fs&&PXF.on)C.r*=fs;
- if(f)f(C);else if(sk.t==='melee'||sk.t==='dash')C.sw(sk.ic||'#fff',[0]).s('slash');else if(sk.t==='zone')C.each(t=>C.pil(t.x,t.y,50,260,sk.fx||sk.ic)).s('magic');else if(sk.t==='heal')SFXD.groupheal(C);else if(/buff/.test(sk.t)){aura(C,sk.ic,'spark');C.s('buffA')}else if(sk.t==='proj')C.s('zap');if(LFK[id])lineFx(id,x,y,d,sk,rem)}
+ if(f)f(C);else if(sk.t==='melee'||sk.t==='dash')C.sw(sk.ic||'#fff',[0]).s('slash');else if(sk.t==='zone')C.each(t=>C.pil(t.x,t.y,50,260,sk.fx||sk.ic)).s('magic');else if(sk.t==='heal')SFXD.groupheal(C);else if(/buff/.test(sk.t)){aura(C,sk.ic,'spark');C.s('buffA')}else if(sk.t==='proj')C.s('zap');if(LFK[id])lineFx(id,x,y,d,sk,rem);else if(LFG[id])rangeFx(id,x,y,d,sk,rem)}
 const FALLS=/^(meteor|starfall|arrowrain|starrain|skylance|spiritrain|barrage|meteorlance|supernova|heavengate)$/;
 /* 飛び道具 */
 const PJ={flare:(X,Y,d,t)=>{glow(X,Y,46,'#ff9a3a');for(let i=0;i<4;i++){const z=(17-i*3);cx.globalAlpha*=.85;cx.save();cx.translate(X-d*i*12,Y+Math.sin(t*20+i)*3);cx.rotate(-d*1.57);cx.drawImage(ptS('flame','#ff6a2a'),-z,-z*1.2,z*2,z*2.4);cx.restore()}},
@@ -4963,7 +4963,7 @@ function projHit(pr,x,y){const id=pr.sk.id,C=stage(x,y+36,pr.dir,{rem:pr.o});if(
  else if(id==='starlance'||id==='arcanebolt')C.p({k:id==='starlance'?'star':'shard',c:['#c8b8ff','#fff'],n:8,x,y}).b(x,y,38,'#b49aff')
  else if(id==='flowerarrow')C.p({k:'petal',c:['#ffb0d0','#ff7aa8'],n:7,x,y});else if(id==='onehundred'||id==='snipe')C.b(x,y,56,'#ffd84a',0,12)}
 /* 当たったときの火花 */
-function hitFx(m,cr,sk){if(sk===TSK){const x=m.x+rnd(-.35,.35)*m.d.w,y=m.y-m.d.h*rnd(.25,.8),a=rnd(-.7,.7),c=TSC[2+(Math.random()*(JOBS[P.job].tier-1)|0)]||'#a8d0ff',X=Math.cos(a)*30,Y=Math.sin(a)*30;stage(x,y,1).ln(x-X,y-Y,x+X,y+Y,c,cr?9:6,0,.14).ln(x-X,y-Y,x+X,y+Y,'#ffffff',cr?4:2.5,0,.12);if(Math.random()<.4)lfAdd({k:'gls',c:Math.random()*3|0,x,y,vx:rnd(-190,190),vy:rnd(-220,-40),g:280,vr:6,L:.5,s:1});return}if(sk&&LFK[sk.id]&&Math.random()<.22){const q=LFK[sk.id][0],x=m.x+rnd(-20,20),y=m.y-m.d.h*.5+rnd(-20,20);q==='v'?lfAdd({k:'pet',i:Math.random()*3|0,p:0,x,y,vx:rnd(-160,160),vy:rnd(-200,-40),g:120,sw:30,L:1.1}):q==='t'?lfAdd({k:'gls',c:0,x,y,vx:rnd(-160,160),vy:rnd(-220,-50),g:260,vr:6,L:.6,s:1}):q==='h'?lfAdd({k:'bld',x,y,vx:rnd(-260,260),vy:rnd(-300,-80),g:420,vr:rnd(-14,14),L:.7,s:.7}):q==='s'?lfAdd({k:'cut',x,y,r:rnd(-1.2,1.2),vr:0,L:.22,s:.75}):lfAdd({k:'str',x,y,vy:-90,dr:.5,L:.7,s:1.1,r:0,vr:0})}const x=m.x+(Math.random()-.5)*m.d.w*.4,y=m.y-m.d.h*(.35+Math.random()*.3),C=stage(x,y+36,1),c=cr&&!PXF.on?'#ff8ae0':(sk&&sk.ic)||'#ffe0a0',hd=P&&m.x<P.x?Math.PI:0;PTC.emit({x,y,n:cr?22:9,c,a:[hd-.75,hd+.75],v:[90,cr?460:300],l:cr?.6:.42,g:380,s:cr?2.4:1.8});if(cr){PTC.emit({x,y,n:4,c:PXF.on?'#ffffff':'#ffd0f4',v:[20,110],l:.6,g:0,ty:2})}C.b(x,y,cr?46:27,c,0,cr?11:7,cr?.26:.2);if(cr)C.p({k:'spark',c:PXF.on?'#ffffff':'#ffd0f4',n:6,x,y,v:[120,280],l:.4})}
+function hitFx(m,cr,sk){if(sk===TSK){const x=m.x+rnd(-.35,.35)*m.d.w,y=m.y-m.d.h*rnd(.25,.8),a=rnd(-.7,.7),c=TSC[2+(Math.random()*(JOBS[P.job].tier-1)|0)]||'#a8d0ff',X=Math.cos(a)*30,Y=Math.sin(a)*30;stage(x,y,1).ln(x-X,y-Y,x+X,y+Y,c,cr?9:6,0,.14).ln(x-X,y-Y,x+X,y+Y,'#ffffff',cr?4:2.5,0,.12);if(Math.random()<.4)lfAdd({k:'gls',c:Math.random()*3|0,x,y,vx:rnd(-190,190),vy:rnd(-220,-40),g:280,vr:6,L:.5,s:1});return}if(sk&&LFK[sk.id]&&Math.random()<.22){const q=LFK[sk.id][0],x=m.x+rnd(-20,20),y=m.y-m.d.h*.5+rnd(-20,20);q==='v'?lfAdd({k:'pet',i:Math.random()*3|0,p:0,x,y,vx:rnd(-160,160),vy:rnd(-200,-40),g:120,sw:30,L:1.1}):q==='t'?lfAdd({k:'gls',c:0,x,y,vx:rnd(-160,160),vy:rnd(-220,-50),g:260,vr:6,L:.6,s:1}):q==='k'?lfAdd({k:'gem',c:Math.random()*5|0,x,y,vx:rnd(-150,150),vy:rnd(-230,-70),g:320,L:.7,s:1,vr:0,r:0}):q==='h'?lfAdd({k:'bld',x,y,vx:rnd(-260,260),vy:rnd(-300,-80),g:420,vr:rnd(-14,14),L:.7,s:.7}):q==='s'?lfAdd({k:'cut',x,y,r:rnd(-1.2,1.2),vr:0,L:.22,s:.75}):lfAdd({k:'str',x,y,vy:-90,dr:.5,L:.7,s:1.1,r:0,vr:0})}const x=m.x+(Math.random()-.5)*m.d.w*.4,y=m.y-m.d.h*(.35+Math.random()*.3),C=stage(x,y+36,1),c=cr&&!PXF.on?'#ff8ae0':(sk&&sk.ic)||'#ffe0a0',hd=P&&m.x<P.x?Math.PI:0;PTC.emit({x,y,n:cr?22:9,c,a:[hd-.75,hd+.75],v:[90,cr?460:300],l:cr?.6:.42,g:380,s:cr?2.4:1.8});if(cr){PTC.emit({x,y,n:4,c:PXF.on?'#ffffff':'#ffd0f4',v:[20,110],l:.6,g:0,ty:2})}C.b(x,y,cr?46:27,c,0,cr?11:7,cr?.26:.2);if(cr)C.p({k:'spark',c:PXF.on?'#ffffff':'#ffd0f4',n:6,x,y,v:[120,280],l:.4})}
 function killFx(m){const y=m.y-m.d.h*.5,b=m.d.boss,C=stage(m.x,m.y,1);C.gl(m.x,y,m.d.w*1.1,'#fff6d0').p({k:'smoke',c:['#ffffff','#e4dcf4'],n:b?22:8,x:m.x,y,w:m.d.w*.6,hh:m.d.h*.5,v:[30,b?220:110],l:b?1:.6,s:b?1.6:1,grow:1,g:-60}).p({k:'spark',c:['#ffe98a','#ffffff'],n:b?34:7,x:m.x,y,v:[90,b?480:230],l:b?1.2:.6,s:b?1:.55}).s(b?'bossdie':'kill',b?1:.55,.92+Math.random()*.16);if(b)C.fl('#fff6d8',.5).b(m.x,y,m.d.w*.9,'#ffd86a',.05,14,.6).sh(m.x,m.y,m.d.w*2,'#ffe98a',.05,.8,16).quake(.5)}
 /* 昔の呼び出し名はこの場面に読みかえる */
 function spr(k,x,y,w){const C=stage(x,y+30,1);if(k==='heal')C.pil(x,y+30,64,120,'#ff9ab0',0,.45).p({k:'plus',c:'#ff8aa8',n:8,x,y:y+10,w:60,a:[-1.8,-1.34],v:[60,150],l:.7,s:.5,spin:0});else if(k==='cast')aura(C,'#ffe08a','spark')}
@@ -8222,6 +8222,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v228','12/26','範囲とエフェクト・怪盗',['全部の職業の技を1つずつ測って、当たる範囲とエフェクトを合わせました。桜の花びら・歯車・音符・ボタンなど、その職業らしい絵が、範囲のすみからすみまで飛びます。','怪盗：トランプと宝石が舞う、怪盗だけのエフェクトになりました。','怪盗：2〜5次の範囲技が広くなり、うしろと上にも届きます。6次からの範囲技は、間かくをほかの職業に合わせました。狩りの強さが、どのレベルでもそろいました。']],
 ['v227','12/26','バランス調整',['全部の職業のボス戦と狩りを同じ条件で測り直しました。','飛剣士：ボス戦の強さが次数によってばらついていたのを、そろえました。','兵団：範囲が広くなって狩りが強くなりすぎていたので、雑魚への威力を約1割下げました。ボスへの威力は変わりません。']],
 ['v226','12/26','もっと遠く、もっと速い剣',['飛剣士のまわりの剣が、もっと遠くの敵まで飛ぶようになりました（10次は約1.7倍）。上や下の足場の敵にも届きます。','剣が行ったり来たりする速さも、約2倍になりました。']],
 ['v225','12/26','飛剣士の剣の動き',['まわりの剣が1本ずつ順番に飛ぶのをやめて、全部の剣が別々に、敵をつらぬいて帰ってくるのをずっとくり返すようになりました。','剣は敵をつらぬいて通りぬけ、とちゅうの敵にも当たります。弧を描いて帰り、すぐまた飛んでいきます。']],
@@ -9183,7 +9184,7 @@ TRAIT.hei2.g='ワイヤーで空中を滑りつづけて斬る。上下にも強
 /* ===== v223 系譜ごとの飾り：戦乙女＝バラと羽 / 暗殺者＝黒い刃・黒い煙・赤い光 / パラディン＝天からの光・光の輪・金の羽 =====
    見た目だけ。当たる場所や威力には関係しない。小さなドット絵を先に作っておき、形ごとに使いまわす */
 const LFX=[],LFK={},lfLn=id=>LFK[id]||0;
-{const M={valkyrie:'v',assassin:'s',paladin:'p',hei2:'h',tsu2:'t'};for(const j in JOBS)if(JOBS[j].tier>1){const k=M[lineage(j)[2]];if(k)for(const s of JOBS[j].skills)if(!SK[s].uk)LFK[s]=k+JOBS[j].tier}}
+{const M={valkyrie:'v',assassin:'s',paladin:'p',hei2:'h',tsu2:'t',kaitou:'k'};for(const j in JOBS)if(JOBS[j].tier>1){const k=M[lineage(j)[2]];if(k)for(const s of JOBS[j].skills)if(!SK[s].uk)LFK[s]=k+JOBS[j].tier}}
 const LFS={};function lfSpr(key,rows,pal,u=2){if(LFS[key])return LFS[key];const w=Math.max(...rows.map(r=>r.length)),c=document.createElement('canvas');c.width=w;c.height=rows.length;const x=c.getContext('2d');rows.forEach((r,j)=>[...r].forEach((q,i)=>{if(pal[q]){x.fillStyle=pal[q];x.fillRect(i,j,1,1)}}));c._u=u;return LFS[key]=c}
 const LFP=[['#8a1238','#e23a68','#ff8aa8','#ffd0dc'],['#a83058','#ff7a9c','#ffb4c8','#fff0f4'],['#6a0a26','#b81c44','#e8486c','#ffa0b4'],['#b87a88','#ffe0e8','#ffffff','#ffffff']];
 /* 花びら（向き3つ）・バラ・羽・黒い羽・金の羽 */
@@ -9195,35 +9196,70 @@ const lfPet=(i,k)=>lfSpr('p'+i+k,PETR[k],lfPal(LFP[i])),lfRose=i=>{const K='r'+i
 function lfAdd(o){if(LFX.length>260)LFX.shift();LFX.push({t:0,L:1.4,s:1,r:Math.random()*6.283,vr:(Math.random()-.5)*5,sw:0,ph:Math.random()*6.283,g:0,dr:1.6,vx:0,vy:0,dl:0,...o})}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function lineFx(id,x,y,d,sk,rem){const K=lfLn(id);if(!K||(rem?OPT.fxOther:OPT.fxMe)<=0)return;const ty=K[0],t=+K.slice(1),buff=/buff|guard/.test(sk.t),mv=sk.t==='mv',big=sk.ult?2.2:1,q=OPT.ptc===0?.5:1;
- const r=mv||buff?90:sk.t==='proj'?420:(sk.t==='dash'?(sk.dist||0)+r0(sk)*.5:r0(sk)),x0=buff?x-80:x-d*(sk.bk||0),x1=buff?x+80:x+d*r,l=Math.min(x0,x1),w=Math.abs(x1-x0),h=Math.min(260,sk.h||120);
+ const r=mv||buff?90:sk.t==='proj'?420:(sk.t==='dash'?(sk.dist||0)+r0(sk)*.5:r0(sk)),x0=buff?x-80:x-d*(sk.bk||0),x1=buff?x+80:x+d*r,l=Math.min(x0,x1),w=Math.abs(x1-x0),h=Math.min(720,sk.h||120);
  const T=buff||mv?[]:(rem?mobs:tg()).filter(m=>!m.dying&&!m.dead&&m.x>l-30&&m.x<l+w+30&&m.y>y-h&&m.y-m.d.h<y+20).slice(0,sk.n===1?1:8);
- const n=Math.round((mv?8:buff?16:12+t*1.6)*big*q),o=rem?1:0;
+ const n=Math.round((mv?8:buff?16:12+t*1.6)*big*q*(mv||buff?1:Math.max(.7,Math.min(2,w*h/150000)))),o=rem?1:0;
  if(ty==='v'){const X=x,Y=y-46;
   for(let i=0;i<n;i++){/* うずを巻いて舞い上がり、ゆれながら落ちる花びら */const a=i/n*6.283,v=rnd(120,330);lfAdd({k:'pet',i:i%7===6?3:(i+t)%3,p:i%3,x:i%2?rnd(l,l+w):X+Math.cos(a)*24,y:i%2?rnd(y-h*.8,y-8):Y+Math.sin(a)*24,vx:Math.cos(a)*v+d*70,vy:Math.sin(a)*v*.7-90,g:120,sw:34,L:rnd(1.1,2),s:rnd(.8,1.25),dl:i%2?rnd(0,.18):0,o})}
   for(let i=0;i<n*.5;i++)lfAdd({k:'fea',c:'w',x:rnd(l,l+w),y:rnd(y-h*.95,y-h*.3),vx:rnd(-50,50),vy:rnd(-120,-20),g:75,sw:46,vr:rnd(-1.2,1.2),L:rnd(1.3,2.3),s:rnd(.75,1.25),dl:rnd(0,.22),o});
   T.forEach((m,i)=>{const my=m.y-m.d.h*.5;lfAdd({k:'rose',i:i%3,x:m.x+rnd(-14,14),y:my+rnd(-12,12),L:.62,s:(sk.n===1||sk.bs?1.7:1)+t*.03,vr:1.4,dl:.08+i*.03,o,burst:sk.bs?14:5})});
   if(sk.ult)for(let i=0;i<7;i++)lfAdd({k:'rose',i:i%3,x:l+w*(i+.5)/7,y:y-60-(i%3)*56,L:1,s:2.1,vr:.8,dl:.1+i*.09,o,burst:9})}
+ else if(ty==='k'){/* 怪盗：トランプが範囲いっぱいに舞い、宝石と金の光が散る。むらさきの煙から出てくる */
+  const N=Math.ceil(n*1.1);for(let i=0;i<N;i++){const u=(i+.5)/N,a=rnd(-2.6,-.5);lfAdd({k:'crd',c:i%4,x:l+w*u+rnd(-14,14),y:y-8-h*((i*.618)%1)*.92,vx:Math.cos(a)*rnd(30,130),vy:Math.sin(a)*rnd(30,130),g:130,sw:26,vr:rnd(-5,5),L:rnd(.8,1.5),s:rnd(.85,1.25),dl:rnd(0,.2),o})}
+  for(let i=0;i<n*.7;i++)lfAdd({k:'gem',c:i%5,x:l+w*((i*.618+.3)%1),y:y-10-h*rnd(0,.95),vx:rnd(-70,70),vy:rnd(-160,-20),g:300,L:rnd(.6,1.2),s:rnd(.8,1.4),vr:0,r:0,dl:rnd(0,.26),o});
+  if(!mv)for(const q of[0,1])lfAdd({k:'psm',x:q?l+w-20:l+20,y:y-20,vx:q?-30:30,vy:-20,L:.55,s:1.1,vr:0,dl:q*.05,o});
+  T.forEach((m,i)=>{for(let j=0;j<(sk.bs?6:2);j++){const a=j*1.05+i;lfAdd({k:'crd',c:(i+j)%4,x:m.x+Math.cos(a)*50,y:m.y-m.d.h*.5+Math.sin(a)*42,vx:-Math.cos(a)*330,vy:-Math.sin(a)*280,dr:4,r:a+1.571,vr:0,L:.36,s:1.2,dl:j*.035,o})}});
+  if(sk.ult)for(let i=0;i<9;i++)lfAdd({k:'crd',c:i%4,x:l+w*(i+.5)/9,y:y-120-(i%3)*60,vx:0,vy:-30,g:60,L:1.3,s:3,vr:rnd(-1.4,1.4),dl:.1+i*.07,o})}
  else if(ty==='h'){if(HEIB.test(id)||buff||mv)return;/* 兵団：折れた刃のかけらと、ワイヤーの細い線、白いガスだけ */
-  for(let i=0;i<n*.8;i++){const a=rnd(-2.7,-.4);lfAdd({k:'bld',x:rnd(l,l+w),y:y-rnd(4,h*.4),vx:Math.cos(a)*rnd(160,420),vy:Math.sin(a)*rnd(160,420),g:420,vr:rnd(-14,14),L:rnd(.5,1),s:rnd(.6,1.1),dl:rnd(0,.16),o})}
-  for(let i=0;i<4+t*.5;i++)lfAdd({k:'wir',x:l+w*Math.random(),y:y-rnd(20,h*.6),r:rnd(-.5,.5),vr:0,L:.26,s:rnd(.8,1.3)*(1+t*.05),dl:rnd(0,.2),o})}
- else if(ty==='t'){if(mv||buff)return;/* 飛剣士：剣から散る、細かい光のかけら */for(let i=0;i<n*.8;i++)lfAdd({k:'gls',c:i%3,x:rnd(l,l+w),y:y-rnd(4,h*.6),vx:rnd(-120,120)+d*70,vy:rnd(-230,-40),g:260,L:rnd(.5,1.1),s:rnd(.7,1.5),vr:rnd(-9,9),dl:rnd(0,.2),o})}
+  for(let i=0;i<n*.8;i++){const a=rnd(-2.7,-.4);lfAdd({k:'bld',x:rnd(l,l+w),y:y-rnd(4,h*.97),vx:Math.cos(a)*rnd(160,420),vy:Math.sin(a)*rnd(160,420),g:420,vr:rnd(-14,14),L:rnd(.5,1),s:rnd(.6,1.1),dl:rnd(0,.16),o})}
+  for(let i=0;i<4+t*.5;i++)lfAdd({k:'wir',x:l+w*Math.random(),y:y-rnd(20,h*.96),r:rnd(-.5,.5),vr:0,L:.26,s:rnd(.8,1.3)*(1+t*.05),dl:rnd(0,.2),o})}
+ else if(ty==='t'){if(mv||buff)return;/* 飛剣士：剣から散る、細かい光のかけら */for(let i=0;i<n*.8;i++)lfAdd({k:'gls',c:i%3,x:rnd(l,l+w),y:y-rnd(4,h*.97),vx:rnd(-120,120)+d*70,vy:rnd(-230,-40),g:260,L:rnd(.5,1.1),s:rnd(.7,1.5),vr:rnd(-9,9),dl:rnd(0,.2),o})}
  else if(ty==='s'){/* 黒い刃の三日月、地面をはう黒い煙、カラスの羽、赤い光 */
-  for(let i=0;i<n*.55;i++)lfAdd({k:'smk',x:rnd(l,l+w),y:y-rnd(0,h*.45),vx:rnd(-40,40)+d*30,vy:rnd(-90,-20),L:rnd(.6,1.15),s:rnd(.8,1.6),dl:rnd(0,.16),o});
+  for(let i=0;i<n*.55;i++)lfAdd({k:'smk',x:rnd(l,l+w),y:y-rnd(0,h*.9),vx:rnd(-40,40)+d*30,vy:rnd(-90,-20),L:rnd(.6,1.15),s:rnd(.8,1.6),dl:rnd(0,.16),o});
   for(let i=0;i<n*.4;i++)lfAdd({k:'fea',c:'k',x:rnd(l,l+w),y:rnd(y-h*.9,y-20),vx:rnd(-90,90)+d*60,vy:rnd(-150,-30),g:110,sw:38,L:rnd(.9,1.7),s:rnd(.8,1.2),dl:rnd(0,.15),o});
-  for(let i=0;i<n*.5;i++)lfAdd({k:'emb',x:rnd(l,l+w),y:y-rnd(0,h*.6),vx:rnd(-60,60),vy:rnd(-160,-40),L:rnd(.5,1.1),s:rnd(.7,1.4),dl:rnd(0,.2),o});
+  for(let i=0;i<n*.5;i++)lfAdd({k:'emb',x:rnd(l,l+w),y:y-rnd(0,h*.97),vx:rnd(-60,60),vy:rnd(-160,-40),L:rnd(.5,1.1),s:rnd(.7,1.4),dl:rnd(0,.2),o});
   T.forEach((m,i)=>{const my=m.y-m.d.h*.5;for(let j=0;j<(sk.n===1||sk.bs?5:2);j++)lfAdd({k:'cut',x:m.x+rnd(-10,10),y:my+rnd(-14,14),r:(j%2?-.7:.7)+rnd(-.35,.35)+j*.5,vr:0,L:.34,s:(sk.n===1||sk.bs?1.5:1)+t*.045,dl:.03+i*.03+j*.06,o})});
   if(sk.ult)for(let i=0;i<9;i++)lfAdd({k:'cut',x:l+w*(i+.5)/9,y:y-90-(i%3)*40,r:i%2?.55:-.55,vr:0,L:.5,s:3,dl:.15+i*.08,o})}
  else{/* 天からの光の柱、頭の上の光の輪、立ちのぼる金の羽と光のつぶ */
   const S=T.length?T.map(m=>[m.x,m.y,m.d.w]):buff||mv?[[x,y,60]]:[[l+w*.5,y,80]];S.slice(0,sk.ult?8:5).forEach((m,i)=>lfAdd({k:'ray',x:m[0],y:m[1],r:0,vr:0,L:sk.ult?1.3:.7,s:(.75+t*.05)*(sk.bs?1.5:1),dl:.04+i*.05,o}));
   lfAdd({k:'halo',x,y:y-104,r:0,vr:0,L:sk.ult?1.8:.8,s:.8+t*.05,f:o?0:1,o});if(!mv&&!o)lfAdd({k:'wng',x,y:y-46,r:0,vr:0,L:sk.ult?1.8:.75,s:.8+t*.055,f:1,o});
   for(let i=0;i<n*.55;i++)lfAdd({k:'fea',c:i%3?'g':'w',x:rnd(l,l+w),y:rnd(y-h,y-h*.4),vx:rnd(-30,30),vy:rnd(-50,10),g:60,sw:40,vr:rnd(-1,1),L:rnd(1.2,2.1),s:rnd(.75,1.15),dl:rnd(0,.25),o});
-  for(let i=0;i<n;i++)lfAdd({k:'str',x:rnd(l,l+w),y:y-rnd(0,h*.6),vx:0,vy:rnd(-150,-50),dr:.4,L:rnd(.7,1.5),s:rnd(.6,1.5),r:0,vr:0,dl:rnd(0,.35),o})}}
+  for(let i=0;i<n;i++)lfAdd({k:'str',x:rnd(l,l+w),y:y-rnd(0,h*.97),vx:0,vy:rnd(-150,-50),dr:.4,L:rnd(.7,1.5),s:rnd(.6,1.5),r:0,vr:0,dl:rnd(0,.35),o})}}
 const r0=s=>s.r||110;
 /* ドットの丸・十字 */
 const lfDot=(x,y,s,c)=>{cx.fillStyle=c;cx.fillRect(Math.round(x-s/2),Math.round(y-s/2),s,s)};
 const lfDisc=(r,cs)=>{const k='d'+r+cs.join();if(LFS[k])return LFS[k];const n=r*2+1,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=Math.hypot(i-r,j-r)/(r+.3)+((i+j)&1)*.1;if(q<=1){x.fillStyle=cs[Math.min(cs.length-1,Math.floor(q*cs.length))];x.fillRect(i,j,1,1)}}return LFS[k]=c};
 const lfImg=(g,u,al)=>{cx.globalAlpha=al;cx.imageSmoothingEnabled=false;cx.drawImage(g,-g.width*u/2,-g.height*u/2,g.width*u,g.height*u)};
 const lfSmk=f=>{const K='smk'+f;if(LFS[K])return LFS[K];const n=30,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),B=[[13,16,8],[19,12,6.5],[9,10,5],[20,20,5],[13,7,4]],C=['#0a0512','#150a22','#241236','#3c1a46'];for(let j=0;j<n;j++)for(let i=0;i<n;i++){let q=9;for(const[X,Y,R]of B)q=Math.min(q,Math.hypot(i-X,j-Y)/(R*(1-f*.06)));const e=(((i*7+j*13)%5)/5+((i+j)&1)*.5)*(.22+f*.2);if(q+e<1){x.fillStyle=C[Math.min(3,Math.floor((q+e*.6)*4))];x.fillRect(i,j,1,1)}}return LFS[K]=c};
+/* トランプ（スペード・ハート・クラブ・ダイヤ・うら）と宝石 */
+const PIPS=[['...x...','..xxx..','.xxxxx.','xxxxxxx','xxxxxxx','.xxxxx.','...x...','..xxx..'],['.xx.xx.','xxxxxxx','xxxxxxx','.xxxxx.','..xxx..','...x...'],['..xxx..','..xxx..','xxxxxxx','xxxxxxx','.x.x.x.','...x...','..xxx..'],['...x...','..xxx..','.xxxxx.','xxxxxxx','.xxxxx.','..xxx..','...x...']];
+const lfCard=i=>{const K='card'+i;if(LFS[K])return LFS[K];const c=document.createElement('canvas');c.width=13;c.height=18;const x=c.getContext('2d'),F=(q,a,b,w,h)=>{x.fillStyle=q;x.fillRect(a,b,w,h)};F('#2a1a44',1,0,11,18);F('#2a1a44',0,1,13,16);if(i<4){F('#fffdf4',1,1,11,16);const q=i%2?'#e02a4a':'#2a2440';PIPS[i].forEach((r,j)=>[...r].forEach((v,k)=>{if(v==='x')F(q,3+k,5+j,1,1)}));F(q,2,2,2,2);F(q,9,14,2,2)}else{F('#7a3ac8',1,1,11,16);F('#ffd86a',2,2,9,1);F('#ffd86a',2,15,9,1);F('#ffd86a',2,2,1,14);F('#ffd86a',10,2,1,14);for(let j=0;j<5;j++)F('#c89aff',4+(j%2)*3,4+j*2,2,2)}return LFS[K]=c};
+const GMC=[['#8a1238','#ff4a78','#ffc0d0'],['#12408a','#4a9aff','#c8e4ff'],['#0e6a4a','#3ad89a','#c8ffe4'],['#8a5a10','#ffc83a','#fff4c0'],['#4a1a8a','#a86aff','#e8d0ff']],lfGem=i=>lfSpr('gem'+i,['.dddddd.','dbwwbbbd','dwbbbbbd','dddddddd','.dbwbbd.','..dbbd..','...dd...'],{d:GMC[i][0],b:GMC[i][1],w:GMC[i][2]});
+/* v228 職業ごとの小さな絵。当たる範囲のすみからすみまで、上も後ろも同じように飛ばす */
+const PAT={
+majokko:{g:-40,sw:30,p:[['.xx.xx.','xwxxxxx','xxxxxxx','.xxxxx.','..xxx..','...x...'],['...x...','..xxx..','xxxwxxx','.xxxxx.','.xx.xx.','xx...xx']],c:['#ff7ab8','#ffd86a','#8ae0ff']},
+shoukan:{g:-20,vr:.6,p:[['.x..x..','xx.xx.x','xx.xx.xx','......xx','..xxx...','.xxxxx..','.xxxxx..','..x.x...']],c:['#a8e87a','#ffd08a','#8ad8f0']},
+sage:{g:-60,vr:2,p:[['...x...','..xwx..','..xwx..','.xwxxx.','.xwxxx.','..xxx..','..xxx..','...x...'],['...x...','..xx...','..xxx..','.xxwx..','.xwwxx.','.xwwxx.','..xxx..']],c:['#8ad8ff','#ff9a5a','#c8a0ff']},
+hoshiyomi:{g:0,vr:0,p:[['...x...','...x...','..xwx..','xxwwwxx','..xwx..','...x...','...x...'],['.x.','xwx','.x.']],c:['#ffe98a','#b8c8ff','#ffffff']},
+bishop:{g:-50,vr:0,sw:16,p:[['..xxx..','.xwwwx.','xwwwwwx','xwwwwwx','xwwwwwx','.xwwwx.','..xxx..'],['...x...','..xwx..','..xwx..','.xwwwx.','.xwwwx.','xxxxxxx','...x...']],c:['#ffe8a0','#c8f0ff','#ffffff']},
+sniper:{g:120,vr:3,p:[['.......x','.....xxx','...xxwx.','..xwwx..','.xwwx...','xxxx....','x.x.....'],['xx...','.wxx.','..wwx','.wxx.','xx...']],c:['#ffb05a','#e8d8b8','#ff7a5a']},
+spiritarcher:{g:50,sw:40,p:[['....xx.','..xxwx.','.xxwxx.','xxwxxx.','xwxxx..','xxxx...','x......'],['.x.','xwx','.x.']],c:['#7ae08a','#c8ff9a','#ffe98a']},
+karakuri:{g:260,vr:5,p:[['..x.x..','.xxxxx.','xxx.xxx','.x...x.','xxx.xxx','.xxxxx.','..x.x..'],['xxxxx','xwwwx','.xwx.','.xwx.','.xxx.']],c:['#e0a04a','#b8c4d4','#ffd86a']},
+makyu:{g:0,vr:1.5,p:[['..xxx..','.xxw...','xxw....','xxw....','xxw....','.xxw...','..xxx..'],['...x...','..xx...','..xxx..','.xxwx..','.xxwxx.','xxxwxxx']],c:['#b8a0ff','#8ae0c0','#ffe0f0']},
+entertainer:{g:180,vr:8,sw:24,p:[['xxxx','xwwx','xxxx'],['.xxx.','xwxxx','xxxxx','xxxxx','.xxx.','..x..'],['...x...','..xxx..','xxxwxxx','.xxxxx.','.xx.xx.']],c:['#ff6a8a','#5ad0ff','#ffd84a','#8ae86a']},
+kensei:{g:60,sw:44,p:[['..x.x..','.xx.xx.','xxxwxxx','xxwwwxx','.xxxxx.','..xxx..'],['.xx.','xxwx','xwxx','.xx.']],c:['#ffb0cc','#ffd0e0','#ffffff']},
+ryu2:{g:160,vr:3,p:[['...x...','..xwx..','.xwwxx.','xwwxxxx','xwxxxxx','.xxxxx.','..xxx..','...x...']],c:['#5ab8ff','#8ae0ff','#ffd08a']},
+ank2:{g:240,vr:0,p:[['...x...','...x...','..xxx..','.xxwxx.','.xwxxx.','.xxxxx.','..xxx..'],['...x...','.x.x.x.','xxxwxxx','.xwwwx.','xxxwxxx','.x.x.x.','...x...']],c:['#c81e3c','#7a1a3a','#ff5a6a']},
+mas2:{g:300,vr:6,p:[['xxxxxxx','xwwwwxx','xwxxxxx','.xxxxx.','..xxx..'],['.xxx.','xwxxx','xx.xx','xxxxx','.xxx.']],c:['#a8b8d4','#ffb04a','#8ae0ff']},
+uta2:{g:-50,vr:.6,sw:30,p:[['...xx..','...xxx.','...x.xx','...x..x','...x...','.xxx...','xxwx...','xxxx...','.xx....'],['..xxxxxx','..x....x','..x....x','..x....x','.xx...xx','xxx..xxx','xx...xx.']],c:['#8ad8ff','#ffd86a','#ff9ac8']},
+nui2:{g:200,vr:4,p:[['..xxx..','.xwwxx.','xw.x.xx','xwxxxxx','xx.x.xx','.xxxxx.','..xxx..'],['xx...xx','xxx.xxx','xxxwxxx','xxx.xxx','xx...xx']],c:['#ff9ab8','#8ad0ff','#ffe08a','#b8e88a']},
+nin2:{g:90,vr:7,sw:20,p:[['...x...','...xx..','x..wx..','xxw.wxx','..xw..x','..xx...','...x...'],['...x...','..xwx..','..xwx..','..xwx..','...x...','..xxx..','...x...','...x...']],c:['#a8b8d8','#8ae08a','#c8d8ff']}};
+const LFG={};for(const j in JOBS)if(JOBS[j].tier>1){const L=lineage(j)[2];if(PAT[L])for(const s of JOBS[j].skills)if(!SK[s].uk)LFG[s]=[L,JOBS[j].tier]}
+const lfEdge=(K,g)=>{if(LFS[K])return LFS[K];const c=document.createElement('canvas');c.width=g.width+2;c.height=g.height+2;const x=c.getContext('2d');for(const[a,b]of[[0,1],[2,1],[1,0],[1,2]])x.drawImage(g,a,b);x.globalCompositeOperation='source-in';x.fillStyle='#241c38';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over';x.drawImage(g,1,1);return LFS[K]=c};
+const lfPat=(L,i)=>{const Q=PAT[L],n=Q.c.length,c=Q.c[i%n];const K='pt'+L+i;return LFS[K+'e']||lfEdge(K+'e',lfSpr(K,Q.p[Math.floor(i/n)%Q.p.length],{x:c,w:tint(c,.6)}))};
+/* ふちどり：どの背景でも見えるように、うしろに暗い色 */
+function rangeFx(id,x,y,d,sk,rem){const g=LFG[id];if(!g||!/^(melee|zone|dash)$/.test(sk.t)||(sk.n===1&&!sk.ult)||(rem?OPT.fxOther:OPT.fxMe)<=0)return;const[L,t]=g,Q=PAT[L],R=sk.t==='dash'?(sk.dist||0)+r0(sk)*.5:r0(sk),a=x-d*(sk.bk||0),b=x+d*R,l=Math.min(a,b)+8,w=Math.abs(b-a)-16,h=Math.min(720,(sk.h||120)),o=rem?1:0,n=Math.round(Math.max(9,Math.min(46,(7+w*h/9000)*(sk.ult?1.5:1)))*(rem?.6:1)),m=Q.p.length*Q.c.length;
+ for(let i=0;i<n;i++){const u=(i+.5)/n,v=(i*.6180+.13)%1;lfAdd({k:'pat',c:L,i:(i*7+(Math.random()*3|0))%m,x:l+w*u,y:y-10-(h-20)*v,vx:rnd(-45,45)+d*20,vy:rnd(-70,10),g:Q.g,sw:Q.sw||0,vr:Q.vr===undefined?rnd(-3,3):rnd(-1,1)*Q.vr,r:Q.vr===0?0:rnd(-.6,.6),L:rnd(.6,1.05),s:rnd(.85,1.2)*(1+t*.035),dl:.02+Math.abs(l+w*u-x)/Math.max(200,w)*.16+rnd(0,.05),o})}}
 /* 三日月の刃：外は赤むらさき、中は黒 */
 function lfCut(k,s){const u=eo(Math.min(1,k*2.2)),L=92*s,W=17*s*(k>.45?1-(k-.45)/.55:1);for(const[z,w,c]of[[1.06,W+7,'#c81e4a'],[1.02,W+3,'#5a1a86'],[1,W,'#08040e']]){cx.fillStyle=c;cx.beginPath();cx.moveTo(-L*z,0);cx.quadraticCurveTo(L*(u*1.2-1),-w*1.5,L*(2*u-1)*z,0);cx.quadraticCurveTo(L*(u*1.2-1),w*.1,-L*z,0);cx.fill()}cx.fillStyle='#ff8aa0';cx.fillRect(L*(2*u-1)-4,-2,8,4)}
 function lfDraw(dt){if(!LFX.length)return;const N=performance.now()/1000;cx.save();for(let i=LFX.length;i--;){const p=LFX[i];if((p.dl-=dt)>0)continue;p.t+=dt;if(p.t>=p.L){LFX.splice(i,1);continue}
@@ -9237,6 +9273,10 @@ function lfDraw(dt){if(!LFX.length)return;const N=performance.now()/1000;cx.save
   case'smk':cx.rotate(Math.round(p.ph*2)*.785);lfImg(lfSmk(Math.min(3,Math.floor(k*4))),2.4*p.s*(.8+k*.7),al*.66);break;
   case'emb':{const z=Math.max(2,Math.round(4*p.s*(1-k*.5)));cx.globalAlpha=al;lfDot(0,0,z+4,'#6a0a2a');lfDot(0,0,z,Math.sin(N*20+p.ph)>0?'#ff3a5a':'#ff9aa8');break}
   case'swd':tsPut(p.c,0,0,p.r,p.s,al);break;
+  case'pat':{cx.rotate(Math.round(p.r*4)/4);lfImg(lfPat(p.c,p.i),(PAT[p.c].u||2)*p.s,al);break}
+  case'crd':{const g=lfCard(p.c),f=Math.cos(p.t*9+p.ph);cx.rotate(Math.round(p.r*6)/6);cx.scale(Math.abs(f)<.18?.18:Math.abs(f),1);lfImg(f>-.35?g:lfCard(4),2*p.s,al);break}
+  case'gem':lfImg(lfGem(p.c),2*p.s,al*(Math.sin(N*14+p.ph)>-.5?1:.6));break;
+  case'psm':lfImg(lfDisc(9,['#e8d0ff','#b888f0','#7a4ac8']),3.2*p.s*(.6+k*.9),al*.5);break;
   case'gls':{cx.rotate(p.r);const z=Math.round(5*p.s);cx.globalAlpha=al*(Math.sin(N*16+p.ph)>-.4?1:.45);cx.fillStyle=['#8ac8ff','#c8a8ff','#ffe08a'][p.c];cx.fillRect(-2,-z-1,4,z*2+2);cx.fillStyle='#ffffff';cx.fillRect(-1,-z,2,z*2);break}
   case'bld':cx.rotate(p.r);cx.scale(p.s,p.s);cx.globalAlpha=al;cx.fillStyle='#22303c';cx.fillRect(-13,-6,26,12);cx.fillStyle='#e4eef6';cx.fillRect(-11,-4,22,4);cx.fillStyle='#8aa8c0';cx.fillRect(-11,0,22,4);cx.fillStyle='#22303c';cx.fillRect(-1,-4,2,8);break;
   case'wir':{cx.rotate(p.r);const L=130*p.s,u=eo(Math.min(1,k*2.4)),v=Math.max(0,k*1.7-.7);cx.globalAlpha=al;for(const[w,c]of[[5,'#5ac0f0'],[2,'#ffffff']]){cx.fillStyle=c;cx.fillRect(-L+2*L*v,-w/2,2*L*(u-v),w)}break}
@@ -9256,6 +9296,9 @@ for(let t=5;t<11;t++)SFXD['hei'+t+'a']=C=>{const m=C.T[0]||aimM(C)||{x:C.x+C.d*1
 /* v224 飛剣士：範囲は、前の次より必ず大きく */
 {const UR={tsu2a:225,tsu2b:200,tsu3a:260,tsu3b:235,tsu3c:320,tsu4a:310,tsu4b:290,tsu4c:390,tsu5b:380,tsu5c:440,tsu6b:485,tsu7b:530,tsu8b:580,tsu9b:630,tsu10b:690,tsu5a:340,tsu6a:365,tsu7a:390,tsu8a:420,tsu9a:450,tsu10a:490},UH={2:190,3:215,4:245,5:270,6:295,7:320,8:345,9:370,10:400};
  for(const k in UR){const s=SK[k],T=+k.match(/\d+/)[0];s.r=UR[k];s.h=Math.max(s.h||0,UH[T]);delete s.fz;if(/^tsu([23457]|9)b$/.test(k)&&!/5b/.test(k)){s.t='zone';s.bk=s.r}}}
+/* v228 怪盗：2〜5次は範囲を広く・間かくを短く、6次からの広範囲技は、ほかの職業と同じくらいの間かくに */
+{const L=lineage('mugen10').slice(2),Z=(j,t)=>JOBS[j].skills.find(k=>SK[k].t===t&&!SK[k].ult&&!SK[k].bs&&!SK[k].uk);
+ const A=[[1.2,.72,4,.0],[1.32,.68,4,1.35],[1.1,.72,3,1.2],[1.06,.74,2,1.2]];L.forEach((j,i)=>{const z=SK[Z(j,'zone')];if(!z)return;if(i<4){const[r,c,n,q]=A[i];z.r=Math.round(z.r*r);z.cd=+(z.cd*c).toFixed(3);z.n+=n;const m=q&&Z(j,'melee')&&SK[Z(j,'melee')];if(m){m.r=Math.round(m.r*q);m.n+=2}}else z.cd=.86;z.bk=[170,195,220,235,240,250,260,270,285][i];z.h=Math.max(z.h||0,[215,235,275,290,305,325,345,372,402][i])})}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

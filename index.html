@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v228</div>
+<div id="ver">v229</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v228';
+const VER='v229';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -8222,6 +8222,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v229','12/26','怪盗のボス戦',['怪盗の9次と10次の、ボスへの威力を約16%上げました。ほかの職業と同じくらいの強さです。','飛剣士の6〜9次は、狩りが少し強すぎたので、雑魚への威力を5〜20%下げました。ボスへの威力は変わりません。']],
 ['v228','12/26','範囲とエフェクト・怪盗',['全部の職業の技を1つずつ測って、当たる範囲とエフェクトを合わせました。桜の花びら・歯車・音符・ボタンなど、その職業らしい絵が、範囲のすみからすみまで飛びます。','怪盗：トランプと宝石が舞う、怪盗だけのエフェクトになりました。','怪盗：2〜5次の範囲技が広くなり、うしろと上にも届きます。6次からの範囲技は、間かくをほかの職業に合わせました。狩りの強さが、どのレベルでもそろいました。']],
 ['v227','12/26','バランス調整',['全部の職業のボス戦と狩りを同じ条件で測り直しました。','飛剣士：ボス戦の強さが次数によってばらついていたのを、そろえました。','兵団：範囲が広くなって狩りが強くなりすぎていたので、雑魚への威力を約1割下げました。ボスへの威力は変わりません。']],
 ['v226','12/26','もっと遠く、もっと速い剣',['飛剣士のまわりの剣が、もっと遠くの敵まで飛ぶようになりました（10次は約1.7倍）。上や下の足場の敵にも届きます。','剣が行ったり来たりする速さも、約2倍になりました。']],
@@ -9138,7 +9139,8 @@ function trMul(m,sk,cr){const T=trOf();if(!T)return 1;const p=P,k=trLn(),n=perfo
  case'assassin':if(m.dir&&(p.x-m.x)*m.dir<0||!m.dir&&Math.random()<.5)v*=1.2;break;
  case'entertainer':if(Math.random()<.06)v*=3;break;
  case'hei2':if(!p.ground)v*=1.15;break;
- case'tsu2':if(m.d.boss)v*=[1,1,.95,.93,.95,.87,.93,.98,1.02,1.06,1.11][JOBS[p.job].tier];break;
+ case'kaitou':if(m.d.boss)v*=[1,1,1,1,1,1,1,1,1,1.16,1.17][JOBS[p.job].tier];break;
+ case'tsu2':if(m.d.boss)v*=[1,1,.95,.93,.95,.87,.93,.98,1.02,1.06,1.11][JOBS[p.job].tier];else v*=[1,1,1,1,1,1,.95,.95,.9,.8,1][JOBS[p.job].tier];break;
  case'nui2':if(sk.id!=='summ')v*=1+SUMS.filter(s=>!s.o).length*.03;break}
  return v}
 const trDr=()=>{const T=trOf();return T?(T.dr||0)+(trLn()==='mas2'&&tfOn()?.1:0):0};

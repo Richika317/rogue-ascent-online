@@ -1461,7 +1461,7 @@ R("else kyDraw(P),tsDraw(P,1,0),","else kyDraw(P),hoDraw(P,1,0),tsDraw(P,1,0),")
 R("'ch_'+P.job);wingBar()})),tsDraw(P,1,1);","'ch_'+P.job);wingBar()})),tsDraw(P,1,1),hoDraw(P,1,1);")
 R("else tsDraw(o,0,0),","else hoDraw(o,0,0),tsDraw(o,0,0),")
 R("'ch_'+o.job)})),tsDraw(o,0,1);","'ch_'+o.job)})),tsDraw(o,0,1),hoDraw(o,0,1);")
-R("if(sk===TSK){const x=m.x+rnd(-.35,.35)","if(sk===TSK||sk===HOSK){const x=m.x+rnd(-.35,.35)")
+R("if(sk===TSK){const x=m.x+rnd(-.35,.35)","if(sk===HOSK&&Math.random()<.6)return;if(sk===TSK||sk===HOSK){const x=m.x+rnd(-.35,.35)")
 R("c=TSC[2+(Math.random()*(JOBS[P.job].tier-1)|0)]||'#a8d0ff',X=","c=(sk===HOSK?HC[JOBS[P.job].tier][0]:TSC[2+(Math.random()*(JOBS[P.job].tier-1)|0)])||'#a8d0ff',X=")
 # 専用の粒：光の角ばったかけらと、から薬きょう
 R("kaitou:'k',kyo2:'g'}","kaitou:'k',kyo2:'g',hou2:'o'}")

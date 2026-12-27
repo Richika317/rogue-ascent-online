@@ -1764,8 +1764,8 @@ R(" gantetsu:{name:'ガンテツ',"," donna:{name:'ドンナ',role:'操機士の
 R("MAPS.warrior_town.npcs.push(['gantetsu',415]);","MAPS.warrior_town.npcs.push(['gantetsu',415]);MAPS.mage_town.npcs.push(['donna',895]);")
 R("kob2:'kowa'}","kob2:'kowa',mec2:'sosu'}")
 R("kob2:'巨腕'}","kob2:'巨腕',mec2:'操機'}")
-R("const CPT2={","const CPT2={mec2:{head:'操縦帽',body:'操縦服',bottom:'操縦ズボン',shoes:'操縦靴',glove:'計器手袋',sub:'通信機',cape:'落下傘袋',shoulder:'操縦肩当て',belt:'計器帯'},")
-RA("kyowan:'巨腕'}","kyowan:'巨腕',soujuu:'操縦桿'}")
+R("const CPT2={","const CPT2={mec2:{head:'操縦帽',body:'操縦服',bottom:'操縦ズボン',shoes:'操縦靴',glove:'計器手袋',sub:'動力コア',cape:'落下傘袋',shoulder:'操縦肩当て',belt:'計器帯'},")
+RA("kyowan:'巨腕'}","kyowan:'巨腕',soujuu:'ビームソード'}")
 R("kyowan:[-25,48]}[w]","kyowan:[-25,48],soujuu:[-24,46]}[w]")
 R("gatl|touro|kyowan/","gatl|touro|kyowan|soujuu/")
 R("w==='touro'||w==='kyowan';","w==='touro'||w==='kyowan'||w==='soujuu';")
@@ -1781,11 +1781,11 @@ R("const PXN={","const PXN={xru2:1,xrf2:1,xrt2:1,xrs2:1,xrb2:1,xrq2:1,xrz2:1,xrh
 R("const U=/^x[mljzv](\\d|palm)/.test(n)?","const U=/^x([mljzv]|r[a-z])(\\d|palm)/.test(n)?")
 R("q=/^x[hmljzv]\\d/.test(n)&&s<.5?","q=/^x([hmljzv]|r[a-z])\\d/.test(n)&&s<.5?")
 R("p[i+j]=/^x(h|[mljzv]\\d|vpalm)/.test(n)?","p[i+j]=/^x(h|([mljzv]|r[a-z])\\d|vpalm)/.test(n)?");R("&&!/^x(h|[mljzv]\\d|vpalm)/.test(n)&&s>1.75)","&&!/^x(h|([mljzv]|r[a-z])\\d|vpalm)/.test(n)&&s>1.75)")
-R("kob2:{cd:1.4,mv:.94,","""mec2:{cd:1.35,mv:.98,dr:.16,hu:1,bo:1,st:[5,2,5,3,3,3],g:'大きな人型ロボに乗って戦う。前もうしろも上も、とても広い範囲を攻撃する。装甲がかたい',b:'体が大きいので、はなれていても敵の攻撃をもらいやすい',s:['大きな機体','背の高さは、人の3倍くらい。敵に当たる大きさも、機体に合わせて大きくなる。受けるダメージは16%へる。町の中と、ロープを登る時は、機体からおりる。']},
+R("kob2:{cd:1.4,mv:.94,","""mec2:{cd:1.35,mv:.98,dr:.16,hu:1,bo:1,st:[5,2,5,3,5,3],g:'大きな人型ロボに乗って戦う。前もうしろも上も、とても広い範囲を攻撃する。装甲がかたい。転職するほど速く長く飛べて、10次ではずっと飛んでいられる',b:'体が大きいので、はなれていても敵の攻撃をもらいやすい',s:['大きな機体','背の高さは、人の3倍くらい。敵に当たる大きさも、機体に合わせて大きくなる。受けるダメージは16%へる。町の中と、ロープを登る時は、機体からおりる。']},
 kob2:{cd:1.4,mv:.94,""")
 R("case'kob2':v*=","case'mec2':v*=(m.d.boss?[1,1,.97,.97,1,1.05,1,1,1,1.03,1.08]:[1,1,.88,.96,.84,.88,.9,.94,1,1.05,1.12])[JOBS[p.job].tier];break;\n case'kob2':v*=")
 R("/* 巨腕士：打ち出した拳にひっぱられて飛ぶ。4次からは腕の火で空を飛ぶ */","""/* 操機士：機体で跳ぶ・突っこむ。4次からは推進器で空を飛ぶ */
-mvAs('mec2c','tatetobi',{dist:310,r:150,h:120,cd:.76,mag:1,tip:'機体で高く跳び、落ちた場所をふみつぶす。'});mvAs('mec3d','beastride',{dist:370,cd:.68,h:190,n:12,mag:1,tip:'背中の推進器をふかして、まっすぐ突っこむ。ぶつかった敵をはね飛ばす。空中でも使える。'});mvAs('mec4d','flygear',{dur:2.9,cd:1.9,mag:1,tip:'推進器で、しばらくの間空を飛ぶ。飛びながら技も使える。'+Z});mvAs('mec5d','jetwing',{dur:3.8,cd:1.7,mag:1,tip:'推進器を全開にして、長い間空を自由に飛ぶ。飛びながら技も使える。'+Z});
+mvAs('mec2c','tatetobi',{dist:310,r:150,h:120,cd:.76,mag:1,tip:'機体で高く跳び、落ちた場所をふみつぶす。'});mvAs('mec3d','beastride',{dist:370,cd:.68,h:190,n:12,mag:1,tip:'背中の推進器をふかして、まっすぐ突っこむ。ぶつかった敵をはね飛ばす。空中でも使える。'});mvAs('mec4d','flygear',{dur:2.9,cd:1.9,mag:1,tip:'背中の翼をひらいて、しばらくの間空を飛ぶ。飛びながら技も使える。'+Z});mvAs('mec5d','jetwing',{dur:3.8,cd:1.7,mag:1,tip:'翼を全部ひらいて、空を自由に飛ぶ。転職するほど、速く長く飛べる。10次では、ずっと高速で飛んでいられる。ジャンプか、もう一度使うとおりる。飛びながら技も使える。'+Z});
 /* 巨腕士：打ち出した拳にひっぱられて飛ぶ。4次からは腕の火で空を飛ぶ */""")
 R("let selSlot=0;","""/* v240 操機士：前もうしろも上も広い */
 {const UR={mec2a:[262,95],mec2b:[262,262],mec3a:[302,115],mec3b:[302,302],mec3c:[370,20],mec4a:[345,135],mec4b:[345,345],mec4c:[425,20],mec5a:[360,0],mec5b:[392,392],mec5c:[392,160],mec6a:[390,0],mec6b:[440,440],mec7a:[420,0],mec7b:[495,495],mec8a:[450,0],mec8b:[620,400],mec9a:[485,0],mec9b:[600,600],mec10a:[520,0],mec10b:[670,670]},UH={2:262,3:290,4:318,5:345,6:370,7:395,8:420,9:448,10:480},TM={mnag:.15,mmaw:.14,mfum:.18,mhou:.14,mten:.1};
@@ -1818,7 +1818,7 @@ R("MAPS.mage_town.npcs.push(['donna',895]);","MAPS.mage_town.npcs.push(['donna',
 R("mec2:'sosu'}","mec2:'sosu',juu2:'kemo'}")
 R("mec2:'操機'}","mec2:'操機',juu2:'幻獣'}")
 R("const CPT2={","const CPT2={juu2:{head:'狼頭巾',body:'毛皮の胴着',bottom:'毛皮袴',shoes:'けもの靴',glove:'爪手袋',sub:'きば笛',cape:'毛皮外とう',shoulder:'けもの肩',belt:'きば帯'},")
-RA("soujuu:'操縦桿'}","soujuu:'操縦桿',juuso:'獣爪'}")
+RA("soujuu:'ビームソード'}","soujuu:'ビームソード',juuso:'獣爪'}")
 R("soujuu:[-24,46]}[w]","soujuu:[-24,46],juuso:[-25,48]}[w]")
 R("kyowan|soujuu/","kyowan|soujuu|juuso/")
 R("w==='kyowan'||w==='soujuu';","w==='kyowan'||w==='soujuu'||w==='juuso';")
@@ -1853,3 +1853,11 @@ R("p.cd[id]=sk.cd;p.actT=","p.cd[id]=sk.cd*btCd(id);p.actT=")
 R("mec2:'q'}","mec2:'q',juu2:'x'}")
 R("else if(ty==='q'){","else if(ty==='x'){/* 幻獣化身：かけらは技の絵の中で出す */}\n else if(ty==='q'){")
 R("if(sk&&(LFK[sk.id]||'')[0]==='q'){","if(sk&&(LFK[sk.id]||'')[0]==='x'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.25,.8);if(Math.random()<.25)btClaw(stage(x,y,1),t,x,y,(cr?46:32)+t*1.5,Math.random()<.5?.7:2.44,0,3,.1,.34);return}if(sk&&(LFK[sk.id]||'')[0]==='q'){")
+
+# v243 大きく出す機体の武器・けものの頭は、細かいドットで描く
+R("function pxNin(n,s,kq){const U=/^x([mljzv]","function pxNin(n,s,kq){const U=/^xr[wae]\\d/.test(n)?s>2?1.5:s>1.2?1.2:s>.5?1:.8:/^x([mljzv]")
+# v243 操機士：転職するほど速く長く飛ぶ。10次は時間の制限なし
+R("if(k==='fly'){p.flyT=s.dur+lv*.12;","if(k==='fly'){if(mcIs(p)&&p.flyT>0&&JOBS[p.job].tier>9){p.flyT=0;return true}p.flyT=mcIs(p)?mcFT(JOBS[p.job].tier,s.dur+lv*.12):s.dur+lv*.12;")
+R("if(p.flyT>0){p.flyT-=dt;if(p.rope||","if(p.flyT>0){p.flyT-=dt;const fq=mcOn(p)?mcFS[JOBS[p.job].tier]:1;if(mcIs(p)&&JOBS[p.job].tier>9&&pressed.jump&&p.flyT<p.flyM-.25){p.flyT=0;pressed.jump=0;p.dj=1;p.jh=-1}else if(p.rope||")
+R("p.vy=(keys.up?-300:keys.down?260:-18+Math.sin(p.flyT*7)*26)-GRAV*dt;const w=((keys.right?1:0)-(keys.left?1:0))*330;","p.vy=(keys.up?-300*Math.min(2,fq):keys.down?260*Math.min(2,fq):-18+Math.sin(p.flyT*7)*26)-GRAV*dt;const w=((keys.right?1:0)-(keys.left?1:0))*330*fq;")
+R("if(Math.random()<dt*14)stage(p.x,p.y,1).p({k:'feather'","if(!mcOn(p)&&Math.random()<dt*14)stage(p.x,p.y,1).p({k:'feather'")

@@ -8,7 +8,7 @@ const mcHB=()=>mcOn(P)?1:0;
 let mcSv=0;const MCTR=new WeakMap();
 function mcDraw(o){mcSv=0;if(!mcOn(o))return;const t=JOBS[o.job].tier,me=o===P,z=mcZ(t),d=o.dir||1,ps={};if(o.flyT>0)ps.fl=1;else if(me?!o.ground:o.pose==='jump')ps.up=1;else if(o.pose==='crouch'||o.pose==='crouchatk')ps.cr=1;else if(o.pose==='walk'||me&&Math.abs(o.vx)>8&&o.ground)ps.wk=1;
  if(me&&MCS.t<MCS.L){const k=MCS.t/MCS.L;delete ps.wk;if(MCS.a==='mfum'){ps.up=k<.4?1:undefined;ps.oy=k<.4?-64*z*Math.sin(k/.4*3.14):0;if(k>=.4){delete ps.up}}else if(MCS.a==='mhou'){ps.sh=1;ps.lean=-.12*Math.sin(k*3.14)}else if(MCS.a==='mten')ps.at=(k*4)%1;else{ps.at=k;if(/^m(nag|maw)$/.test(MCS.a)&&k<.86)ps.nw=1}if(ps.fl&&ps.at!==undefined)delete ps.at}else if(!me&&(o.pose==='attack'||o.pose==='crouchatk'))ps.at=(performance.now()/420)%1;
- if(me&&P.inv>0&&!(P.god>0))cx.globalAlpha=Math.floor(P.inv*14)%2?.55:1;ps.tn=me?520:150;ps.tr=MCTR.get(o)||(MCTR.set(o,[]),MCTR.get(o));mcBody(t,o.x,o.y+3,z,d,ps);cx.globalAlpha=1;mcSv=1}
+ if(me&&P.inv>0&&!(P.god>0))cx.globalAlpha=Math.floor(P.inv*14)%2?.55:1;ps.tn=me?950:220;ps.tr=MCTR.get(o)||(MCTR.set(o,[]),MCTR.get(o));mcBody(t,o.x,o.y+3,z,d,ps);cx.globalAlpha=1;mcSv=1}
 /* 移動 */
 const MCV={mec2c:1,mec3d:1,mec4d:1,mec5d:1};
 function mcMv(s,x0,y0,x1,y1,d,rem){const t=+/\d+/.exec(s.id)[0],g=MKC[t].g,C=stage(x0,y0,d,{rem});C.p({k:'smoke',c:['#d8d0c8',g[2]],n:16,x:x0,y:y0-8,w:70,v:[60,240],l:.55,s:1,grow:1}).s('firework',.22,.9).s('swing',.3,.7);if(s.mv==='fly'){C.sh(x0,y0,110,g[1]);return}if(s.mv==='leap'){C.sh(x0,y0,90,g[1]);if(rem)mcLand(s,x1,y1,d,rem,.4);return}

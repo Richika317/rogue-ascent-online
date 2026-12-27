@@ -1620,7 +1620,7 @@ R("if(sk&&(sk===INSK||","if(sk&&(LFK[sk.id]||'')[0]==='l'){const t=JOBS[P.job]?.
 
 # ===== v237 影刈士（盗賊の新しい2次職・大鎌で広く刈り、影を食べて回復する） =====
 R("/* ===== v236 遠灯師：どこまでもとどく光 ===== */","/* ===== v237 影刈士：大鎌 ===== */\nObject.assign(N8,{"+F('kam237.js').strip()+"});\n/* ===== v236 遠灯師：どこまでもとどく光 ===== */")
-R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('det244.js')+F('scy244.js')+F('motif237.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('det244.js')+F('dfx245.js')+F('scy244.js')+F('motif237.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
 R(" akari:{name:'アカリ',"," kurone:{name:'クロネ',role:'影刈士の師',hair:'#8a8098',hs:4,fc:3,col:'#241a30',cape:'#b01a3a',wpn:'ogama',wl:8,hi:'……あんたの影、うまそうだな。いや、食わねえよ。たぶん。',low:'まだ影がうすい。レベルが上がったら、また来な。',ok:'なら、この鎌を持ってみな。重いだろ。それ、今まで食った影の重さだ。'},\n akari:{name:'アカリ',")
 R("MAPS.archer_town.npcs.push(['akari',1300]);","MAPS.archer_town.npcs.push(['akari',1300]);MAPS.thief_town.npcs.push(['kurone',910]);")
 R("tom2:'tobi'}","tom2:'tobi',kam2:'karu'}")
@@ -1708,7 +1708,7 @@ R("if(sk&&(sk===KMSK||","if(sk&&(sk===SBSK||(LFK[sk.id]||'')[0]==='y')){const t=
 
 # ===== v239 巨腕士（戦士の新しい2次職・大きな機械の腕で、拳をためてなぐる） =====
 R("/* ===== v238 滑走士：滑る板 ===== */","/* ===== v239 巨腕士：大きな腕 ===== */\nObject.assign(N8,{"+F('kob239.js').strip()+"});\n/* ===== v238 滑走士：滑る板 ===== */")
-R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif239.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('arm245.js')+F('motif239.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
 R(" nagi:{name:'ナギ',"," gantetsu:{name:'ガンテツ',role:'巨腕士の師',hair:'#6a4a3a',hs:3,fc:3,col:'#5a3a2c',cape:'#e8824a',wpn:'kyowan',wl:8,hi:'おう、握手……はやめとくか。この腕だと、加減がむずかしくてな。',low:'その体じゃ、腕に持ち上げられちまう。レベルが上がったら、また来い。',ok:'よし、つけてみろ。重い？ 最初はみんなそう言う。そのうち、体のほうが軽く感じるぞ。'},\n nagi:{name:'ナギ',")
 R("MAPS.warrior_town.npcs.push(['nagi',600]);","MAPS.warrior_town.npcs.push(['nagi',600]);MAPS.warrior_town.npcs.push(['gantetsu',415]);")
 R("sbe2:'suba'}","sbe2:'suba',kob2:'kowa'}")
@@ -1855,7 +1855,7 @@ R("else if(ty==='q'){","else if(ty==='x'){/* 幻獣化身：かけらは技の�
 R("if(sk&&(LFK[sk.id]||'')[0]==='q'){","if(sk&&(LFK[sk.id]||'')[0]==='x'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.25,.8);if(Math.random()<.25)btClaw(stage(x,y,1),t,x,y,(cr?46:32)+t*1.5,Math.random()<.5?.7:2.44,0,3,.1,.34);return}if(sk&&(LFK[sk.id]||'')[0]==='q'){")
 
 # v243 大きく出す機体の武器・けものの頭は、細かいドットで描く
-R("function pxNin(n,s,kq){const U=/^x([mljzv]","function pxNin(n,s,kq){const U=/^xr[wae]\\d/.test(n)?s>2?1.5:s>1.2?1.2:s>.5?1:.8:/^x([mljzv]")
+R("function pxNin(n,s,kq){const U=/^x([mljzv]","function pxNin(n,s,kq){const U=/^(xr[wae]|xv)[\\dp]/.test(n)?s>2?1.5:s>1.2?1.2:s>.5?1:.8:/^x([mljzv]")
 # v243 操機士：転職するほど速く長く飛ぶ。10次は時間の制限なし
 R("if(k==='fly'){p.flyT=s.dur+lv*.12;","if(k==='fly'){if(mcIs(p)&&p.flyT>0&&JOBS[p.job].tier>9){p.flyT=0;return true}p.flyT=mcIs(p)?mcFT(JOBS[p.job].tier,s.dur+lv*.12):s.dur+lv*.12;")
 R("if(p.flyT>0){p.flyT-=dt;if(p.rope||","if(p.flyT>0){p.flyT-=dt;const fq=mcOn(p)?mcFS[JOBS[p.job].tier]:1;if(mcIs(p)&&JOBS[p.job].tier>9&&pressed.jump&&p.flyT<p.flyM-.25){p.flyT=0;pressed.jump=0;p.dj=1;p.jh=-1}else if(p.rope||")

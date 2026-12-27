@@ -21,7 +21,7 @@ function hoDraw(o,me,fr){const n=hoN(o);if(!n||o.hp<=0)return;const T=performanc
  if(!me||!fr)return;
  for(let i=0;i<n;i++){const b=HTB[i];if(!b||!(b.f>0)||OPT.fxMe<=0)continue;const c=HC[hoK(i)],u=b.f/.11,x=b.x+Math.cos(b.r)*9,y=b.y+Math.sin(b.r)*9;cx.save();cx.lineCap='round';for(const[w,q,a]of[[10,c[0],.34],[5.6,c[0],1],[2.4,'#ffffff',1]]){cx.globalAlpha=a*Math.min(1,u*2);cx.strokeStyle=q;cx.lineWidth=w*(.35+u*.65);cx.beginPath();cx.moveTo(x,y);cx.lineTo(b.ex,b.ey);cx.stroke()}cx.globalAlpha=1;cx.fillStyle='#ffffff';const z=Math.round(6*u)+2;cx.fillRect(x-z/2,y-z/2,z,z);cx.restore()}
  for(let i=0;i<n;i++){const b=HTB[i];if(b&&b.m)hoPut(hoK(i),b.x-(b.f>.06?Math.cos(b.r)*3:0),b.y,b.r,.42,1)}
- if(P.flyT>0){const t=JOBS[o.job].tier;for(const s of[-1,1]){hoPut(t,o.x+s*19,o.y+11+Math.sin(T*9+s)*1.5,w,1.05,1);cx.save();cx.fillStyle=HC[t][0];const z=8+Math.random()*12;cx.fillRect(o.x+s*19-3,o.y+22,6,z);cx.fillStyle='#ffffff';cx.fillRect(o.x+s*19-1,o.y+22,2,z*.6);cx.restore()}}}
+ if(P.flyT>0){const t=JOBS[o.job].tier;for(const s of[-1,1]){hoPut(t,o.x+s*19,o.y+11+Math.sin(T*9+s)*1.5,w,1.05,1);cx.save();DT.flm(o.x+s*19,o.y+21,0,1,4.5,16+Math.random()*10,[[1.1,HC[t][2]],[.9,HC[t][0]],[.55,HC[t][1]],[.28,'#ffffff']]);cx.restore()}}}
 /* 移動：砲をうしろへうって、反動で飛ぶ */
 const HOM={hou2f:1,hou4d:1,hou5d:1};
 function hoMv(s,x0,y0,x1,y1,d,rem){const t=+/\d+/.exec(s.id)[0],p=HC[t],C=stage(x0,y0,d,{rem});if(s.mv==='fly'){C.p({k:'spark',c:[p[0],p[1]],n:18,x:x0,y:y0,w:60,a:[-2.6,-.5],v:[80,320],l:.5}).sh(x0,y0,84,p[0]).s('wind',.6,1.3).s('ping',.4,1.4);return}

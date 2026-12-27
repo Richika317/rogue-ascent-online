@@ -43,4 +43,4 @@ function build(fm,ps,f){if(!hi){hi=mk(KW*KS,KH*KS);md=mk(W1,H1)}const o=X,C=CK[f
  const c=mk(W1,H1);c.getContext('2d').putImageData(im,0,0);return c}
 function draw(x,y,dir,ps,walkT,at,fm,alpha,ol){const t=performance.now()/1000;let f=0;if(ps==='walk')f=Math.floor(walkT*11/6.283*8)%8;else if(ps==='attack'||ps==='crouchatk')f=at!=null?Math.max(0,Math.min(3,Math.floor((1-at/.24)*4))):Math.floor(t*14)%4;else if(ps==='stand')f=Math.floor(t*4.500)%6;else if(ps==='climb')f=Math.floor(y/16)&1;else if(ps==='jump')f=typeof P==='object'&&P&&P.vy>60?1:0;if(!(f>=0))f=0;
  const K=fm+ps+f;let s=cache.get(K);if(!s){s=build(fm,ps,f);cache.set(K,s)}cx.save();{const z=cx.canvas===cv?cv.height/VH:1;cx.translate(Math.round(x*z)/z,Math.round(y*z)/z)}cx.globalAlpha*=alpha;E(0,0,17,4,'rgba(30,20,40,.3)',null);cx.scale(dir,1);cx.imageSmoothingEnabled=false;if(ol)cx.drawImage(olCv(s,ol),-KX,-KY,KW,KH);cx.drawImage(s,-KX,-KY,KW,KH);cx.restore();return true}
-return{draw,build,CK}})();
+return{draw,build,CK,pose}})();

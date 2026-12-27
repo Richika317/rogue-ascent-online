@@ -1436,7 +1436,7 @@ R("tsu:'lance',kyo:'slash',","tsu:'lance',kyo:'slash',hou:'lance',")
 R("const DOTI=/^(nin|nui|uta|mas|tsu|kyo)\\d/","const DOTI=/^(nin|nui|uta|mas|tsu|kyo|hou)\\d/")
 R("const PXN={","const PXN={xh2:1,xh3:1,xh4:1,xh5:1,xh6:1,xh7:1,xh8:1,xh9:1,xh10:1,xha2:1,xhb2:1,xhc2:1,xhd2:1,xhe2:1,xhn2:1,xhu2:1,xha3:1,xhb3:1,xhc3:1,xhd3:1,xhe3:1,xhn3:1,xhu3:1,xha4:1,xhb4:1,xhc4:1,xhd4:1,xhe4:1,xhn4:1,xhu4:1,xha5:1,xhb5:1,xhc5:1,xhd5:1,xhe5:1,xhn5:1,xhu5:1,xha6:1,xhb6:1,xhc6:1,xhd6:1,xhe6:1,xhn6:1,xhu6:1,xha7:1,xhb7:1,xhc7:1,xhd7:1,xhe7:1,xhn7:1,xhu7:1,xha8:1,xhb8:1,xhc8:1,xhd8:1,xhe8:1,xhn8:1,xhu8:1,xha9:1,xhb9:1,xhc9:1,xhd9:1,xhe9:1,xhn9:1,xhu9:1,xha10:1,xhb10:1,xhc10:1,xhd10:1,xhe10:1,xhn10:1,xhu10:1,xhmis:1,xhgat:1,xheye:1,xhgear:1,xhsig:1,xhjet:1,")
 # 機体：いつもロボの姿
-R("return{draw,cache,build,icon,wcv,MSF,KN}})();",F('robo231.js')+"return{draw,cache,build,icon,wcv,MSF,KN,RB}})();")
+R("return{draw,cache,build,icon,wcv,MSF,KN}})();",F('robo231.js')+"return{draw,cache,build,icon,wcv,MSF,KN,RB,olCv}})();")
 R("return DOT.KN.draw(x,y,dir,pose,walkT,lk.at,lk.tf-1,","return DOT[lk.tf>10?'RB':'KN'].draw(x,y,dir,pose,walkT,lk.at,lk.tf>10?lk.tf-11:lk.tf-1,")
 R("return ev.tf?tfLook(L0,tfForm(job)):L0}","return lineage(job)[2]==='hou2'?hoLook(L0,JOBS[job].tier):ev.tf?tfLook(L0,tfForm(job)):L0}")
 R("function tfLook(l,f){","""function hoLook(l,t){const[m,k,g]=DOT.RB.CK[t-2]||DOT.RB.CK[0];return Object.assign(l,{tf:t+9,cs:0,col:m,cape:k,gl:g,ear:0})}
@@ -1759,7 +1759,7 @@ R("if(sk&&(sk===SBSK||","if(sk&&(LFK[sk.id]||'')[0]==='w'){const t=JOBS[P.job]?.
 
 # ===== v240 操機士（魔法使いの新しい2次職・大きな人型ロボに乗る） =====
 R("/* ===== v239 巨腕士：大きな腕 ===== */","/* ===== v240 操機士：大きなロボ ===== */\nObject.assign(N8,{"+F('mec240.js').strip()+"});\n/* ===== v239 巨腕士：大きな腕 ===== */")
-R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('mech240.js')+F('motif240.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('mech240.js')+F('robo247.js')+F('motif240.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
 R(" gantetsu:{name:'ガンテツ',"," donna:{name:'ドンナ',role:'操機士の師',hair:'#c86a3a',hs:4,fc:2,col:'#3a5a7a',cape:'#8ab868',wpn:'soujuu',wl:8,hi:'しーっ。今、この子がやっと寝たとこなの。……機体の話よ？',low:'操縦席の椅子、まだ足がとどかないみたい。レベルが上がったら、もう一度すわってみて。',ok:'はい、これがかぎ。乗ったら、まず「よろしく」って言うこと。いい子だから、ちゃんと聞いてるの。'},\n gantetsu:{name:'ガンテツ',")
 R("MAPS.warrior_town.npcs.push(['gantetsu',415]);","MAPS.warrior_town.npcs.push(['gantetsu',415]);MAPS.mage_town.npcs.push(['donna',895]);")
 R("kob2:'kowa'}","kob2:'kowa',mec2:'sosu'}")
@@ -1855,7 +1855,7 @@ R("else if(ty==='q'){","else if(ty==='x'){/* 幻獣化身：かけらは技の�
 R("if(sk&&(LFK[sk.id]||'')[0]==='q'){","if(sk&&(LFK[sk.id]||'')[0]==='x'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.25,.8);if(Math.random()<.25)btClaw(stage(x,y,1),t,x,y,(cr?46:32)+t*1.5,Math.random()<.5?.7:2.44,0,3,.1,.34);return}if(sk&&(LFK[sk.id]||'')[0]==='q'){")
 
 # v243 大きく出す機体の武器・けものの頭は、細かいドットで描く
-R("function pxNin(n,s,kq){const U=/^x([mljzv]","function pxNin(n,s,kq){const U=/^(xr[wae]|xv|xm)[\\dp]/.test(n)?s>2?1.5:s>1.2?1.2:s>.5?1:.8:/^x([mljzv]")
+R("function pxNin(n,s,kq){const U=/^x([mljzv]","function pxNin(n,s,kq){const U=/^(xr[wae]|xv|xm|xh)[\\dpmg]/.test(n)?s>2?1.5:s>1.2?1.2:s>.5?1:.8:/^x([mljzv]")
 # v243 操機士：転職するほど速く長く飛ぶ。10次は時間の制限なし
 R("if(k==='fly'){p.flyT=s.dur+lv*.12;","if(k==='fly'){if(mcIs(p)&&p.flyT>0&&JOBS[p.job].tier>9){p.flyT=0;return true}p.flyT=mcIs(p)?mcFT(JOBS[p.job].tier,s.dur+lv*.12):s.dur+lv*.12;")
 R("if(p.flyT>0){p.flyT-=dt;if(p.rope||","if(p.flyT>0){p.flyT-=dt;const fq=mcOn(p)?mcFS[JOBS[p.job].tier]:1;if(mcIs(p)&&JOBS[p.job].tier>9&&pressed.jump&&p.flyT<p.flyM-.25){p.flyT=0;pressed.jump=0;p.dj=1;p.jh=-1}else if(p.rope||")

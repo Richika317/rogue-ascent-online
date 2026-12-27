@@ -1808,3 +1808,48 @@ R("const pBox=()=>({l:P.x-10,r:P.x+10,t:P.y-(P.crouch?32:P.sit?40:60),b:P.y-2});
 R("const inside=p.x+10>l&&p.x-10<r&&p.y>t.y0&&p.y-60<t.y1&&","const inside=p.x+(mcOn(p)?36:10)>l&&p.x-(mcOn(p)?36:10)<r&&p.y>t.y0&&p.y-(mcOn(p)&&!p.crouch?158:60)<t.y1&&")
 R("if(Math.hypot(P.x-o.x,P.y-32-o.y)<26&&","if((Math.hypot(P.x-o.x,P.y-32-o.y)<26||mcOn(P)&&!P.crouch&&Math.abs(P.x-o.x)<42&&o.y>P.y-172&&o.y<P.y)&&")
 R("popText(p.x,p.y-104,sk.name,'#ffe9a8',15,1);","popText(p.x,p.y-(mcOn(p)?222:104),sk.name,'#ffe9a8',15,1);")
+# ===== v241 幻獣化身（戦士の新しい2次職・けものに変身して、四つ足で駆ける） =====
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('beast241.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("const PXN={","const PXN={xrg2:1,xri2:1,xrj2:1,xrl2:1,xrm2:1,xrc2:1,xro2:1,xrn2:1,xrx2:1,xrv2:1,xra2:1,xre2:1,xrg3:1,xri3:1,xrj3:1,xrl3:1,xrm3:1,xrc3:1,xro3:1,xrn3:1,xrx3:1,xrv3:1,xra3:1,xre3:1,xrg4:1,xri4:1,xrj4:1,xrl4:1,xrm4:1,xrc4:1,xro4:1,xrn4:1,xrx4:1,xrv4:1,xra4:1,xre4:1,xrg5:1,xri5:1,xrj5:1,xrl5:1,xrm5:1,xrc5:1,xro5:1,xrn5:1,xrx5:1,xrv5:1,xra5:1,xre5:1,xrg6:1,xri6:1,xrj6:1,xrl6:1,xrm6:1,xrc6:1,xro6:1,xrn6:1,xrx6:1,xrv6:1,xra6:1,xre6:1,xrg7:1,xri7:1,xrj7:1,xrl7:1,xrm7:1,xrc7:1,xro7:1,xrn7:1,xrx7:1,xrv7:1,xra7:1,xre7:1,xrg8:1,xri8:1,xrj8:1,xrl8:1,xrm8:1,xrc8:1,xro8:1,xrn8:1,xrx8:1,xrv8:1,xra8:1,xre8:1,xrg9:1,xri9:1,xrj9:1,xrl9:1,xrm9:1,xrc9:1,xro9:1,xrn9:1,xrx9:1,xrv9:1,xra9:1,xre9:1,xrg10:1,xri10:1,xrj10:1,xrl10:1,xrm10:1,xrc10:1,xro10:1,xrn10:1,xrx10:1,xrv10:1,xra10:1,xre10:1,xrya2:1,xryb2:1,xryc2:1,xryd2:1,xrye2:1,xryu2:1,xrya3:1,xryb3:1,xryc3:1,xryd3:1,xrye3:1,xryu3:1,xrya4:1,xryb4:1,xryc4:1,xryd4:1,xrye4:1,xryu4:1,xrya5:1,xryb5:1,xryc5:1,xryd5:1,xrye5:1,xryu5:1,xrya6:1,xryb6:1,xryc6:1,xryd6:1,xrye6:1,xryu6:1,xrya7:1,xryb7:1,xryc7:1,xryd7:1,xrye7:1,xryu7:1,xrya8:1,xryb8:1,xryc8:1,xryd8:1,xrye8:1,xryu8:1,xrya9:1,xryb9:1,xryc9:1,xryd9:1,xrye9:1,xryu9:1,xrya10:1,xryb10:1,xryc10:1,xryd10:1,xrye10:1,xryu10:1,xrymv:1,xryfur:1,xrydod:1,xryhow:1,")
+R("/* ===== v240 操機士：大きなロボ ===== */","/* ===== v241 幻獣化身：けもの ===== */\nObject.assign(N8,{"+F('juu241.js').strip()+"});\n/* ===== v240 操機士：大きなロボ ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif241.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R(" donna:{name:'ドンナ',"," hakuro:{name:'ハクロ',role:'幻獣化身の師',hair:'#c8d4e8',hs:3,fc:3,col:'#4a5a88',cape:'#8ab4f0',wpn:'juuso',wl:8,hi:'……足音で分かったよ。きみ、けさ、焼き魚を食べたね。',low:'けものは、まだきみのにおいを知らない。レベルが上がったら、また来て。',ok:'目をとじて、ひと息。……うん、しっぽが出た。だいじょうぶ、町ではちゃんと人にもどるから。'},\n donna:{name:'ドンナ',")
+R("MAPS.mage_town.npcs.push(['donna',895]);","MAPS.mage_town.npcs.push(['donna',895]);MAPS.warrior_town.npcs.push(['hakuro',1170]);")
+R("mec2:'sosu'}","mec2:'sosu',juu2:'kemo'}")
+R("mec2:'操機'}","mec2:'操機',juu2:'幻獣'}")
+R("const CPT2={","const CPT2={juu2:{head:'狼頭巾',body:'毛皮の胴着',bottom:'毛皮袴',shoes:'けもの靴',glove:'爪手袋',sub:'きば笛',cape:'毛皮外とう',shoulder:'けもの肩',belt:'きば帯'},")
+RA("soujuu:'操縦桿'}","soujuu:'操縦桿',juuso:'獣爪'}")
+R("soujuu:[-24,46]}[w]","soujuu:[-24,46],juuso:[-25,48]}[w]")
+R("kyowan|soujuu/","kyowan|soujuu|juuso/")
+R("w==='kyowan'||w==='soujuu';","w==='kyowan'||w==='soujuu'||w==='juuso';")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear241.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear241.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("sosu:['pants','boot2'],","sosu:['pants','boot2'],kemo:['pants','boot2'],")
+R("tom|kam|sbe|kob|mec)2$/","tom|kam|sbe|kob|mec|juu)2$/")
+R("'kob2','mec2'].includes(E.hj)","'kob2','mec2','juu2'].includes(E.hj)")
+R("soujuu(t,n){return W.staff(t,n)},","soujuu(t,n){return W.staff(t,n)},juuso(t,n){return W.fist(t,n)},")
+R("kob:'slash',mec:'star',","kob:'slash',mec:'star',juu:'slash',")
+R("tom|kam|sbe|kob|mec)\\d/","tom|kam|sbe|kob|mec|juu)\\d/")
+R("mec2:{cd:1.35,mv:.98,","""juu2:{cd:.92,mv:1.18,hu:1,bo:1,st:[4,5,4,4,5,2],g:'けものに変身して戦う。走る時は四つ足で、とても速い。技と技の間が短く、休まず引きさく',b:'守りはうすめ。遠くの敵にはとどきにくい',s:['野生','技を10回出すと、6秒間「野生」になる。体から光がふき出し、つぎの技までの時間が24%短くなる。町の中と、ロープを登る時は、人の姿にもどる。']},
+mec2:{cd:1.35,mv:.98,""")
+R("case'mec2':v*=","case'juu2':v*=(m.d.boss?[1,1,.78,.79,.8,.76,.79,.8,.82,.84,.87]:[1,1,1,1,1,1,1,1,1,1,1])[JOBS[p.job].tier];break;\n case'mec2':v*=")
+R("/* 操機士：機体で跳ぶ・突っこむ。","""/* 幻獣化身：四つ足で駆けぬける。4次からは空も駆ける */
+mvAs('juu2f','beastride',{dist:330,cd:.6,h:100,tip:'四つ足で、まっすぐ駆けぬける。通った敵を爪で引きさく。空中でも使える。'});mvAs('juu3g','beastride',{dist:400,cd:.55,h:110,n:12,tip:'炎をまとって、もっと遠くまで駆けぬける。通った敵を爪で引きさく。空中でも使える。'});mvAs('juu4d','flygear',{dur:3,cd:1.8,tip:'しばらくの間、空を駆ける。駆けながら技も使える。'+Z});mvAs('juu5d','jetwing',{dur:3.9,cd:1.6,tip:'長い間、空を自由に駆けまわる。駆けながら技も使える。'+Z});
+/* 操機士：機体で跳ぶ・突っこむ。""")
+R("let selSlot=0;","""/* v241 幻獣化身：近めの範囲を、すばやく何度も */
+{const UR={juu2a:[235,45],juu2b:[205,205],juu3a:[265,50],juu3b:[235,235],juu3c:[340,0],juu4a:[300,60],juu4b:[265,265],juu4c:[290,290],juu5a:[320,0],juu5b:[420,0],juu5c:[330,330],juu6a:[350,0],juu6b:[375,375],juu7a:[380,0],juu7b:[470,400],juu8a:[410,0],juu8b:[470,470],juu9a:[440,0],juu9b:[525,525],juu10a:[470,0],juu10b:[590,590]},UH={2:195,3:218,4:242,5:268,6:294,7:320,8:348,9:378,10:412},TM={btsu:.08,bhoe:.12,btob:.18,bkak:.1,bten:.08};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],an=SK7[k].an;s.r=UR[k][0];s.bk=UR[k][1];if(!s.bk)delete s.bk;s.h=UH[T];s.t='zone';for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<4){s.m=+(s.m*(s.hits||1)/4).toFixed(5);s.hits=4}if(an==='bten'){const c=.95;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}else if(s.n<8||!s.n)s.n=8+T;KYD[k]=TM[an]-.06}
+ for(const[k,r]of[['juu4e',560],['juu5e',580],['juu6c',600],['juu7c',620],['juu8c',640],['juu9c',660],['juu10c',720]]){const s=SK[k];s.r=r;if(s.bk||s.t==='zone')s.bk=r;s.h=Math.max(s.h,440)}
+ const done=new Set();for(const j of lineage('juu10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=165;b.h=110;b.n=3;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_juu'}}
+let selSlot=0;""")
+R("kbSet(id,s);mcAct(id);\n","kbSet(id,s);mcAct(id);btAct(id);\n")
+R("/* ===== v240 操機士：大きなロボに乗る ===== */",F('blade241.js')+"/* ===== v240 操機士：大きなロボに乗る ===== */")
+R("if(MCV[s.id])return mcMv(","if(BTV[s.id])return btMv(s,x0,y0,x1,y1,d,rem);if(MCV[s.id])return mcMv(")
+R("kbTick(dt);mcTick(dt);","kbTick(dt);mcTick(dt);btTick(dt);")
+R("mcDraw(P),mcSv||swTilt(","btDraw(P),btSv||mcDraw(P),btSv||mcSv||swTilt(")
+R("mcDraw(o),mcSv||swTilt(","btDraw(o),btSv||mcDraw(o),btSv||mcSv||swTilt(")
+R("popText(p.x,p.y-(mcOn(p)?222:104)","popText(p.x,p.y-(mcOn(p)?222:btOn(p)?172:104)")
+R("p.cd[id]=sk.cd;p.actT=","p.cd[id]=sk.cd*btCd(id);p.actT=")
+R("mec2:'q'}","mec2:'q',juu2:'x'}")
+R("else if(ty==='q'){","else if(ty==='x'){/* 幻獣化身：かけらは技の絵の中で出す */}\n else if(ty==='q'){")
+R("if(sk&&(LFK[sk.id]||'')[0]==='q'){","if(sk&&(LFK[sk.id]||'')[0]==='x'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.25,.8);if(Math.random()<.25)btClaw(stage(x,y,1),t,x,y,(cr?46:32)+t*1.5,Math.random()<.5?.7:2.44,0,3,.1,.34);return}if(sk&&(LFK[sk.id]||'')[0]==='q'){")

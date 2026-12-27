@@ -1,4 +1,4 @@
-# ローグ・アセント オンライン 引き継ぎ書（v241 時点・2026-12-27）
+# ローグ・アセント オンライン 引き継ぎ書（v242 時点・2026-12-27）
 
 ブラウザで遊ぶ横スクロールMMO。りちかさん（リポジトリの持ち主）が作っていて、Claude が開発を手伝っている。
 この文書は、次に担当する Claude のためのもの。**最初に全部読んでから始めること。**
@@ -80,7 +80,7 @@ index.html は手で書かず、次の順で作る：
 
 ## 4. 版を上げる手順
 1. 変更して `bash /tmp/mk130.sh`
-2. `/tmp/mk130.sh` の `'v241'` と `ra-online/version.json`（改行なし）を次の版に。patch142.js の PNOTE 先頭に追記。もう一度作る
+2. `/tmp/mk130.sh` の `'v242'` と `ra-online/version.json`（改行なし）を次の版に。patch142.js の PNOTE 先頭に追記。もう一度作る
 3. 確認：`python3 /tmp/bugs.py`（正常は `6  []` と `7 [82, []] []`）＋バランス＋範囲
 4. `cd /home/claude/audit; timeout 170 /home/claude/gh/deploy.sh "v235 説明" </dev/null`
 5. `git -C /home/claude/rogue-ascent-online fetch -q; git -C /home/claude/rogue-ascent-online show origin/main:version.json` で版を確認
@@ -201,7 +201,7 @@ v213 人形使い／v214 当たる音／v215 吟遊詩人／v216 魔装士／v21
 - 巨刃士の「大剣のり」の足もとの剣は、自分の画面だけに出る（ほかの人からは見えない）
 - りちかさんは、機械・乗り物の絵は「かっこよさ」を大事にする。平たい一枚板の絵はダメ。芯・装甲・光る継ぎ目・砲身・炎を重ねて描く（motif231.js の `HDR` が手本）
 - 閃駆士は敵の所まで走って斬るので、rng2.py の「上が足りない」は問題なし（安全テストは krsafe.py）
-- 幻獣化身（id `juu`。`juu241/beast241/motif241/blade241/gear241/wear241.js`）：けものの体の部品は `beast241.js` の `PRT`、頭は `HD`、色は `BTC`、組み立ては `btBody(次数,x,y,大きさ,向き,姿)`（`wk`＝四つ足で走る、`fl`＝空を駆ける、`ro`＝ほえる、`at`＝つめ、`wi`＝野生）。技の絵の道具は `claw`（爪あと）`roar`（ほえた輪）`bite`（きば）`hit`。「野生」は `JW`（技10回で6秒、`btCd` で次の技までが0.76倍）。町・ロープ・死亡では人の姿。確認は `juupic.py`（姿の一覧）と `juuride.py`
+- 幻獣化身（id `juu`。`juu241/beast241/motif241/blade241/gear241/wear241.js`）：**いつも四つ足**（りちかさんの指示。二本足にしない）。絵は「もっと細かく」の指示で、部品つなぎをやめて `beast241.js` の `paint` で1枚に描く。`sprite` が細かいドット絵にして `BCH` にためる（姿と動きのコマごと）。頭は `HD`（犬・猫・鳥・鹿・竜の5つの形 `MZ`）、色は `BTC`、頭の位置と大きさは `HP`・`HZ`。描く道具は `lim`（筋肉のある太い線）`tuft`（毛先）`hair`（毛なみ）`glow`（光るもよう）。呼ぶのは `btBody(次数,x,y,大きさ,向き,姿)`（`wk`＝走る、`fl`＝空を駆ける、`ro`＝ほえる、`at`＝前足のつめ、`wi`＝野生。群れは `.5` で光を少なく）。技の道具は `claw` `roar` `bite` `hit`。「野生」は `JW`（技10回で6秒、`btCd` で0.76倍）。町・ロープ・死亡では人の姿。重さはほかの職業より約2割重い（v242で測定）。確認は `juupic.py` と `juuride.py`
 - 操機士（`mec240/mech240/motif240/blade240/gear240/wear240.js`）：機体の部品は `mech240.js` の `PRT`＋次数ごとの `PXT`、色は `MKC`、武器は `WPM`、組み立ては `mcBody(次数,x,y,大きさ,向き,姿)`。描くのは `mcDraw`（町・ロープ・死亡では降りる）。当たる大きさは `pBox`・敵の体当たり（`inside`）・弾の3か所を `mcOn(P)` で広げている（しゃがむと低い）。りちかさんの指示は「ほそくてするどい、光の粒を出すスタイリッシュな機体の雰囲気」。ほかの作品の機体に似せず、オリジナルの形で。確認は `mecpic.py dbg.html`（姿の一覧）と `mecride.py`
 - 巨腕士（`kob239/motif239/blade239/gear239/wear239.js`）：腕の絵は `AMR`＋次数ごとの `AMX`、衝撃は `boom`＋`IMP`、体の両わきの腕は `kbDraw`、ためるのは `kbHold`→`kbTick`→`kbSet`（`keys['sk:'+id]` が押されている間だけ。マクロは8回ごとに自動で最大）。`KBL`＝いまのため段階（0〜3）。確認は `kobride.py`
 - 滑走士（`sbe238/motif238/blade238/gear238/wear238.js`）：噴き上がる柱9種は `FT`、出すのは `zCol`、板の絵は `BD`、滑る動きは `sbRun`（歩く速さの代わり。updatePlayer の `p.vx=` の行）、跡の攻撃は `sbTick`。上の足場まで当たるので狩りが強くなりやすく、当たる数 n でおさえている。確認は `sberide.py`

@@ -1810,7 +1810,7 @@ R("if(Math.hypot(P.x-o.x,P.y-32-o.y)<26&&","if((Math.hypot(P.x-o.x,P.y-32-o.y)<2
 R("popText(p.x,p.y-104,sk.name,'#ffe9a8',15,1);","popText(p.x,p.y-(mcOn(p)?222:104),sk.name,'#ffe9a8',15,1);")
 # ===== v241 幻獣化身（戦士の新しい2次職・けものに変身して、四つ足で駆ける） =====
 R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('beast241.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
-R("const PXN={","const PXN={xrg2:1,xri2:1,xrj2:1,xrl2:1,xrm2:1,xrc2:1,xro2:1,xrn2:1,xrx2:1,xrv2:1,xra2:1,xre2:1,xrg3:1,xri3:1,xrj3:1,xrl3:1,xrm3:1,xrc3:1,xro3:1,xrn3:1,xrx3:1,xrv3:1,xra3:1,xre3:1,xrg4:1,xri4:1,xrj4:1,xrl4:1,xrm4:1,xrc4:1,xro4:1,xrn4:1,xrx4:1,xrv4:1,xra4:1,xre4:1,xrg5:1,xri5:1,xrj5:1,xrl5:1,xrm5:1,xrc5:1,xro5:1,xrn5:1,xrx5:1,xrv5:1,xra5:1,xre5:1,xrg6:1,xri6:1,xrj6:1,xrl6:1,xrm6:1,xrc6:1,xro6:1,xrn6:1,xrx6:1,xrv6:1,xra6:1,xre6:1,xrg7:1,xri7:1,xrj7:1,xrl7:1,xrm7:1,xrc7:1,xro7:1,xrn7:1,xrx7:1,xrv7:1,xra7:1,xre7:1,xrg8:1,xri8:1,xrj8:1,xrl8:1,xrm8:1,xrc8:1,xro8:1,xrn8:1,xrx8:1,xrv8:1,xra8:1,xre8:1,xrg9:1,xri9:1,xrj9:1,xrl9:1,xrm9:1,xrc9:1,xro9:1,xrn9:1,xrx9:1,xrv9:1,xra9:1,xre9:1,xrg10:1,xri10:1,xrj10:1,xrl10:1,xrm10:1,xrc10:1,xro10:1,xrn10:1,xrx10:1,xrv10:1,xra10:1,xre10:1,xrya2:1,xryb2:1,xryc2:1,xryd2:1,xrye2:1,xryu2:1,xrya3:1,xryb3:1,xryc3:1,xryd3:1,xrye3:1,xryu3:1,xrya4:1,xryb4:1,xryc4:1,xryd4:1,xrye4:1,xryu4:1,xrya5:1,xryb5:1,xryc5:1,xryd5:1,xrye5:1,xryu5:1,xrya6:1,xryb6:1,xryc6:1,xryd6:1,xrye6:1,xryu6:1,xrya7:1,xryb7:1,xryc7:1,xryd7:1,xrye7:1,xryu7:1,xrya8:1,xryb8:1,xryc8:1,xryd8:1,xrye8:1,xryu8:1,xrya9:1,xryb9:1,xryc9:1,xryd9:1,xrye9:1,xryu9:1,xrya10:1,xryb10:1,xryc10:1,xryd10:1,xrye10:1,xryu10:1,xrymv:1,xryfur:1,xrydod:1,xryhow:1,")
+R("const PXN={","const PXN={xrr2:1,xrr3:1,xrr4:1,xrr5:1,xrr6:1,xrr7:1,xrr8:1,xrr9:1,xrr10:1,xrg2:1,xri2:1,xrj2:1,xrl2:1,xrm2:1,xrc2:1,xro2:1,xrn2:1,xrx2:1,xrv2:1,xra2:1,xre2:1,xrg3:1,xri3:1,xrj3:1,xrl3:1,xrm3:1,xrc3:1,xro3:1,xrn3:1,xrx3:1,xrv3:1,xra3:1,xre3:1,xrg4:1,xri4:1,xrj4:1,xrl4:1,xrm4:1,xrc4:1,xro4:1,xrn4:1,xrx4:1,xrv4:1,xra4:1,xre4:1,xrg5:1,xri5:1,xrj5:1,xrl5:1,xrm5:1,xrc5:1,xro5:1,xrn5:1,xrx5:1,xrv5:1,xra5:1,xre5:1,xrg6:1,xri6:1,xrj6:1,xrl6:1,xrm6:1,xrc6:1,xro6:1,xrn6:1,xrx6:1,xrv6:1,xra6:1,xre6:1,xrg7:1,xri7:1,xrj7:1,xrl7:1,xrm7:1,xrc7:1,xro7:1,xrn7:1,xrx7:1,xrv7:1,xra7:1,xre7:1,xrg8:1,xri8:1,xrj8:1,xrl8:1,xrm8:1,xrc8:1,xro8:1,xrn8:1,xrx8:1,xrv8:1,xra8:1,xre8:1,xrg9:1,xri9:1,xrj9:1,xrl9:1,xrm9:1,xrc9:1,xro9:1,xrn9:1,xrx9:1,xrv9:1,xra9:1,xre9:1,xrg10:1,xri10:1,xrj10:1,xrl10:1,xrm10:1,xrc10:1,xro10:1,xrn10:1,xrx10:1,xrv10:1,xra10:1,xre10:1,xrya2:1,xryb2:1,xryc2:1,xryd2:1,xrye2:1,xryu2:1,xrya3:1,xryb3:1,xryc3:1,xryd3:1,xrye3:1,xryu3:1,xrya4:1,xryb4:1,xryc4:1,xryd4:1,xrye4:1,xryu4:1,xrya5:1,xryb5:1,xryc5:1,xryd5:1,xrye5:1,xryu5:1,xrya6:1,xryb6:1,xryc6:1,xryd6:1,xrye6:1,xryu6:1,xrya7:1,xryb7:1,xryc7:1,xryd7:1,xrye7:1,xryu7:1,xrya8:1,xryb8:1,xryc8:1,xryd8:1,xrye8:1,xryu8:1,xrya9:1,xryb9:1,xryc9:1,xryd9:1,xrye9:1,xryu9:1,xrya10:1,xryb10:1,xryc10:1,xryd10:1,xrye10:1,xryu10:1,xrymv:1,xryfur:1,xrydod:1,xryhow:1,")
 R("/* ===== v240 操機士：大きなロボ ===== */","/* ===== v241 幻獣化身：けもの ===== */\nObject.assign(N8,{"+F('juu241.js').strip()+"});\n/* ===== v240 操機士：大きなロボ ===== */")
 R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif241.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
 R(" donna:{name:'ドンナ',"," hakuro:{name:'ハクロ',role:'幻獣化身の師',hair:'#c8d4e8',hs:3,fc:3,col:'#4a5a88',cape:'#8ab4f0',wpn:'juuso',wl:8,hi:'……足音で分かったよ。きみ、けさ、焼き魚を食べたね。',low:'けものは、まだきみのにおいを知らない。レベルが上がったら、また来て。',ok:'目をとじて、ひと息。……うん、しっぽが出た。だいじょうぶ、町ではちゃんと人にもどるから。'},\n donna:{name:'ドンナ',")
@@ -1830,7 +1830,7 @@ R("'kob2','mec2'].includes(E.hj)","'kob2','mec2','juu2'].includes(E.hj)")
 R("soujuu(t,n){return W.staff(t,n)},","soujuu(t,n){return W.staff(t,n)},juuso(t,n){return W.fist(t,n)},")
 R("kob:'slash',mec:'star',","kob:'slash',mec:'star',juu:'slash',")
 R("tom|kam|sbe|kob|mec)\\d/","tom|kam|sbe|kob|mec|juu)\\d/")
-R("mec2:{cd:1.35,mv:.98,","""juu2:{cd:.92,mv:1.18,hu:1,bo:1,st:[4,5,4,4,5,2],g:'けものに変身して戦う。走る時は四つ足で、とても速い。技と技の間が短く、休まず引きさく',b:'守りはうすめ。遠くの敵にはとどきにくい',s:['野生','技を10回出すと、6秒間「野生」になる。体から光がふき出し、つぎの技までの時間が24%短くなる。町の中と、ロープを登る時は、人の姿にもどる。']},
+R("mec2:{cd:1.35,mv:.98,","""juu2:{cd:.92,mv:1.18,hu:1,bo:1,st:[4,5,4,4,5,2],g:'けものに変身して戦う。いつも四つ足で、足がとても速い。技と技の間が短く、休まず引きさく',b:'守りはうすめ。遠くの敵にはとどきにくい',s:['野生','技を10回出すと、6秒間「野生」になる。体から光がふき出し、つぎの技までの時間が24%短くなる。町の中と、ロープを登る時は、人の姿にもどる。']},
 mec2:{cd:1.35,mv:.98,""")
 R("case'mec2':v*=","case'juu2':v*=(m.d.boss?[1,1,.78,.79,.8,.76,.79,.8,.82,.84,.87]:[1,1,1,1,1,1,1,1,1,1,1])[JOBS[p.job].tier];break;\n case'mec2':v*=")
 R("/* 操機士：機体で跳ぶ・突っこむ。","""/* 幻獣化身：四つ足で駆けぬける。4次からは空も駆ける */
@@ -1848,7 +1848,7 @@ R("if(MCV[s.id])return mcMv(","if(BTV[s.id])return btMv(s,x0,y0,x1,y1,d,rem);if(
 R("kbTick(dt);mcTick(dt);","kbTick(dt);mcTick(dt);btTick(dt);")
 R("mcDraw(P),mcSv||swTilt(","btDraw(P),btSv||mcDraw(P),btSv||mcSv||swTilt(")
 R("mcDraw(o),mcSv||swTilt(","btDraw(o),btSv||mcDraw(o),btSv||mcSv||swTilt(")
-R("popText(p.x,p.y-(mcOn(p)?222:104)","popText(p.x,p.y-(mcOn(p)?222:btOn(p)?172:104)")
+R("popText(p.x,p.y-(mcOn(p)?222:104)","popText(p.x,p.y-(mcOn(p)?222:btOn(p)?146:104)")
 R("p.cd[id]=sk.cd;p.actT=","p.cd[id]=sk.cd*btCd(id);p.actT=")
 R("mec2:'q'}","mec2:'q',juu2:'x'}")
 R("else if(ty==='q'){","else if(ty==='x'){/* 幻獣化身：かけらは技の絵の中で出す */}\n else if(ty==='q'){")

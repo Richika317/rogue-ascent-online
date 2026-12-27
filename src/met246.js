@@ -27,6 +27,7 @@ globalThis.metBake=t=>{let g=BAKE.get(t);if(g)return g;const K=KIND[t],n=SZ,s=K.
   const e=em[k];if(e>.04){const q=ramp(K.em,Math.pow(e,.8)),f=cl(e*2.4);c=c.map((u,m)=>u+(q[m]-u)*f)}else if(K.em){/* ひびのまわりの照り返し */let m=0;for(const[a,b]of[[3,0],[-3,0],[0,3],[0,-3],[5,5],[-5,5],[5,-5],[-5,-5]]){const w=em[(j+b)*n+i+a];if(w>m)m=w}if(m>.1){const q=K.em[1];c=c.map((u,o)=>u+q[o]*m*.3)}}
   const edge=[1,-1,n,-n,2,-2,2*n,-2*n].some(o=>hm[k+o]===-9);if(edge)c=[14,10,24];D[p]=cl(c[0],0,255);D[p+1]=cl(c[1],0,255);D[p+2]=cl(c[2],0,255);D[p+3]=255}
  G.putImageData(im,0,0);BAKE.set(t,g);return g};
+/* 欠けていない月（巨刃士の奥義） */KIND.moon={...KIND[8],cut:0,sd:21};globalThis.metMoon=()=>metBake('moon');
 const put=t=>{cx.imageSmoothingEnabled=true;cx.drawImage(metBake(t),-U,-U,U*2,U*2)},
  cry=(x,y,a,l,w,c)=>loc(x,y,a,()=>{const T=-l,S=-l*.68;pg(O,[[-w,8],[-w*.96,S],[-w*.1,T],[w,S*.94],[w*.9,8]],3);const F=(q,p)=>pg(q,p);F(mx(c,'#ffffff',.42),[[-w,8],[-w*.96,S],[-w*.36,S*.9],[-w*.34,8]]);F(c,[[-w*.34,8],[-w*.36,S*.9],[w*.36,S*.86],[w*.34,8]]);F(mx(c,'#0a0a40',.42),[[w*.34,8],[w*.36,S*.86],[w,S*.94],[w*.9,8]]);F(mx(c,'#ffffff',.78),[[-w*.96,S],[-w*.1,T],[-w*.36,S*.9]]);F(mx(c,'#ffffff',.5),[[-w*.36,S*.9],[-w*.1,T],[w*.36,S*.86]]);F(mx(c,'#0a0a40',.2),[[w*.36,S*.86],[-w*.1,T],[w,S*.94]]);ln([[-w*.7,2],[-w*.7,S*.86]],'#ffffff',.9);for(let i=0;i<3;i++)ln([[-w*.2,-l*(.12+i*.17)],[w*.2,-l*(.17+i*.17)]],mx(c,'#ffffff',.55),.6);ln([[w*.6,4],[w*.62,S*.8]],mx(c,'#0a0a40',.6),.6)});
 globalThis.metCry=cry;

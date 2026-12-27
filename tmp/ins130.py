@@ -1369,7 +1369,7 @@ R("*=[1,1,.95,.93,.95,.87,.93,.98,1.02,1.06,1.11][JOBS[p.job].tier];break;","*=[
 
 # ===== v230 巨刃士（戦士の新しい2次職・広い範囲へ、光の大剣の一撃） =====
 R("/* ===== v224 飛剣士：体のまわりの剣が1本ずつ飛ぶ ===== */","/* ===== v230 巨刃士：光の大剣を振り下ろす ===== */\nObject.assign(N8,{"+F('kyo230.js').strip()+"});\n/* ===== v224 飛剣士：体のまわりの剣が1本ずつ飛ぶ ===== */")
-R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('motif230.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('det244.js')+F('dfx245.js')+F('gsw248.js')+F('motif230.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
 R(" saya:{name:'サヤ',"," iwao:{name:'イワオ',role:'巨刃士の師',hair:'#8a5a3a',hs:3,fc:2,col:'#7a4a2a',cape:'#ffb648',wpn:'kyoken',wl:8,hi:'剣が大きすぎる、だと？ 敵のほうが遠すぎるのだ。だから、とどく剣にした。',low:'まだ持ち上がらんだろう。はは、わしも最初は柄だけ持って帰った。',ok:'よし、振ってみろ。……待て、町の中ではだめだ。外で振れ。'},\n saya:{name:'サヤ',")
 R("MAPS.warrior_town.npcs.push(['saya',175]);","MAPS.warrior_town.npcs.push(['saya',175]);MAPS.warrior_town.npcs.push(['iwao',800]);")
 R("mas2:'kou',tsu2:'ken'}","mas2:'kou',tsu2:'ken',kyo2:'dai'}")
@@ -1525,7 +1525,7 @@ R("q=Math.max(.4,Math.round(s*5)/5),K=n+q","q=/^xh\\d/.test(n)&&s<.5?Math.max(.1
 
 # ===== v235 隕星師（魔法使いの新しい2次職・隕石を落としつづける） =====
 R("/* ===== v233 閃駆士：線になって切り抜ける ===== */","/* ===== v235 隕星師：隕石を落とす ===== */\nObject.assign(N8,{"+F('ins235.js').strip()+"});\n/* ===== v233 閃駆士：線になって切り抜ける ===== */")
-R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('det244.js')+F('dfx245.js')+F('met246.js')+F('motif235.js')+"globalThis.inPut=(t,z,r)=>pxNinPut('xm'+t,0,0,z,r,0,1);\n/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('met246.js')+F('motif235.js')+"globalThis.inPut=(t,z,r)=>pxNinPut('xm'+t,0,0,z,r,0,1);\n/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
 R(" hayate:{name:'ソウマ',"," tsubute:{name:'ツブテ',role:'隕星師の師',hair:'#b8683a',hs:5,fc:3,col:'#3a2a34',cape:'#ff7a2a',wpn:'metst',wl:8,hi:'そこ、立たないほうがいいよ。……うん、もう一歩右。よし、今落ちた。',low:'空はまだ、あなたの声を聞いてないみたい。レベルが上がったら、もう一度よんでみて。',ok:'ほら、手をあげて。……来るよ。首は、すくめてね。'},\n hayate:{name:'ソウマ',")
 R("MAPS.thief_town.npcs.push(['hayate',1350]);","MAPS.thief_town.npcs.push(['hayate',1350]);MAPS.mage_town.npcs.push(['tsubute',1585]);")
 R("hou2:'kou',sen2:'hay'}","hou2:'kou',sen2:'hay',ins2:'inse'}")
@@ -1855,7 +1855,7 @@ R("else if(ty==='q'){","else if(ty==='x'){/* 幻獣化身：かけらは技の�
 R("if(sk&&(LFK[sk.id]||'')[0]==='q'){","if(sk&&(LFK[sk.id]||'')[0]==='x'){const t=JOBS[P.job]?.tier||2,x=m.x+rnd(-.3,.3)*m.d.w,y=m.y-m.d.h*rnd(.25,.8);if(Math.random()<.25)btClaw(stage(x,y,1),t,x,y,(cr?46:32)+t*1.5,Math.random()<.5?.7:2.44,0,3,.1,.34);return}if(sk&&(LFK[sk.id]||'')[0]==='q'){")
 
 # v243 大きく出す機体の武器・けものの頭は、細かいドットで描く
-R("function pxNin(n,s,kq){const U=/^x([mljzv]","function pxNin(n,s,kq){const U=/^(xr[wae]|xv|xm|xh)[\\dpmg]/.test(n)?s>2?1.5:s>1.2?1.2:s>.5?1:.8:/^x([mljzv]")
+R("function pxNin(n,s,kq){const U=/^x([mljzv]","function pxNin(n,s,kq){const U=/^(xr[wae]|xv|xm|xh|xg)[\\dpmgabcdeu]/.test(n)?s>2?1.5:s>1.2?1.2:s>.5?1:.8:/^x([mljzv]")
 # v243 操機士：転職するほど速く長く飛ぶ。10次は時間の制限なし
 R("if(k==='fly'){p.flyT=s.dur+lv*.12;","if(k==='fly'){if(mcIs(p)&&p.flyT>0&&JOBS[p.job].tier>9){p.flyT=0;return true}p.flyT=mcIs(p)?mcFT(JOBS[p.job].tier,s.dur+lv*.12):s.dur+lv*.12;")
 R("if(p.flyT>0){p.flyT-=dt;if(p.rope||","if(p.flyT>0){p.flyT-=dt;const fq=mcOn(p)?mcFS[JOBS[p.job].tier]:1;if(mcIs(p)&&JOBS[p.job].tier>9&&pressed.jump&&p.flyT<p.flyM-.25){p.flyT=0;pressed.jump=0;p.dj=1;p.jh=-1}else if(p.rope||")

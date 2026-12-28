@@ -1861,3 +1861,11 @@ R("if(k==='fly'){p.flyT=s.dur+lv*.12;","if(k==='fly'){if(mcIs(p)&&p.flyT>0&&JOBS
 R("if(p.flyT>0){p.flyT-=dt;if(p.rope||","if(p.flyT>0){p.flyT-=dt;const fq=mcOn(p)?mcFS[JOBS[p.job].tier]:1;if(mcIs(p)&&JOBS[p.job].tier>9&&pressed.jump&&p.flyT<p.flyM-.25){p.flyT=0;pressed.jump=0;p.dj=1;p.jh=-1}else if(p.rope||")
 R("p.vy=(keys.up?-300:keys.down?260:-18+Math.sin(p.flyT*7)*26)-GRAV*dt;const w=((keys.right?1:0)-(keys.left?1:0))*330;","p.vy=(keys.up?-300*Math.min(2,fq):keys.down?260*Math.min(2,fq):-18+Math.sin(p.flyT*7)*26)-GRAV*dt;const w=((keys.right?1:0)-(keys.left?1:0))*330*fq;")
 R("if(Math.random()<dt*14)stage(p.x,p.y,1).p({k:'feather'","if(!mcOn(p)&&Math.random()<dt*14)stage(p.x,p.y,1).p({k:'feather'")
+
+# v249 狙撃手：矢・大弓・技・奥義・移動の絵を全部かき直し
+R("let selSlot=0;",F('gou249.js')+F('gofx249.js')+"let selSlot=0;")
+R("function drawProj(pr){","function drawProj(pr){if(guIs(pr.sk.id))return guProj(pr);")
+R("function projHit(pr,x,y){","function projHit(pr,x,y){if(guIs(pr.sk.id))return guHit(pr,x,y);")
+R("function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;","function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;if(GUM[s.id])return guMv(s,x0,y0,x1,y1,d,rem);")
+R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='b')return guSpk(m,cr,sk.id);")
+R("big=sk.ult?2.2:1,q=OPT.ptc===0?.5:1;","big=sk.ult?2.2:1,q=OPT.ptc===0?.5:1;if(ty==='b')return;/* 狙撃手：飾りは技の絵の中で出す */")

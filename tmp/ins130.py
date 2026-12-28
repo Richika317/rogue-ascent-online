@@ -1869,3 +1869,12 @@ R("function projHit(pr,x,y){","function projHit(pr,x,y){if(guIs(pr.sk.id))return
 R("function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;","function mvFx(s,x0,y0,x1,y1,d,rem,i=0){if((rem?OPT.fxOther:1)<=0)return;if(GUM[s.id])return guMv(s,x0,y0,x1,y1,d,rem);")
 R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='b')return guSpk(m,cr,sk.id);")
 R("big=sk.ult?2.2:1,q=OPT.ptc===0?.5:1;","big=sk.ult?2.2:1,q=OPT.ptc===0?.5:1;if(ty==='b')return;/* 狙撃手：飾りは技の絵の中で出す */")
+
+# v250 からくり弓士：弾・仕掛け・砲台・機兵・奥義の絵を全部かき直し
+R("let selSlot=0;",F('ka250.js')+F('kafx250.js')+"let selSlot=0;")
+R("function drawProj(pr){","function drawProj(pr){if(kaIs(pr.sk.id))return kaProj(pr);")
+R("function projHit(pr,x,y){","function projHit(pr,x,y){if(kaIs(pr.sk.id))return kaHit(pr,x,y);")
+R("if(GUM[s.id])return guMv(s,x0,y0,x1,y1,d,rem);","if(GUM[s.id])return guMv(s,x0,y0,x1,y1,d,rem);if(KAM[s.id])return kaMv(s,x0,y0,x1,y1,d,rem);")
+R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='c')return kaSpk(m,cr,sk.id);")
+R("if(ty==='b')return;/* 狙撃手：飾りは技の絵の中で出す */","if(ty==='b'||ty==='c')return;/* 狙撃手・からくり弓士：飾りは技の絵の中で出す */")
+R("if(/pdoll/.test(s.sk.beast))dollDraw(s);","if(kaSum(s)){}else if(/pdoll/.test(s.sk.beast))dollDraw(s);")

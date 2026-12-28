@@ -1902,3 +1902,11 @@ R("function projHit(pr,x,y){","function projHit(pr,x,y){if(hsIs(pr.sk.id))return
 R("if(MKM[s.id])return mkMv(s,x0,y0,x1,y1,d,rem);","if(MKM[s.id])return mkMv(s,x0,y0,x1,y1,d,rem);if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);")
 R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='n')return hsSpk(m,cr,sk.id);")
 R("if(ty==='b'||ty==='c'||ty==='e'||ty==='m')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n')return;")
+
+# v254 大魔術師：魔法陣・六つの世界・本・扉・奥義の絵を全部かき直し
+R("let selSlot=0;",F('sg254.js')+F('sgfx254.js')+"let selSlot=0;")
+R("function drawProj(pr){","function drawProj(pr){if(sgIs(pr.sk.id))return sgProj(pr);")
+R("function projHit(pr,x,y){","function projHit(pr,x,y){if(sgIs(pr.sk.id))return sgHit(pr,x,y);")
+R("if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);","if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);if(SGM[s.id])return sgMv(s,x0,y0,x1,y1,d,rem);")
+R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='a')return sgSpk(m,cr,sk.id);")
+R("if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n'||ty==='a')return;")

@@ -1894,3 +1894,11 @@ R("function projHit(pr,x,y){","function projHit(pr,x,y){if(mkIs(pr.sk.id))return
 R("if(SEM[s.id])return seMv(s,x0,y0,x1,y1,d,rem);","if(SEM[s.id])return seMv(s,x0,y0,x1,y1,d,rem);if(MKM[s.id])return mkMv(s,x0,y0,x1,y1,d,rem);")
 R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='m')return mkSpk(m,cr,sk.id);")
 R("if(ty==='b'||ty==='c'||ty==='e')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m')return;")
+
+# v253 星詠み：星・彗星・惑星・銀河・奥義の絵を全部かき直し
+R("let selSlot=0;",F('hs253.js')+F('hsfx253.js')+"let selSlot=0;")
+R("function drawProj(pr){","function drawProj(pr){if(hsIs(pr.sk.id))return hsProj(pr);")
+R("function projHit(pr,x,y){","function projHit(pr,x,y){if(hsIs(pr.sk.id))return hsHit(pr,x,y);")
+R("if(MKM[s.id])return mkMv(s,x0,y0,x1,y1,d,rem);","if(MKM[s.id])return mkMv(s,x0,y0,x1,y1,d,rem);if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);")
+R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='n')return hsSpk(m,cr,sk.id);")
+R("if(ty==='b'||ty==='c'||ty==='e'||ty==='m')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n')return;")

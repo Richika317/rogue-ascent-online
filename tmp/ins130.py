@@ -1886,3 +1886,11 @@ R("function projHit(pr,x,y){","function projHit(pr,x,y){if(seIs(pr.sk.id))return
 R("if(KAM[s.id])return kaMv(s,x0,y0,x1,y1,d,rem);","if(KAM[s.id])return kaMv(s,x0,y0,x1,y1,d,rem);if(SEM[s.id])return seMv(s,x0,y0,x1,y1,d,rem);")
 R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='e')return seSpk(m,cr,sk.id);")
 R("if(ty==='b'||ty==='c')return;","if(ty==='b'||ty==='c'||ty==='e')return;")
+
+# v252 魔弓士：月の矢・月・森・兎・舟・奥義の絵を全部かき直し
+R("let selSlot=0;",F('mk252.js')+F('mkfx252.js')+"let selSlot=0;")
+R("function drawProj(pr){","function drawProj(pr){if(mkIs(pr.sk.id))return mkProj(pr);")
+R("function projHit(pr,x,y){","function projHit(pr,x,y){if(mkIs(pr.sk.id))return mkHit(pr,x,y);")
+R("if(SEM[s.id])return seMv(s,x0,y0,x1,y1,d,rem);","if(SEM[s.id])return seMv(s,x0,y0,x1,y1,d,rem);if(MKM[s.id])return mkMv(s,x0,y0,x1,y1,d,rem);")
+R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='m')return mkSpk(m,cr,sk.id);")
+R("if(ty==='b'||ty==='c'||ty==='e')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m')return;")

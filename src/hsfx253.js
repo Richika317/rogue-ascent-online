@@ -24,9 +24,9 @@ const deco=(t,x,y,R,k,d)=>{const p=PL[t],g=p.g,u=eo(k*1.7),f=1-k;
  else if(t===8){al(c1(f*3),()=>bhole(x,y,R*.2*Math.sin(c1(k*1.3)*PI)+1,k*4,g));for(let i=0;i<10;i++){const a=i*.628+k*4,r=R*(1-u*.85);tw(x+Math.cos(a)*r,y+Math.sin(a)*r*.8,5*f+1,i%2?g[2]:g[1],a)}}
  else if(t===9){for(let i=0;i<9;i++){const a=i*.698+hh(i,x|0);DT.flm(x+Math.cos(a)*R*.2*u,y+Math.sin(a)*R*.2*u,Math.cos(a),Math.sin(a),R*.12*f+1,R*.55*u*f+3,[[1.1,'#8a1a08'],[.84,'#ff5a1a'],[.56,'#ffc03a'],[.28,W]],Math.sin(i+k*9)*.4)}scat(x,y,R,k,5,9,(X,Y,a)=>star(X,Y,5*f+1,'#ffd84a',a,4,.3))}
  else{al(c1(f*2.5),()=>{const s=R*.02*eo(k*3);st5(x,y,12*s,p.s,-PI/2);ln([[x,y-10*s],[x,y-19*s]],O_,3*s);ln([[x,y-10*s],[x,y-19*s]],'#7ad05a',1.6*s);SE.leaf(x,y-19*s,-2.3,12*s,'#7ad05a');SE.leaf(x,y-19*s,-.84,12*s,'#a8f0a0')});scat(x,y,R,k,7,10,(X,Y,a,i)=>{i%2?tw(X,Y,5*f+1.5,p.s,a):SE.leaf(X,Y,a,10,'#7ad05a')})}};
-const hit=(C,t,x,y,R,T=0,d=0,n=18)=>C.a(T,.36,k=>{burst(x,y,R,k,PL[t].g,d,{n,sd:t});deco(t,x,y,R,k,d)});
+const hit=(C,t,x,y,R,T=0,d=0,n=18)=>C.a(T,.36,k=>{burst(x,y,R,k,PL[t].g,d,{n,sd:t});deco(t,x,y,R,k,d);HY.fine(x,y,R*.9,k,PL[t],(x|0)%7,R>70?1.3:.7)});
 /* 杖の先：星の輪 */
-const fire=(C,t,z=1)=>{const X=C.x+C.d*30,Y=C.y-44,p=PL[t],g=p.g;C.a(0,.32,k=>{burst(X,Y,50*z+20,k,g,0,{n:16});for(let i=0;i<6;i++){const a=i*1.047+k*5,r=(14+k*30)*z;al(c1((1-k)*3),()=>tw(X+Math.cos(a)*r,Y+Math.sin(a)*r,5,i%2?p.s:g[2],a))}al(c1((1-k)*3),()=>st5(X,Y,10*z*(1+k*.6),p.s,k*5))});return C};
+const fire=(C,t,z=1)=>{const X=C.x+C.d*30,Y=C.y-44,p=PL[t],g=p.g;C.a(0,.32,k=>{burst(X,Y,50*z+20,k,g,0,{n:16});for(let i=0;i<6;i++){const a=i*1.047+k*5,r=(14+k*30)*z;al(c1((1-k)*3),()=>tw(X+Math.cos(a)*r,Y+Math.sin(a)*r,5,i%2?p.s:g[2],a))}al(c1((1-k)*3),()=>st5(X,Y,10*z*(1+k*.6),p.s,k*5))});C.a(0,.44,k=>{cx.save();cx.globalAlpha*=c1((1-k)*3.5);cx.translate(C.x+C.d*24,C.y-28);cx.scale(C.d,1);HY.staff(t,.78,.5-Math.sin(c1(k*2.4)*PI)*.45);cx.restore()});return C};
 globalThis.hsProj=pr=>{const[t,k,z]=F[pr.sk.id],d=pr.dir||1,big=z>1,L=big?190:120,w=big?18:12,a=pr.vx?Math.atan2(pr.vy||0,Math.abs(pr.vx)):0,g=PL[t].g;if(pr.hsc===undefined)pr.hsc=PC++%7;const T=tm()+pr.hsc*.19;cx.save();cx.translate(pr.x,pr.y);cx.scale(d,1);cx.rotate(a);
  if(k==='comet'){comet(0,0,0,L*1.1,9,g);fly(4,T,L,w,2,(x,y,b)=>tw(x,y,4.4,W,b))}
  else if(k==='pulsar'){glow(-10,0,60,60,g[0],g[1]);for(const s of[0,PI]){const b=T*9+s;for(const[ww,c]of[[9,g[0]],[5,g[1]],[2,W]])pg(c,[[-10,0],[-10+Math.cos(b-.12)*70,Math.sin(b-.12)*70*.9],[-10+Math.cos(b+.12)*70,Math.sin(b+.12)*70*.9]])}trail(t,k,L*.8,w*.8,T);el(O_,-10,0,11.4,11.4);el(g[1],-10,0,10,10);el(g[2],-11.5,-1.5,7,7);el(W,-13,-3,3,3);for(let i=0;i<3;i++){const u=(i/3+T*2.5)%1;el(null,-10,0,12+u*22,12+u*22,1.8*(1-u),i%2?W:g[1])}}
@@ -81,7 +81,7 @@ globalThis.hsMv=(s,x0,y0,x1,y1,d,rem)=>{const t=HYM[s.id],p=PL[t],g=p.g,C=stage(
 const keep=()=>{const f=fx[fx.length-1];if(f)f.keep=1};
 const wave=(C,t,a,b,n,R=66)=>{for(let j=0;j<n;j++)C.each((m,i)=>hit(C,t,m.x+(j%3-1)*17,T3(m)-(j%2)*10,R,a+(b-a)*j/n+i*.012,0,13),7)};
 const bang=(C,t,x,y,R,T,pf)=>C.a(T,.75,k=>{const p=PL[t],g=p.g;burst(x,y,R,k,g,0,{n:56});rings(x,y,R*1.25,R*.8,k,g,{n:8,t:60,w:1.4});rings(x,C.y,R*1.5,R*.2,k,g,{n:5,t:40});scat(x,y,R*1.3,k,26,t,pf||((X,Y,a,i)=>{i%4?tw(X,Y,7,i%2?g[2]:p.s,a):st5(X,Y,8,p.s,a)}))});
-const beam=(x0,y0,x1,y1,ww,g)=>{for(const[z,c]of[[1.5,g[0]],[1,g[1]],[.55,g[2]],[.22,W]])pg(c,[[x0-ww*z*.4,y0],[x0+ww*z*.4,y0],[x1+ww*z*.62,y1],[x1-ww*z*.62,y1]])};
+const beam=(x0,y0,x1,y1,ww,g)=>KA.lbeam(x0,y0,x1,y1,ww*.8,g,tm(),(x0|0)%9);
 const sky=(X,Y,s,n,W0,H)=>{for(let i=0;i<n;i++){const u=(hh(i)+s*.3)%1;al(Math.sin(u*PI),()=>tw(X+(hh(i,2)-.5)*W0,Y-40-hh(i,3)*H,4+hh(i,4)*4,i%3?W:'#ffe46a',s*2+i))}};
 const ORD=['sun','merc','venus','earth','mars','jup','saturn','uran','nept'],PR=[58,16,24,26,20,48,40,32,30];
 Object.assign(SFXD,{

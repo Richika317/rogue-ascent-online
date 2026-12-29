@@ -1880,7 +1880,7 @@ R("if(ty==='b')return;/* 狙撃手：飾りは技の絵の中で出す */","if(t
 R("if(/pdoll/.test(s.sk.beast))dollDraw(s);","if(kaSum(s)){}else if(/pdoll/.test(s.sk.beast))dollDraw(s);")
 
 # v251 精霊弓士：矢・草花・木・精霊・奥義の絵を全部かき直し
-R("let selSlot=0;",F('se251.js')+F('sefx251.js')+"let selSlot=0;")
+R("let selSlot=0;",F('se251.js')+F('sf257.js')+F('sefx251.js')+"let selSlot=0;")
 R("function drawProj(pr){","function drawProj(pr){if(seIs(pr.sk.id))return seProj(pr);")
 R("function projHit(pr,x,y){","function projHit(pr,x,y){if(seIs(pr.sk.id))return seHit(pr,x,y);")
 R("if(KAM[s.id])return kaMv(s,x0,y0,x1,y1,d,rem);","if(KAM[s.id])return kaMv(s,x0,y0,x1,y1,d,rem);if(SEM[s.id])return seMv(s,x0,y0,x1,y1,d,rem);")

@@ -80,6 +80,6 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!playing
 addEventListener('pointermove',e=>{if(h&&Math.hypot(e.clientX-h.x,e.clientY-h.y)>14)off()});addEventListener('pointerup',()=>{const w=h&&h.w;off();if(w){hideTip();toggleWin(w)}});addEventListener('pointercancel',off)}
 /* スマホ：窓の中の技や装備をさわると、説明が出る（もう一度ほかをさわると消える） */
 {let q=null;document.addEventListener('pointerdown',e=>{q=null;if(e.pointerType==='mouse'||!playing)return;if($('tip').style.display==='block'&&!e.target.closest('#tip'))hideTip();const t=e.target.closest&&e.target.closest('.win [data-tip]');if(t)q={t,x:e.clientX,y:e.clientY}});
-document.addEventListener('pointerup',e=>{if(!q)return;const o=q;q=null;if(Math.hypot(e.clientX-o.x,e.clientY-o.y)>10||!o.t.isConnected)return;setTimeout(()=>{if(o.t.isConnected&&o.t.offsetParent)showTip(o.t.dataset.tip,o.x,o.y-90)},30)})}
+document.addEventListener('pointerup',e=>{if(!q)return;const o=q;q=null;if(Math.hypot(e.clientX-o.x,e.clientY-o.y)>10||!o.t.isConnected)return;setTimeout(()=>{if(!(performance.now()-(window.__held||-9e9)<4000&&$('ctx').style.display==='block')&&o.t.isConnected&&o.t.offsetParent)showTip(o.t.dataset.tip,o.x,o.y-90)},30)})}
 /* 中身がのびて画面の下にはみ出した窓を、もどす */
 new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.closest&&m.target.closest('.win');w&&S.add(w)}for(const w of S){if(w.style.display!=='block')continue;const r=w.getBoundingClientRect();if(r.bottom>innerHeight-3&&r.top>4)w.style.top=Math.max(4,innerHeight-r.height-4)+'px'}}).observe($('wins'),{childList:true,subtree:true})}

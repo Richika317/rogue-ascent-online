@@ -1924,3 +1924,5 @@ R("let selSlot=0;",F('mj262.js')+F('mjfx262.js')+"let selSlot=0;")
 R("let selSlot=0;",F('bi263.js')+F('bifx263.js')+"let selSlot=0;")
 # v264 剣聖と土台の追加
 R("let selSlot=0;",F('jbx264.js')+F('kz264.js')+F('knfx264.js')+"let selSlot=0;")
+# v265 竜騎士
+R("let selSlot=0;",F('ry265.js')+F('ryfx265.js')+"let selSlot=0;")

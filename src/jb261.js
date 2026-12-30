@@ -1,7 +1,9 @@
 /* ===== v261 技の絵の土台：残りの職業はこれを使う（弾・当たり・範囲・しめ・移動） ===== */
 globalThis.JB={L:{},P:{},M:{}};
 {const D=DT,{O,cl,hh,mx,pg,el,ln,al,loc,star,burst,rings,spark,glow,eo}=D,W='#ffffff',PI=Math.PI;
-JB.near=C=>{let o=null;C.each((t,i)=>{if(!i)o=t},1);return o||{x:C.x+C.d*C.r*.6,y:C.y,h:90}};
+/* 横ふり・走る技は敵の位置が渡ってこないので、当たる範囲の中の敵を近い順に入れる */
+JB.fill=C=>{if(!C.T.length&&C.bx){const b=C.bx;C.T=(C.rem?mobs:tg()).filter(m=>!m.dying&&!m.dead&&m.x+m.d.w/2>b.l&&m.x-m.d.w/2<b.r&&m.y>b.t&&m.y-m.d.h<b.b).sort((p,q)=>Math.abs(p.x-C.x)-Math.abs(q.x-C.x)).slice(0,8).map(m=>({x:m.x,y:m.y,h:Math.min(150,m.d.h)}))}return C};
+JB.near=C=>aimM(C)||C.T[0]||{x:C.x+C.d*Math.min(150,C.r*.6),y:C.y,h:90};
 JB.tm=()=>performance.now()/1000;
 JB.arc=(x,y,a,b,r0,r1,c,w,ro=0)=>{cx.beginPath();cx.ellipse(x,y,a,b,ro,r0,r1);cx.strokeStyle=c;cx.lineWidth=w;cx.stroke()};
 JB.tw=(x,y,r,c,a=0)=>{star(x,y,r,c,a,4,.18);star(x,y,r*.5,W,a+.78,4,.3)};
@@ -27,8 +29,8 @@ H.base=(L,w,T,g)=>{glow(-L*.3,0,L*.5,w*2.2,g[0],g[1]);for(let i=0;i<14;i++){cons
 H.hit=(C,t,x,y,R,T=0,d=0,n=18)=>C.a(T,.36,k=>{const g=PL[t].g;burst(x,y,R,k,g,d,{n,sd:t});o.deco(t,x,y,R,k,d,H);JB.fine(x,y,R*.9,k,g,(x|0)%7,R>70?1.3:.7,(X,Y,i,a,s)=>o.bit(t,X,Y,i,a,s),o.fo)});
 H.fire=(C,t,z=1)=>{const X=C.x+C.d*34,Y=C.y-44,g=PL[t].g;C.a(0,.32,k=>{burst(X,Y,46*z+18,k,g,0,{n:14});o.cast&&o.cast(t,X,Y,z,k,C.d,H)});C.a(0,.44,k=>{cx.save();cx.globalAlpha*=cl((1-k)*3.5);cx.translate(C.x+C.d*(o.sx||24),C.y-(o.sy||28));cx.scale(C.d,1);o.staff(t,.78,k,C);cx.restore()});return C};
 H.spots=(C,n,sd=0)=>{const b=C.bx,l=b.l+22,w=b.r-b.l-44;return Array.from({length:Math.round(n*(C.rem?.5:1))},(_,i)=>({x:l+w*((i*.61803+.09+sd)%1),h:hh(i,sd+1),i}))};
-H.targets=(C,t,T0,T1,N=2,R=58)=>{for(let j=0;j<N;j++)C.each((m,i)=>H.hit(C,t,m.x+(j%2?14:-12),JB.T3(m),R,T0+(T1-T0)*j/N+i*.02,0,13),7)};
-H.wave=(C,t,a,b,n,R=66)=>{for(let j=0;j<n;j++)C.each((m,i)=>H.hit(C,t,m.x+(j%3-1)*17,JB.T3(m)-(j%2)*10,R,a+(b-a)*j/n+i*.012,0,13),7)};
+H.targets=(C,t,T0,T1,N=2,R=58)=>{JB.fill(C);for(let j=0;j<N;j++)C.each((m,i)=>H.hit(C,t,m.x+(j%2?14:-12),JB.T3(m),R,T0+(T1-T0)*j/N+i*.02,0,13),7)};
+H.wave=(C,t,a,b,n,R=66)=>{JB.fill(C);for(let j=0;j<n;j++)C.each((m,i)=>H.hit(C,t,m.x+(j%3-1)*17,JB.T3(m)-(j%2)*10,R,a+(b-a)*j/n+i*.012,0,13),7)};
 H.keep=()=>{const f=fx[fx.length-1];if(f)f.keep=1};
 H.box=C=>{const b=C.bx,W0=b.r-b.l,Hh=b.b-b.t;return{b,G:C.y,W0,H:Hh,cm:(b.l+b.r)/2,cy:C.y-Hh/2,rx:W0/2-30,ry:Hh/2-28}};
 H.beam=(x0,y0,x1,y1,w,g)=>KA.lbeam(x0,y0,x1,y1,w*.8,g,JB.tm(),(x0|0)%9);

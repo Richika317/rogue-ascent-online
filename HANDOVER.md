@@ -275,3 +275,7 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 - `jbx264.js`：JB.cres（三日月の刃すじ）、JB.cut（まっすぐな一太刀）、H.multi/many/drop/rain/march/ult/last（奥義と10次奥義の組み立て）。以後の職業はこれを使う。
 - `kz264.js`（KN：kt 刀9種、sak 桜、pet 花びら、rift 空のさけ目、wat 水の輪、ink 墨）、`knfx264.js`。LFK 文字 u。
 - 道具：`pic.py 出力 幅 高さ "描く式" ファイル…`（部品の一覧）、`zoomshot.py` は環境変数 NEAR='110+i*100' で敵を近くに置ける、`ck.sh 10次id 技名…`（重さと範囲）。
+
+## v265 竜騎士
+- `ry265.js`（RY：lance 竜槍9種、dragon 飛ぶ竜、dive 急降下、head、wing、claw、fang、tail、egg/shell/baby、fire、scl）、`ryfx265.js`。LFK 文字 R。
+- 土台の直し：skFx は t:'zone' のときしか C.T（敵の位置）を入れない。melee/dash は `JB.fill(C)` で当たる範囲から入れる。1体ねらいは `JB.near`＝`aimM`。

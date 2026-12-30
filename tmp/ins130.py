@@ -1932,3 +1932,5 @@ R("let selSlot=0;",F('ax266.js')+F('axfx266.js')+"let selSlot=0;")
 R("let selSlot=0;",F('ut267.js')+F('utfx267.js')+"let selSlot=0;")
 # v268 人形使い
 R("let selSlot=0;",F('pp268.js')+F('ppfx268.js')+"let selSlot=0;")
+# v269 忍者
+R("let selSlot=0;",F('nj269.js')+F('njfx269.js')+"let selSlot=0;")

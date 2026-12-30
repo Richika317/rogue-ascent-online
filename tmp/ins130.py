@@ -1970,7 +1970,7 @@ R("let selSlot=0;",F('ui277.js')+"let selSlot=0;")
 # v278 ない音「fire」を呼んでいて、炎の技で音が1つ足りなかった
 R("function sfx(k,vol=1,rate=1){\n","function sfx(k,vol=1,rate=1){if(k==='fire'){k='fireball';vol*=.65}\n")
 # v278 スマホで、ボスのHPが上の枠のうしろにかくれていたのを、あいている所に
-R(" cx.save();const bw=Math.min(560,VW*.6,Math.max(240,VW-590)),bx=(VW-bw)/2,al="," cx.save();let bw=Math.min(560,VW*.6,Math.max(240,VW-590)),bx=(VW-bw)/2;BTY=0;if(document.body.classList.contains('tch')){const u=600/innerHeight;if(innerHeight<=520)BTY=80*u;else if(innerWidth<=560){BTY=156*u;bw=VW-28;bx=14}else{bx=290*u;bw=Math.max(150,(innerWidth-150-296)*u)}cx.translate(0,BTY)}const al=")
+R(" cx.save();const bw=Math.min(560,VW*.6,Math.max(240,VW-590)),bx=(VW-bw)/2,al="," cx.save();let bw=Math.min(560,VW*.6,Math.max(240,VW-590)),bx=(VW-bw)/2;BTY=0;if(document.body.classList.contains('tch')){const u=600/innerHeight;if(innerHeight<=520)BTY=80*u;else if(innerWidth<=560){BTY=186*u;bw=VW-28;bx=14}else{bx=290*u;bw=Math.max(150,(innerWidth-150-296)*u)}cx.translate(0,BTY)}const al=")
 R("function bossTop(){","let BTY=0;\nfunction bossTop(){")
 R("y=cam.y+Math.max(96,VH*.2),","y=cam.y+Math.max(96,VH*.2,BTY?BTY+72:0),")
 R("y=cam.y+Math.max(96,VH*.2,BTY?BTY+72:0),","y=cam.y+Math.max(96,VH*.3,BTY?BTY+104:0),")
@@ -1979,3 +1979,4 @@ R("formName(g)+'  Lv.'+g.d.lv:'';cx.fillText(nm,bx,23);","formName(g)+(bw<330?''
 R("cx.textAlign='center';cx.font='800 24px \"M PLUS Rounded 1c\"';cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#3a0420'","cx.textAlign='center';cx.font=`800 ${Math.min(24,VW/26)}px \"M PLUS Rounded 1c\"`;cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#3a0420'")
 R("cx.font='800 15px \"M PLUS Rounded 1c\"';cx.lineWidth=4;const q=safe?","cx.font=`800 ${Math.min(15,VW/21)}px \"M PLUS Rounded 1c\"`;cx.lineWidth=4;const q=safe?")
 R("let selSlot=0;",F('touch279.js')+"let selSlot=0;")
+R("let selSlot=0;",F('tate280.js')+"let selSlot=0;")

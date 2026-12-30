@@ -292,3 +292,6 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 
 ## v269 忍者
 - `nj269.js`（NJ：tool 忍具9種、kun、shu 4種、fuma、gama、smoke/cloud、leaf、bolt、fox、fire、scroll、ofu、seal、moon、house、toad、snake）、`njfx269.js`。LFK 文字 N。瞬身は人の絵を使わず「なびく布（scarf）」。
+
+## v270 魔装士
+- `mx270.js`（MX：sword 魔剣9種（つか(0,0)・切っ先(0,-160)）、fist、jet、saw、gun、armor、gate、castle、wing、pl=鉄板、lit=光る線）、`mxfx270.js`。LFK 文字 M。mas2e（魔装展開）と変身の姿は変えていない。mxfx の中の `sword` は、下向き（a≒PI）のとき切っ先が (x,y) に来る。

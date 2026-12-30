@@ -18,12 +18,12 @@ const deco=(t,x,y,R,k,d)=>{const g=PL[t].g,u=eo(k*1.7),f=1-k;
  else if(t===3){al(c1(f*2.5),()=>mc(x,y,R*.6*u,k*5,'v',g,1,6));scat(x,y,R,k,6,3,(X,Y,a)=>tw(X,Y,5*f+1.5,g[2],a))}
  else if(t===4)fireB(x,y,R,k,x|0);
  else if(t===5){const r=R*.4*Math.sin(c1(k*1.3)*PI);for(let i=0;i<12;i++){const a=i*.5236+k*3;flm(x+Math.cos(a)*r,y+Math.sin(a)*r,Math.cos(a),Math.sin(a),r*.3,r*.9+4,DK,.3)}el('#ff9a3a',x,y,r*1.08,r*1.08);el('#07030c',x,y,r,r);scat(x,y,R,k,6,5,(X,Y,a)=>tw(X,Y,5*f+1,g[1],a))}
- else if(t===6){for(let i=0;i<10;i++){const a=i*.628+k*3;al(c1(f*2.2),()=>rune(x+Math.cos(a)*R*.55*u,y+Math.sin(a)*R*.55*u,13,i+(x|0)%9,i%2?'#ffe46a':W,2.2))}el(null,x,y,R*.55*u,R*.55*u,2*f+.2,g[1])}
+ else if(t===6){for(let i=0;i<10;i++){const a=i*.628+k*3;al(c1(f*2.2),()=>rune(x+Math.cos(a)*R*.55*u,y+Math.sin(a)*R*.55*u,13,i+Math.abs(x|0)%9,i%2?'#ffe46a':W,2.2))}el(null,x,y,R*.55*u,R*.55*u,2*f+.2,g[1])}
  else if(t===7)scat(x,y,R,k,9,7,(X,Y,a,i)=>{const s=7*f+3;pg(O_,[[X,Y-s],[X+s*.6,Y],[X,Y+s],[X-s*.6,Y]],1.4,O_);pg(i%2?'#ff5a6a':'#c8182c',[[X,Y-s],[X+s*.6,Y],[X,Y+s],[X-s*.6,Y]]);pg('#ffb0b8',[[X,Y-s],[X-s*.6,Y],[X,Y-s*.2]])});
  else if(t===8){al(c1(f*2.5),()=>{el(null,x,y,R*.3*u,R*.42*u,8,O_);el(null,x,y,R*.3*u,R*.42*u,4.6,g[2]);for(const s of[-1,1]){ln([[x-R*.7*u,y+s*5],[x-R*.42*u,y+s*5]],O_,5);ln([[x-R*.7*u,y+s*5],[x-R*.42*u,y+s*5]],g[1],2.6)}});scat(x,y,R,k,6,8,(X,Y,a,i)=>rune(X,Y,11,i,g[1],1.8))}
  else if(t===9)scat(x,y,R,k,10,9,(X,Y,a,i)=>{el(RBW[i%7],X,Y,7*f+2,6*f+2);el(W,X-1,Y-1,3*f+.6,2.4*f+.6)});
  else{scat(x,y,R,k,8,10,(X,Y,a,i)=>{i%3?el(O_,X,Y,(4+hh(i,3)*5)*f+.6,(3+hh(i,4)*3)*f+.5):sheet(X,Y,14,18,a)});al(c1(f*2.5),()=>{for(let i=0;i<3;i++){ln([[x-R*.5*u,y-12+i*12],[x+R*(.2+hh(i,x|0)*.3)*u,y-12+i*12]],O_,3.4)}})}};
-const hit=(C,t,x,y,R,T=0,d=0,n=18)=>C.a(T,.36,k=>{if(t!==4)burst(x,y,R,k,PL[t].g,d,{n,sd:t});deco(t,x,y,R,k,d);SG.fine(x,y,R*.9,k,PL[t].g,(x|0)%7,R>70?1.3:.7)});
+const hit=(C,t,x,y,R,T=0,d=0,n=18)=>C.a(T,.36,k=>{if(t!==4)burst(x,y,R,k,PL[t].g,d,{n,sd:t});deco(t,x,y,R,k,d);SG.fine(x,y,R*.9,k,PL[t].g,Math.abs(x|0)%7,R>70?1.3:.7)});
 /* 杖の先：小さな魔法陣 */
 const fire=(C,t,z=1)=>{const X=C.x+C.d*34,Y=C.y-44,g=PL[t].g;C.a(0,.32,k=>{al(c1((1-k)*3),()=>mc(X,Y,(26+k*18)*z,k*6*C.d,'f'+t,g,1,t%2?5:6));burst(X,Y,46*z+18,k,g,0,{n:14});for(let i=0;i<5;i++){const a=i*1.257+k*5;al(c1((1-k)*3),()=>rune(X+Math.cos(a)*(30+k*26)*z,Y+Math.sin(a)*(30+k*26)*z,9,i+t,g[2],1.1))}});C.a(0,.44,k=>{cx.save();cx.globalAlpha*=c1((1-k)*3.5);cx.translate(C.x+C.d*24,C.y-28);cx.scale(C.d,1);SG.staff(t,.78,.5-Math.sin(c1(k*2.4)*PI)*.45);cx.restore()});return C};
 globalThis.sgProj=pr=>{const[t,k,z]=F[pr.sk.id],d=pr.dir||1,L=z>1?180:120,w=z>1?18:12,a=pr.vx?Math.atan2(pr.vy||0,Math.abs(pr.vx)):0,g=PL[t].g;if(pr.sgc===undefined)pr.sgc=PC++%7;const T=tm()+pr.sgc*.19;cx.save();cx.translate(pr.x,pr.y);cx.scale(d,1);cx.rotate(a);

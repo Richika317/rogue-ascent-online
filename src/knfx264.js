@@ -6,7 +6,7 @@ const bit=(t,x,y,i,a,s)=>{const g=PL[t].g,m=i%3;
  if(t===8){if(m===0){el(g[1],x,y,2.4*s,3*s);el(W,x-.6*s,y-.8*s,.8*s,1*s);return}if(m===1)return ln([[x-4*s,y-3*s],[x,y+s],[x-s,y-s],[x+4*s,y+3*s]],W,1)}
  if(t===10&&m===1)return sak(x,y,.3*s,a,'#ffe4b0');
  loc(x,y,a,()=>{pg(g[0],[[0,-6*s],[1.9*s,0],[0,6*s],[-1.9*s,0]]);pg(m?W:g[1],[[0,-5*s],[1.1*s,0],[0,5*s],[-1.1*s,0]])})};
-const deco=(t,x,y,R,k,d,H)=>{const g=PL[t].g,u=eo(k*2.4),f=1-k,a0=(x|0)%7*.45,n=t<4?2:3;
+const deco=(t,x,y,R,k,d,H)=>{const g=PL[t].g,u=eo(k*2.4),f=1-k,a0=Math.abs(x|0)%7*.45,n=t<4?2:3;
  for(let i=0;i<n;i++){const a=a0+i*(PI/n)+.3,c=Math.cos(a)*R*1.05,s=Math.sin(a)*R*.95,q=c1(k*3-i*.18);if(q>0){const h=R*.05*f+.2,X=x-c+2*c*q,Y=y-s+2*s*q,nx=-Math.sin(a),ny=Math.cos(a);for(const[z,cc]of[[1.7,g[0]],[1,g[1]],[.42,W]])pg(cc,[[x-c,y-s],[x+nx*h*z,y+ny*h*z],[X,Y],[x-nx*h*z,y-ny*h*z]])}}
  H.scat(x,y,R,k,6,t,(X,Y,a,i)=>bit(t,X,Y,i,a,1.4*(.5+f*.5)));
  if(t===6||t===9){const q=c1(f*2);al(q,()=>arc(x,y,R*.72*u,R*.6*u,a0,a0+4.6,t===6?'#1c1c26':g[1],3*f+.3))}

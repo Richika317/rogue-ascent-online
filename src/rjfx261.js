@@ -15,9 +15,9 @@ const bit=(t,x,y,i,a,s)=>{const g=PL[t].g,m=i%3;if(m===0)return paw(x,y,.3*s,t==
  else if(t===9)m===1?SE.leaf(x,y,a,7*s,i%2?'#8ad04a':'#e0f07a'):fang(9,x,y,.16*s,a);
  else loc(x,y,a,()=>{pg(O,[[-3.6*s,-2.6*s],[3.6*s,-2.6*s],[3.6*s,2.6*s],[-3.6*s,2.6*s]],.8,O);pg('#fffdf8',[[-3.4*s,-2.4*s],[3.4*s,-2.4*s],[3.4*s,2.4*s],[-3.4*s,2.4*s]]);ln([[-2.2*s,0],[2*s,0]],RBW[i%7],.9*s)})};
 const deco=(t,x,y,R,k,d,H)=>{const g=PL[t].g,u=eo(k*1.7),f=1-k;
- if(t===2||t===3){const o=R*.5*(1-c1(k*4)),q=c1(f*2.4);al(q,()=>{for(const s of[-1,1])for(const e of[-1,1])fang(t,x+e*R*.2,y+s*(o+2),R/150,s*PI/2,'#fffaf0',e)});claws(x,y,R*.62,k,g,-.6+(x|0)%3*.5,3)}
+ if(t===2||t===3){const o=R*.5*(1-c1(k*4)),q=c1(f*2.4);al(q,()=>{for(const s of[-1,1])for(const e of[-1,1])fang(t,x+e*R*.2,y+s*(o+2),R/150,s*PI/2,'#fffaf0',e)});claws(x,y,R*.62,k,g,-.6+Math.abs(x|0)%3*.5,3)}
  else if(t===4){claws(x,y,R*.7,k,g,.5,2);for(let i=0;i<7;i++){const a=i*.9+k*4,r=R*u*.7;al(f,()=>star(x+Math.cos(a)*r,y+Math.sin(a)*r*.8,5*f+1,i%2?'#ffe88a':g[1],a,5,.45))}}
- else if(t===5){for(let i=0;i<4;i++){const a=i*1.571+(x|0)%5+hh(i)*.6;zig(x,y,x+Math.cos(a)*R*u,y+Math.sin(a)*R*u*.85,i+(k*6|0),g,.62*f+.1)}claws(x,y,R*.6,k,g,.9,3)}
+ else if(t===5){for(let i=0;i<4;i++){const a=i*1.571+Math.abs(x|0)%5+hh(i)*.6;zig(x,y,x+Math.cos(a)*R*u,y+Math.sin(a)*R*u*.85,i+(k*6|0),g,.62*f+.1)}claws(x,y,R*.6,k,g,.9,3)}
  else if(t===6){for(let i=0;i<9;i++){const a=i*.698+k*2.4,r=R*.55*u,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r*.8;flm(X,Y,Math.cos(a)*.6,Math.sin(a)*.6-.5,R*.08*f+1,R*.42*f+3,[[1,g[0]],[.76,g[1]],[.4,W]],.4)}}
  else if(t===7){claws(x,y,R*.8,k,['#5a3a0a','#ffc84a','#fff6d8'],-.7,3);al(f,()=>{for(let i=0;i<4;i++)arc(x,y,R*u*.7,R*u*.6,i*1.571+k*2,i*1.571+k*2+1,['#5ad8e0','#ff6a4a','#ffffff','#8aa0b0'][i],2.6*f+.4)})}
  else if(t===8){for(let i=0;i<7;i++){const a=-PI*(.08+i*.14),r=R*u*(.7+hh(i)*.4);const p=[[x,y+R*.2],[x+Math.cos(a)*r*.4,y+Math.sin(a)*r*.9],[x+Math.cos(a)*r*.8,y+Math.sin(a)*r],[x+Math.cos(a)*r*1.05,y+Math.sin(a)*r*.6+k*20]];rib(p,v=>4.6*(1-v)*f+.2,g[0],10);rib(p,v=>2.8*(1-v)*f+.1,g[1],10);ln([p[0],bz(p,.6)],W,.7*f)}claws(x,y,R*.6,k,g,.4,2)}

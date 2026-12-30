@@ -4,7 +4,7 @@ const RC=t=>t===10?'#ffe8f4':t===3||t===5||t===7?'#8a1a34':'#4a2468',PC=t=>t===1
 const bit=(t,x,y,i,a,s)=>{const g=PL[t].g,m=i%4;if(m===0)return drop(x,y,2.4*s,t===10?'#ffb0d8':t===4||t===6||t===9?g[1]:'#d0203e');if(m===1)return pet(x,y,.85*s,a,PC(t));if(m===2)return t===5||t===6||t===3?bat(x,y,.26*s,tm()*24+i,Math.sin(a)*.3):tw(x,y,4.2*s,g[1],a);rib([[x-6*s,y+3*s],[x-3*s,y-3*s],[x+3*s,y+2*s],[x+6*s,y-5*s]],u=>1.6*s*Math.sin(u*PI)+.1,g[0],8)};
 /* 牙のようにぎざぎざの刃すじ */
 const gash=(x,y,R,a,k,g,d=1)=>{cx.save();cx.translate(x,y);cx.scale(d,1);cx.rotate(a);const u=eo(k*2.5),f=c1((1-k)*2.2),e=cres(0,0,R,-2.2,1.4,u,f,[mx(g[0],'#1a0a2a',.45),g[0],g[1]],{w:.3,sq:.72});for(let i=0;i<9;i++){const q=-2.2+3.6*u*(i+.8)/10,r=R*1.02,z=R*(.1+hh(i)*.09)*f;pg(mx(g[0],'#1a0a2a',.3),[[Math.cos(q-.06)*r,Math.sin(q-.06)*r*.72],[Math.cos(q+.02)*(r+z),Math.sin(q+.02)*(r+z)*.72],[Math.cos(q+.06)*r,Math.sin(q+.06)*r*.72]])}cx.restore();return e};
-const deco=(t,x,y,R,k,d,H)=>{const g=PL[t].g,u=eo(k*1.8),f=1-k,s0=(x|0)%7;gash(x,y,R*.86,s0*.7,k,g,s0%2?1:-1);
+const deco=(t,x,y,R,k,d,H)=>{const g=PL[t].g,u=eo(k*1.8),f=1-k,s0=Math.abs(x|0)%7;gash(x,y,R*.86,s0*.7,k,g,s0%2?1:-1);
  for(let i=0;i<8;i++){const a=i*.785+s0,l=R*(.6+hh(i,s0)*.5)*u,p=[[x,y],[x+Math.cos(a)*l*.4+Math.sin(a)*6,y+Math.sin(a)*l*.4],[x+Math.cos(a)*l*.7-Math.sin(a)*7,y+Math.sin(a)*l*.65],[x+Math.cos(a)*l,y+Math.sin(a)*l*.86+k*12]];rib(p,v=>3.4*(1-v)*f+.1,i%2?g[0]:mx(g[0],'#1a0a2a',.4),10);ln([bz(p,.2),bz(p,.7)],g[2],.6*f)}
  H.scat(x,y,R,k,7,t,(X,Y,a,i)=>bit(t,X,Y,i,a,1.4*(.5+f*.5)));
  if(t===2||t===8||t===10)al(c1(f*2.2),()=>rose(x+Math.cos(s0)*R*.3,y+Math.sin(s0)*R*.24,R/95*u,s0+k,RC(t)));

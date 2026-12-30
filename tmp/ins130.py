@@ -1958,3 +1958,6 @@ R("throw Error('このゲームより新しい版のデータです。ページ�
 R("chatTab==='pt'?'パーティーに送る（Enter）':'メッセージを入力してEnter'","document.body.classList.contains('tch')?(chatTab==='pt'?'パーティーに送る':'メッセージ'):chatTab==='pt'?'パーティーに送る（Enter）':'メッセージを入力してEnter'")
 R("let selSlot=0;",F('ui274.js')+"let selSlot=0;")
 R("toast('転職できるようになりました！ 左の電球を押してください')","toast('転職できるようになりました！ '+(document.body.classList.contains('tch')?'':'左の')+'電球を押してください')")
+# v275 1つの絵で思わぬエラーが出ても、画面全体がちらつかないようにする（その絵だけ消す）
+R("if(f.k==='cu')f.fn(Math.min(1,k),f.t);","if(f.k==='cu'){try{f.fn(Math.min(1,k),f.t)}catch(e){f.t=f.life+1;f.fn=()=>{};window.__fxe=(window.__fxe||[]).slice(-9);window.__fxe.push(String(e)+' '+(e.stack||''));window.__fxr=1}}")
+R(" cx.setTransform(S,0,0,S,0,0);\n if(!playing)drawTitleBG(now/1000);"," if(window.__fxr){window.__fxr=0;for(let i=0;i<90;i++)cx.restore()}\n cx.setTransform(S,0,0,S,0,0);\n if(!playing)drawTitleBG(now/1000);")

@@ -1,6 +1,6 @@
 /* ===== v244 細かい絵のための道具（ほかの職業でも使う） ===== */
 globalThis.DT=(()=>{const O='#0c0814',cl=k=>k<0?0:k>1?1:k,hh=(i,s=0)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)},
- rgb=c=>c[0]==='#'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number),
+ rgb=c=>!c?[255,255,255]:c[0]==='#'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number),
  mx=(a,b,k)=>{const A=rgb(a),B=rgb(b);return'#'+A.map((v,i)=>Math.max(0,Math.min(255,Math.round(v+(B[i]-v)*k))).toString(16).padStart(2,'0')).join('')},
  pg=(f,p,w,s)=>{cx.beginPath();for(const[x,y]of p)cx.lineTo(x,y);cx.closePath();if(f){cx.fillStyle=f;cx.fill()}if(w){cx.strokeStyle=s||O;cx.lineWidth=w;cx.lineJoin='round';cx.stroke()}},
  el=(f,x,y,a,b,w,s,r=0)=>{cx.beginPath();cx.ellipse(x,y,a,b,r,0,7);if(f){cx.fillStyle=f;cx.fill()}if(w){cx.strokeStyle=s||O;cx.lineWidth=w;cx.stroke()}},

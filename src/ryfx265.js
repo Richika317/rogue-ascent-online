@@ -5,7 +5,7 @@ const bit=(t,x,y,i,a,s)=>{const g=PL[t].g,m=i%4;if(m===0||m===3)return scl(x,y,.
  if(t===3||t===7)return flm(x,y,0,-1,2.2*s,9*s,[[1,FI[0]],[.7,FI[1]],[.4,FI[2]]],.3);if(t===6)return star(x,y,3.6*s,'#ffe88a',a,5,.45);if(t===8)return loc(x,y,a,()=>{pg(O,[[0,-5*s],[4*s,1*s],[-3*s,4*s]],1,O);pg('#c8e4ff',[[0,-4.4*s],[3.4*s,.8*s],[-2.6*s,3.4*s]])});if(t===10)return(el(g[1],x,y,2.4*s,3*s),el(W,x-.7*s,y-.8*s,.8*s,1*s));rib([[x-7*s,y],[x-2*s,y-3*s],[x+3*s,y+2*s],[x+8*s,y-2*s]],u=>1.2*s*Math.sin(u*PI)+.1,g[1],8)};
 /* 突き：下へ走る細い光の槍 */
 const jab=(x,y,L,a,k,g,w=5)=>{const u=eo(k*3),f=c1((1-k)*2);loc(x,y,a,()=>{for(const[z,c]of[[1.8,g[0]],[1,g[1]],[.45,W]])pg(c,[[-w*z*f,-L*.7*u],[0,-L*1.2],[w*z*f,-L*.7*u],[w*z*.5*f,L*.05],[0,L*.3*u],[-w*z*.5*f,L*.05]]);for(let i=0;i<4;i++)ln([[(i-1.5)*w*1.6,-L*(.9-hh(i)*.3)],[(i-1.5)*w*1.6,-L*.2]],i%2?W:g[1],.8*f+.1)})};
-const deco=(t,x,y,R,k,d,H)=>{const g=PL[t].g,u=eo(k*1.8),f=1-k,s0=(x|0)%5;
+const deco=(t,x,y,R,k,d,H)=>{const g=PL[t].g,u=eo(k*1.8),f=1-k,s0=Math.abs(x|0)%5;
  for(let i=0;i<3;i++)jab(x+(i-1)*R*.34,y+R*.16,R*.85,(i-1)*.22*(s0%2?1:-1),c1(k*1.2-i*.05),t===7||t===3?FI:g,R*.05);
  for(let i=0;i<9;i++){const a=-PI*(.06+i*.11),l=R*(.5+hh(i,s0)*.5)*u,p=[[x+Math.cos(a)*R*.16,y+R*.34],[x+Math.cos(a)*l*.5,y+R*.3+Math.sin(a)*l*.7],[x+Math.cos(a)*l*.9,y+R*.3+Math.sin(a)*l*.9],[x+Math.cos(a)*l*1.1,y+R*.3+Math.sin(a)*l*.6+k*16]];rib(p,v=>2.4*(1-v)*f+.1,i%2?W:g[1],10)}
  H.scat(x,y,R,k,7,t,(X,Y,a,i)=>bit(t,X,Y,i,a,1.5*(.5+f*.5)));

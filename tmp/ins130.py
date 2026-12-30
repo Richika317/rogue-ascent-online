@@ -1949,3 +1949,8 @@ R("let selSlot=0;","/* v272 10次の奥義の説明：同じ文が2回出てい�
 # v272 刃の先の1点が消えていた（ごく小さいマイナスの累乗）
 R("q=R-w*Math.pow(Math.sin(u*3.1416),1.15)","q=R-w*Math.pow(Math.max(0,Math.sin(u*3.1416)),1.15)")
 R("h=w*k*(v>.84?Math.pow(1-(v-.84)/.16,.6):1)","h=w*k*(v>.84?Math.pow(Math.max(0,1-(v-.84)/.16),.6):1)")
+# v273 あとから足した職業（竜騎士〜忍者）が、ページを開きなおすと見習い冒険者に戻っていたのを直す
+R("if(!JOBS[c.job])c.job='beginner'});","});")
+R("let selSlot=0;",F('load273.js')+"let selSlot=0;")
+R("if(okChar(c)){try{L.push(migrate(c))}catch(e){}}","if(okChar(c)){try{const m2=migrate(c);__jobFix(m2);L.push(m2)}catch(e){}}")
+R("throw Error('このゲームより新しい版のデータです。ページを開き直してください');return migrate(c)})","throw Error('このゲームより新しい版のデータです。ページを開き直してください');const m2=migrate(c);__jobFix(m2);return m2})")

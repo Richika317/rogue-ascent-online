@@ -259,3 +259,8 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 - det244.js の `spr` は入れ子で使えるようにした（hc を中だけの変数に）。
 - 道具：`ship.sh 旧版 新版 職業名 10次id 技:コマ,…`（/tmp/note.txt にお知らせ）、`rngshow.py`（rng2.py の結果を読む）、`jbperf.py 職…`、`rjpic.py`。
 - 重さ（同じ時に測った比べ）：rei10 373.6ms（95% 738）/ gou10 429.1（658.9）。
+
+## v262 魔法少女
+- `mj262.js`（MJ：ステッキ9種 staff、heart/pst/bow/sword/candy/cake/plush/wheel/balloon/stg/moon/book/rainbow/note、大きく出すとき専用の bstar/bheart/bbook〔半径100〕）、`mjfx262.js`（技）。LFK 文字 d。`JB.near(C)`＝一番近い敵。
+- 小さい部品を3倍以上にのばすと荒く見えるので、大きいサイズ専用の絵を別に描く。
+- 重さ：yume10 平均373.9ms（95% 648）/ gou10 362.4（568）＝重い時だけ1割ほど重い。

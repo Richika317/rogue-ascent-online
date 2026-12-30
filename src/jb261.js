@@ -1,6 +1,7 @@
 /* ===== v261 技の絵の土台：残りの職業はこれを使う（弾・当たり・範囲・しめ・移動） ===== */
 globalThis.JB={L:{},P:{},M:{}};
 {const D=DT,{O,cl,hh,mx,pg,el,ln,al,loc,star,burst,rings,spark,glow,eo}=D,W='#ffffff',PI=Math.PI;
+JB.near=C=>{let o=null;C.each((t,i)=>{if(!i)o=t},1);return o||{x:C.x+C.d*C.r*.6,y:C.y,h:90}};
 JB.tm=()=>performance.now()/1000;
 JB.arc=(x,y,a,b,r0,r1,c,w,ro=0)=>{cx.beginPath();cx.ellipse(x,y,a,b,ro,r0,r1);cx.strokeStyle=c;cx.lineWidth=w;cx.stroke()};
 JB.tw=(x,y,r,c,a=0)=>{star(x,y,r,c,a,4,.18);star(x,y,r*.5,W,a+.78,4,.3)};

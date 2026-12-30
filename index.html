@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v273</div>
+<div id="ver">v274</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v273';
+const VER='v274';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -10023,7 +10023,7 @@ function leaveParty(q){myParty='';if(P&&!TRIAL)P.party=null;uiDirty();myInv=null
 let myMsgP=0;
 function say(text){if(chatTab==='pt'&&!myParty){addLog('','パーティーに入っていないので、パーティーには送れません。',1);return}myMsgP=chatTab==='pt'?1:0;myMsg=text.slice(0,60);myMsgT=Date.now();if(!myMsgP){P.msg=myMsg;P.msgT=6}addLog(myMsgP?'[パーティー] '+P.name:P.name,myMsg,0,myMsgP?'pt':'say');sendPresence(true)}
 let chatTab='all';
-document.querySelectorAll('#ctabs [data-ct]').forEach(b=>b.addEventListener('click',()=>{chatTab=b.dataset.ct;document.querySelectorAll('#ctabs button').forEach(x=>x.classList.toggle('on',x===b));$('log').className=chatTab==='all'?'':'f-'+chatTab;$('cin').placeholder=chatTab==='pt'?'パーティーに送る（Enter）':'メッセージを入力してEnter';const l=$('log');l.scrollTop=l.scrollHeight}));
+document.querySelectorAll('#ctabs [data-ct]').forEach(b=>b.addEventListener('click',()=>{chatTab=b.dataset.ct;document.querySelectorAll('#ctabs button').forEach(x=>x.classList.toggle('on',x===b));$('log').className=chatTab==='all'?'':'f-'+chatTab;$('cin').placeholder=document.body.classList.contains('tch')?(chatTab==='pt'?'パーティーに送る':'メッセージ'):chatTab==='pt'?'パーティーに送る（Enter）':'メッセージを入力してEnter';const l=$('log');l.scrollTop=l.scrollHeight}));
 function addLog(name,text,sys,kind){
  const d=document.createElement('div');d.dataset.k=sys?'sys':kind||'say';if(sys){d.className='sys';d.textContent=text}else{const b=document.createElement('b');b.textContent=name+'：';d.append(b,document.createTextNode(text))}
  const l=$('log'),atEnd=l.scrollHeight-l.scrollTop-l.clientHeight<20;l.append(d);while(l.children.length>60)l.firstChild.remove();if(atEnd)l.scrollTop=l.scrollHeight;
@@ -10140,6 +10140,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v274','12/31','会話の窓とスマホの画面をもっと見やすく',['2次転職の会話が長くて、画面の上にはみ出して読めなかったのを直しました。文の所を動かして全部読めます。','スマホとタブレットで、お店や倉庫と持ち物を同時に開いた時、重なって「買う」が押せなかったのを、ならべて出すようにしました。','スマホで、転職の電球がチャットやボタンに重なっていたのを、ほかと重ならない所に動かしました。','スマホのチャットで、「パーティー」のタブと入力の字が切れていたのを直しました。','ペットの窓で「呼ぶ」を押すと、一覧がいちばん上に戻ってしまうのを直しました。']],
 ['v273','12/31','大事な直し：開きなおすと職業が「見習い冒険者」に戻る不具合',['竜騎士・暗黒騎士・吟遊詩人・人形使い・忍者など、あとから増えた18の職業で、ページを開きなおすと「見習い冒険者」に戻ってしまう不具合を直しました。','もう戻ってしまったキャラは、覚えている技をもとに、開いた時に自動で元の職業に戻ります。レベル・技・持ち物はそのままです。','クラウドから読む時と、セーブの引っ越しの時も、同じように直ります。']],
 ['v272','12/31','画面と文字の点検・スマホの画面を直しました',['スマホとタブレットで、HPの枠・右下のスロット・ボタン・チャットが重なっていたのを、重ならない並びに直しました。','スマホで、右下のスロットをさわると技が出るようになりました。押しつづけると出しつづけます。','スマホで、スキルや装備をさわると説明が出るようになりました。','窓の下のわくに文字がかぶっていたのを直しました。長い窓は、わくの中だけが動きます。','チャットの窓をつかんで動かすと、横に動かず、たてにのびていたのを直しました。','クエストの窓が、画面の下にはみ出すことがあったのを直しました。','パソコンの画面がせまい時に、HPの枠と右下のボタンが重なるのを直しました。','切れていた文字（キー設定の「ワールドマップ」、職業体験の「10次」など）を直しました。','10次の奥義の説明で、同じ文が2回出ていたのを直しました。']],
 ['v271','12/31','アミューズメントスタッフの技を、細かく描き直し',['技を使うとき、手に道具が見えるようになりました。メガホン、予定びっしりの紙ばさみ、花火のステッキ、札束と花束、金の大砲、ハンコ、金のハリセン、金貨の袋、開園のはさみ。転職ごとに9種類です。','サイコロ、スロット、観覧車、コースター、着ぐるみ、観光バス、花輪、福袋も、ひとつずつ描き直しました。','移動の技では、コースターの列車や自家用ジェットが飛びます。','奥義では、花火大会、動きだす遊園地、円盤の船団、特大の「半額」、割れるくす玉があらわれます。','これで、全部の職業の技の絵が新しくなりました。','見た目だけの変更です。']],
@@ -10296,7 +10297,7 @@ function jbSound(){const a=AC;if(!a||!OPT.se)return;const t=a.currentTime+.02,o=
  [[1318.5,0,.5,.5],[1975.5,.11,.9,.6],[2637,.22,1.1,.28],[3951,.3,.7,.12]].forEach(([f,d,l,v])=>{for(const[m,k,ty]of[[1,1,'sine'],[2.01,.22,'sine'],[1,.18,'triangle']]){const s=a.createOscillator(),g=a.createGain();s.type=ty;s.frequency.value=f*m;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v*k,t+d+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d+l);s.connect(g);g.connect(o);s.start(t+d);s.stop(t+d+l+.05)}})}
 let jbSaid='',jbOpen=0,jbBack=0;
 function jbTick(){const on=jbCan(),e=$('jbulb');e.style.display=on?'block':'none';if(!on){jbOpen=0;$('jblist').style.display='none';return}
- const k=CH.cur+':'+P.job;if(jbSaid!==k){if(!AC||AC.state!=='running')return;jbSaid=k;jbSound();e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');toast('転職できるようになりました！ 左の電球を押してください')}
+ const k=CH.cur+':'+P.job;if(jbSaid!==k){if(!AC||AC.state!=='running')return;jbSaid=k;jbSound();e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');toast('転職できるようになりました！ '+(document.body.classList.contains('tch')?'':'左の')+'電球を押してください')}
  {const q=$('pthud'),r=q&&q.offsetWidth?q.getBoundingClientRect():null,t=innerHeight*.42,y=r&&r.left<80&&r.bottom>t-8&&r.top<t+68?Math.min(innerHeight-80,r.bottom+8):t;e.style.top=$('jblist').style.top=y+'px'}
  $('jblist').style.display=jbOpen?'block':'none'}
 setInterval(()=>{try{jbTick()}catch(e){}},400);
@@ -14412,6 +14413,31 @@ new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.cl
  window.__jobFix=c=>{if(!c)return;if(!JOBS[c.job])c.job='beginner';let b=null;for(const k of ONE){if(!(c.sk&&c.sk[k]>0))continue;const j=OWN[k][0],J=JOBS[j];if(c.lv>=J.req&&(!b||J.tier>JOBS[b].tier))b=j}
   if(b&&JOBS[b].tier>JOBS[c.job].tier&&lineage(b).includes(c.job)){c.job=b;return 1}};
  CH.list.forEach(window.__jobFix)}
+/* ===== v274 スマホの細かい直し：チャットのタブ・入力の字・転職の電球・ペット窓の位置 ===== */
+{const s=document.createElement('style');s.textContent=`
+#dlg p{overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#a8743a #0000}
+.win.nar>.wb>*{width:auto!important;max-width:100%!important}
+#ctabs button{white-space:nowrap}
+.tch #ctabs button{padding-left:3px!important;padding-right:3px!important;font-size:10.5px!important;letter-spacing:-.05em}
+@media (max-height:520px){.tch #jbulb{top:8px!important;left:174px;width:44px;height:44px;padding:2px}.tch #jbulb svg{width:36px;height:36px}.tch #dlg canvas{display:none}.tch #dlg{padding-left:34px!important;width:min(720px,96vw)}.tch #dlg .bs{gap:5px}.tch #dlg .bs button{padding:4px 11px;font-size:12px}.tch #dlg p{font-size:12.5px;line-height:1.5;margin-bottom:6px}.tch #jblist{top:62px!important;left:234px}}
+@media (max-width:560px){.tch #jbulb{top:42px!important;left:206px;width:48px;height:48px;padding:3px}.tch #jbulb svg{width:38px;height:38px}.tch #jblist{top:98px!important;left:100px}}
+`;document.body.append(s);
+ const OR=renderPet;renderPet=function(){const w=WIN.petw.body,a=w.scrollTop,l=w.querySelector('.skl'),b=l?l.scrollTop:0;OR();w.scrollTop=a;const n=w.querySelector('.skl');if(n)n.scrollTop=b};
+ /* お店・倉庫と持ち物：せまい画面では、よこに並べるか、上と下に分ける */
+ const PR=()=>{const k=['shop','whw'].find(isOpen);if(!k||!isOpen('invw'))return;const a=WIN[k],b=WIN.invw,A=a.el.getBoundingClientRect(),B=b.el.getBoundingClientRect();
+  if(A.right<=B.left||B.right<=A.left||A.bottom<=B.top||B.bottom<=A.top)return;
+  if(A.width+B.width+8<=innerWidth||innerHeight<innerWidth){a.el.style.left='4px';const l=Math.max(4,innerWidth-B.width-4);b.el.style.left=l+'px';if(l-8>=220&&A.width>l-8){a.el.classList.add('nar');a.el.style.width=l-8+'px';a.half=1}return}
+  const H=Math.floor(innerHeight/2);for(const [w,y] of [[a,4],[b,H+2]]){const wb=w.el.querySelector('.wb'),x=w.el.offsetHeight-wb.offsetHeight;wb.style.maxHeight=(H-8-x)+'px';w.el.style.top=y+'px';w.half=1}};
+ const OP=openWin;openWin=function(a){OP(a);if(a==='shop'||a==='whw'||a==='invw')PR()};
+ const CO=closeWin;closeWin=function(a){CO(a);if(a==='shop'||a==='whw'||a==='invw')for(const k of['shop','whw','invw'])if(WIN[k].half&&!((isOpen('shop')||isOpen('whw'))&&isOpen('invw'))){WIN[k].half=0;WIN[k].el.querySelector('.wb').style.maxHeight='';WIN[k].el.style.width='';WIN[k].el.classList.remove('nar')}};
+ /* 会話の窓：字が多くて画面の上にはみ出す時は、文の所だけを動かせるようにする */
+ {const d=$('dlg'),q=d.querySelector('p'),bs=d.querySelector('.bs');let lk=0;
+  const fitD=()=>{if(lk||d.style.display!=='block')return;lk=1;q.style.maxHeight='';q.style.overflowY='';d.style.bottom='';
+   const up=()=>{const c=d.querySelector('canvas').getBoundingClientRect(),t=d.getBoundingClientRect().top-30;return c.height?Math.min(t,c.top):t};
+   if(up()<4){d.style.bottom='8px';const o=4-up();if(o>0){q.style.overflowY='auto';q.style.maxHeight=Math.max(48,q.offsetHeight-o)+'px';q.scrollTop=0}}
+   setTimeout(()=>lk=0,0)};
+  new MutationObserver(fitD).observe(d,{attributes:true,attributeFilter:['style'],childList:true,subtree:true,characterData:true});addEventListener('resize',()=>{lk=0;fitD()})}
+}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

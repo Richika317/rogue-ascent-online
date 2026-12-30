@@ -1978,3 +1978,4 @@ R("cx.arc(r0-5-i*13,18,4.4,0,7)","cx.arc(bw<330?bx+bw-10-i*13:r0-5-i*13,bw<330?3
 R("formName(g)+'  Lv.'+g.d.lv:'';cx.fillText(nm,bx,23);","formName(g)+(bw<330?'':'  Lv.'+g.d.lv):'';cx.fillText(nm,bx,23,bw-(M.bossRoom?84:0));")
 R("cx.textAlign='center';cx.font='800 24px \"M PLUS Rounded 1c\"';cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#3a0420'","cx.textAlign='center';cx.font=`800 ${Math.min(24,VW/26)}px \"M PLUS Rounded 1c\"`;cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#3a0420'")
 R("cx.font='800 15px \"M PLUS Rounded 1c\"';cx.lineWidth=4;const q=safe?","cx.font=`800 ${Math.min(15,VW/21)}px \"M PLUS Rounded 1c\"`;cx.lineWidth=4;const q=safe?")
+R("let selSlot=0;",F('touch279.js')+"let selSlot=0;")

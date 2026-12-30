@@ -333,3 +333,7 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 - `sfx('fire')` という音はない → `fireball` を小さめに鳴らす。音の名前の点検は `sndchk.py`。
 - `load273.js` の `__jobFix` で、ない種類の装備・ないペットを外す。読めない `ra_chars` は `ra_chars_broken` に残す。
 - 点検：`bossflow.py`（20のボスを入口の会話から結果まで）、`trialall.py`（職業体験を全職業）、`badsave.py`（こわれたセーブ）、`net404.py`。
+
+## v279 スマホの持ち物・倉庫
+- `touch279.js`：品がいっぱいで動かす必要がある時だけ `.grid.pany`（`touch-action:pan-y`）。`pointercancel` でつかみを元に戻す。点検：`swipe.py 幅 高さ`（窓の中を指でなぞって動くか）。
+- まだの相談：①召喚士の師のNPCの名前 ②見た目が古いままの敵7体（サソリ scorpion・月ねこ mooncat・ねずみ rat・盗賊 cutthroat・黒ねこ blackcat・月うさぎ moonrabbit・時計ふくろう clockowl）③新しい職業（魔銃士・重力の魔女）④弱めの職業のボス火力。

@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v278</div>
+<div id="ver">v279</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v278';
+const VER='v279';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -10141,6 +10141,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v279','12/31','スマホで、いっぱいの持ち物を動かせるように',['スマホで、持ち物や倉庫に品がたくさんあると、指でなぞっても上下に動かせなかったのを直しました。']],
 ['v278','12/31','スマホのボス戦が見やすくなりました',['スマホで、ボスのHPと残り時間が、自分のHPや地図のうしろにかくれていたのを、あいている所に出すようにしました。','「全体攻撃がくる！」のお知らせと、残り秒数の文字が重なっていたのを直しました（パソコンも）。長いお知らせが、画面の横にはみ出すのも直しました。','炎の技の一部で、音が1つ鳴っていなかったのを直しました。','セーブに読めない装備やペットが入っていても、ゲームが止まらないようにしました。']],
 ['v277','12/31','はじめる場所と、4:3・16:9の画面',['はじめて遊ぶ時とゲームに入りなおした時に、屋根の上の「天門の都」の出口の前に立っていたのを、地面の「風の草原」の出口の前に直しました。','設定で画面の比率を 4:3 や 16:9 にすると、右下のスロットが黒い所にはみ出していたのを、画面の中に入るように直しました。']],
 ['v276','12/31','iPhoneの長押しメニューと、機械に乗る職業のカクつき',['iPhone・iPadで、持ち物や装備を長押ししても「分解する」などのメニューが出なかったのを直しました。','スマホとタブレットでは、説明の「右クリック」「ダブルクリック」を、「長押し」「2回タップ」と書くようにしました。','操機士（機械に乗る職業）で、はじめて技を出した時にカクつくのを減らしました。']],
@@ -14469,6 +14470,13 @@ new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.cl
 {const s=document.createElement('style');s.textContent=`@media (max-height:520px),(max-width:560px){.tch #toast{font-size:16px!important;white-space:normal!important;width:max-content;max-width:90vw;text-align:center;line-height:1.4}}@media (max-height:520px){.tch #toast{top:52%}}@media (max-width:560px){.tch #toast{top:46%}}#dead small{padding:0 16px;box-sizing:border-box;max-width:100vw}#stage.nar{transform:translateZ(0)}#stage.nar.nar2 #stbox{bottom:98px!important;left:max(50%,526px)!important;transform:translateX(-50%)!important;width:300px!important}`;document.body.append(s);
  const go=()=>{const e=$('stage'),w=e.clientWidth,n=w<innerWidth-2||e.clientHeight<innerHeight-2;e.classList.toggle('nar',n);e.classList.toggle('nar2',n&&w<1190&&!document.body.classList.contains('tch'))};
  const OA=applyOpt;applyOpt=function(){OA();go()};addEventListener('resize',()=>setTimeout(go,0));go()}
+/* ===== v279 スマホ：持ち物・倉庫に品がいっぱいの時も、指でなぞって上下に動かせるようにする ===== */
+{const s=document.createElement('style');s.textContent=`.grid.pany,.grid.pany .cell,.grid.pany .cell *{touch-action:pan-y!important}`;document.body.append(s);
+ const f=w=>{const g=WIN[w].body.querySelector('.grid');if(g)g.classList.toggle('pany',document.body.classList.contains('tch')&&g.scrollHeight>g.clientHeight+4)};
+ const A=renderInv;renderInv=function(){A();f('invw')};const B=renderWh;renderWh=function(){B();f('whw')};
+ const OA=openWin;openWin=function(a){OA(a);if(a==='invw'||a==='whw')f(a)};
+ /* なぞって動いた時は、つかんでいた品を元にもどす */
+ addEventListener('pointercancel',()=>{if(drag){if(drag.ghost)drag.ghost.remove();drag=null;document.querySelectorAll('.drophl').forEach(x=>x.classList.remove('drophl'))}winMove=null})}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

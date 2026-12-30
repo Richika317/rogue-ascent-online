@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v275</div>
+<div id="ver">v276</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v275';
+const VER='v276';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -7283,10 +7283,10 @@ function paint(t,ps,B,w){const c=MKC[t],{L,lean,hy,air,T,S}=pose(t,ps,B,w),at=ps
  if(t===3&&!ps.nw)wep(far.h,(at!==undefined?-.9:ps.fl||go?-1.75:2.35)+lean,.86,46);draw(far);loc(bp[0],bp[1],lean*.7+wf,()=>{cx.scale(WS[t],WS[t]);BK[t](c,0)});loc(bp[0]+2,bp[1],lean,()=>pack(t,c));leg(0);leg(1);
  const tp=R(0,0);loc(tp[0],tp[1],lean,()=>{cx.scale(.86,1.02);PT.torso(t,c)});{const q=R(0,0);loc(q[0],q[1],lean,()=>{cx.scale(.86,1.02);pl([[-19,-74],[-17,-86],[-9,-91],[-6,-82],[-9,-74]],c.a,{w:1.100});pl([[24,-74],[23,-85],[16,-90],[12,-82],[14,-74]],c.a,{w:1.100});pl([[-9,-74],[-7,-84],[3,-80],[13,-84],[15,-74],[3,-69]],mx(c.m,'#1a1650',.12),{w:1.100});ln([[-16,-84.500],[-9.500,-88.500]],mx(sd(c.a),'#ffffff',.65),.7);ln([[22,-83.500],[16.500,-87.500]],mx(sd(c.a),'#ffffff',.65),.7);lit([[-13,-82],[-12,-77]],c.g,.7);lit([[19,-81.500],[18,-77]],c.g,.7)})}const hp=R(5,-84);loc(hp[0],hp[1],lean*.35,()=>{cx.scale(.92,.92);head(t,c)});if(!ps.nw)wep(near.h,wa+lean,wz,wo);draw(near);return{hy,lean}}
 /* ===== 細かいドット絵にして、ためておく ===== */
-const BW=800,BH=680,BX=460,BY=590,MCH=new Map();let hiC,loC;
+const BW=800,BH=680,BX=460,BY=590,MCH=new Map(),MCMAX=matchMedia('(pointer:coarse)').matches?30e6:75e6;let hiC,loC;
 function sprite(t,ps,key,B,w,Q){const K=t+key+Q;let g=MCH.get(K);if(g){MCH.delete(K);MCH.set(K,g);return g}const S=1.600,KZ=[1,1,.64,.66,.7,.76,.84,.82,.9,.93,1][t],BW=800*KZ,BH=680*(.35+.65*KZ),BX=460*KZ,BY=590*(.35+.65*KZ)-0,W=BW*Q|0,H=BH*Q|0;hiC=hiC||document.createElement('canvas');if(hiC.width!==(W*S|0)||hiC.height!==(H*S|0)){hiC.width=W*S|0;hiC.height=H*S|0}const x=hiC.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W*S,H*S);x.setTransform(S*Q,0,0,S*Q,BX*Q*S,BY*Q*S);let P0;swapCtx(x,()=>{P0=paint(t,ps,B,w)});FR=OPN=0;
  loC=loC||document.createElement('canvas');if(loC.width!==W||loC.height!==H){loC.width=W;loC.height=H}const y=loC.getContext('2d',{willReadFrequently:true});y.clearRect(0,0,W,H);y.imageSmoothingEnabled=true;y.imageSmoothingQuality='high';y.drawImage(hiC,0,0,W,H);const im=y.getImageData(0,0,W,H),d=im.data,N=W*H;for(let i=0,k=0;i<N;i++,k+=4)if(d[k+3]>112){d[k+3]=255;const l=d[k]*.3+d[k+1]*.59+d[k+2]*.11,q=Math.round(l/6)*6-l;d[k]+=q;d[k+1]+=q;d[k+2]+=q}else d[k+3]=0;
- let x0=W,x1=0,y0=H,y1=0;for(let yy=0;yy<H;yy++)for(let xx=0,k=yy*W*4+3;xx<W;xx++,k+=4)if(d[k]){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}g=document.createElement('canvas');g.width=Math.max(1,x1-x0+1);g.height=Math.max(1,y1-y0+1);g.getContext('2d').putImageData(im,-x0,-y0);g.ox=x0/Q-BX;g.oy=y0/Q-BY;g.q=Q;g.p=P0;MCH.set(K,g);let n=0;for(const v of MCH.values())n+=v.width*v.height;for(const[k,v]of MCH){if(n<30e6)break;n-=v.width*v.height;MCH.delete(k)}return g}
+ let x0=W,x1=0,y0=H,y1=0;for(let yy=0;yy<H;yy++)for(let xx=0,k=yy*W*4+3;xx<W;xx++,k+=4)if(d[k]){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}g=document.createElement('canvas');g.width=Math.max(1,x1-x0+1);g.height=Math.max(1,y1-y0+1);g.getContext('2d').putImageData(im,-x0,-y0);g.ox=x0/Q-BX;g.oy=y0/Q-BY;g.q=Q;g.p=P0;MCH.set(K,g);let n=0;for(const v of MCH.values())n+=v.width*v.height;for(const[k,v]of MCH){if(n<MCMAX)break;n-=v.width*v.height;MCH.delete(k)}return g}
 /* ps：wk＝ホバー移動 at＝ふり下ろし0〜1 up＝跳び fl＝飛行 cr＝しゃがみ T＝時刻 nw＝武器なし sh＝撃つ構え lean＝かたむき */
 /* やわらかい光のかたまり。色ごとに一度だけ描く */
 const GW=new Map(),glowS=(a,b)=>{const id=a+b;let g=GW.get(id);if(g)return g;g=document.createElement('canvas');g.width=g.height=96;const x=g.getContext('2d'),r=x.createRadialGradient(48,48,0,48,48,48),A=rgbOf(a).join(),B=rgbOf(b).join();r.addColorStop(0,`rgba(${B},.8)`);r.addColorStop(.28,`rgba(${B},.42)`);r.addColorStop(.55,`rgba(${A},.2)`);r.addColorStop(1,`rgba(${A},0)`);x.fillStyle=r;x.fillRect(0,0,96,96);GW.set(id,g);return g};
@@ -10141,6 +10141,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v276','12/31','iPhoneの長押しメニューと、機械に乗る職業のカクつき',['iPhone・iPadで、持ち物や装備を長押ししても「分解する」などのメニューが出なかったのを直しました。','スマホとタブレットでは、説明の「右クリック」「ダブルクリック」を、「長押し」「2回タップ」と書くようにしました。','操機士（機械に乗る職業）で、はじめて技を出した時にカクつくのを減らしました。']],
 ['v275','12/31','地図のはしで技の絵が乱れるのを直しました',['地図の左はしで敵に技を当てると、絵が一瞬乱れたり止まったりすることがあったのを直しました（魔法少女・吟遊詩人・人形使い・忍者・召喚士など）。','もし1つの絵でエラーが出ても、画面全体には影響しないようにしました。']],
 ['v274','12/31','会話の窓とスマホの画面をもっと見やすく',['2次転職の会話が長くて、画面の上にはみ出して読めなかったのを直しました。文の所を動かして全部読めます。','スマホとタブレットで、お店や倉庫と持ち物を同時に開いた時、重なって「買う」が押せなかったのを、ならべて出すようにしました。','スマホで、転職の電球がチャットやボタンに重なっていたのを、ほかと重ならない所に動かしました。','スマホのチャットで、「パーティー」のタブと入力の字が切れていたのを直しました。','ペットの窓で「呼ぶ」を押すと、一覧がいちばん上に戻ってしまうのを直しました。']],
 ['v273','12/31','大事な直し：開きなおすと職業が「見習い冒険者」に戻る不具合',['竜騎士・暗黒騎士・吟遊詩人・人形使い・忍者など、あとから増えた18の職業で、ページを開きなおすと「見習い冒険者」に戻ってしまう不具合を直しました。','もう戻ってしまったキャラは、覚えている技をもとに、開いた時に自動で元の職業に戻ります。レベル・技・持ち物はそのままです。','クラウドから読む時と、セーブの引っ越しの時も、同じように直ります。']],
@@ -14403,7 +14404,7 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!playing
 addEventListener('pointermove',e=>{if(h&&Math.hypot(e.clientX-h.x,e.clientY-h.y)>14)off()});addEventListener('pointerup',()=>{const w=h&&h.w;off();if(w){hideTip();toggleWin(w)}});addEventListener('pointercancel',off)}
 /* スマホ：窓の中の技や装備をさわると、説明が出る（もう一度ほかをさわると消える） */
 {let q=null;document.addEventListener('pointerdown',e=>{q=null;if(e.pointerType==='mouse'||!playing)return;if($('tip').style.display==='block'&&!e.target.closest('#tip'))hideTip();const t=e.target.closest&&e.target.closest('.win [data-tip]');if(t)q={t,x:e.clientX,y:e.clientY}});
-document.addEventListener('pointerup',e=>{if(!q)return;const o=q;q=null;if(Math.hypot(e.clientX-o.x,e.clientY-o.y)>10||!o.t.isConnected)return;setTimeout(()=>{if(o.t.isConnected&&o.t.offsetParent)showTip(o.t.dataset.tip,o.x,o.y-90)},30)})}
+document.addEventListener('pointerup',e=>{if(!q)return;const o=q;q=null;if(Math.hypot(e.clientX-o.x,e.clientY-o.y)>10||!o.t.isConnected)return;setTimeout(()=>{if(!(performance.now()-(window.__held||-9e9)<4000&&$('ctx').style.display==='block')&&o.t.isConnected&&o.t.offsetParent)showTip(o.t.dataset.tip,o.x,o.y-90)},30)})}
 /* 中身がのびて画面の下にはみ出した窓を、もどす */
 new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.closest&&m.target.closest('.win');w&&S.add(w)}for(const w of S){if(w.style.display!=='block')continue;const r=w.getBoundingClientRect();if(r.bottom>innerHeight-3&&r.top>4)w.style.top=Math.max(4,innerHeight-r.height-4)+'px'}}).observe($('wins'),{childList:true,subtree:true})}
 /* v272 10次の奥義の説明：同じ文が2回出ていたのを1回に */for(const k in SK)if(SK[k].uk&&SK[k].tip.includes('攻撃しつづけ'))SK[k].tip=SK[k].tip.replace('まわり全部の敵に当たり、出している間は攻撃を受けない。','');
@@ -14440,6 +14441,22 @@ new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.cl
    setTimeout(()=>lk=0,0)};
   new MutationObserver(fitD).observe(d,{attributes:true,attributeFilter:['style'],childList:true,subtree:true,characterData:true});addEventListener('resize',()=>{lk=0;fitD()})}
 }
+/* ===== v276 機械に乗る職業：絵を先に少しずつ作っておく（はじめて技を出した時のカクつきを減らす） ===== */
+{let W=null,WK='';const dc=document.createElement('canvas');dc.width=dc.height=8;const dx=dc.getContext('2d');
+ setInterval(()=>{try{if(!playing||!P||!mcIs(P)||P.actT>0||document.hidden)return;const t=JOBS[P.job].tier;
+  if(WK!==P.job){WK=P.job;W=[];const z=mcZ(t),T=k=>(k+.5)/8*6.2832/2.2;for(let k=0;k<8;k++)W.push([z,{T:T(k)}]);for(let k=0;k<10;k++)W.push([z,{at:(k+.5)/10}]);for(let k=0;k<8;k++)W.push([z,{wk:1,T:T(k)}]);for(let k=0;k<7;k++)W.push([1.6,{at:(k+.5)/7}]);for(let k=0;k<8;k++)W.push([1.6,{T:T(k)}]);if(!matchMedia('(pointer:coarse)').matches)for(let u=t-1;u>1;u--){W.push([1.6,{fl:1,T:T(0)},u]);for(let k=0;k<7;k++)W.push([1.6,{at:(k+.5)/7},u])}}
+  const w=W.shift();if(w)swapCtx(dx,()=>mcBody(w[2]||t,0,0,w[0],1,w[1]))}catch(e){W=[]}},200)}
+/* ===== v276 iPhone・iPad：長押しで、右クリックと同じメニューを出す（Safari は長押しで contextmenu を出さないため） ===== */
+{let h=null;const off=()=>{if(h){clearTimeout(h.t);h=null}};
+ document.addEventListener('pointerdown',e=>{off();if(e.pointerType==='mouse'||!playing)return;const el=e.target.closest&&e.target.closest('#winv [data-dg="inv"],[data-dg="wh"],[data-dg="eq"],#wparty,#pthud');if(!el||e.target.closest('button,input'))return;
+  const x=e.clientX,y=e.clientY,tg=e.target;h={x,y,t:setTimeout(()=>{h=null;if(mq||drag&&drag.moved||!tg.isConnected)return;hideTip();drag=null;window.__held=performance.now();tg.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:x,clientY:y,button:2}))},640)}},true);
+ addEventListener('pointermove',e=>{if(h&&Math.hypot(e.clientX-h.x,e.clientY-h.y)>8)off()},true);for(const k of['pointerup','pointercancel','contextmenu'])addEventListener(k,off,true);
+ const s=document.createElement('style');s.textContent=`#winv .cell,#wware .cell,.eqs,#wparty,#pthud{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media (max-width:560px){.mk .sw2 span,.mk [class] b{white-space:nowrap}}#xmsg{color:#5a2c10!important;text-shadow:none!important;font-weight:800}`;document.body.append(s)}
+/* スマホでは「右クリック」「ダブルクリック」を、「長押し」「2回タップ」と書く */
+{const fx=n=>{const w=document.createTreeWalker(n,4);let t;const L=[];while(t=w.nextNode())if(t.data.includes('クリック'))L.push(t);for(const t of L)t.data=t.data.replace(/右クリック（スマホは長押し）/g,'長押し').replace(/ダブルクリックや右クリック/g,'2回タップか長押し').replace(/右クリック/g,'長押し').replace(/ダブルクリック/g,'2回タップ')};
+ const ob=new MutationObserver(M=>{if(!document.body.classList.contains('tch'))return;for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1)n.textContent.includes('クリック')&&fx(n);else if(n.nodeType===3&&n.data.includes('クリック')&&n.parentNode)fx(n.parentNode)});
+ for(const i of['wins','tip','dlg','toast','ctx'])if($(i))ob.observe($(i),{childList:true,subtree:true})}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

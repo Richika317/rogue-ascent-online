@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v276</div>
+<div id="ver">v277</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v276';
+const VER='v277';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -10141,6 +10141,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v277','12/31','はじめる場所と、4:3・16:9の画面',['はじめて遊ぶ時とゲームに入りなおした時に、屋根の上の「天門の都」の出口の前に立っていたのを、地面の「風の草原」の出口の前に直しました。','設定で画面の比率を 4:3 や 16:9 にすると、右下のスロットが黒い所にはみ出していたのを、画面の中に入るように直しました。']],
 ['v276','12/31','iPhoneの長押しメニューと、機械に乗る職業のカクつき',['iPhone・iPadで、持ち物や装備を長押ししても「分解する」などのメニューが出なかったのを直しました。','スマホとタブレットでは、説明の「右クリック」「ダブルクリック」を、「長押し」「2回タップ」と書くようにしました。','操機士（機械に乗る職業）で、はじめて技を出した時にカクつくのを減らしました。']],
 ['v275','12/31','地図のはしで技の絵が乱れるのを直しました',['地図の左はしで敵に技を当てると、絵が一瞬乱れたり止まったりすることがあったのを直しました（魔法少女・吟遊詩人・人形使い・忍者・召喚士など）。','もし1つの絵でエラーが出ても、画面全体には影響しないようにしました。']],
 ['v274','12/31','会話の窓とスマホの画面をもっと見やすく',['2次転職の会話が長くて、画面の上にはみ出して読めなかったのを直しました。文の所を動かして全部読めます。','スマホとタブレットで、お店や倉庫と持ち物を同時に開いた時、重なって「買う」が押せなかったのを、ならべて出すようにしました。','スマホで、転職の電球がチャットやボタンに重なっていたのを、ほかと重ならない所に動かしました。','スマホのチャットで、「パーティー」のタブと入力の字が切れていたのを直しました。','ペットの窓で「呼ぶ」を押すと、一覧がいちばん上に戻ってしまうのを直しました。']],
@@ -14457,6 +14458,10 @@ new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.cl
 {const fx=n=>{const w=document.createTreeWalker(n,4);let t;const L=[];while(t=w.nextNode())if(t.data.includes('クリック'))L.push(t);for(const t of L)t.data=t.data.replace(/右クリック（スマホは長押し）/g,'長押し').replace(/ダブルクリックや右クリック/g,'2回タップか長押し').replace(/右クリック/g,'長押し').replace(/ダブルクリック/g,'2回タップ')};
  const ob=new MutationObserver(M=>{if(!document.body.classList.contains('tch'))return;for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1)n.textContent.includes('クリック')&&fx(n);else if(n.nodeType===3&&n.data.includes('クリック')&&n.parentNode)fx(n.parentNode)});
  for(const i of['wins','tip','dlg','toast','ctx'])if($(i))ob.observe($(i),{childList:true,subtree:true})}
+/* ===== v277 画面の比率を 16:9・4:3 にした時：右下のボタンやスロットが黒い所にはみ出さないように、まん中の画面の中に入れる ===== */
+{const s=document.createElement('style');s.textContent=`#stage.nar{transform:translateZ(0)}#stage.nar.nar2 #stbox{bottom:98px!important;left:max(50%,526px)!important;transform:translateX(-50%)!important;width:300px!important}`;document.body.append(s);
+ const go=()=>{const e=$('stage'),w=e.clientWidth,n=w<innerWidth-2||e.clientHeight<innerHeight-2;e.classList.toggle('nar',n);e.classList.toggle('nar2',n&&w<1190&&!document.body.classList.contains('tch'))};
+ const OA=applyOpt;applyOpt=function(){OA();go()};addEventListener('resize',()=>setTimeout(go,0));go()}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */
@@ -14597,7 +14602,7 @@ $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 function begin(s){
  pvp=0;pvHotT=0;foes=[];makePlayer(s);if(P.keys.ShiftRight){const a=P.keys.ShiftRight;delete P.keys.ShiftRight;if(!P.keys.ShiftLeft)P.keys.ShiftLeft=a}ptRestore();$('ttl').style.display='none';
  $('hud').style.display='flex';$('map').style.display='block';$('tr').style.display='flex';$('chat').style.display='block';
- petLoad();playing=true;{let mp=MAPS[s.map]?s.map:'town',sx=s.x||1100;if(MAPS[mp].bossRoom){const ex=(BROOMS[mp]||BROOMS.golem).exit;mp=ex[0];sx=ex[1]}enterMap(mp,sx)}PET.x=P.x-40;PET.y=P.y;buildTouchSkills();badges();drawFace();applyOpt();if(P.lv<MAX_LV&&P.exp>=expNeed(P.lv))setTimeout(()=>gainExp(0),600);
+ petLoad();playing=true;{let mp=MAPS[s.map]?s.map:'town',sx=s.x||1100;if(MAPS[mp].bossRoom){const ex=(BROOMS[mp]||BROOMS.golem).exit;mp=ex[0];sx=ex[1]}enterMap(mp,sx);P.y=M.ground}PET.x=P.x-40;PET.y=P.y;buildTouchSkills();badges();drawFace();applyOpt();if(P.lv<MAX_LV&&P.exp>=expNeed(P.lv))setTimeout(()=>gainExp(0),600);
  addLog('',`チャンネル ${myCh} へようこそ、${P.name}。同じチャンネル・同じマップにいる人の姿が見えます。`,1);
  if(P.job==='beginner'&&P.lv<10)addLog('','草原で敵を倒してLv.10を目指そう。町の教官が職業を教えてくれます。',1);
 }

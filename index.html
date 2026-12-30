@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v272</div>
+<div id="ver">v273</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v272';
+const VER='v273';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2006,7 +2006,7 @@ function swapCtx(n,fn){const o=cx;cx=n;try{fn()}finally{cx=o}}
 /* ===== セーブ ===== */
 let save=null,CH={list:[],cur:0};
 try{const c=JSON.parse(localStorage.getItem('ra_chars')||'null');if(c&&Array.isArray(c.list))CH=c;else{const s=JSON.parse(localStorage.getItem('ra_online2')||'null');if(s&&(s.v===2||s.v===3))CH={list:[migrate(s)],cur:0}}}catch(e){}
-CH.list=CH.list.map(x=>x&&migrate(x)).filter(Boolean).slice(0,24);CH.list.forEach(c=>{if(c.job==='cleric')c.job='mage';if(!JOBS[c.job])c.job='beginner'});
+CH.list=CH.list.map(x=>x&&migrate(x)).filter(Boolean).slice(0,24);CH.list.forEach(c=>{if(c.job==='cleric')c.job='mage';});
 function saveChars(){try{localStorage.setItem('ra_chars',JSON.stringify(CH))}catch(e){}}
 function emptyPouch(){return{chair:Array(24).fill(null),eq:Array(24).fill(null),use:Array(24).fill(null),etc:Array(24).fill(null)}}
 function migrate(s){
@@ -10140,6 +10140,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v273','12/31','大事な直し：開きなおすと職業が「見習い冒険者」に戻る不具合',['竜騎士・暗黒騎士・吟遊詩人・人形使い・忍者など、あとから増えた18の職業で、ページを開きなおすと「見習い冒険者」に戻ってしまう不具合を直しました。','もう戻ってしまったキャラは、覚えている技をもとに、開いた時に自動で元の職業に戻ります。レベル・技・持ち物はそのままです。','クラウドから読む時と、セーブの引っ越しの時も、同じように直ります。']],
 ['v272','12/31','画面と文字の点検・スマホの画面を直しました',['スマホとタブレットで、HPの枠・右下のスロット・ボタン・チャットが重なっていたのを、重ならない並びに直しました。','スマホで、右下のスロットをさわると技が出るようになりました。押しつづけると出しつづけます。','スマホで、スキルや装備をさわると説明が出るようになりました。','窓の下のわくに文字がかぶっていたのを直しました。長い窓は、わくの中だけが動きます。','チャットの窓をつかんで動かすと、横に動かず、たてにのびていたのを直しました。','クエストの窓が、画面の下にはみ出すことがあったのを直しました。','パソコンの画面がせまい時に、HPの枠と右下のボタンが重なるのを直しました。','切れていた文字（キー設定の「ワールドマップ」、職業体験の「10次」など）を直しました。','10次の奥義の説明で、同じ文が2回出ていたのを直しました。']],
 ['v271','12/31','アミューズメントスタッフの技を、細かく描き直し',['技を使うとき、手に道具が見えるようになりました。メガホン、予定びっしりの紙ばさみ、花火のステッキ、札束と花束、金の大砲、ハンコ、金のハリセン、金貨の袋、開園のはさみ。転職ごとに9種類です。','サイコロ、スロット、観覧車、コースター、着ぐるみ、観光バス、花輪、福袋も、ひとつずつ描き直しました。','移動の技では、コースターの列車や自家用ジェットが飛びます。','奥義では、花火大会、動きだす遊園地、円盤の船団、特大の「半額」、割れるくす玉があらわれます。','これで、全部の職業の技の絵が新しくなりました。','見た目だけの変更です。']],
 ['v270','12/31','魔装士の技を、細かく描き直し',['魔剣を、転職ごとに形のちがう9本に描き直しました。光るみぞ、鉄の帯、炎、つばさなど、1本ずつちがいます。','鉄のこぶし、のこぎり刃、大砲は、びょう・みぞ・光の線まで描きました。','からっぽのよろいの行進、六角の光のたてもあります。','奥義では、武器庫の大きな門、動く城、見上げるほどのよろいがあらわれます。','変身した姿と「魔装展開」の絵は、いままでと同じです。','忍者の奥義の、大きな木と大蛇の大きさも直しました。','見た目だけの変更です。']],
@@ -14403,6 +14404,14 @@ document.addEventListener('pointerup',e=>{if(!q)return;const o=q;q=null;if(Math.
 /* 中身がのびて画面の下にはみ出した窓を、もどす */
 new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.closest&&m.target.closest('.win');w&&S.add(w)}for(const w of S){if(w.style.display!=='block')continue;const r=w.getBoundingClientRect();if(r.bottom>innerHeight-3&&r.top>4)w.style.top=Math.max(4,innerHeight-r.height-4)+'px'}}).observe($('wins'),{childList:true,subtree:true})}
 /* v272 10次の奥義の説明：同じ文が2回出ていたのを1回に */for(const k in SK)if(SK[k].uk&&SK[k].tip.includes('攻撃しつづけ'))SK[k].tip=SK[k].tip.replace('まわり全部の敵に当たり、出している間は攻撃を受けない。','');
+/* ===== v273 セーブを読んだあとの点検 =====
+   職業の一覧がぜんぶそろってから調べる（前は、あとから足した職業を読む前に調べていたので、見習い冒険者に戻っていた）。
+   前のバグで戻されてしまったキャラは、覚えている技から元の職業に戻す。次の職業の技は、転職しないと覚えられないので、まちがえて上がることはない */
+{const OWN={};for(const j in JOBS)if(JOBS[j].tier)for(const k of JOBS[j].skills)(OWN[k]=OWN[k]||[]).push(j);
+ const ONE=Object.keys(OWN).filter(k=>OWN[k].length===1&&k!=='bash'&&k!=='airstep'&&k!=='tsukikusari');
+ window.__jobFix=c=>{if(!c)return;if(!JOBS[c.job])c.job='beginner';let b=null;for(const k of ONE){if(!(c.sk&&c.sk[k]>0))continue;const j=OWN[k][0],J=JOBS[j];if(c.lv>=J.req&&(!b||J.tier>JOBS[b].tier))b=j}
+  if(b&&JOBS[b].tier>JOBS[c.job].tier&&lineage(b).includes(c.job)){c.job=b;return 1}};
+ CH.list.forEach(window.__jobFix)}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */
@@ -14519,7 +14528,7 @@ $('smove').addEventListener('click',()=>{$('xmsg').textContent='';$('xtx').value
 $('xout').addEventListener('click',async()=>{try{const t=await packSave();$('xtx').value=t;try{await navigator.clipboard.writeText(t);$('xmsg').textContent=`${CH.list.length}人分をコピーしました。引っ越し先で貼ってください。`}catch(e){$('xtx').focus();$('xtx').select();$('xmsg').textContent='下の枠に文字を出しました。全部選んでコピーしてください。'}}catch(e){$('xmsg').textContent='書き出せませんでした。'}});
 $('xin').addEventListener('click',async()=>{const m=$('xmsg');let d;try{d=await unpackSave($('xtx').value)}catch(e){m.textContent='読み込めませんでした。文字が全部入っているか確かめてください。';return}
  let whm='';if(d&&d.wh&&typeof d.wh==='object'){const c=o=>{try{return whClean(o)}catch(e){return null}},n=c(d.wh);if(n&&!whEmpty(n)){if(whEmpty(whGet())){if(whSet(n))whm='倉庫の中身も入りました。'}else whm='倉庫は、こちらに中身があるので読み込みませんでした。'}}
- const all=Array.isArray(d&&d.list)?d.list.slice(0,SLOT_N):[],L=[];for(const c of all)if(okChar(c)){try{L.push(migrate(c))}catch(e){}}
+ const all=Array.isArray(d&&d.list)?d.list.slice(0,SLOT_N):[],L=[];for(const c of all)if(okChar(c)){try{const m2=migrate(c);__jobFix(m2);L.push(m2)}catch(e){}}
  if(!L.length){m.textContent='読み込めるキャラが入っていませんでした。'+whm;return}
  const have=new Set(CH.list.map(c=>JSON.stringify(c))),nw=L.filter(c=>!have.has(JSON.stringify(c))),room=SLOT_N-CH.list.length,add=nw.slice(0,room);
  if(!nw.length){m.textContent='同じキャラがもう入っています。'+whm;return}if(!add.length){m.textContent='キャラがいっぱいです（24人まで）。'+whm;return}
@@ -14562,7 +14571,7 @@ async function clPut(force){
  finally{CL.busy=0;clDraw()}}
 function clBak(o){try{localStorage.setItem('ra_bak',JSON.stringify({t:Date.now(),...o}))}catch(e){}}
 /* 文字列から読み込む。1人でも読めなければ、消えないように何も変えない */
-async function clRead(data){const d=await unpackSave(data);if(!d||!Array.isArray(d.list))throw Error('こわれたデータ');const L=d.list.slice(0,SLOT_N).map(c=>{if(!okChar(c))throw Error('このゲームより新しい版のデータです。ページを開き直してください');return migrate(c)});return{L,wh:d.wh?whClean(d.wh):null}}
+async function clRead(data){const d=await unpackSave(data);if(!d||!Array.isArray(d.list))throw Error('こわれたデータ');const L=d.list.slice(0,SLOT_N).map(c=>{if(!okChar(c))throw Error('このゲームより新しい版のデータです。ページを開き直してください');const m2=migrate(c);__jobFix(m2);return m2});return{L,wh:d.wh?whClean(d.wh):null}}
 async function clUse(data,at){const r=await clRead(data);if(!clEmpty())clBak({data:await packSave()});CH.list=r.L;CH.cur=0;saveChars();if(r.wh)whSet(r.wh);selSlot=0;if(at)clSet(at,clHs(clStr()));renderSlots()}
 async function clSync(){
  if(playing||!CL.u||CL.syn)return;CL.syn=1;clSay('クラウドを確認しています…');

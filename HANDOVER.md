@@ -299,3 +299,8 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 ## v271 アミューズメントスタッフ
 - `en271.js`（EN：tool 道具9種、coin、dice、bill/bundle、mascot 着ぐるみ、car/rail、hanabi/rise 花火、wheel 観覧車、stamp/ink、harisen、bag、bus、wreath、fuku、kudama、tag 値札、cart、ufo、plane、float、conf）、`enfx271.js`。LFK 文字 E。移動：roller/shuccho/express/privatejet。
 - **これで全職業の技・奥義のかき直しが終わり**（v243〜v271）。次は新職業（魔銃士 → 重力の魔女）。始める前にりちかさんに聞く。
+
+## v272 画面と文字の点検
+- `ui272.js`：スマホ／タブレットの並び（`body.tch`＝操作パッドが出ている時）、窓は `.win` でなく `.wb` が動く、中身がのびた窓を画面の中にもどす、スロットをさわって技（touch）、`[data-tip]` をさわって説明、チャット移動の直し（`placeChat` を包む）。
+- 点検の道具（audit）：`uiscan.py 職業 大きさ,…`（全部の窓を開いて、はみ出し・切れた文字をさがす。絵は /tmp/ui）、`mont.py`（絵をならべる）、`textscan.py`（説明・会話の文字）、`alltest.py 番号 台数`（全職業の全部の技を、左右・敵なし・ほかの人の見え方で出してエラーをさがす。2台で約8分）、`bosstest.py 秒`（全ボス部屋の早回し）、`shipq.sh`（動画なしの更新）。
+- 召喚士の師のNPCは名前がまだない（「召喚士」とだけ出る）。りちかさんが決めたら world4.js の `summoner` に入れる。

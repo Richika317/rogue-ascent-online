@@ -1938,3 +1938,14 @@ R("let selSlot=0;",F('nj269.js')+F('njfx269.js')+"let selSlot=0;")
 R("let selSlot=0;",F('mx270.js')+F('mxfx270.js')+"let selSlot=0;")
 # v271 アミューズメントスタッフ
 R("let selSlot=0;",F('en271.js')+F('enfx271.js')+"let selSlot=0;")
+# v272 画面の点検（スマホの並び・切れる文字・窓のわく）
+R("let selSlot=0;",F('ui272.js')+"let selSlot=0;")
+R("Escape:'閉じる・戻る',ArrowLeft","Escape:'閉じる',ArrowLeft")
+R("{cls='a';inner=ACTS[a]}\n const lab","{cls='a'+(ACTS[a].length>5?' lg':'');inner={wmapw:'地図',qalw:'クエスト通知',mmap:'ミニ<br>マップ',optw:'設定'}[a]||ACTS[a]}\n const lab")
+R("""const sw=(k,lab,arr)=>`<div class="sw" style="flex-wrap:wrap;max-width:330px">""","""const sw=(k,lab,arr)=>`<div class="sw${lab.length>5?' wd':''}" style="flex-wrap:wrap;max-width:330px">""")
+R("name:'召喚士（名前は準備中）'","name:'召喚士'")
+R("コアで強化中：威力 +","「強化」の技で、威力 +")
+R("let selSlot=0;","/* v272 10次の奥義の説明：同じ文が2回出ていたのを1回に */for(const k in SK)if(SK[k].uk&&SK[k].tip.includes('攻撃しつづけ'))SK[k].tip=SK[k].tip.replace('まわり全部の敵に当たり、出している間は攻撃を受けない。','');\nlet selSlot=0;")
+# v272 刃の先の1点が消えていた（ごく小さいマイナスの累乗）
+R("q=R-w*Math.pow(Math.sin(u*3.1416),1.15)","q=R-w*Math.pow(Math.max(0,Math.sin(u*3.1416)),1.15)")
+R("h=w*k*(v>.84?Math.pow(1-(v-.84)/.16,.6):1)","h=w*k*(v>.84?Math.pow(Math.max(0,1-(v-.84)/.16),.6):1)")

@@ -37,7 +37,7 @@ H.beam=(x0,y0,x1,y1,w,g)=>KA.lbeam(x0,y0,x1,y1,w*.8,g,JB.tm(),(x0|0)%9);
 H.bang=(C,t,x,y,R,T)=>C.a(T,.75,k=>{const g=PL[t].g;JB.spray(x,y,R*1.1,k,g,t);rings(x,y,R*1.25,R*.8,k,g,{n:8,t:60,w:1.1});rings(x,C.y,R*1.5,R*.2,k,g,{n:5,t:40});H.scat(x,y,R*1.3,k,30,t,(X,Y,a,i)=>o.bit(t,X,Y,i,a,1.8));JB.fine(x,y,R*.8,k,g,t,2,(X,Y,i,a,s)=>o.bit(t,X,Y,i+3,a,s*1.4),{...o.fo,t:64})});
 H.proj=pr=>{const[t,k,z]=o.F[pr.sk.id],d=pr.dir||1,L=z>1?180:120,w=z>1?18:12,a=pr.vx?Math.atan2(pr.vy||0,Math.abs(pr.vx)):0;if(pr.jbc===undefined)pr.jbc=(H.pc=(H.pc||0)+1)%7;const T=JB.tm()+pr.jbc*.19;cx.save();cx.translate(pr.x,pr.y);cx.scale(d,1);cx.rotate(a);o.shot(t,k,z,L,w,T,pr,H);cx.restore()};
 H.phit=(pr,x,y)=>{const[t,k,z]=o.F[pr.sk.id],q=pr.sk.pierce?0:(pr.o?mobs:tg()).filter(m=>!m.dying&&!m.dead&&(m.x-x)*pr.dir>-30&&(m.x-x)*pr.dir<170&&Math.abs(m.y-m.d.h*.5-y)<150).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(q){x=q.x-pr.dir*q.d.w*.12+rnd(-12,12);y=q.y-Math.min(90,q.d.h*.5)+rnd(-13,13)}const C=stage(x,y+36,pr.dir,{rem:pr.o}),R=pr.sk.aoe?pr.sk.aoe*.72:z>1?86+t*4:56;H.hit(C,t,x,y,R,0,pr.dir,z>1?22:16);if(z>1){C.a(0,.4,k2=>rings(x,y,R*1.1,R*.8,k2,PL[t].g,{n:4,t:24}));o.bite&&o.bite(C,t,k,x,y,R,pr.dir,H)}return C};
-H.mv=(s,x0,y0,x1,y1,d,rem)=>{const t=o.MV[s.id],C=stage(x0,y0,d,{rem});o.mv(C,t,s,x0,y0,x1,y1,d,s.r||110,H)};
+H.mv=(s,x0,y0,x1,y1,d,rem)=>{const t=o.MV[s.id],C=stage(x0,y0,d,{rem});o.mv(C,t,s,x0,y0,x1,y1,d,['far','blink','pull','multi'].includes(s.mv)?78:Math.min(160,s.r||110),H)};
 H.spk=(m,cr,id)=>{if(Math.random()>.3)return;const t=+LFK[id].slice(1),g=PL[t].g,x=m.x+rnd(-.35,.35)*m.d.w,y=m.y-m.d.h*rnd(.2,.85),C=stage(x,y,1);C.a(0,.22,k=>{burst(x,y,(cr?50:32)+t*1.5,k,g,0,{n:10,sd:x|0});if(cr)al(1-k,()=>o.bit(t,x,y-k*20,x|0,k*3,1.6))})};
 return H};
 }

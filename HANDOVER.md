@@ -285,3 +285,7 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 
 ## v267 吟遊詩人
 - `ut267.js`（UT：ins 楽器9種、note、clef、staff5、bird、drum、bell、metro、organ、obox、phono、keys、wave）、`utfx267.js`。LFK 文字 U。
+
+## v268 人形使い
+- `pp268.js`（PP：tool 道具9種、but、needle、spool、bear/rab/cat、toy ブリキ4種、key、block、spin、ball、tbox、web、curt、clock、strings）、`ppfx268.js`。LFK 文字 P。設置人形（pdoll）の絵は変えていない。
+- `H.mv` の R は、far/blink/pull/multi では 78 に固定（s.r は「さがす距離」なので絵に使うと巨大になる）。

@@ -1920,3 +1920,5 @@ R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&JB.L[(LFK[sk.id]||'
 R("if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n'||ty==='a')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n'||ty==='a'||JB.L[ty])return;")
 # v262 魔法少女
 R("let selSlot=0;",F('mj262.js')+F('mjfx262.js')+"let selSlot=0;")
+# v263 司教
+R("let selSlot=0;",F('bi263.js')+F('bifx263.js')+"let selSlot=0;")

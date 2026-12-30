@@ -264,3 +264,9 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 - `mj262.js`（MJ：ステッキ9種 staff、heart/pst/bow/sword/candy/cake/plush/wheel/balloon/stg/moon/book/rainbow/note、大きく出すとき専用の bstar/bheart/bbook〔半径100〕）、`mjfx262.js`（技）。LFK 文字 d。`JB.near(C)`＝一番近い敵。
 - 小さい部品を3倍以上にのばすと荒く見えるので、大きいサイズ専用の絵を別に描く。
 - 重さ：yume10 平均373.9ms（95% 648）/ gou10 362.4（568）＝重い時だけ1割ほど重い。
+
+## v263 司教
+- `bi263.js`（BI：聖杖9種 staff、rose ばら窓、fea〔ためた羽〕、wing、halo、cross、swd、bell、scale、gate、lily、lamp、cloud、ark）、`bifx263.js`（技。pillar＝光の柱、fall＝1体に落とす、bless＝回復と守り、rain）。LFK 文字 f。
+- 羽のようにたくさん飛ばす物は、その場で描かずためた絵にする（重さが2割ちがった）。白い技なので、光はうすくして白くおおわない。
+- 重さ：ten10 平均392.7〜414.6ms（95% 678〜816）/ gou10 439.5（693）。
+- 残り：剣聖・竜騎士・暗黒騎士 → 吟遊詩人・人形使い・忍者・魔装士・アミューズメントスタッフ（空いている LFK 文字は u と大文字）。

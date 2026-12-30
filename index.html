@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v277</div>
+<div id="ver">v278</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v277';
+const VER='v278';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1949,7 +1949,7 @@ function ckSnd(up,C=AC,out){if(!C||!OPT.se)return;const t=C.currentTime+.001,o=C
 {let on=0,tb=0;/* タブ・ページの切りかえは鳴らさない（設定のえらぶボタンは鳴る） */const isTab=e=>{const b=e.target&&e.target.closest?e.target.closest('button'):null;return!!b&&!b.dataset.o&&!!b.closest('.tabs,#ctabs,.wmb,.wma,.ivp')};const ok=e=>{const b=e.target&&e.target.closest?e.target.closest('button'):null;return b&&!b.disabled};
  document.addEventListener('pointerdown',e=>{if(e.button>0||!ok(e))return;if(tb=isTab(e)){ckT=performance.now();return}on=1;ckT=performance.now();ckSnd(0)});
  addEventListener('pointerup',()=>{if(tb){tb=0;ckT=performance.now()}if(!on)return;on=0;const w=Math.max(0,55-(performance.now()-ckT));ckT=performance.now();setTimeout(()=>ckSnd(1),w)});addEventListener('pointercancel',()=>{on=0})}
-function sfx(k,vol=1,rate=1){
+function sfx(k,vol=1,rate=1){if(k==='fire'){k='fireball';vol*=.65}
  if(k==='btn'){if(performance.now()-ckT>400){ckT=performance.now();ckSnd(0);setTimeout(()=>ckSnd(1),70)}return}
  const a=AC;if(!a||!OPT.se||!BUF[k])return;const now=performance.now();if(now-(lastPlay[k]||0)<(SEGAP[k]||45))return;
  if(k==='hit'||k==='crit'){const H=HTS;if(now-H.t>420)H.n=0;/* 会心のすぐあとの普通の音は重ねない */if(k==='hit'&&now-(lastPlay.crit||0)<165)return;lastPlay[k]=now;if(k==='crit')lastPlay.hit=now;H.n++;H.t=now;
@@ -3407,9 +3407,9 @@ function wipeHit(m){const p=P,C=stage(m.x,m.y-m.d.h*.5,1);C.fl('#ffffff',.9,0,.6
  const d=Math.max(Math.ceil(p.hp),Math.round(p.mhp*1.5));p.hp=0;p.inv=1.5;p.knock=(p.x<m.x?-1:1)*620;popDmg(p.x,p.y-96,d,'t');sfx('hurt');if(p.hp<=0){sfx('dead',.9);p.pose='hit';grave={x:p.x,y:p.y-420,vy:0,land:p.y,done:0};setTimeout(()=>{if(P.hp<=0)$('dead').style.display='flex'},900)}}
 function drawWipe(m){const t=m.tel,k=Math.min(1,t.t/t.dur),y=m.y-m.d.h*.55,T=performance.now()/1000;cx.save();const g0=cx.globalAlpha;glow(m.x,y,m.d.h*(1+k*1.2),'#ff5ab0',.5+k*.5);for(let i=0;i<3;i++){const q=(T*.9+i/3)%1;cx.globalAlpha=g0*q*.9;cx.strokeStyle=i%2?'#ffd0ec':'#ff5ab0';cx.lineWidth=5;cx.beginPath();cx.arc(m.x,y,(1-q)*520+30,0,7);cx.stroke()}for(let i=0;i<14;i++){const q=(T*1.2+i*.137)%1,a=i*2.4;cx.globalAlpha=g0*Math.sin(q*3.14);cx.drawImage(ptS('spark','#ff8ad0'),m.x+Math.cos(a)*(1-q)*420-12,y+Math.sin(a)*(1-q)*260-12,24,24)}cx.restore()}
 /* 画面の上に出す警告と残り秒数 */
-function drawWipeHud(){const m=mobs.find(m=>m.tel&&m.tel.k==='wipe'&&!m.dead&&!m.dying);if(!m||P.hp<=0)return;const l=Math.max(0,m.tel.dur-m.tel.t),k=l/m.tel.dur,x=cam.x+VW/2,y=cam.y+Math.max(96,VH*.2),w=Math.min(420,VW-40),safe=P.god>=l&&P.god>0||inDome(P.x,P.y);
- cx.save();cx.fillStyle=`rgba(200,20,90,${.10+.08*Math.sin(performance.now()/90)})`;cx.fillRect(cam.x-20,cam.y-20,VW+40,VH+40);cx.textAlign='center';cx.font='800 24px "M PLUS Rounded 1c"';cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#3a0420';cx.fillStyle='#ffd8ec';const s=`${m.d.name}「${m.d.wipe}」 あと${l.toFixed(1)}秒`;cx.strokeText(s,x,y);cx.fillText(s,x,y);
- cx.fillStyle='rgba(20,4,14,.8)';rr(x-w/2,y+12,w,14,7);cx.fill();cx.fillStyle='#ff4a9a';rr(x-w/2+2,y+14,Math.max(8,(w-4)*(1-k)),10,5);cx.fill();cx.font='800 15px "M PLUS Rounded 1c"';cx.lineWidth=4;const q=safe?'守られている！':'全体攻撃：無敵の技か「護りの陣」の中へ';cx.fillStyle=safe?'#9fe8ff':'#fff';cx.strokeText(q,x,y+46);cx.fillText(q,x,y+46);cx.restore()}
+function drawWipeHud(){const m=mobs.find(m=>m.tel&&m.tel.k==='wipe'&&!m.dead&&!m.dying);if(!m||P.hp<=0)return;const l=Math.max(0,m.tel.dur-m.tel.t),k=l/m.tel.dur,x=cam.x+VW/2,y=cam.y+Math.max(96,VH*.3,BTY?BTY+104:0),w=Math.min(420,VW-40),safe=P.god>=l&&P.god>0||inDome(P.x,P.y);
+ cx.save();cx.fillStyle=`rgba(200,20,90,${.10+.08*Math.sin(performance.now()/90)})`;cx.fillRect(cam.x-20,cam.y-20,VW+40,VH+40);cx.textAlign='center';cx.font=`800 ${Math.min(24,VW/26)}px "M PLUS Rounded 1c"`;cx.lineWidth=6;cx.lineJoin='round';cx.strokeStyle='#3a0420';cx.fillStyle='#ffd8ec';const s=`${m.d.name}「${m.d.wipe}」 あと${l.toFixed(1)}秒`;cx.strokeText(s,x,y);cx.fillText(s,x,y);
+ cx.fillStyle='rgba(20,4,14,.8)';rr(x-w/2,y+12,w,14,7);cx.fill();cx.fillStyle='#ff4a9a';rr(x-w/2+2,y+14,Math.max(8,(w-4)*(1-k)),10,5);cx.fill();cx.font=`800 ${Math.min(15,VW/21)}px "M PLUS Rounded 1c"`;cx.lineWidth=4;const q=safe?'守られている！':'全体攻撃：無敵の技か「護りの陣」の中へ';cx.fillStyle=safe?'#9fe8ff':'#fff';cx.strokeText(q,x,y+46);cx.fillText(q,x,y+46);cx.restore()}
 for(const [id,w,h,sh] of [['sm_wolf',86,64,'beast'],['sm_bird',64,56,'bug'],['sm_dragon',150,112,'beast'],['sm_turret',56,58,'plant'],['sm_cannon',96,84,'plant'],['sm_raijuu',150,110,'beast'],['sm_titan',110,140,'humanoid'],['sm_fawn',48,60,'beast'],['sm_pegasus',130,110,'beast'],['sm_seiryudragon',130,110,'beast'],['sm_griffonbird',130,104,'bug'],['sm_leo',140,120,'beast'],['sm_paperdragon',170,130,'bug'],...[1,2,3,4,5,6].map(i=>['sm_pdoll'+i,62+i*4,78+i*5,'plant']),['sm_giant',300,320,'golem']])MOBS[id]={name:'',lv:1,w,h,col:'#aaa',sh,spd:0,hp:1,atk:0,exp:0,g:[0,0],still:1,sm:1};
 function dropAt(x,y,it){if(it.cat==='eq'&&it.r>=4&&!TRIAL){const t=`${RAR[it.r].n}の装備が落ちた！　${it.name}`;toast(t);slog(t,'it');sfx('lvup',.8);shake=Math.max(shake,.25)}drops.push({kp:it.cat==='eq'&&mobs.some(m=>m.d.boss&&m.dying)?1:0,x:x+(Math.random()-.5)*30,y:y-20,vy:-420-Math.random()*120,vx:(Math.random()-.5)*150,it,t:0,ground:false})}
 function fall(c,dt){if(c.ground)return;const yp=c.y;c.vy+=GRAV*dt;c.y+=c.vy*dt;c.x+=c.vx*dt;c.x=Math.max(10,Math.min(M.w-10,c.x));if(c.vy>0){const ly=landY(c.x,yp,c.y,true);if(ly!==null){c.y=ly;c.ground=true}}}
@@ -10141,6 +10141,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v278','12/31','スマホのボス戦が見やすくなりました',['スマホで、ボスのHPと残り時間が、自分のHPや地図のうしろにかくれていたのを、あいている所に出すようにしました。','「全体攻撃がくる！」のお知らせと、残り秒数の文字が重なっていたのを直しました（パソコンも）。長いお知らせが、画面の横にはみ出すのも直しました。','炎の技の一部で、音が1つ鳴っていなかったのを直しました。','セーブに読めない装備やペットが入っていても、ゲームが止まらないようにしました。']],
 ['v277','12/31','はじめる場所と、4:3・16:9の画面',['はじめて遊ぶ時とゲームに入りなおした時に、屋根の上の「天門の都」の出口の前に立っていたのを、地面の「風の草原」の出口の前に直しました。','設定で画面の比率を 4:3 や 16:9 にすると、右下のスロットが黒い所にはみ出していたのを、画面の中に入るように直しました。']],
 ['v276','12/31','iPhoneの長押しメニューと、機械に乗る職業のカクつき',['iPhone・iPadで、持ち物や装備を長押ししても「分解する」などのメニューが出なかったのを直しました。','スマホとタブレットでは、説明の「右クリック」「ダブルクリック」を、「長押し」「2回タップ」と書くようにしました。','操機士（機械に乗る職業）で、はじめて技を出した時にカクつくのを減らしました。']],
 ['v275','12/31','地図のはしで技の絵が乱れるのを直しました',['地図の左はしで敵に技を当てると、絵が一瞬乱れたり止まったりすることがあったのを直しました（魔法少女・吟遊詩人・人形使い・忍者・召喚士など）。','もし1つの絵でエラーが出ても、画面全体には影響しないようにしました。']],
@@ -10386,14 +10387,15 @@ document.body.insertAdjacentHTML('beforeend','<div id="dps"><div class="dh"><spa
 {const e=$('dps');let g=null;e.addEventListener('pointerdown',v=>{if(v.target.tagName==='BUTTON')return;g=[v.clientX-e.offsetLeft,v.clientY-e.offsetTop];e.setPointerCapture(v.pointerId)});e.addEventListener('pointermove',v=>{if(g)[OPT.dpx,OPT.dpy]=dpPos(v.clientX-g[0],v.clientY-g[1])});const up=()=>{if(g){g=null;saveOpt()}};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.querySelector('button').onclick=()=>dpToggle()}
 /* ===== v167 ボスのゲージは画面の上だけ。バインド中の残り・次にバインドできるまで・すきの残りも、ここに出す ===== */
 const bdLeft=m=>Math.max(0,((m.bdN||0)-Date.now())/1000),bdTxt=m=>m.bind>0?`バインド中 ${m.bind.toFixed(1)}秒`:bdLeft(m)>0?`次のバインドまで ${Math.ceil(bdLeft(m))}秒`:'';
+let BTY=0;
 function bossTop(){
  const g=M.bossRoom?mobs.find(m=>m.d.room):mobs.filter(m=>m.d.boss&&!m.dead&&!m.dying&&(m.aggro>0||Math.abs(m.x-P.x)<900)).sort((a,b)=>Math.abs(a.x-P.x)-Math.abs(b.x-P.x))[0];if(!g&&!M.bossRoom)return;
- cx.save();const bw=Math.min(560,VW*.6,Math.max(240,VW-590)),bx=(VW-bw)/2,al=g&&!g.dead&&!g.dying,nf=al&&BFORM[g.type]||0,tx=al?bdTxt(g):'',op=al&&!(g.bind>0)&&g.opn>0;
+ cx.save();let bw=Math.min(560,VW*.6,Math.max(240,VW-590)),bx=(VW-bw)/2;BTY=0;if(document.body.classList.contains('tch')){const u=600/innerHeight;if(innerHeight<=520)BTY=80*u;else if(innerWidth<=560){BTY=156*u;bw=VW-28;bx=14}else{bx=290*u;bw=Math.max(150,(innerWidth-150-296)*u)}cx.translate(0,BTY)}const al=g&&!g.dead&&!g.dying,nf=al&&BFORM[g.type]||0,tx=al?bdTxt(g):'',op=al&&!(g.bind>0)&&g.opn>0;
  cx.fillStyle='rgba(0,0,0,.65)';rr(bx-6,8,bw+12,tx||op?60:40,8);cx.fill();cx.fillStyle='#3a1010';rr(bx,28,bw,12,6);cx.fill();
  if(al){cx.fillStyle='#e8402a';const w=bw*formBar(g);if(w>0){rr(bx,28,w,12,Math.min(6,w/2));cx.fill()}}
- cx.font='800 14px "Shippori Mincho B1"';cx.textAlign='left';cx.fillStyle='#ffe9b0';const nm=g?g.d.name+formName(g)+'  Lv.'+g.d.lv:'';cx.fillText(nm,bx,23);
+ cx.font='800 14px "Shippori Mincho B1"';cx.textAlign='left';cx.fillStyle='#ffe9b0';const nm=g?g.d.name+formName(g)+(bw<330?'':'  Lv.'+g.d.lv):'';cx.fillText(nm,bx,23,bw-(M.bossRoom?84:0));
  const rt=M.bossRoom?bossClear?'撃破！':`残り ${Math.floor(bossT/60)}:${String(Math.floor(bossT%60)).padStart(2,'0')}`:'';cx.textAlign='right';cx.fillStyle='#fff';cx.fillText(rt,bx+bw,23);
- if(nf){const r0=bx+bw-(rt?cx.measureText(rt).width+14:0);for(let i=0;i<nf;i++){cx.fillStyle=i<(g.fi||0)?'#4a4450':'#ffd86a';cx.beginPath();cx.arc(r0-5-i*13,18,4.4,0,7);cx.fill()}}
+ if(nf){const r0=bx+bw-(rt?cx.measureText(rt).width+14:0);for(let i=0;i<nf;i++){cx.fillStyle=i<(g.fi||0)?'#4a4450':'#ffd86a';cx.beginPath();cx.arc(bw<330?bx+bw-10-i*13:r0-5-i*13,bw<330?34:18,4.4,0,7);cx.fill()}}
  if(tx||op){const k=g.bind>0?g.bind/10:op?g.opn/(g.opT||1):1-bdLeft(g)/60,c=g.bind>0?'#ffc84a':op?'#6aff9a':'#a890d8';cx.fillStyle='#ffffff22';rr(bx,44,bw,5,2.5);cx.fill();cx.fillStyle=c;const w=bw*Math.max(0,Math.min(1,k));if(w>1){rr(bx,44,w,5,Math.min(2.5,w/2));cx.fill()}
   cx.font='800 12px "M PLUS Rounded 1c"';cx.fillStyle=g.bind>0?'#ffe98a':'#d8c8f8';cx.textAlign='left';cx.fillText(tx,bx,63);if(op){cx.fillStyle='#9fffb0';cx.textAlign='right';cx.fillText(`チャンス！ あと${g.opn.toFixed(1)}秒`,bx+bw,63)}}
  cx.restore()
@@ -14396,7 +14398,7 @@ const OP=applyOpt;applyOpt=function(){OP();lay()};
 const lay=()=>{const t=playing&&$('pad').style.display==='block';document.body.classList.toggle('tch',t);
  /* スロットの大きさ：左右のボタンのあいだに入れる */
  if(t){const w=innerWidth,q=$('qs').offsetWidth||360,room=innerHeight<=520?w-164-196:w-12;document.body.style.setProperty('--qz',Math.max(.5,Math.min(1,room/q)).toFixed(3))}
- if(t&&(innerHeight<=520||innerWidth<=560)&&OPT.chatT!==1)$('chat').classList.add('min')};
+ if(t&&(innerHeight<=520||innerWidth<=820)&&OPT.chatT!==1)$('chat').classList.add('min')};
 addEventListener('resize',()=>setTimeout(lay,0));
 $('chmin').addEventListener('click',()=>{if(document.body.classList.contains('tch')&&OPT.chatT!==1){OPT.chatT=1;OPT.chatMin=0;try{localStorage.setItem('ra_opt',JSON.stringify(OPT))}catch(x){}placeChat()}});
 /* スロットをさわると、その技が出る（つかんで動かした時は出ない） */
@@ -14414,9 +14416,14 @@ new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.cl
    前のバグで戻されてしまったキャラは、覚えている技から元の職業に戻す。次の職業の技は、転職しないと覚えられないので、まちがえて上がることはない */
 {const OWN={};for(const j in JOBS)if(JOBS[j].tier)for(const k of JOBS[j].skills)(OWN[k]=OWN[k]||[]).push(j);
  const ONE=Object.keys(OWN).filter(k=>OWN[k].length===1&&k!=='bash'&&k!=='airstep'&&k!=='tsukikusari');
- window.__jobFix=c=>{if(!c)return;if(!JOBS[c.job])c.job='beginner';let b=null;for(const k of ONE){if(!(c.sk&&c.sk[k]>0))continue;const j=OWN[k][0],J=JOBS[j];if(c.lv>=J.req&&(!b||J.tier>JOBS[b].tier))b=j}
+ window.__jobFix=c=>{if(!c)return;
+  /* v278 ない種類の装備・ないペットは外す（1つでもあると窓が開かなくなる） */
+  try{const bad=x=>x&&x.cat==='eq'&&!SLOTS[x.slot];if(c.pouch&&Array.isArray(c.pouch.eq))c.pouch.eq=c.pouch.eq.map(x=>bad(x)?null:x);for(const k in c.eq||{})if(bad(c.eq[k]))c.eq[k]=null;if(c.pet&&Array.isArray(c.pet.owned)){c.pet.owned=c.pet.owned.filter(k=>PETS[k]);if(c.pet.active&&!PETS[c.pet.active])c.pet.active=null}}catch(e){}
+  if(!JOBS[c.job])c.job='beginner';let b=null;for(const k of ONE){if(!(c.sk&&c.sk[k]>0))continue;const j=OWN[k][0],J=JOBS[j];if(c.lv>=J.req&&(!b||J.tier>JOBS[b].tier))b=j}
   if(b&&JOBS[b].tier>JOBS[c.job].tier&&lineage(b).includes(c.job)){c.job=b;return 1}};
- CH.list.forEach(window.__jobFix)}
+ CH.list.forEach(window.__jobFix);
+ /* 読めないセーブは、上書きされる前に別の名前で取っておく */
+ try{const r=localStorage.getItem('ra_chars');if(r)try{JSON.parse(r)}catch(e){localStorage.setItem('ra_chars_broken',r)}}catch(e){}}
 /* ===== v274 スマホの細かい直し：チャットのタブ・入力の字・転職の電球・ペット窓の位置 ===== */
 {const s=document.createElement('style');s.textContent=`
 #dlg p{overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#a8743a #0000}
@@ -14459,7 +14466,7 @@ new MutationObserver(L=>{const S=new Set();for(const m of L){const w=m.target.cl
  const ob=new MutationObserver(M=>{if(!document.body.classList.contains('tch'))return;for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1)n.textContent.includes('クリック')&&fx(n);else if(n.nodeType===3&&n.data.includes('クリック')&&n.parentNode)fx(n.parentNode)});
  for(const i of['wins','tip','dlg','toast','ctx'])if($(i))ob.observe($(i),{childList:true,subtree:true})}
 /* ===== v277 画面の比率を 16:9・4:3 にした時：右下のボタンやスロットが黒い所にはみ出さないように、まん中の画面の中に入れる ===== */
-{const s=document.createElement('style');s.textContent=`#stage.nar{transform:translateZ(0)}#stage.nar.nar2 #stbox{bottom:98px!important;left:max(50%,526px)!important;transform:translateX(-50%)!important;width:300px!important}`;document.body.append(s);
+{const s=document.createElement('style');s.textContent=`@media (max-height:520px),(max-width:560px){.tch #toast{font-size:16px!important;white-space:normal!important;width:max-content;max-width:90vw;text-align:center;line-height:1.4}}@media (max-height:520px){.tch #toast{top:52%}}@media (max-width:560px){.tch #toast{top:46%}}#dead small{padding:0 16px;box-sizing:border-box;max-width:100vw}#stage.nar{transform:translateZ(0)}#stage.nar.nar2 #stbox{bottom:98px!important;left:max(50%,526px)!important;transform:translateX(-50%)!important;width:300px!important}`;document.body.append(s);
  const go=()=>{const e=$('stage'),w=e.clientWidth,n=w<innerWidth-2||e.clientHeight<innerHeight-2;e.classList.toggle('nar',n);e.classList.toggle('nar2',n&&w<1190&&!document.body.classList.contains('tch'))};
  const OA=applyOpt;applyOpt=function(){OA();go()};addEventListener('resize',()=>setTimeout(go,0));go()}
 let selSlot=0;

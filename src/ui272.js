@@ -71,7 +71,7 @@ const OP=applyOpt;applyOpt=function(){OP();lay()};
 const lay=()=>{const t=playing&&$('pad').style.display==='block';document.body.classList.toggle('tch',t);
  /* スロットの大きさ：左右のボタンのあいだに入れる */
  if(t){const w=innerWidth,q=$('qs').offsetWidth||360,room=innerHeight<=520?w-164-196:w-12;document.body.style.setProperty('--qz',Math.max(.5,Math.min(1,room/q)).toFixed(3))}
- if(t&&(innerHeight<=520||innerWidth<=560)&&OPT.chatT!==1)$('chat').classList.add('min')};
+ if(t&&(innerHeight<=520||innerWidth<=820)&&OPT.chatT!==1)$('chat').classList.add('min')};
 addEventListener('resize',()=>setTimeout(lay,0));
 $('chmin').addEventListener('click',()=>{if(document.body.classList.contains('tch')&&OPT.chatT!==1){OPT.chatT=1;OPT.chatMin=0;try{localStorage.setItem('ra_opt',JSON.stringify(OPT))}catch(x){}placeChat()}});
 /* スロットをさわると、その技が出る（つかんで動かした時は出ない） */

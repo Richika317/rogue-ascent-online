@@ -327,3 +327,9 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 - `begin()`：入った時は必ず地面（`P.y=M.ground`）。`ptY` は地図を移った時だけ使う。
 - `ui277.js`：`#stage` に `transform` を付けて（`nar`）、中の `position:fixed` を画面の比率の中に入れる。せまい時は `nar2`。
 - 点検：`newbie.py`（キー操作だけで新しい人の遊びはじめ）、`opts.py`（設定の全部の部品）、`mapchk.py`（全地図）、`slots.py`（キャラを作る・消す・引っ越し）、`mpchk.py`（MPがもつか）。
+
+## v278 スマホのボス戦・音・こわれたセーブ
+- `bossTop()`：さわる画面では `BTY`（下げる量）と幅を変える。`drawWipeHud` は `BTY+104` から下。お知らせ `#toast` はスマホで小さく折り返す（`ui277.js`）。
+- `sfx('fire')` という音はない → `fireball` を小さめに鳴らす。音の名前の点検は `sndchk.py`。
+- `load273.js` の `__jobFix` で、ない種類の装備・ないペットを外す。読めない `ra_chars` は `ra_chars_broken` に残す。
+- 点検：`bossflow.py`（20のボスを入口の会話から結果まで）、`trialall.py`（職業体験を全職業）、`badsave.py`（こわれたセーブ）、`net404.py`。

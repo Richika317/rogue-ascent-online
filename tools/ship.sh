@@ -12,12 +12,12 @@ L=open('/tmp/note.txt').read().strip().split('\n');d=time.strftime('%m/%d',time.
 p='patch142.js';s=open(p).read();i=s.index("PNOTE=[\n")+8
 open(p,'w').write(s[:i]+"['%s','%s','%s',[%s]],\n"%(n,d,L[0],','.join("'%s'"%x for x in L[1:]))+s[i:])
 P
-bash /tmp/mk130.sh | tail -1
+bash /tmp/mk130.sh | tail -1; touch /tmp/built
 cd /home/claude/audit; echo "--er"; python3 /tmp/er.py 2>&1 | grep -v -e proxy -e accounts -e "^If\|^Use\|^Allowed\|^\[agent\|^- [a-z0-9]" | head -5 || true
 echo "--bugs"; python3 /tmp/bugs.py 2>&1 | grep -e "^6" -e "^7"
 timeout 170 /home/claude/gh/deploy.sh "$N ${J}を細かく描き直し" </dev/null 2>&1 | tail -1
 cd /home/claude/rogue-ascent-online && git fetch -q && git show origin/main:version.json; echo
 bash /home/claude/handover/save.sh "$N" 2>&1 | tail -1
-cd /home/claude/audit; python3 zoomshot.py "/home/claude/out/${J}_${N}の細かさ.jpg" "$Z" 2>&1 | grep "^\[\|Error" || true
+cd /home/claude/audit; NEAR="110+i*100" python3 zoomshot.py "/home/claude/out/${J}_${N}の細かさ.jpg" "$Z" 2>&1 | grep "^\[\|Error" || true; touch /tmp/shotdone
 cp /home/claude/ra-online/dbg.html /home/claude/ra-online/dbgf.html; python3 filmall.py $T /home/claude/out/$N.mp4 >/tmp/film.log 2>&1 || tail -3 /tmp/film.log; rm -f /home/claude/ra-online/dbgf.html
 cd /home/claude/out; ffmpeg -y -loglevel error -i ${N}_s.mp4 -c:v libx264 -crf 29 -preset veryfast -pix_fmt yuv420p -c:a copy "$N $J.mp4"; ls -la "$N $J.mp4"; rm -f $N.mp4.pcm

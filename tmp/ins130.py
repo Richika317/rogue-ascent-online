@@ -1910,3 +1910,11 @@ R("function projHit(pr,x,y){","function projHit(pr,x,y){if(sgIs(pr.sk.id))return
 R("if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);","if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);if(SGM[s.id])return sgMv(s,x0,y0,x1,y1,d,rem);")
 R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&(LFK[sk.id]||'')[0]==='a')return sgSpk(m,cr,sk.id);")
 R("if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n'||ty==='a')return;")
+
+# v261 残りの職業の土台と召喚士
+R("let selSlot=0;",F('jb261.js')+F('rj261.js')+F('rjfx261.js')+"let selSlot=0;")
+R("function drawProj(pr){","function drawProj(pr){if(JB.P[pr.sk.id])return JB.P[pr.sk.id].proj(pr);")
+R("function projHit(pr,x,y){","function projHit(pr,x,y){if(JB.P[pr.sk.id])return JB.P[pr.sk.id].phit(pr,x,y);")
+R("if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);","if(HYM[s.id])return hsMv(s,x0,y0,x1,y1,d,rem);if(JB.M[s.id])return JB.M[s.id].mv(s,x0,y0,x1,y1,d,rem);")
+R("function hitFx(m,cr,sk){","function hitFx(m,cr,sk){if(sk&&JB.L[(LFK[sk.id]||'')[0]])return JB.L[LFK[sk.id][0]].spk(m,cr,sk.id);")
+R("if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n'||ty==='a')return;","if(ty==='b'||ty==='c'||ty==='e'||ty==='m'||ty==='n'||ty==='a'||JB.L[ty])return;")

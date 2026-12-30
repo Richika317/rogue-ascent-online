@@ -251,3 +251,11 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 - 確認：er なし、bugs 通常、kon10 平均179.8ms（95% 300.1）/ gou10 190.3（306.8）。
 - まだ前の絵：奥義「万象崩壊」の金の大魔法陣（太い線）、根源の扉の中の白い光。
 - 次：召喚士・魔法少女・司教 → 剣聖・竜騎士・暗黒騎士 → 吟遊詩人・人形使い・忍者・魔装士・アミューズメントスタッフ（最初から細かい基準で）。
+
+
+## v261 召喚士＋共通の土台
+- `jb261.js`＝残りの職業で使う土台 `JB`：`JB.reg({L:文字,line,PAL,F:{技:[次数,形,大きさ]},MV,staff,bit,deco,cast,shot,mv,fo})` が H{hit,fire,spots,targets,wave,box,bang,keep,beam,scat,fly,base} を返す。フック（drawProj/projHit/mvFx/hitFx/lineFx）は1回だけ入れてあり、次の職業は `R("let selSlot=0;",F('部品.js')+F('技.js')+"let selSlot=0;")` を足すだけ。`JB.spray`＝しめの細い光（DT.burst を大きく使うと太いとげで荒くなるので使わない）、`JB.sm` かどを丸める、`JB.rib` 先細りの帯、`JB.sp/put` 大きさで細かさを変えるスプライト。
+- `rj261.js`（RJ：杖9種 staff、circ 召喚陣、paw、fang、fox、head/neck 竜、whale、turtle、hoof、hand、jaw、feather）、`rjfx261.js`（技）。LFK 文字 r。契約獣の絵は前のまま（sumDraw）。
+- det244.js の `spr` は入れ子で使えるようにした（hc を中だけの変数に）。
+- 道具：`ship.sh 旧版 新版 職業名 10次id 技:コマ,…`（/tmp/note.txt にお知らせ）、`rngshow.py`（rng2.py の結果を読む）、`jbperf.py 職…`、`rjpic.py`。
+- 重さ（同じ時に測った比べ）：rei10 373.6ms（95% 738）/ gou10 429.1（658.9）。

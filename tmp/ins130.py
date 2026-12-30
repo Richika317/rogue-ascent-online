@@ -1964,3 +1964,6 @@ R(" cx.setTransform(S,0,0,S,0,0);\n if(!playing)drawTitleBG(now/1000);"," if(win
 # v276 機械の絵を先に作っておく
 R("let selSlot=0;",F('warm276.js')+"let selSlot=0;")
 R("let selSlot=0;",F('hold276.js')+"let selSlot=0;")
+# v277 はじめて入った時・入りなおした時に、高い所の「天門の都」への出口の前に立っていたのを、地面に
+R("mp=ex[0];sx=ex[1]}enterMap(mp,sx)}PET.x","mp=ex[0];sx=ex[1]}enterMap(mp,sx);P.y=M.ground}PET.x")
+R("let selSlot=0;",F('ui277.js')+"let selSlot=0;")

@@ -282,3 +282,6 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 
 ## v266 暗黒騎士
 - `ax266.js`（AX：gs 大剣9種、rose、bat、maw、moon、heart、chain、throne、eye、cand）、`axfx266.js`。LFK 文字 A。
+
+## v267 吟遊詩人
+- `ut267.js`（UT：ins 楽器9種、note、clef、staff5、bird、drum、bell、metro、organ、obox、phono、keys、wave）、`utfx267.js`。LFK 文字 U。

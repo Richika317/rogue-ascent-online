@@ -1936,3 +1936,5 @@ R("let selSlot=0;",F('pp268.js')+F('ppfx268.js')+"let selSlot=0;")
 R("let selSlot=0;",F('nj269.js')+F('njfx269.js')+"let selSlot=0;")
 # v270 魔装士
 R("let selSlot=0;",F('mx270.js')+F('mxfx270.js')+"let selSlot=0;")
+# v271 アミューズメントスタッフ
+R("let selSlot=0;",F('en271.js')+F('enfx271.js')+"let selSlot=0;")

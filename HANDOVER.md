@@ -295,3 +295,7 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 
 ## v270 魔装士
 - `mx270.js`（MX：sword 魔剣9種（つか(0,0)・切っ先(0,-160)）、fist、jet、saw、gun、armor、gate、castle、wing、pl=鉄板、lit=光る線）、`mxfx270.js`。LFK 文字 M。mas2e（魔装展開）と変身の姿は変えていない。mxfx の中の `sword` は、下向き（a≒PI）のとき切っ先が (x,y) に来る。
+
+## v271 アミューズメントスタッフ
+- `en271.js`（EN：tool 道具9種、coin、dice、bill/bundle、mascot 着ぐるみ、car/rail、hanabi/rise 花火、wheel 観覧車、stamp/ink、harisen、bag、bus、wreath、fuku、kudama、tag 値札、cart、ufo、plane、float、conf）、`enfx271.js`。LFK 文字 E。移動：roller/shuccho/express/privatejet。
+- **これで全職業の技・奥義のかき直しが終わり**（v243〜v271）。次は新職業（魔銃士 → 重力の魔女）。始める前にりちかさんに聞く。

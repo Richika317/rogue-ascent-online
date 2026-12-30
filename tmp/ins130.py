@@ -1954,3 +1954,7 @@ R("if(!JOBS[c.job])c.job='beginner'});","});")
 R("let selSlot=0;",F('load273.js')+"let selSlot=0;")
 R("if(okChar(c)){try{L.push(migrate(c))}catch(e){}}","if(okChar(c)){try{const m2=migrate(c);__jobFix(m2);L.push(m2)}catch(e){}}")
 R("throw Error('このゲームより新しい版のデータです。ページを開き直してください');return migrate(c)})","throw Error('このゲームより新しい版のデータです。ページを開き直してください');const m2=migrate(c);__jobFix(m2);return m2})")
+# v274 スマホの細かい直し
+R("chatTab==='pt'?'パーティーに送る（Enter）':'メッセージを入力してEnter'","document.body.classList.contains('tch')?(chatTab==='pt'?'パーティーに送る':'メッセージ'):chatTab==='pt'?'パーティーに送る（Enter）':'メッセージを入力してEnter'")
+R("let selSlot=0;",F('ui274.js')+"let selSlot=0;")
+R("toast('転職できるようになりました！ 左の電球を押してください')","toast('転職できるようになりました！ '+(document.body.classList.contains('tch')?'':'左の')+'電球を押してください')")

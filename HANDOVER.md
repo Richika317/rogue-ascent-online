@@ -279,3 +279,6 @@ v240 操機士／v241 幻獣化身／v243〜248 頼まれた6職業のかき直�
 ## v265 竜騎士
 - `ry265.js`（RY：lance 竜槍9種、dragon 飛ぶ竜、dive 急降下、head、wing、claw、fang、tail、egg/shell/baby、fire、scl）、`ryfx265.js`。LFK 文字 R。
 - 土台の直し：skFx は t:'zone' のときしか C.T（敵の位置）を入れない。melee/dash は `JB.fill(C)` で当たる範囲から入れる。1体ねらいは `JB.near`＝`aimM`。
+
+## v266 暗黒騎士
+- `ax266.js`（AX：gs 大剣9種、rose、bat、maw、moon、heart、chain、throne、eye、cand）、`axfx266.js`。LFK 文字 A。

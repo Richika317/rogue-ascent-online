@@ -1,0 +1,10 @@
+/* ===== v284 重力の魔女：いつも少し浮いている・敵に「重さ」がたまる・敵を引きよせる ===== */
+const omIs=o=>lineage(o.job)[2]==='omo2',omUp=o=>o.pose!=='climb'&&o.pose!=='sit'&&!(o.hp<=0);
+const omF=o=>omIs(o)&&omUp(o)?8+Math.sin(performance.now()/520+(o.x|0)*.002)*2.600:0,omPo=(o,p)=>omIs(o)&&p==='walk'?'stand':p;
+/* 当てるたびに重さが1つたまり、1つにつき威力+3%（10まで・5秒） */
+function omW(m){const n=performance.now();if(n>(m._oT||0))m._oW=0;const v=1+.03*Math.min(10,m._oW||0);m._oW=Math.min(10,(m._oW||0)+1);m._oT=n+5000;return v}
+/* 技を出した時、範囲の敵を技のまん中へ引きよせる（ボスは動かない） */
+function omAct(id,s){if(!omIs(P))return;const q=SK7[id];if(!q||!/^gz[abl]$/.test(q.an)||M.safe)return;const b=hitBox(s),X=q.an==='gzb'?P.x:q.an==='gza'?P.x+P.dir*s.r*.52:0,L=boxMobs(b.l,b.r,b.t,b.b,s.n);L.forEach((m,i)=>{if(m.d.boss||!m.d.w)return;const g=X?X+(m.x<X?-1:1)*(26+(i%4)*17):m.x+(P.x+P.dir*s.r*.6-m.x)*.3;m._pT=performance.now();m.pl={x:Math.max(m.x0,Math.min(m.x1,g)),t:.24}})}
+/* 重さのついた敵の足もとと、浮いている自分の足もと */
+function omDraw(){if(!omIs(P)||OPT.fxMe<=0)return;const n=performance.now(),t=JOBS[P.job].tier,g=GV.PAL[t].g;for(const m of mobs){if(m.dead||m.dying||!(m._oT>n)||!m._oW)continue;const f=Math.min(1,(m._oT-n)/500),w=Math.min(120,m.d.w*.62+14),c=Math.ceil(m._oW/3.400);cx.save();cx.globalAlpha*=f;for(let i=0;i<c;i++){const r=w*(1-i*.24);for(const[z,q]of[[3.200,DT.O],[1.500,i%2?'#ffffff':g[1]]]){cx.setLineDash([r*.5,r*.18]);cx.lineDashOffset=(i%2?1:-1)*n/26;cx.beginPath();cx.ellipse(m.x,m.y+1+i*3.200,r,r*.15,0,0,7);cx.lineWidth=z;cx.strokeStyle=q;cx.stroke()}}cx.setLineDash([]);cx.restore()}omFoot(P)}
+function omFoot(o){if(!omIs(o)||!omUp(o))return;const n=performance.now(),g=GV.PAL[JOBS[o.job].tier].g;cx.save();if(!(o.flyT>0)&&(o!==P||P.ground))for(let i=0;i<2;i++){const u=(n/1500+i*.5)%1;cx.globalAlpha=Math.sin(u*Math.PI)*.75;for(const[z,q]of[[2.600,DT.O],[1.200,i?'#ffffff':g[1]]]){cx.beginPath();cx.ellipse(o.x,o.y+1,10+u*17,2+u*2.400,0,0,7);cx.lineWidth=z;cx.strokeStyle=q;cx.stroke()}}cx.restore();if(o.flyT>0)GV.para(JOBS[o.job].tier,o.x+o.dir*13,o.y-66-omF(o)+Math.sin(n/260)*2,1.02,Math.sin(n/420)*.12*o.dir,o.dir)}

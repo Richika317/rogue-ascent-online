@@ -2023,3 +2023,43 @@ R("kbSet(id,s);mcAct(id);btAct(id);\n","kbSet(id,s);mcAct(id);btAct(id);mjAct(id
 R("/* ===== v240 操機士：大きなロボに乗る ===== */",F('blade282.js')+"/* ===== v240 操機士：大きなロボに乗る ===== */")
 R("btDraw(P),btSv||mcDraw(P),btSv||mcSv||swTilt(","mjDraw(),btDraw(P),btSv||mcDraw(P),btSv||mcSv||swTilt(")
 R("let selSlot=0;",F('majfx282.js')+"let selSlot=0;")
+
+# ===== v284 重力の魔女（魔法使いの新しい2次職・浮かべて、集めて、落とす） =====
+R("/* ===== v282 魔銃士：二丁の魔法の銃 ===== */","/* ===== v284 重力の魔女 ===== */\nObject.assign(N8,{"+F('omo284.js').strip()+"});\n/* ===== v282 魔銃士：二丁の魔法の銃 ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('gv284.js')+F('motif284.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("const PXN={","const PXN={"+''.join('xo%s%d:1,'%(a,t) for a in 'ableu' for t in range(2,11))+"xoride:1,xoward:1,xobook:1,xosig:1,")
+R(" rutica:{name:'ルティカ',"," fuwari:{name:'フワリ',role:'重力の魔女の師',hair:'#b8a0f0',hs:2,fc:4,col:'#4a3080',cape:'#b07aff',wpn:'omokasa',wl:8,hi:'あ、待って。今おりるね。……よいしょ。うん、地面って、かたいね。',low:'きみはまだ、ちゃんと足が地面についてる。もう少し強くなったら、また来て。',ok:'だいじょうぶ、こわくないよ。いやなことから順番に、軽くしていこう。'},\n rutica:{name:'ルティカ',")
+R("MAPS.archer_town.npcs.push(['rutica',445]);","MAPS.archer_town.npcs.push(['rutica',445]);MAPS.mage_town.npcs.push(['fuwari',1825]);")
+R("maj2:'juushi'}","maj2:'juushi',omo2:'omoki'}")
+R("maj2:'魔銃'}","maj2:'魔銃',omo2:'重力'}")
+R("const CPT2={","const CPT2={omo2:{head:'浮き帽',body:'軽い上着',bottom:'ふくらみ裾',shoes:'浮き靴',glove:'重さ手袋',sub:'びんづめの重さ',cape:'宵まとい',shoulder:'ふくらみ肩',belt:'分銅帯'},")
+RA("majuu:'魔銃'}","majuu:'魔銃',omokasa:'重傘'}")
+R("majuu:[-15,42]}[w]","majuu:[-15,42],omokasa:[-28,46]}[w]")
+R("lk.wpn==='staff'||lk.wpn==='metst'?-.86:","lk.wpn==='staff'||lk.wpn==='metst'||lk.wpn==='omokasa'?-.86:")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear284.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear284.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("juushi:['tight','boot2'],","juushi:['tight','boot2'],omoki:['tight','boot'],")
+R("tom|kam|sbe|kob|mec|juu|maj)2$/","tom|kam|sbe|kob|mec|juu|maj|omo)2$/")
+R("'juu2','maj2'].includes(E.hj)","'juu2','maj2','omo2'].includes(E.hj)")
+R("majuu(t,n){return W.sword(t,n)},","majuu(t,n){return W.sword(t,n)},omokasa(t,n){return W.staff(t,n)},")
+R("juu:'slash',maj:'lance',","juu:'slash',maj:'lance',omo:'star',")
+R("tom|kam|sbe|kob|mec|juu|maj)\\d/","tom|kam|sbe|kob|mec|juu|maj|omo)\\d/")
+R("maj2:{cd:1,mv:1.08,","""omo2:{cd:1.35,mv:.97,dr:.02,hu:1,bo:1,st:[4,2,4,4,3,3],g:'まわりの敵を引きよせて、まとめて押しつぶす。同じ敵に当てつづけるほど強くなる',b:'落ちるまでに少し時間がかかる。最初の1発は弱め',s:['重さ','当てるたびに、敵に「重さ」が1つたまる（10まで・5秒）。1つにつき威力が3%上がる。範囲の敵は、技のまん中へ引きよせられる（ボスは動かない）。いつも少しだけ浮いている。']},
+maj2:{cd:1,mv:1.08,""")
+R("case'maj2':v*=mjP()*","case'omo2':v*=omW(m)*(m.d.boss?[1,1,.73,.73,.76,.87,.94,.85,.835,.77,.885]:[1,1,1,1,1,1,1,1,1,1,1])[JOBS[p.job].tier];break;\n case'maj2':v*=mjP()*")
+R("/* 魔銃士：うしろへ撃って、その反動でとぶ */","""/* 重力の魔女：押している方向へ「落ちる」。4次からは傘で空を飛ぶ */
+mvAs('omo2c','leafwarp',{dist:250,cd:.7,mag:1,tip:'押している方向が「下」になり、そこへ落ちる。上や下の足場へも行ける。'});mvAs('omo3d','moonroad',{dist:300,r:120,h:130,cd:.68,mag:1,tip:'体を羽根より軽くして、もっと遠くへ落ちる。上や下の足場へも行ける。'});mvAs('omo4d','flygear',{dur:2.8,cd:1.9,mag:1,tip:'傘をひらいて、しばらくの間空にうかぶ。うかびながら技も使える。'+Z});mvAs('omo5d','jetwing',{dur:3.7,cd:1.7,mag:1,tip:'くらげのように傘をひらき、長い間空を自由にただよう。うかびながら技も使える。'+Z});
+/* 魔銃士：うしろへ撃って、その反動でとぶ */""")
+R("let selSlot=0;","""/* v284 重力の魔女：集めて落とす。落ちた瞬間に当てる */
+{const UR={omo2a:[255,60],omo2b:[222,222],omo3a:[290,65],omo3b:[256,256],omo3c:[350,40],omo4a:[325,75],omo4b:[300,300],omo4c:[395,45],omo5a:[360,0],omo5b:[345,345],omo5c:[450,50],omo6a:[390,0],omo6b:[400,400],omo7a:[420,0],omo7b:[455,455],omo8a:[450,0],omo8b:[510,510],omo9a:[480,0],omo9b:[565,565],omo10a:[510,0],omo10b:[625,625]},UH={2:195,3:220,4:248,5:275,6:302,7:330,8:358,9:388,10:425},TM={gza:.3,gzb:.38,gzl:.2,gzt:.16};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],an=SK7[k].an;s.r=UR[k][0];s.bk=UR[k][1];if(!s.bk)delete s.bk;s.h=an==='gzl'?Math.round(UH[T]*.72):UH[T];s.t='zone';for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<5){s.m=+(s.m*(s.hits||1)/5).toFixed(5);s.hits=5}if(an==='gzt'){const c=1;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}else if(s.n<9||!s.n)s.n=9+T;KYD[k]=TM[an]-.06}
+ for(const[k,r]of[['omo4e',565],['omo5e',590],['omo6c',610],['omo7c',632],['omo8c',655],['omo9c',680],['omo10c',735]]){const s=SK[k];s.r=r;if(s.bk||s.t==='zone')s.bk=r;s.h=Math.max(s.h,440)}
+ const done=new Set();for(const j of lineage('omo10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=230;b.h=110;b.n=2;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_omo'}}
+let selSlot=0;""")
+R("btAct(id);mjAct(id);\n","btAct(id);mjAct(id);omAct(id,s);\n")
+R("/* ===== v240 操機士：大きなロボに乗る ===== */",F('blade284.js')+"/* ===== v240 操機士：大きなロボに乗る ===== */")
+R("mjDraw(),btDraw(P),btSv||","mjDraw(),omDraw(),btDraw(P),btSv||")
+R("drawChibi(P.x,P.y,P.dir,P.pose,P.walkT,myLook(),","drawChibi(P.x,P.y-omF(P),P.dir,omPo(P,P.pose),P.walkT,myLook(),")
+R("tsDraw(o,0,0),btDraw(o),btSv||","tsDraw(o,0,0),omFoot(o),btDraw(o),btSv||")
+R("drawChibi(o.x,o.y,o.dir,o.pose,o.walkT,lookOf(o.job,o.look,o.ev),1,'ch_'+o.job)})),tsDraw(o,0,1)","drawChibi(o.x,o.y-omF(o),o.dir,omPo(o,o.pose),o.walkT,lookOf(o.job,o.look,o.ev),1,'ch_'+o.job)})),tsDraw(o,0,1)")
+R("let selSlot=0;",F('omofx284.js')+"let selSlot=0;")

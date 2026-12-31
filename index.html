@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v282</div>
+<div id="ver">v283</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v282';
+const VER='v283';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1675,7 +1675,7 @@ const room=(id,name,b,x)=>MAPS[id]={name,w:1700,h:900,ground:820,sky:['#446','#1
 room('seahall','蒼海の神殿','melvia',1250);room('queenhall','女王の間','fiore',1420);room('voidthrone','虚無の玉座','vaisu',1590);
 Object.assign(NPCL,{
  asutera:{name:'アステラ',role:'魔法少女の師',hair:'#ff8ab8',hs:4,fc:7,col:'#2e2436',cape:'#1e1826',hat:null,glove:'#ffffff',leg:'#fff4f8',shoe:'#e0609a',wpn:'staff',wl:7,bow:1,hi:'あ、あのっ、アステラです！ 剣士になりたかったんですけど……魔法なら、ちょっとだけ教えられます！',low:'ええと、転職のレベルになったら、また来てくださいね。わたしも、がんばって待ってます！',ok:'やったぁ！ いっしょにがんばりましょうね。お姉ちゃんにも、負けないんだから！'},
- summoner:{name:'モルヴェン',role:'召喚士の師',hair:'#5ac8b8',hs:2,fc:4,col:'#2e6a70',cape:'#1e3a4a',wpn:'staff',wl:5,hi:'この子たちの声が、聞こえる？ ……聞こえるなら、きっと契約できるよ。',low:'もう少し強くなったら、またおいで。獣たちは、強い人が好きなんだ。',ok:'契約、成立だね。大事にしてあげて。'},
+ summoner:{name:'モルヴェン',role:'召喚士の師',hair:'#5ac8b8',hs:2,fc:4,col:'#2e6a70',cape:'#1e3a4a',wpn:'staff',wl:5,hi:'わ、私、モルヴェンです……。あの、この子たちの声、き、聞こえますか？ ……よかった。それなら、きっと契約できます。',low:'ご、ごめんなさい……。もう少しだけ、強くなってからでも、いいですか？ この子たち、強い人が好きで……。',ok:'け、契約、成立です……！ あの、その……大事に、してあげてくださいね。'},
  neji:{name:'カナメ',role:'からくり弓士の師',hair:'#c8784a',hs:5,fc:6,col:'#6a5a3a',cape:'#3a3428',wpn:'bow',wl:4,hi:'おっ、いい目をしてるな。弓ってのはな、仕掛けひとつで化けるんだ。',low:'まだ工具を持つには早いな。レベルを上げたら、また来な。',ok:'よし、今日から弟子だ！ 爆発しても泣くなよ？'},
  misty:{name:'ミスティ',role:'怪盗の師',hair:'#e8e0ff',hs:1,fc:5,col:'#2a2a5a',cape:'#c83a5a',wpn:'dagger',wl:6,hi:'こんばんは。今夜盗むのは……そうね、あなたの心かしら。なんてね。',low:'予告状を出すには、まだ早いわ。もう少し腕をみがいてらっしゃい。',ok:'合格よ。さあ、いっしょに夜をにぎわせましょう。'},
  liefe:{name:'リーフェ',role:'エルフの魔弓士の師',hair:'#d8f0c0',hs:2,fc:4,col:'#5a9a8a',cape:'#e8f4ff',ear:1,wpn:'bow',wl:7,hi:'森の古い弓は、力では引けません。月と話すように、引くのです。',low:'急がないで。わたしたちにとって、百年なんてほんのひと眠りですから。',ok:'月が、あなたを認めました。その弓を、どうか優しい人のために。'},
@@ -10252,6 +10252,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v283','12/31','魔銃士の移動の調整・モルヴェンの話し方',['魔銃士の4次からの移動技を、少し短くしました。狩りが速すぎたのを、ほかの職業に近づけるためです。','召喚士の先生「モルヴェン」の話し方を、ひかえめでおどおどした感じに変えました。']],
 ['v282','12/31','新しい職業「魔銃士」（弓使いの2次職〜10次職）',['弓使いから転職できる新しい職業「魔銃士」ができました。二丁の魔法の銃で戦います。風鳴りの村の「ルティカ」に話しかけてください。','技を出すたびに弾倉が1つ回り、六発目は強い「魔弾」になります。撃ったあとは、弾をこめる短いすきができます。','前へ長くとどく弾と、まわりへの弾幕が得意です。そのかわり、とても打たれ弱いです。','専用の銃・替えの弾倉・装備の絵、9つの次それぞれの銃と技の絵があります。']],
 ['v281','12/31','敵7体の絵を描き直し・召喚士の先生の名前',['砂サソリ・月見ネコ・ドブネズミ・路地の悪漢・闇市の黒猫・月ウサギ・時計フクロウの絵を、ほかの敵と同じ細かさで描き直しました。','召喚士の先生に名前がつきました。「モルヴェン」です。']],
 ['v280','12/31','スマホのたて画面で、足元が見えるように',['スマホをたてに持って遊ぶ時、HPの枠が下にあって、自分の足元や地面の敵がかくれていたのを直しました。HPの枠は右上に動きました。']],
@@ -11252,7 +11253,7 @@ mvAs('ryu2f','tatetobi',{dist:330,r:110,cd:.62,tip:'竜のように高く遠く�
 /* 暗黒騎士：闇にしずんで、はなれた場所や上下の足場に出る */
 mvAs('ank2f','leafwarp',{dist:225,cd:.6,tip:'影にしずんで、押している方向から出てくる。前と後の場所で闇がはじける。上や下の足場へも行ける。'});mvAs('ank3g','jigenwatari',{dist:265,r:120,h:130,cd:.55,tip:'蝙蝠の群れになって消え、押している方向にあらわれる。上や下の足場へも行ける。'});mvAs('ank4d','moonroad',{dist:285,r:130,h:140,cd:.5,tip:'深淵を通って、押している方向へ抜け出す。上や下の足場へも行ける。'});mvAs('ank5d','moonwarp',{dist:300,r:140,h:150,cd:.48,tip:'紅い月の光をたどって、押している方向へ移る。上や下の足場へも行ける。'});
 /* 魔銃士：うしろへ撃って、その反動でとぶ */
-mvAs('maj2f','leafwarp',{dist:255,cd:.6,tip:'うしろへ撃って、その反動で、押している方向へとぶ。上や下の足場へも行ける。'});mvAs('maj4d','moonroad',{dist:338,r:130,h:140,cd:.55,tip:'魔法陣から魔法陣へ、一瞬で移る。上や下の足場へも行ける。'});mvAs('maj5d','moonwarp',{dist:398,r:140,h:150,cd:.5,tip:'虹色の風にのって、とても遠くへ一瞬で移る。上や下の足場へも行ける。'});
+mvAs('maj2f','leafwarp',{dist:245,cd:.62,tip:'うしろへ撃って、その反動で、押している方向へとぶ。上や下の足場へも行ける。'});mvAs('maj4d','moonroad',{dist:285,r:130,h:140,cd:.72,tip:'魔法陣から魔法陣へ、一瞬で移る。上や下の足場へも行ける。'});mvAs('maj5d','moonwarp',{dist:320,r:140,h:150,cd:.72,tip:'虹色の風にのって、とても遠くへ一瞬で移る。上や下の足場へも行ける。'});
 /* 幻獣化身：四つ足で駆けぬける。4次からは空も駆ける */
 mvAs('juu2f','beastride',{dist:330,cd:.6,h:100,tip:'四つ足で、まっすぐ駆けぬける。通った敵を爪で引きさく。空中でも使える。'});mvAs('juu3g','beastride',{dist:400,cd:.55,h:110,n:12,tip:'炎をまとって、もっと遠くまで駆けぬける。通った敵を爪で引きさく。空中でも使える。'});mvAs('juu4d','flygear',{dur:3,cd:1.8,tip:'しばらくの間、空を駆ける。駆けながら技も使える。'+Z});mvAs('juu5d','jetwing',{dur:3.9,cd:1.6,tip:'長い間、空を自由に駆けまわる。駆けながら技も使える。'+Z});
 /* 操機士：機体で跳ぶ・突っこむ。4次からは推進器で空を飛ぶ */

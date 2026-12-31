@@ -141,7 +141,7 @@ div.trw .trr{row-gap:3px}
  <div id="hudr"><div id="menu"><button data-cat="char" title="キャラクター">人<em id="mcb"></em></button><button data-cat="adv" title="冒険">旗</button><button data-cat="comm" title="コミュニティ">友</button><button data-cat="sys" title="システム">⚙</button><button data-cat="last" title="メニュー">≡</button></div><div id="qs"></div></div>
  <div id="exb"><i></i><span></span></div>
  <div id="slog"></div>
- <div id="qal"><div class="qh"><b>クエストアラーム</b><span><button id="qalmin" aria-label="小さくする">－</button><button id="qalx" aria-label="閉じる">×</button></span></div><div id="qalb"></div></div>
+ <div id="qal"><div class="qh"><b>クエスト</b><span><button id="qalmin" aria-label="小さくする">－</button><button id="qalx" aria-label="閉じる">×</button></span></div><div id="qalb"></div></div>
  <div id="mpop"><div class="tabs"><button data-mt="char">キャラクター</button><button data-mt="adv">冒険</button><button data-mt="comm">コミュニティ</button><button data-mt="sys">システム</button></div>
   <div data-ml="char"><button id="mstat" data-a="stat"><span>能力</span><kbd></kbd></button><button id="mequip" data-a="eqw"><span>装備</span><kbd></kbd></button><button id="minv" data-a="invw"><span>持ち物</span><kbd></kbd></button><button id="mskill" data-a="skw"><span>スキル<em id="spb"></em></span><kbd></kbd></button><button id="mpet" data-a="petw"><span>ペット</span><kbd></kbd></button><button id="menh" data-a="enhw"><span>装備強化</span><kbd></kbd></button><button id="mdice" data-a="dicew"><span>運命のサイコロ</span><kbd></kbd></button><button id="mtrial" data-a="trw"><span>職業体験</span><kbd></kbd></button></div>
   <div data-ml="adv"><button id="mquest" data-a="questw"><span>クエスト</span><kbd></kbd></button><button id="mqal" data-a="qalw"><span>クエストアラーム</span><kbd></kbd></button><button id="mdps" data-a="dpsw"><span>DPSカウンター</span><kbd></kbd></button><button id="mworld" data-a="wmapw"><span>ワールドマップ</span><kbd></kbd></button></div>
@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v284</div>
+<div id="ver">v285</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v284';
+const VER='v285';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -2799,7 +2799,7 @@ function kill(m,remote){
  const diff=P.lv-m.d.lv,k=diff>10?Math.max(.1,1-(diff-10)*.1):1;
  const pb=1+partyOf().filter(o=>o.m===mapId).length*.1;
  gainExp(Math.max(1,Math.round(m.d.exp*k*pb)));
- questKill(m.type);
+ questKill(m.type,m);if(m.d.qe)qwElite(m);
  if(isLine('entertainer'))heal(5,1);
  if(m.d.boss)toast(m.d.name+'を倒した！');
  if(m.d.room){bossClear=1;if(myBoss){bcOut=myBoss;bcT=performance.now()+120000;sendPresence(true)}waves=[];for(let i=0;i<2;i++){dropAt(m.x,m.y,bossGear(m.d.lv,1))}addLog('',m.d.name+'を倒した！ 左の出口から帰れます。',1)}
@@ -8325,7 +8325,7 @@ function drawNpc(n){
  olSet('olNpc');drawChibi(n.x,n.y,n.dir,'stand',0,n,1,'npc_'+n.id);olSet('');
  nameTag(n.name,n.x,n.y,false,n.role);bossTag(n);
  if(Math.abs(P.x-n.x)<60)label((()=>{const c=Object.keys(P.keys).find(k=>P.keys[k]==='talk');return(c?KLAB(c)+' キーかクリック':'クリック')+'で話す'})(),n.x,n.y-96,'#ffe08a');
- else{const q=npcQuestMark(n.id);if(q==='?')bulb(n.x,n.y-112,1);else if(q==='!'||canPromote(n))bulb(n.x,n.y-112,0)}
+ else{const q=npcQuestMark(n.id);if(q==='*')qMk(n.x,n.y-118);else if(q==='?')bulb(n.x,n.y-112,1);else if(q==='!'||canPromote(n))bulb(n.x,n.y-112,0)}
 }
 
 function drawMob(m){
@@ -8334,7 +8334,7 @@ function drawMob(m){
  if(m.hid!=null&&!m.dying)al*=m.hid;if(m.born>0){m.born-=1/60;al*=Math.max(0,1-m.born/.5)}
  cx.save();cx.translate(Math.round((m.x+ox)*S)/S,Math.round(m.y*S)/S);cx.globalAlpha=al;
  cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(0,m.bk&&m.bk.fly?m.bk.hy-m.y:0,d.w*.45,6,0,0,7);cx.fill();
- cx.scale(sc,sc);
+ cx.scale(sc,sc);if(d.qe)cx.scale(1.65,1.65);
  cx.scale(m.dir>0?-1:1,1);if(m.bk&&m.bk.fly&&m.y<m.bk.hy-30){cx.translate(0,-d.h/2);cx.rotate(-.1);cx.scale(1,1+Math.sin(performance.now()/85)*.05);cx.translate(0,d.h/2)}
  const im=IMG['mob_'+m.type],bob=Math.sin(m.bob*6)*(d.sh==='slime'?3:1.5);
  const body=wh=>{if(im){const h=d.h*1.25,w=im.width*h/im.height;cx.drawImage(im,-w/2,-h,w,h)}else mobShape(d,m.frz?0:bob,m,wh)};
@@ -8546,8 +8546,9 @@ function bulb(x,y,done){const t=performance.now()/1000,b=Math.sin(t*3)*3;cx.save
  cx.fillStyle=done?'#9fe0ff':'#ffe24a';cx.strokeStyle=done?'#2a6a9a':'#b8861a';cx.beginPath();cx.arc(0,-3,8,0,7);cx.fill();cx.stroke();cx.fillStyle='#8a8a8a';cx.fillRect(-4,5,8,5);
  if(done){cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(-4,-3);cx.lineTo(-1,1);cx.lineTo(5,-6);cx.stroke()}else{cx.fillStyle='#fff';cx.beginPath();cx.arc(-3,-6,2.5,0,7);cx.fill()}
  cx.restore()}
-function npcQuestMark(id){for(const q of QUESTS)if(q.npc===id&&qReady(q))return'?';for(const q of QUESTS)if(q.npc===id&&qAvail(q))return'!';return''}
-function questKill(type){
+function npcQuestMark(id){if(!TRIAL&&P){const b=qsB();if(b&&b.t&&P.lv>=qsLv()&&qsN(b)===id&&(!b.at||b.at===mapId))return'*'}for(const q of QUESTS)if(q.npc===id&&qReady(q))return'?';for(const q of QUESTS)if(q.npc===id&&qAvail(q))return'!';return''}
+function questKill(type,m){
+ qwKill(type,m);
  for(const q of QUESTS){const st=qState(q);if(!st||st.st!=='on'||!q.kill||!q.kill[type])continue;st.k=st.k||{};if((st.k[type]||0)>=q.kill[type])continue;st.k[type]=(st.k[type]||0)+1;
   popText(P.x,P.y-120,`${MOBS[type].name} ${st.k[type]}/${q.kill[type]}`,'#9fe0ff',13,1.1);}
 }
@@ -8608,7 +8609,7 @@ const wmTypes=id=>[...new Set((MAPS[id]?MAPS[id].spawns:[]).map(s=>s[0]))].filte
 function wmLv(id){const l=wmTypes(id).map(t=>MOBS[t].lv);return l.length?[Math.min(...l),Math.max(...l)]:null}
 function lvRange(id){const l=wmLv(id);return l?(l[0]===l[1]?'Lv.'+l[0]:'Lv.'+l[0]+'〜'+l[1]):MAPS[id]&&MAPS[id].safe?'町':''}
 function wmFit(){let a=[],near=null,nd=1e9;for(const m in WMN){if(!MAPS[m]||MAPS[m].bossRoom)continue;const l=wmLv(m);if(!l)continue;const d=P.lv<l[0]?l[0]-P.lv:P.lv>l[1]?(P.lv-l[1]):0;if(d<=2&&P.lv>=l[0]-2)a.push(m);if(d<nd){nd=d;near=m}}return a.length?a:[near]}
-function wmQuest(){const q={};for(const x of QUESTS){const st=qState(x);if(st&&st.st==='on'&&!qReady(x)){const gs=[...Object.keys(x.kill||{}),...Object.keys(x.get||{})];for(const m in WMN)if(MAPS[m]&&wmTypes(m).some(t=>gs.includes(t)))(q[m]=q[m]||[]).push(x.name)}}return q}
+function wmQuest(){const q={};{const b=qsB();if(b&&!b.end&&P.lv>=qsLv()){const t=qTgtS();if(t)for(const m of t.m)if(WMN[m])(q[m]=q[m]||[]).push('物語')}for(const x of qDly().L)if(!x.d){const m=x.k==='boss'?BROOMS[x.m].exit[0]:x.m;if(WMN[m])(q[m]=q[m]||[]).push('依頼：'+qdName(x))}}for(const x of QUESTS){const st=qState(x);if(st&&st.st==='on'&&!qReady(x)){const gs=[...Object.keys(x.kill||{}),...Object.keys(x.get||{})];for(const m in WMN)if(MAPS[m]&&wmTypes(m).some(t=>gs.includes(t)))(q[m]=q[m]||[]).push(x.name)}}return q}
 const WMS={r:null,sel:null,fresh:1,q:'',cx:400,cy:250,z:1,w:0,h:0};
 const wmPg=m=>WMN[m]&&WMN[m][1]>1000?2:WMN[m][1]>500?1:0;
 function wmView(r,anim=1){if(r==='#0'||r==='#1'||r==='#2'){WMS.pg=+r[1];r=null}WMS.r=r;if(r)WMS.pg=wmPg(WORLD.find(x=>x.id===r).maps[0]);WMS.pg=WMS.pg||0;
@@ -8712,7 +8713,7 @@ function renderSalon(){
  $('salrs').addEventListener('click',()=>{salLook=null;renderSalon()});
  $('salok').addEventListener('click',()=>{if(P.gold<SALON_G){toast('お金が足りない');return}P.gold-=SALON_G;P.look={...P.look,hair:L.hair,hs:L.hs,fc:L.fc,cs:L.cs,skin:L.skin};salLook=null;sfx('buy');toast('見た目が変わった！');renderSalon();persist();sendPresence(true);uiDirty()});
 }
-function renderQuest(){
+function renderQuest(){return qwWin();
  const w=WIN.questw.body;if(!w.dataset.tab)w.dataset.tab='on';const tab=w.dataset.tab;
  const list=tab==='avail'?QUESTS.filter(qAvail):QUESTS.filter(q=>qState(q)&&qState(q).st===(tab==='on'?'on':'done'));
  w.innerHTML=`<div style="width:min(400px,90vw)"><div class="tabs"><button data-tab="avail" class="${tab==='avail'?'on':''}">受けられる</button><button data-tab="on" class="${tab==='on'?'on':''}">進行中</button><button data-tab="done" class="${tab==='done'?'on':''}">完了</button></div>
@@ -8722,6 +8723,7 @@ function renderQuest(){
 }
 let SHOPK='item';
 function talk(n){
+ if(qwTalk(n))return;
  if(roomOfGate(n.id)){bossGate(n);return}
  if(n.id==='salon'){openWin('salw');toast('美容室ミラ');return}
  if(n.id==='ware'){if(TRIAL){toast('体験中は使えません');return}if(isOpen('shop'))closeWin('shop');whTab=WIN.invw.body.dataset.tab||'eq';openWin('whw');openWin('invw');toast('倉庫番ネム');return}
@@ -8833,7 +8835,7 @@ $('mtitle').addEventListener('click',()=>{persist();location.reload()});
 function qalToggle(){OPT.qal=OPT.qal===0?1:0;saveOpt();$('qal').dataset.sig='';hud()}
 $('qalx').addEventListener('click',()=>qalToggle());
 $('qalmin').addEventListener('click',()=>$('qal').classList.toggle('min'));
-function renderQal(){
+function renderQal(){return qwAl();
  const on=QUESTS.filter(q=>qState(q)&&qState(q).st==='on');
  const qon=OPT.qal!==0,sig=(qon?1:0)+'|'+on.map(q=>q.id+':'+qGoals(q).map(g=>g.c).join(',')).join('|');const el=$('qal');if(el.dataset.sig===sig)return;el.dataset.sig=sig;
  el.style.display=qon&&on.length?'block':'none';
@@ -10011,7 +10013,7 @@ function hud(){
  const q=$('qs');if(q.dataset.sig!==sig){q.dataset.sig=sig;q.innerHTML=np.map(qsCell).join('')+(np.length%10?`<i style="grid-column:span ${10-np.length%10}"></i>`:'')+qsk().map(qsCell).join('')}
  q.querySelectorAll('[data-pcd]').forEach(d=>d.style.height=potWait(d.dataset.pcd)/POTCD*100+'%');
  q.querySelectorAll('[data-cd]').forEach(d=>{const s=d.dataset.cd,cd=p.cd[s]||0;d.style.height=(cd>0?cd/SK[s].cd*100:0)+'%'});
- questAuto();renderQal();renderPt();
+ questAuto();qwAuto();renderQal();renderPt();
 }
 /* ===== v098 パーティー：キャラごとにセーブして、ログアウトしても続く =====
    P.party={id,jt:入った時刻,ld:[リーダーのuid,時刻],k:[[退出させたuid,時刻]],mem:[{u,n,lv,j,t}]}
@@ -10280,7 +10282,7 @@ function frame(now){
  requestAnimationFrame(frame);frameN++;
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(playing){
-  updatePlayer(dt);updatePet(dt);updateMobs(dt);updateWaves(dt);
+  updatePlayer(dt);qwTick();updatePet(dt);updateMobs(dt);updateWaves(dt);
   if(M.bossRoom&&!bossClear)syncRoomBoss();dpTick();
   if(M.bossRoom&&!bossClear){bossT-=dt;if(bossT<=0){dpRes(1);toast('時間切れ…');addLog('','制限時間が過ぎたので、外に出されました。',1);const ex=(BROOMS[mapId]||BROOMS.golem).exit;enterMap(ex[0],ex[1])}}updateProjs(dt);updateCoins(dt);
   for(const k in pressed)pressed[k]=0;
@@ -10299,7 +10301,7 @@ function frame(now){
  if(!playing)drawTitleBG(now/1000);
  if(playing){
   drawBG();cx.save();const sh=shake>0&&OPT.shake?(Math.random()-.5)*12:0;cx.translate(-Math.round(cam.x*S)/S+sh,-Math.round(cam.y*S)/S+sh*.5);
-  drawWorld();npcs.forEach(drawNpc);mobs.forEach(m=>{if(!m.dead&&!m.dying)drawTel(m)});drawBZ();drawGZ(false);mobs.forEach(drawMob);
+  drawWorld();npcs.forEach(drawNpc);mobs.forEach(m=>{if(!m.dead&&!m.dying)drawTel(m)});drawBZ();drawGZ(false);mobs.forEach(drawMob);qDraw();
   let cnt=1;
   olSet('olOt');for(const o of others.values())if(o.m===mapId){cnt++;if(!OPT.others)continue;const obk=o.pose==='climb';if(!obk)drawPet(o.pet,o.px??o.x-30,o.y,o.dir);if(o.pose==='sit'&&o.cr){if(o.x>cam.x-260&&o.x<cam.x+VW+260)CHR.draw(o.cr,o.x,o.y,o.dir,(a,b,d)=>DOT.draw(a,b,d,'sit',0,lookOf(o.job,o.look,o.ev),1,'ch_'+o.job))}else kbDraw(o,0),sbDraw(o),hoDraw(o,0,0),tsDraw(o,0,0),omFoot(o),btDraw(o),btSv||mcDraw(o),btSv||mcSv||swTilt(o,0,()=>draw8(o,()=>{wingDraw(o);drawChibi(o.x,o.y-omF(o),o.dir,omPo(o,o.pose),o.walkT,lookOf(o.job,o.look,o.ev),1,'ch_'+o.job)})),tsDraw(o,0,1),hoDraw(o,0,1),kbDraw(o,1);if(obk){drawPet(o.pet,o.x,o.y-13,o.dir,1);o.px=o.x}nameTag(o.name,o.x,o.y,false,'Lv.'+o.lv+' '+JOBS[o.job].name);if(myParty&&o.pty===myParty){{const w=60,h=Math.max(0,Math.min(1,o.hp/100)),x=o.x-w/2,y=o.y-100;cx.fillStyle='#fff';rr(x-2,y-2,w+4,11,4);cx.fill();cx.fillStyle='#2a2030';rr(x-1,y-1,w+2,9,3);cx.fill();if(h>0){cx.fillStyle=h<=.25?'#ff8a3a':'#ff5060';cx.fillRect(x,y,w*h,7);cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(x,y,w*h,2)}}}if(o.pv)pvTag(o);if(o.msgT>0)bubble(o.msg,o.x,o.y-90-(o.pose==='sit'&&o.cr?CHR.up(o.cr):0))}
   olSet('');const blink=P.inv>0&&Math.floor(P.inv*14)%2;
@@ -10383,6 +10385,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v285','12/31','クエストを、まるごと作り直しました',['物語：全12章の「白い手帳」が始まりました。ルミナの町のルルに話しかけてください。Lv1からLv990まで続きます。頭の上に金色の手帳が出ている人が、つぎの相手です。','今日の依頼：Lv10から、毎日5つの依頼がとどきます（朝5時に新しくなります）。討伐・集める・早わざ・さがし物・はぐれた強敵・グループボスがあります。5つ全部できると、宝箱が開きます。','調べもの：49か所の地図で、敵を倒し、気になる場所を見つけ、はぐれた強敵を倒すと、手帳に記録がふえます。','道しるべ：行き先を矢印で案内します。クエストの窓から、案内するものをえらべます。いらない時は消せます。','これまでの頼みごと46個も、そのまま受けられます。']],
 ['v284','12/31','新しい職業「重力の魔女」（魔法使いの2次職〜10次職）',['魔法使いから転職できる新しい職業「重力の魔女」ができました。重さをあやつる傘で戦います。星見の塔の「フワリ」に話しかけてください。','まわりの物と敵を引きよせて、まとめて落として押しつぶします。ボスは動きません。','当てるたびに敵に「重さ」がたまり、1つにつき威力が3%上がります（10まで）。そのかわり、落ちるまでに少し時間がかかります。','いつも少しだけ浮いています。4次からは傘をひらいて空にうかべます。','専用の傘・びんづめの重さ・装備の絵、9つの次それぞれの傘と技の絵があります。']],
 ['v283','12/31','魔銃士の移動の調整・モルヴェンの話し方',['魔銃士の4次からの移動技を、少し短くしました。狩りが速すぎたのを、ほかの職業に近づけるためです。','召喚士の先生「モルヴェン」の話し方を、ひかえめでおどおどした感じに変えました。']],
 ['v282','12/31','新しい職業「魔銃士」（弓使いの2次職〜10次職）',['弓使いから転職できる新しい職業「魔銃士」ができました。二丁の魔法の銃で戦います。風鳴りの村の「ルティカ」に話しかけてください。','技を出すたびに弾倉が1つ回り、六発目は強い「魔弾」になります。撃ったあとは、弾をこめる短いすきができます。','前へ長くとどく弾と、まわりへの弾幕が得意です。そのかわり、とても打たれ弱いです。','専用の銃・替えの弾倉・装備の絵、9つの次それぞれの銃と技の絵があります。']],
@@ -14940,6 +14943,279 @@ omo9c:C=>{const TG=2.450;ult(C,9,3.700,2.850,550,160,(s,X,Y,u)=>{const cy=Y-300,
 omo10c:C=>last(C,(s,X,Y,u)=>{const TF=4.300;well(X,Y,400*u,60+60*c1((s-3.900)/.4),s*.8,10,1.400);for(let i=0;i<12;i++)thing('cloud',X-600+((i*113+s*26)%1200),Y-420-Math.sin(i*2)*60,26+hh(i)*18,0);for(let w=0;w<8;w++){const t=w+2,T=.6+w*.44,a=PI+(w+.5)/8*PI,x=X+Math.cos(a)*400,y0=Y-120-Math.sin(-a)*0+Math.sin(a)*250*u,q=c1((s-T+.12)/.16);if(s>T+.7)continue;al(c1((T+.7-s)*3),()=>{for(let j=0;j<5;j++){const b=j*1.257+s*1.500,r=q?46:46+Math.sin(s*3+j)*4,yy=y0+Math.sin(b)*r*.7,y=yy+(Y-24-yy)*q*q;item(t,j,x+Math.cos(b)*r,y,j?17*u:28*u,b*.5)}if(!q){orb(x,y0,19*u,s*4,t);el(null,x,y0,66*u,50*u,1.600,PL[t].g[1])}})}/* 最後の羽根 */const p=c1((s-.4)/(TF-.4)),fy=Y-470+462*Math.pow(p,1.150),fx=X+Math.sin(s*2.300)*90*(1-p);if(s<TF+.1){for(let i=0;i<14;i++){const a=i*.4488+s*.8;ln([[fx+Math.cos(a)*62,fy+Math.sin(a)*62],[fx+Math.cos(a)*(78+i%2*16),fy+Math.sin(a)*(78+i%2*16)]],i%2?W:'#a8c4ff',2.400)}thing('feather',fx,fy-18,54*u,Math.sin(s*2.300+1)*.45)}for(let i=0;i<26;i++){const v=(hh(i)+s*.16)%1;thing('feather',X+(hh(i,2)-.5)*1100+Math.sin(s+i)*30,Y-20-v*470,8+hh(i,3)*7,s+i)}},(w,T,X,Y)=>{const t=w+2,x=X+Math.cos(PI+(w+.5)/8*PI)*400;C.a(T,.7,k=>dent(x,Y,190,k,t));for(let i=0;i<4;i++)C.a(T+.04+i*.03,.6,k=>dent(X+(hh(i,w)-.5)*900,Y,90,k,t));C.s('slam',.45,.8+w*.05,T).s('fall',.25,1.200,T-.12)},(x,y,i,a)=>thing(['feather','cloud','apple','turf','moon','star0'][i%6],x,y,16+hh(i)*18,a),['#a8c4ff',W,'#ffc8e8',W,'#ffe8b0'],{fl:'#f4f8ff'})});
 function j2(i){return i%2?W:'#c88aff'}
 }
+/* ===== v285 物語「白い手帳」：12章。t=話す k=やること。行の頭 'だれ:' で話す人、'―' は地の文 ===== */
+const QST=[
+{c:'白い手帳',lv:1,b:[
+ {t:'shop',at:'town',s:['いらっしゃい！ ……あ、ちょうどよかった。ねえ、これ、あなたの？','―ルルが、古い手帳をカウンターに置いた。表紙に、名前はない。','棚のいちばん奥にあったの。開いても、中はまっ白。でもね、あなたが来たとたん、ひとりでにページがめくれたんだ。'],ch:[['受け取る','うん、そんな気がした！ 大事にしてあげてね。'],['ほかの人のじゃない？','そうかなぁ。でも、あなたの手の中で、なんだかうれしそうだよ？']],e:['町の外の草原を、それを持って歩いてみて。何か起きるかも！']},
+ {n:'草原を歩いてみる',kill:{leafslime:10},find:['field1',2,'うかびあがる文字']},
+ {t:'shop',at:'town',s:['―手帳の一ページめに、文字がうかんでいる。','―「草原には、小さな緑のスライムがいた。旅の人は、十までかぞえた。」','わ、書いてある！ ……あなたが書いたんじゃ、ないんだよね？','でもね、ふしぎなの。その話、わたしもどこかで聞いた気がする。ずーっと、むかしに。','もう少し歩いてみて。二ページめが、読みたいな。']},
+ {n:'二ページめをさがす',kill:{boar:12,weed:8},lv:5},
+ {t:'INST',lv:10,by:{
+  astral:['……その手帳。どこで見つけたの。','―アストラルは、開いたページを長いあいだ見ていた。','わたしの師匠も、同じ物を持っていた。世界を歩いて、見たものを書く。それだけの手帳。','……師匠の名前は、思い出せない。忘れたんじゃない。消えたの。','町の外で、同じことが起きてる。立て札の字が消えてるらしい。……見てきて。'],
+  elfin:['あ〜、なつかしいにおい。古い紙のにおいだ〜。','―エルフィンは、手帳に鼻を近づけて、それから急にだまった。','……ねえ。これね、わたしの先生も持ってたの。世界を歩いて、見たものを書く手帳。','でもね、先生の名前が、出てこないの。寝ぼけてるんじゃないよ。そこだけ、まっ白なの。','草原の奥でも、立て札の字が消えてるんだって〜。見てきてくれる？'],
+  sera:['……その手帳、風が変だね。ページのところだけ、風が止まってる。','―セラは、そっとページをなでた。','むかし、わたしに弓を教えてくれた人が、同じ物を持ってた。世界を歩いて、見たものを書くんだって。','その人の名前だけ、どうしても思い出せないんだ。顔も、声も、覚えてるのに。','草原の奥の立て札から、字が消えたって聞いた。見に行ってみない？'],
+  zev:['なによ、その手帳。……ちょっと、貸しなさい。','―ゼヴは、一ページずつ、ていねいにめくった。','……知ってる。わたしを拾ってくれた人が、同じのを持ってた。世界を歩いて、見たものを書くの。','名前？ ……言えない。言わないんじゃなくて、出てこないの。くやしいけど。','草原の奥の立て札が、まっ白になったって。……べ、別に心配なんかしてないけど、見てきなさいよ。']}},
+ {end:1}]},
+{c:'まっ白な立て札',lv:15,b:[
+ {n:'字の消えた立て札をしらべる',find:['field2',3,'まっ白な立て札'],kill:{goblin:20}},
+ {t:'guard',at:'field2',lv:20,s:['立て札か。ああ、消えたのは三日前だ。','文字だけじゃない。ここに何が書いてあったか、だれも覚えていない。俺もだ。毎日見ていたのに、だぞ。','―手帳を開くと、まっ白な立て札の絵のとなりに、文字がうかんだ。','―「この先、大きな角の主あり。旅の人、足もとに花を見つけたら、それは道しるべ。」','……それだ。それが書いてあった！ なぜ、お前の手帳が知っている？','頼みがある。その角の主が、近ごろ荒れている。道しるべの花を、ふみあらすほどに。']},
+ {n:'大きな角の主をしずめる',kill:{horn:1},lv:38},
+ {t:'ware',at:'archer_town',lv:40,s:['……あ。待ってたよ。ずっと、待ってた。','あなたの名前の箱を、あずかってる。この町の倉庫が、できた日から。','―ネムは、ほこりをかぶった小さな箱を出した。中には、羽根のない、古いペンが一本。'],ch:[['だれがあずけたの？','それがね。帳面の、そこのところだけ、まっ白。'],['どうしてわたしの名前が？','さあ。でも、字がとってもうれしそうだった。だから、大事にしてた。']],e:['大事な物、たしかに返したよ。……わたし、どの町にもいるから。また、あずけに来て。']},
+ {end:1}]},
+{c:'森がわすれた名前',lv:52,b:[
+ {t:'elfin',at:'mage_town',s:['そのペン、羽根がないね〜。じゃあ、まだ書けないんだ。','あのね、迷いの森って、むかしは「迷いの」なんて名前じゃなかったの。','でもね、だれも元の名前を言えないの。森も、自分の名前をわすれちゃって、道がわからなくなったんだと思う〜。','木たちに、聞いてみてくれる？ 古い木なら、覚えてるかも。']},
+ {n:'名前をわすれた木に聞く',find:['forest',4,'つぶやく古木'],kill:{fwolf:25}},
+ {n:'木々のざわめきをしずめる',kill:{treant:30},lv:85},
+ {t:'elfin',at:'mage_town',lv:88,s:['―手帳には、木のことばが四つ書かれていた。「お」「か」「え」「り」。','……おかえり、の森。','―エルフィンは、しばらく目をこすっていた。','そっか〜。ここはね、旅に出た人が帰ってくるとき、いちばん最後に通る森なの。だから「おかえりの森」。','いちばん古いけものだけが、まだおこってる。名前をなくしたのが、さみしかったんだね。……会ってきてあげて？']},
+ {n:'森のいちばん古いけものに会う',kill:{elder:1},lv:105},
+ {t:'iya',at:'mage_town',lv:108,s:['ね、ね。聞いた？ 森がね、きのうから、ちょっとだけ静かなの。','それでね、わたしの髪に、これがひっかかってたの。はい、ひみつのおとどけもの。','―まっ白な、一枚の羽根。ペンにあてると、すい、と吸いついた。','わぁ、ぴったり！ ……あれ？ これ、わたし、前にも見たことある気がする。なんでだろ。']},
+ {end:1}]},
+{c:'鏡の中のわたし',lv:115,b:[
+ {t:'gatem',at:'mage_town',s:['その羽根ペン……。わたしの鏡に、映っていました。','ええ、ゆうべです。鏡の中のあなたは、手帳を最後のページまで書き終えていました。','そして、泣いていました。うれしくて泣いているのか、かなしいのかは、わかりません。','空中庭園の人形たちが、鏡のかけらを持ち出しています。集めれば、もう少し見えるかもしれません。']},
+ {n:'鏡のかけらをさがす',find:['skygarden',4,'くもった鏡のかけら'],kill:{gardenmage:30}},
+ {t:'gatem',at:'mage_town',lv:125,s:['―かけらを合わせると、鏡のすみに、赤い線が一本見えた。','だれかが、鏡の中の手帳に、赤い線を引いています。「やりなおし」と。','……わたしは、この字を知りません。でも、こわい字ではありません。ずいぶん、くたびれた字です。','塔のいちばん上に、星を食べる魔女がいます。星は、世界の古い思い出です。……彼女も、だれかに消されかけているのかもしれません。']},
+ {n:'星界の塔をのぼる',kill:{astralknight:40},find:['astraltower',3,'落ちた星の思い出'],lv:155},
+ {n:'星を食べる魔女',kill:{lilith:1},lv:185},
+ {t:'gatem',at:'mage_town',lv:188,s:['―手帳に、新しいページがふえていた。「魔女は、星を食べていたのではない。消える前に、のみこんで、かくしていた。」','……守っていたのですね。あの人なりに。','塔の向こうの空が、明るくなってきました。暁の都です。そこから先は、地図にも、わたしの鏡にも映りません。'],ch:[['行ってくる','はい。帰り道は、わたしが映しておきます。'],['少しこわい','それでいいと思います。鏡の中のあなたも、こわがりながら、歩いていましたから。']]},
+ {end:1}]},
+{c:'暁の都',lv:200,b:[
+ {t:'orvo',at:'aurora',s:['おお、おお！ その手帳、まさしく本物じゃ！','わしは三百年、星図を書いておる。そしてな、星図のいちばん最初に、こう書いてあるのじゃ。','―「この世界は、ひとりの旅人が歩いて、書いた。書かれたものは、消えぬ。」','ところが近ごろ、星が消える。書いたはずのものが、消えておる。……だれかが、消しておるのじゃ。','時の流れも、おかしい。機械都市の時計を、見てきてくれんかの。']},
+ {n:'逆に回る時計',find:['clockcity',4,'逆に回る時計'],kill:{timethief:40},lv:226},
+ {n:'時の魔女を止める',kill:{chronoa:1},lv:240},
+ {t:'orvo',at:'aurora',lv:246,s:['魔女は、なんと言っておった？','―手帳には、こうある。「時を戻せば、消える前に戻れる。みんなの名前が、あった日に。」','……そうか。あやつも、だれかを忘れてしもうたのじゃな。わしらと、同じじゃ。','のう。悪いやつを倒せば終わる、という話ではないのかもしれんのう。']},
+ {n:'星炎の深淵へ',kill:{stardoll:50},elite:['starabyss','stardoll','泣いている星炎人形'],lv:278},
+ {n:'燃える王',kill:{valgas:1},lv:290},
+ {t:'noa',at:'aurora',lv:296,s:['おかえりなさい。……その手帳、もう半分まで来たのですね。','暁の巫女は、代々ひとつの言葉を伝えています。意味は、だれも知りません。','―「はじめの旅人に会ったら、伝えて。朝は、ちゃんと来ているよ、と。」','あなたが、伝えてくれるのでしょうか。']},
+ {end:1}]},
+{c:'終わりを知る星',lv:305,b:[
+ {n:'鏡の樹海に落ちたページ',find:['mirrorwood',4,'裏返しのページ'],kill:{twinshade:50}},
+ {t:'noa',at:'aurora',lv:315,s:['―ページは鏡文字だった。羽根ペンでなぞると、正しい向きにもどった。','―「おしまいを書くのが、こわい。どう書いても、だれかが泣く。だから、消して、書き直す。何度でも。」','……これは、手紙ですね。だれに宛てたのでもない、手紙。','虚無の花園に、忘れられた騎士たちがいます。話を聞けるとすれば、あの人たちだけです。']},
+ {n:'忘れられた騎士たち',kill:{lostknight:60},find:['voidgarden',3,'名前の消えた墓標'],lv:352},
+ {t:'gatex',at:'aurora',lv:362,s:['……俺にも、兄がいた。と、思う。','部屋に、寝台が二つある。茶わんも二つ。だが、だれのものか、わからん。','―手帳の新しいページに、名前があった。「虚無の花園の騎士、ウィル。弟は、ウィド。無口だが、やさしい。」','……。','……ウィル。そうだ。兄さんだ。','礼を言う。……この先は、星の終わりだ。行くなら、必ず帰れ。待つのは、もう慣れている。だが、好きじゃない。']},
+ {n:'終焉の星神',kill:{ende:1},lv:388},
+ {t:'noa',at:'aurora',lv:392,s:['終わりの星は、倒れるとき、何か言いましたか。','―手帳には、ひとこと。「やっと、つぎの人に会えた。」','終わりを守っていたのですね。だれかが、その先へ行くまで。……空の上に、門が開いています。'],ch:[['一緒に行く？','ふふ。わたしは、朝の番ですから。でも、毎朝、上を見ています。'],['行ってきます','行ってらっしゃい。朝は、ちゃんと来ますから。']]},
+ {end:1}]},
+{c:'まだ起きていない本',lv:400,b:[
+ {t:'alma',at:'eljion',s:['来た。……ほんとうに、来た。昨日読んだとおり。','この都の本にはね、まだ起きていないことまで書いてあるの。あなたがここで、わたしの話を聞くことも。','でも、おかしいの。三日先から、ぜんぶまっ白。どの本も。','ページのわたが、雲海に落ちてるはず。拾ってきてくれる？ ……あ、「うん」って言うところまで、書いてある。']},
+ {n:'雲にうもれたページ',find:['cloudsea',4,'雲にうもれたページ'],kill:{driftisle:50}},
+ {n:'深い海で読むあかり',get:{abyssangler:40},lv:428},
+ {t:'alma',at:'eljion',lv:440,s:['―灯にかざすと、まっ白なページの下から、赤い字がうかんだ。','「ここから先、没。書き直し。　―R」','……アール。だれかの頭文字。','ひどい。この先には、わたしの友だちの結婚式が書いてあったのに。……泣いてないよ。目に、星が入っただけ。','赤い字のにおいが、蝕の古城に続いてる。お願い。']},
+ {n:'赤い字を追って',kill:{scarletmaiden:60},elite:['eclipsekeep','blackflame','赤い字を持つ騎士'],lv:478},
+ {n:'蝕の女帝',kill:{eclisia:1},lv:490},
+ {t:'alma',at:'eljion',lv:494,s:['―手帳には、女帝のことば。「わらわの役は、悪役と書かれておった。何度書き直されても、悪役じゃった。」','……そんなの、あんまりだよ。','ねえ。その羽根ペンで、書いてあげて。ひとことでいいから。','―「女帝は、夜空がいちばんきれいに見える場所を、だれよりもよく知っていた。」','……うん。すてき。これ、もう消させない。わたしが、ぜんぶ写しておくから。']},
+ {end:1}]},
+{c:'いちばん古い足あと',lv:500,b:[
+ {t:'kinoe',at:'rootia',s:['大発見です！ 大空洞の、いちばん古い地層から、足あとが出たんです！','いいですか、恐竜より古い地層です。人なんて、いるはずがないんです。なのに、くつの足あとです！','しかも、となりにですね、こう……ペンの先みたいな跡があるんです。あなたの、それと、そっくりな。','もっと探してもらえませんか！ わたしが行くと、また落ちるので！']},
+ {n:'古い足あとをたどる',find:['crystalhollow',4,'水晶になった足あと'],kill:{gemmole:60},lv:525},
+ {t:'mossa',at:'rootia',lv:545,s:['足あとかぁ。根っこも、そいつを覚えてるって言ってるぞぉ。','むかしむかし、何もない地面を、ひとりで歩いてきた子がいたんだと。','その子が「木があったらいいな」って書いたら、わしらの根っこが生えた。「水があったらいいな」で、川ができた。','だけどなぁ。沈んだ都の「さよなら」を書いたあとで、その子は、書くのをやめちまったんだぁ。']},
+ {n:'沈んだ都の「さよなら」',find:['sunkencity',4,'水にとけない手紙'],kill:{sahagin:60},lv:552},
+ {n:'墓をさがす竜',kill:{nigredo:1},lv:585},
+ {t:'kinoe',at:'rootia',lv:592,s:['―手紙は四通。どれも、同じ字だった。「ごめんね。ぼくが書いたから、なくなった。」','……この人、自分のせいだと思ったんですね。何かが終わるのは、自分が書いたからだって。','地層を見てるとわかるんですけど。終わったものの上にしか、次のものは積もらないんです。','だから、ごめんねじゃなくて……その。ありがとう、だと思うんです。わたしは。'],ch:[['伝えておく','ほんとですか！ お、お願いします！ あと、足あとの寸法も！'],['自分で伝えよう','ええっ！？ ……い、いつか。いつか、かならず。']]},
+ {end:1}]},
+{c:'朝の来ない国',lv:600,b:[
+ {t:'lunette',at:'noctia',s:['いらっしゃい。……ふふ。あなたの手帳、あったかい音がするのね。','この国に朝が来ないのはね、こわれているからじゃないの。「朝」を書く前に、ペンが止まってしまったから。','だからここは、書きかけの夜。わたしたちは、ずうっと、つづきを待っているの。','帰れない灯りたちに、道をおしえてあげて。みんな、書かれなかった家をさがしているから。']},
+ {n:'帰れない灯りたち',kill:{wispling:80},find:['ghostroad',4,'書かれなかった家']},
+ {t:'bonjo',at:'noctia',lv:630,s:['……ほう。家が建ったな。墓から見えた。灯りが、四つ。','骨はうそをつかねえ。教えてやろう。書き直された世界は、これで何度めだと思う。','骨の層が、十七ある。十七回、だれかが「こんなはずじゃなかった」と言って、消した。','だが、十八回めのここは、まだ消えてねえ。……お前さんが、書いてるからだ。']},
+ {n:'薔薇園の、赤い線',kill:{redharpy:70},elite:['bloodrose','vamprose','赤い線を引かれた花鹿'],lv:655},
+ {n:'夜の心臓',kill:{obsidor:1},lv:690},
+ {t:'lunette',at:'noctia',lv:694,s:['―羽根ペンを持つと、手がひとりでに動いた。','―「その国には、とても長い夜があった。だから、だれよりも朝のありがたさを知っていた。」','……まあ。','―東の空のはしが、ほんの少しだけ、うすい青になった。','朝って、こんな色なのね。……ありがとう。まだ、来なくてもいいの。来るって、わかったから。']},
+ {end:1}]},
+{c:'天気をきめる人',lv:700,b:[
+ {t:'astro',at:'asterio',s:['い、いらっしゃいませ！ スタンプ……あ、その手帳に押していいですか？ いいですか？ 押しますね！','―ぽん、と音がして、星の形のスタンプが押された。','えへへ。実はですね、その手帳にスタンプを押したの、二回めなんです。前の人は、すごく急いでて。','あれ？ でも、あなたが初めてのお客さんのはず……。あれれ？']},
+ {n:'庭園にのこるスタンプ',find:['cloudgarden',4,'うすれたスタンプ'],kill:{cloudkeeper:70}},
+ {t:'mirei',at:'asterio',lv:728,s:['スタンプの日付？ ……それ、「あした」の日付ね。','十七回とも、同じ日で止まってるの。だれかが、あしたになる前に、世界を消してる。','どうしてわかるかって？ わたし、毎回同じ日にくしゃみをしてるの。からだが、覚えてるのね。','あしたの天気を、決めてもいいかしら。晴れにしたいの。……雷の子たちに、手伝ってもらわなくちゃ。']},
+ {n:'あしたの晴れのもと',get:{thundercore:50},kill:{bluebolt:60},lv:730},
+ {n:'光の聖域の歌',kill:{sanctsinger:70},elite:['sanctum','platinum','歌をわすれた聖騎士'],lv:776},
+ {n:'陽炎の騎士',kill:{solga:1},lv:790},
+ {t:'mirei',at:'asterio',lv:794,s:['できたわ。あしたの天気、「晴れ」。','―ミレイが空に札をかけると、世界じゅうの風が、同じ方へふいた。','これで、あしたが来なかったら、わたし、おこるから。くしゃみなんかじゃ、すまないから。','行って。世界のはしっこに、「R」がいる。……会ったら、傘はいらないって、言ってあげて。']},
+ {end:1}]},
+{c:'好きなものを置いていく場所',lv:800,b:[
+ {t:'omer',at:'omeria',s:['やあ。ここが、世界のはしっこ。書いてある、いちばん最後の行さ。','この先に何もないのは、だれも書いてないからでね。だから、みんな、好きなものを置いていく。','こわれたおもちゃ。言えなかったありがとう。没になった、だれかの名前。','荒野に、置いていったものが散らばってる。拾って、読んでやってくれないか。']},
+ {n:'置いていかれたもの',find:['stardesert',5,'置いていかれたもの'],kill:{starflame:70}},
+ {t:'corda',at:'omeria',lv:826,s:['世界の本の、最後の一冊です。……どうぞ、開いてください。','―本は、とちゅうまで書かれていた。最後の行は、こうだった。','―「旅の人は、最後の一冊を開いた。」','はい。いま、です。あなたが動くと、つづきが書かれます。','そして、うしろから、赤い線が追いかけてきています。……読んでいられるのは、あなたが止まらないからです。']},
+ {n:'追いかけてくる赤い線',kill:{timesage:70},elite:['timerift','cogtitan','赤い線にのまれた巨兵'],lv:828},
+ {n:'おわりの門',kill:{azrei:1},find:['lastgate',3,'門にきざまれた名前'],lv:888},
+ {t:'finella',at:'omeria',lv:894,s:['……門が、開きましたね。わたしは、終わりを見る者です。十七回、見ました。','最後の日、いつも、女の人が泣いていました。赤いペンを持って。','「もう一回だけ」。いつも、そう言うのです。もっとやさしい終わりを、書けるはずだ、と。','……どうか、あの人を、終わらせないで。終わらせないで、止めてあげて。']},
+ {end:1}]},
+{c:'つづき',lv:900,b:[
+ {t:'page',at:'blanche',s:['ようこそ、白紙の都ブランシェへ！ ……あっ、その手帳！ ごらんください、街が！','―あなたが歩いたうしろに、石だたみと、街灯と、小さなパン屋ができていく。','ここは、書く人がいる街なんです。長いあいだ、だれもいなかったのに！','でも、気をつけてください。女王さまの赤ペンが、草原まで来ています。']},
+ {n:'書きかけの草原',find:['paperfield',4,'まだ名前のない花'],kill:{eraserguard:70}},
+ {t:'sumire',at:'blanche',lv:928,s:['花の名前、つけてくれたの？ ……じゃあ、色をきめなくちゃ。','女王さまはね、むかし、いちばん最初の読者だったの。世界を書いた人の、となりで読んでたんだって。','かなしいお話で、書く人が手を止めちゃったから。かわりに、赤ペンを持ったの。「わたしが、直してあげる」って。','ねえ。リテイクのRって、わたし、ずっと「赤」のRだと思ってた。']},
+ {n:'書き直しの女王',kill:{retake:1},lv:945},
+ {t:'nemi',at:'blanche',lv:948,s:['……女王さま、泣いてた。はじめて見た。','「どうして消えないの」って。あなたの手帳の字だけは、何度赤い線を引いても、消えなかったって。','あれはね、あなたが、歩いて書いたからだよ。考えて書いたんじゃなくて。','女王さまね、赤ペンを置いて、言ってた。「……つづきを、読ませて」。']},
+ {n:'名もなき作者',kill:{authorx:1},find:['wordforest',4,'消された名前'],lv:958},
+ {t:'hajime',at:'blanche',lv:975,s:['……やあ。その手帳、返しに来てくれたの？','―少年は、少し笑って、首をふった。','うそだよ。それはもう、君のだ。だって、ぼくの字は、最初の一ページだけ。あとは、ぜんぶ君が書いた。','ぼくはね、終わりを書くのが、こわかったんだ。だから、ルルの店の、いちばん奥に置いてきた。ネムに、ペンをあずけて。','……いつか、だれかが、つづきを書いてくれるように。'],ch:[['朝は、ちゃんと来ているよ','……。……それ、だれに聞いたの？ そっか。そっか。……ありがとう。'],['ごめんねじゃなくて、ありがとう','……そっか。終わったから、君に会えたのか。……ずるいなぁ、それは。泣いちゃうよ。']],e:['最後に、ひとつだけ頼みがある。ぼくといっしょに、この世界をはじめた神さまに、見せてあげてほしいんだ。その手帳を。']},
+ {n:'創始の神',kill:{arche:1},lv:990},
+ {t:'hajime',at:'blanche',lv:990,s:['神さま、なんて言ってた？','―手帳の、最後から二番めのページ。「おもしろかった。」','……はは。それだけ？ あの人らしいや。','ほら、最後のページが残ってる。どうする？','―ペンを持って、少し考えて、そっと手帳をとじた。','うん。ぼくも、それがいいと思う。']},
+ {t:'shop',at:'town',lv:990,s:['いらっしゃい！ ……あ、おかえりなさい！','―ルルは、手帳をさいごまで読んで、しばらく顔を上げなかった。','ねえ、わたし、思い出したよ。あの日、手帳を置いていった男の子の名前。','「ハジメ」。……ふふ。いい名前だね。','あれ？ 最後の一ページ、まっ白だよ。'],ch:[['つづきがあるから','そっか。じゃあ、また明日も来てね！'],['ルルが書いていいよ','えっ、いいの？ じゃあね……「きょうも、お店はあいています」。']],e:['―手帳は、いまも、あなたのかばんの中にある。ときどき、ひとりでにページがめくれる。']},
+ {end:1}]}];
+/* 地図の調べもの：ぜんぶ調べると、手帳に書かれる記録 */
+const QSV={
+field1:'風が草をなでる音は、この草原だけ、少し高い。スライムたちが、まねをして歌うからだ。',
+field2:'角の主の足あとに、かならず花がさく。種をはこんでいるのだと、だれかが言った。',
+canyon:'鉄の色をした崖に、ひとつだけ手形がある。むかしの人が、近道を作ろうとして、あきらめたあと。',
+quarry:'石掘りゴブリンの昼休みは長い。溶岩で焼いたいもを、半分くれた。熱かった。',
+ironfort:'錆びた騎士は、いまも見張りをしている。戦争が終わったことを、だれも教えていない。',
+volcano:'火の精は、寒がりだった。だから火口に集まる。考えてみれば、あたりまえのことだ。',
+lakeside:'湖に映る星は、空の星より三つ多い。その三つは、水の中に住んでいる。',
+forest:'木の根もとに、小さな石がならべてある。帰ってきた人が、ひとつずつ置いたらしい。',
+skygarden:'人形の庭師は、毎朝おなじ花に水をやる。造花なのに。人形は「知っています」と言った。',
+astraltower:'塔の段数を数えてみた。のぼりは四百十二段、くだりは四百十三段。一段、どこかにかくれている。',
+cliff:'ひなハーピーは、飛ぶ練習のとき目をつぶる。落ちるのがこわいから。見えるほうが、もっとこわいから。',
+highland:'大角ヒツジは、風向きが変わる前に、みんな同じほうを向く。一頭だけ、いつも反対を向いている。',
+skypeak:'いちばん高い岩に、名前がたくさんほってあった。いちばん新しいのは、雷鳥の足あとだった。',
+alley:'霧の街の黒い影は、だれのものでもない。落とした人が、取りに来るのを待っている。',
+sewer:'宝箱もどきに「さびしくない？」と聞いたら、ふたが少しだけ開いた。中に、あめ玉が入っていた。',
+undercity:'古い衛兵は、合言葉を聞いてくる。「ただいま」と言ったら、通してくれた。',
+abyss:'闇市でいちばん高いものは、「きのう」だった。買った人は、まだいない。',
+moonshore:'貝がらを耳にあてると、海の音がする。この海の貝は、海のほうへ、わたしの音を伝えている。',
+clockcity:'時計フクロウは、一日に一度だけ正しい時間を鳴く。それが何時なのかは、だれも知らない。',
+icepalace:'氷の壁の中に、笑っている雪だるまがいた。王女さまが、小さいころに作ったそうだ。',
+starabyss:'炎の本は、読むと燃える。だから、だれも結末を知らない。わたしは、最初の一行だけ読んだ。',
+mirrorwood:'鏡にうつったわたしは、少し遅れて手をふった。考えごとを、していたらしい。',
+thunderfield:'雲角ヒツジの毛は、さわるとぱちっとする。それがうれしくて、何度もさわる旅人がいる。わたしだ。',
+voidgarden:'虚無の花には、においがない。かわりに、なつかしい気持ちになる。何がなつかしいのかは、わからない。',
+genesis:'星の子は、生まれてすぐに「はじめまして」と言う。だれもいない時でも、言う。',
+cloudsea:'さまよう島は、夜になると集まって、ひとつの大きな島になる。朝になると、照れくさそうに離れる。',
+starsea:'星フグは、おどろくとふくらんで光る。海の底が明るい夜は、だれかが、だれかをおどろかせている。',
+sunshrine:'黄金の獅子は、日なたの場所をゆずってくれた。王さまなのに、いちばんすみで寝ていた。',
+eclipsekeep:'禁じられた書を開いた。「この本を読んでくれてありがとう」とだけ、書いてあった。',
+deepgreen:'歩く老樹は、一年に一歩だけ歩く。きょうが、その日だった。みんなで拍手をした。',
+crystalhollow:'水晶の中に、大むかしの雨つぶがとじこめられている。ふると、まだ、雨の音がする。',
+sunkencity:'沈んだ都の時計は、水の中でも動いている。魚人たちは、お昼の鐘で、ちゃんと休む。',
+dragongrave:'竜の骨は、みんな同じ空を向いている。最後に、飛んだほうの空だという。',
+ghostroad:'迷い火に道を聞いたら、「わたしも、聞こうと思ってた」と言われた。いっしょに歩いた。',
+bonecrypt:'骨の猟犬は、投げた枝を取りに行く。もどってくると、自分の骨と見分けがつかなくなって、こまっている。',
+bloodrose:'この園の薔薇は、ほんとうは白い。夕焼けを見すぎて、赤くなったのだそうだ。',
+shadowchapel:'だれもいない聖堂で、オルガンがひとりで鳴っていた。拍手をしたら、アンコールが始まった。',
+cloudgarden:'雲の番人の鍵は、どの扉にも合わない。「扉のほうを、これから作るんだ」と、うれしそうだった。',
+thunderhall:'雷の獣は、ゴロゴロと鳴く。おこっているのではなく、のどを鳴らしている。',
+crystalpalace:'氷晶の近衛は、敬礼が長い。凍っているのか、まじめなのか、最後までわからなかった。',
+sanctum:'聖域の歌には、二番までしか歌詞がない。三番は、聞いた人が作ることになっている。',
+stardesert:'綿星をひとつ拾った。軽くて、あたたかくて、だれかの寝息みたいな音がした。',
+timerift:'刻虫が、しおりをはさんで飛んでいった。どうやら、ここは、あとで読み返す場所らしい。',
+voidsea:'虚空の海で、つりをしている人がいた。「何も釣れないところがいい」と言う。わたしも、少しとなりに座った。',
+lastgate:'門番の六本の腕は、ふだん、お茶をいれるのに使われている。六人ぶん、いっぺんに。',
+paperfield:'消しゴムの番兵が、わたしの足あとを消していた。ふり返ると、うっすら残してくれていた。',
+colorsea:'この海は、まだ青くない。「じゃあ、何色がいい？」と聞かれて、決められないまま、日がくれた。',
+wordforest:'落ち葉に、一文字ずつ書いてある。風がふくたび、ちがう詩になる。いまのは、とてもよかった。',
+dawnhill:'世界でいちばん最初の朝が、毎日ここから始まる。何度見ても、はじめて見た気がした。'};
+/* ===== v285 クエストの作り直し：物語・今日の依頼・地図の調べもの・道しるべ・はぐれた強敵 =====
+   セーブは P.qs の中：_s 物語{c章,b番め,k数,f見つけた,e強敵} _d 今日の依頼 _v 調べもの _r 依頼の合計 _g 案内する物 */
+const QHM=Object.keys(QSV).filter(m=>MAPS[m]),qKinds=m=>[...new Set(MAPS[m].spawns.map(s=>s[0]))].filter(t=>MOBS[t]&&!MOBS[t].boss),qLv=m=>{const L=qKinds(m).map(t=>MOBS[t].lv);return Math.round(L.reduce((a,b)=>a+b,0)/L.length)};
+const qGold=l=>Math.round(Math.pow(Math.max(l,3),2.2)*3+200),qSt=l=>Math.round(8+l*.5),qXp=(l,n)=>Math.round(expNeed(Math.max(1,Math.min(MAX_LV-1,l)))*n);
+const qHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+/* さがす物の場所：足場の上と地面に、ばらばらに置く。同じ地図・同じ合言葉なら、いつも同じ場所 */
+const qPC={};function qPts(m,n,key){const id=m+n+key;if(qPC[id])return qPC[id];const T=MAPS[m],r=qHash(id),pl=T.plats.filter(p=>p.w>=90&&p.y>120),L=[];for(let i=0;i<n;i++){const lo=160+(T.w-320)*i/n,hi=160+(T.w-320)*(i+1)/n,C=pl.filter(p=>p.x+p.w>lo+30&&p.x<hi-30);if(C.length&&r()<.8){const p=C[r()*C.length|0],a=Math.max(p.x+24,lo),b=Math.min(p.x+p.w-24,hi);L.push([Math.round(a+(b-a)*r()),p.y])}else L.push([Math.round(lo+(hi-lo)*(.2+r()*.6)),T.ground])}return qPC[id]=L}
+/* ---- 物語 ---- */
+const qsS=()=>P.qs._s||(P.qs._s={c:0,b:0}),qsC=()=>QST[qsS().c];
+function qsB(){const s=qsS(),C=QST[s.c];return C?C.b[s.b]:null}
+const qsLv=()=>{const s=qsS(),C=QST[s.c];if(!C)return 0;let l=C.lv;for(let i=0;i<=s.b&&i<C.b.length;i++)l=C.b[i].lv||l;return l};
+const qINST=()=>({warrior:'astral',mage:'elfin',archer:'sera',thief:'zev'})[lineage(P.job)[1]]||'astral',qsN=b=>b.t==='INST'?qINST():b.t;
+function qsNext(){const s=qsS();s.b++;s.k={};s.f=[];s.e=0;const b=qsB();if(b&&b.end)qsEnd();qPin('s',1);uiDirty();persist()}
+function qsEnd(){const s=qsS(),C=QST[s.c],l=qsLv(),st=5+Math.round(l/40);s.c++;s.b=0;s.k={};s.f=[];s.e=0;gainEtc('lstone',st);gainEtc('estone',qSt(l)*4);P.gold+=qGold(l)*3;
+ if(l>=40){const it=makeCls(makeItem(l,{rar:3,slot:'wpn',lv:l}),P.job==='beginner'?'warrior':qGearJob(l));qGive(it)}sfx('quest',.9);sfx('lvup',.6);qBan(`第${s.c}章「${C.c}」 おわり`,`リミットストーン ×${st}、強化石 ×${qSt(l)*4}${l>=40?'、エピックの武器':''}`,QST[s.c]?`つぎ：第${s.c+1}章「${QST[s.c].c}」（Lv.${QST[s.c].lv}〜）`:'物語は、ここまで。……つづきは、あなたの旅の中に。');gainExp(qXp(l,4))}
+const qGearJob=l=>{const L=lineage(P.job).filter(j=>JOBS[j].req<=l&&JOBS[j].tier);return L[L.length-1]||P.job};
+function gainEtc(id,n){if(!addItem({cat:'etc',id,n}))dropAt(P.x,P.y,{cat:'etc',id,n})}function qGive(it){if(!addItem(it))dropAt(P.x,P.y,it)}
+/* ---- 今日の依頼：朝5時に新しくなる ---- */
+const qDay=()=>{const d=new Date(Date.now()-5*36e5);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()},qLeft=()=>{const d=new Date(Date.now()-5*36e5),e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);return Math.max(0,e-d)};
+const QRK=[[0,'見習い'],[5,'かけ出し'],[15,'たのもしい人'],[35,'うわさの人'],[70,'町の自慢'],[120,'地域の顔'],[200,'世界の便利屋'],[320,'伝説の何でも屋']],qRank=()=>{const n=P.qs._r||0;let r=0;QRK.forEach((q,i)=>{if(n>=q[0])r=i});return r};
+const QDN=['shop','petshop','salon','ware','astral','elfin','sera','zev','iya','gra','val','gori'],
+QDT={kill:[m=>`${m}がふえすぎて、道が歩けないの。少し減らしてもらえない？`,m=>`${m}のせいで荷物がとどかないんだ。頼めるかな。`,m=>`${m}の数をかぞえたい。……倒したほうが、はやいよね。`],get:[m=>`「${m}」が足りないの。明日までに、どうしても！`,m=>`「${m}」を集めてる子がいてね。喜ぶ顔が見たいんだ。`],fast:[m=>`ここの敵を、60秒でどれだけ倒せるか、かけをしたんだ。君に全部かけた。`,m=>`手ぎわのいい人をさがしてる。60秒だけ、本気を見せて。`],elite:[m=>`群れからはぐれた、とても強い${m}がいるらしい。気をつけて。`],find:[m=>`大事な手紙を、風にとばされちゃったの！ さがしてきてくれない？`,m=>`配達のとちゅうで、小包を落としたんだ。${m}のどこかに……。`],boss:[m=>`${m}が、また暴れてるんだって。力を貸して。`]};
+function qDly(){const d=P.qs._d,day=qDay();if(d&&d.day===day&&(d.L.length||P.lv<10)){/* レベルが大きく上がったら、手をつけていない依頼を今の強さに合わせる */if(d.lv&&P.lv>d.lv*1.35+8){d.lv=P.lv;const I=d.L.filter(q=>!q.d&&!q.c).map(q=>q.i);if(I.length)for(const q of qMake(day,I,1000+P.lv))d.L[q.i]=q}return d}return P.qs._d={day,re:2,box:0,lv:P.lv,L:P.lv<10?[]:qMake(day,[0,1,2,3,4])}}
+function qMaps(l){return QHM.map(m=>[m,qLv(m)]).filter(x=>x[1]<=l+6).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0])}
+function qMake(day,idx,seed=0){const r=qHash(P.uid+'_'+day+'_'+seed),l=P.lv,M4=qMaps(l),pick=a=>a[r()*a.length|0],Bs=Object.keys(BROOMS).filter(k=>BROOMS[k].min<=l&&MOBS[BROOMS[k].boss].lv<=l+5).slice(-4),L=[];
+ const kinds=['kill','find',l>=40?'fast':'get',l>=20?'elite':'kill',Bs.length?'boss':'get'];for(const i of idx){const k=kinds[i],m=M4.length?pick(M4):'field1',T=qKinds(m),t=pick(T),q={i,k,m,t,c:0,w:pick(QDN),v:r()*9|0,l:Math.min(l,qLv(m)+8)};
+ q.n=k==='kill'?l<30?40:l<100?80:l<300?150:250:k==='get'?l<100?20:40:k==='fast'?l<100?25:l<300?50:90:k==='find'?5:1;if(k==='boss'){q.m=pick(Bs);q.t=BROOMS[q.m].boss;q.l=Math.min(l,MOBS[q.t].lv)}if(k==='find')q.key='d'+day+seed+i;L.push(q)}return L}
+const QDK={kill:'討伐',get:'集める',fast:'早わざ',elite:'はぐれ',find:'さがし物',boss:'グループボス'};
+const qdName=q=>q.k==='kill'?`${MOBS[q.t].name}を倒す`:q.k==='get'?`「${ETCN[q.t]}」を集める`:q.k==='fast'?`${MAPS[q.m].name}で、60秒に${q.n}体`:q.k==='elite'?`はぐれ${MOBS[q.t].name}を倒す`:q.k==='find'?`${MAPS[q.m].name}で落とし物をさがす`:`${MOBS[q.t].name}を倒す`,qdSay=q=>{const A=QDT[q.k];return A[q.v%A.length](q.k==='get'?ETCN[q.t]:q.k==='find'?MAPS[q.m].name:MOBS[q.t].name)};
+const qdC=q=>q.k==='get'&&!q.d?Math.min(q.n,countEtc(q.t)):Math.min(q.n,q.c);
+const qdRw=q=>{const b=1+qRank()*.08,x=q.k==='boss'?2:q.k==='elite'||q.k==='fast'?1.4:1;return{g:Math.round(qGold(q.l)*b*x),e:Math.round(qSt(q.l)*b*x),d:q.k==='boss'?3:q.k==='find'?4:2,x:qXp(q.l,q.k==='boss'?1.6:1)}};
+const qBoxRw=()=>{const l=P.lv,b=1+qRank()*.08;return{l:Math.round((3+l/60)*b),e:Math.round(qSt(l)*3*b),o:10+qRank()*2,x:qXp(l,2)}};
+function qdDone(q){const r=qdRw(q);if(q.k==='get'){let left=q.n;const t=P.pouch.etc;for(let i=0;i<t.length&&left>0;i++){const x=t[i];if(x&&x.id===q.t&&!x.lk){const a=Math.min(left,x.n);x.n-=a;left-=a;if(!x.n)t[i]=null}}}q.d=1;P.gold+=r.g;gainEtc('estone',r.e);gainEtc('fdice',r.d);const a=qRank();P.qs._r=(P.qs._r||0)+1;const n=P.qs._d.L.filter(z=>z.d).length;sfx('quest',.9);toast(`依頼 達成！（${n}/5）`);addLog(NPCL[q.w].name,['ありがとう！ とっても助かったよ。','さすが！ また、お願いしちゃうね。','こんなに早く？ びっくりした！'][q.v%3],1);addLog('',`依頼「${qdName(q)}」達成！ ${r.g.toLocaleString()} G、強化石 ×${r.e}、運命のサイコロ ×${r.d}`,1);
+ if(qRank()>a){const k=qRank();gainEtc('lstone',5*k);qBan('依頼ランク アップ！',`「${QRK[k][1]}」になりました`,`リミットストーン ×${5*k}。依頼のお礼が、いつも ${k*8}% 多くなります。`)}gainExp(r.x);uiDirty();persist()}
+function qdBox(){const d=qDly();if(d.box||!d.L.length||d.L.some(q=>!q.d))return;d.box=1;const r=qBoxRw();gainEtc('lstone',r.l);gainEtc('estone',r.e);qGive({cat:'use',id:'opot',n:r.o});const sl=['head','body','bottom','shoes','glove','cape','shoulder','belt','sub'],it=makeItem(P.lv,{rar:3,slot:P.lv>=50?sl[Math.random()*sl.length|0]:'shoes',lv:P.lv});qGive(P.lv>=50?makeCls(it,qGearJob(P.lv)):it);sfx('quest',.9);sfx('kira2',.4);qBan('今日の宝箱',`リミットストーン ×${r.l}、強化石 ×${r.e}、オーバーポーション ×${r.o}、エピックの装備`,'また明日の朝5時に、新しい依頼がとどきます。');gainExp(r.x);renderQuest();persist()}
+function qdRe(i){const d=qDly(),q=d.L[i];if(d.re<1||q.d)return;d.re--;d.L[i]=qMake(d.day,[i],1+(d.sd=(d.sd||0)+1)*7+i)[0];sfx('btn');renderQuest();uiDirty()}
+/* ---- 地図の調べもの ---- */
+const qvN=m=>{const l=qLv(m);return l<20?15:l<60?25:l<200?40:60},qvG=m=>{const V=P.qs._v||(P.qs._v={});return V[m]||(V[m]={k:{},f:[],e:0})},qvS=m=>{const v=(P.qs._v||{})[m];if(!v)return[0,3];if(v.d)return[3,3];return[(qvK(m,v)?1:0)+((v.f||[]).length>=3?1:0)+(v.e?1:0),3]},qvK=(m,v)=>qKinds(m).every(t=>((v.k||{})[t]||0)>=qvN(m)),qvE=m=>{const K=qKinds(m);return K[K.length-1]};
+function qvChk(m){const v=qvG(m);if(v.d||!qvK(m,v)||v.f.length<3||!v.e)return;const l=qLv(m);P.qs._v[m]={d:1};P.gold+=qGold(l)*2;gainEtc('estone',qSt(l)*2);gainEtc('fdice',5);const R=WORLD.find(r=>r.maps.includes(m)),ms=R?R.maps.filter(x=>QSV[x]):[m],all=ms.every(x=>(P.qs._v[x]||{}).d);let e='';if(all){const n=8+Math.round(l/50);gainEtc('lstone',n);e=`「${R.name}」を全部調べた！ リミットストーン ×${n}`}sfx('quest',.9);qBan(`${MAPS[m].name}　調べおわり`,`手帳に記録がふえました。${qGold(l).toLocaleString()} G…強化石 ×${qSt(l)*2}、運命のサイコロ ×5`.replace(/^(.*?)([\d,]+) G…/,(a,b)=>`${b}${(qGold(l)*2).toLocaleString()} G、`),e||'「'+QSV[m]+'」');gainExp(qXp(l,2));persist()}
+/* ---- 数える ---- */
+let qFT=[],qET=0;
+function qwKill(type,m){if(TRIAL)return;const b=qsB(),s=qsS();if(b&&b.kill&&b.kill[type]&&P.lv>=qsLv()&&!(m&&m.d.qe&&0)){s.k=s.k||{};s.k[type]=Math.min(b.kill[type],(s.k[type]||0)+1)}
+ const D=qDly(),n=performance.now();qFT.push(n);while(qFT.length&&qFT[0]<n-60000)qFT.shift();for(const q of D.L)if(!q.d){if((q.k==='kill'||q.k==='boss')&&q.t===type)q.c++;if(q.k==='fast'&&mapId===q.m)q.c=Math.max(q.c,qFT.length)}
+ if(QSV[mapId]&&!MOBS[type].boss){const v=qvG(mapId);if(!v.d&&qKinds(mapId).includes(type)&&(v.k[type]||0)<qvN(mapId)){v.k[type]=(v.k[type]||0)+1;if(v.k[type]===qvN(mapId)&&qvK(mapId,v)&&!v.e){toast('群れからはぐれた、強い敵があらわれた！');qET=0}qvChk(mapId)}}}
+function qwElite(m){if(!m.d.qe)return;for(const q of m.d.qe.split(',')){if(q==='s'){qsS().e=1}else if(q==='v'){qvG(mapId).e=1;qvChk(mapId)}else{const x=qDly().L[+q];if(x)x.c=1}}toast(m.d.name+'を倒した！');addLog('',m.d.name+'を倒した！',1);dropAt(m.x,m.y,dropGear(m.d.lv));gainEtc('fdice',3);uiDirty()}
+/* はぐれた強敵：ふつうの敵を大きく、強くしたもの。自分にだけ見える */
+function qElite(type,name,tag){const o=mobs.find(m=>m.type===type&&m.x0<m.x1&&!m.d.qe),d=MOBS[type];if(!o)return;const m=spawnMob(type,o.pi),L=mobs.filter(q=>q.type===type&&Math.abs(q.x-P.x)>260);const s=L.length?L[Math.random()*L.length|0]:o;m.x0=s.x0;m.x1=s.x1;m.y=s.y;m.x=Math.max(s.x0,Math.min(s.x1,s.x));m.d={...d,name,qe:tag,w:d.w*1.7,h:d.h*1.7,hp:d.hp*(d.lv<100?70:d.lv<700?115:d.lv<900?165:235),atk:(d.atk||0)*1.8,spd:(d.spd||40)*1.15,exp:d.exp*25,g:[d.g[0]*20,d.g[1]*20]};m.hp=m.mhp=m.d.hp;m.uid=null;m.born=.5;mobs.push(m);sfx('screech',.35,.7)}
+function qwEl(){const W=[];const b=qsB(),s=qsS();if(b&&b.elite&&b.elite[0]===mapId&&!s.e&&P.lv>=qsLv())W.push([b.elite[1],b.elite[2],'s']);for(const q of qDly().L)if(q.k==='elite'&&!q.d&&q.m===mapId&&!q.c)W.push([q.t,'はぐれ'+MOBS[q.t].name,''+q.i]);if(QSV[mapId]){const v=(P.qs._v||{})[mapId];if(v&&!v.d&&!v.e&&qvK(mapId,v))W.push([qvE(mapId),'はぐれ'+MOBS[qvE(mapId)].name,'v'])}
+ if(mobs.some(m=>m.d.qe&&(m.dead)))mobs=mobs.filter(m=>!(m.d.qe&&m.dead));const n=performance.now();if(!W.length||mobs.some(m=>m.d.qe)||n<qET||n-mapIn<2500)return;qET=n+4000;const w=W[0],T=W.filter(x=>x[0]===w[0]&&(x[1]===w[1]||x[2]!=='s')&&w[2]!=='s').map(x=>x[2]);qElite(w[0],w[1],T.length?T.join(','):w[2])}
+/* ---- さがす物 ---- */
+function qwPts(){const o=[],b=qsB(),s=qsS();if(TRIAL)return o;if(b&&b.find&&b.find[0]===mapId&&P.lv>=qsLv())qPts(mapId,b.find[1],'s'+s.c+'_'+s.b).forEach((p,i)=>{if(!(s.f||[]).includes(i))o.push([p[0],p[1],'s',i,b.find[2]])});for(const q of qDly().L)if(q.k==='find'&&!q.d&&q.m===mapId)qPts(mapId,q.n,q.key).forEach((p,i)=>{if(!((q.f||[]).includes(i)))o.push([p[0],p[1],'d'+q.i,i,'落とし物'])});if(QSV[mapId]){const v=(P.qs._v||{})[mapId];if(!v||!v.d)qPts(mapId,3,'v').forEach((p,i)=>{if(!(v&&v.f||[]).includes(i))o.push([p[0],p[1],'v',i,'気になる場所'])})}return o}
+function qwTick(){if(!playing||TRIAL||P.hp<=0)return;const y0=P.y;for(const p of qwPts())if(Math.abs(P.x-p[0])<46&&P.y>p[1]-90&&P.y<p[1]+40){const k=p[2];let c,n;if(k==='s'){const s=qsS();(s.f=s.f||[]).push(p[3]);c=s.f.length;n=qsB().find[1]}else if(k==='v'){const v=qvG(mapId);v.f.push(p[3]);c=v.f.length;n=3}else{const q=qDly().L[+k[1]];(q.f=q.f||[]).push(p[3]);q.c=c=q.f.length;n=q.n}qGot(p[0],p[1]);popText(P.x,P.y-118,`${p[4]} ${c}/${n}`,'#ffe9a8',16,1.4);if(k==='v')qvChk(mapId);uiDirty();return}}
+function qGot(x,y){sfx('kira1',.4,1.2);sfx('ping',.25,1.6);const C=stage(x,y,1);C.a(0,.7,k=>{const e=1-Math.pow(1-k,3);for(let i=0;i<14;i++){const a=i*.4488+k*2,r=12+66*e;DT.star(x+Math.cos(a)*r,y-26+Math.sin(a)*r*.7-e*20,(6-i%3)*(1-k)+.5,i%2?'#fff':'#ffd76a',a,4,.3)}for(let i=0;i<2;i++){cx.save();cx.globalAlpha*=1-k;cx.beginPath();cx.ellipse(x,y-2,(20+i*18+60*e),(5+i*4+12*e),0,0,7);cx.strokeStyle=i?'#fff':'#ffd76a';cx.lineWidth=2.4*(1-k)+.4;cx.stroke();cx.restore()}})}
+/* ---- 進み具合の表（画面のすみと、クエスト窓） ---- */
+function qsGoals(){const b=qsB(),s=qsS(),a=[];if(!b)return a;if(b.t){const id=qsN(b);a.push({t:`${NPCL[id].name}と話す（${MAPS[qNpcMap(id,b.at)].name}）`,c:0,n:1});return a}for(const[m,n]of Object.entries(b.kill||{}))a.push({t:MOBS[m].name+'を倒す',c:Math.min(n,(s.k||{})[m]||0),n});for(const[m,n]of Object.entries(b.get||{}))a.push({t:`「${ETCN[m]}」を集める`,c:Math.min(n,countEtc(m)),n});if(b.find)a.push({t:`${b.find[2]}（${MAPS[b.find[0]].name}）`,c:(s.f||[]).length,n:b.find[1]});if(b.elite)a.push({t:`${b.elite[2]}（${MAPS[b.elite[0]].name}）`,c:s.e?1:0,n:1});return a}
+const qNpcMap=(id,at)=>at||Object.keys(MAPS).find(m=>(MAPS[m].npcs||[]).some(n=>n[0]===id))||'town';
+function qwAuto(){const b=qsB();if(!TRIAL&&b&&!b.t&&!b.end&&P.lv>=qsLv()&&qsGoals().every(g=>g.c>=g.n)){for(const[m,n]of Object.entries(b.get||{})){let left=n;const t=P.pouch.etc;for(let i=0;i<t.length&&left>0;i++){const x=t[i];if(x&&x.id===m&&!x.lk){const a=Math.min(left,x.n);x.n-=a;left-=a;if(!x.n)t[i]=null}}}const l=qsLv();sfx('quest',.7);toast('物語が進んだ：'+b.n);P.gold+=qGold(l);gainEtc('estone',qSt(l));addLog('',`物語「${b.n}」 ${qGold(l).toLocaleString()} G、強化石 ×${qSt(l)}`,1);qsNext();gainExp(qXp(l,2.5))}for(const q of qDly().L)if(!q.d&&qdC(q)>=q.n){qdDone(q);break}qwEl()}
+/* 画面のすみの表 */
+function qwTrack(){const A=[],g=P.qs._g||'s',b=qsB(),D=qDly();if(b&&!b.end){const l=qsLv();A.push({k:'s',n:`物語　第${qsS().c+1}章`,c:'#ffd76a',g:P.lv<l?[{t:`Lv.${l} になったら、つづく`,c:P.lv,n:l}]:qsGoals()})}
+ const d=D.L.filter(q=>!q.d).sort((a,b)=>(b.m===mapId)-(a.m===mapId)||(g==='d'+b.i)-(g==='d'+a.i));if(d.length)for(const q of d.slice(0,2))A.push({k:'d'+q.i,n:'依頼　'+QDK[q.k],c:'#9fe0ff',g:[{t:qdName(q),c:qdC(q),n:q.n}]});else if(!D.box&&D.L.length)A.push({k:'box',n:'今日の宝箱が開けられます',c:'#ffb0d8',g:[]});
+ if(QSV[mapId]&&!((P.qs._v||{})[mapId]||{}).d){const v=(P.qs._v||{})[mapId]||{k:{},f:[],e:0},N=qvN(mapId),K=qKinds(mapId),c=K.filter(t=>(v.k[t]||0)>=N).length;A.push({k:'v',n:'この地図の調べもの',c:'#b8f0b0',g:c<K.length?[{t:`どの敵も ${N}体ずつ倒す`,c,n:K.length},{t:'気になる場所',c:v.f.length,n:3}]:[{t:'気になる場所',c:v.f.length,n:3},{t:`はぐれ${MOBS[qvE(mapId)].name}`,c:v.e?1:0,n:1}]})}
+ return A}
+/* ---- 会話の場面 ---- */
+let qSc=null;
+function qwTalk(n){if(TRIAL)return false;const b=qsB();if(!b||!b.t||P.lv<qsLv()||qsN(b)!==n.id||(b.at&&b.at!==mapId))return false;const L=b.by?b.by[n.id]||b.by.astral:b.s;qSc={n,L:[...L],i:0,ch:b.ch,e:b.e};qwScn();return true}
+function qwScn(){const S=qSc,d=$('dlg'),bs=d.querySelector('.bs'),p=d.querySelector('p'),h=d.querySelector('h3');if(!S)return;let t=S.L[S.i];const nar=t[0]==='―';h.textContent=nar?'　':S.n.name;p.textContent=nar?t.slice(1):t;p.style.whiteSpace='pre-line';p.style.fontStyle='';p.style.color=nar?'#6a4a8a':'';bs.innerHTML='';const last=S.i>=S.L.length-1,B=(s,f,c)=>{const b=document.createElement('button');b.textContent=s;if(c)b.className=c;b.addEventListener('click',()=>{sfx('btn',.5);f()});bs.append(b)};
+ if(last&&S.ch)S.ch.forEach(([a,r],i)=>B(a,()=>{S.L=[r,...(S.e||[])];S.i=0;S.ch=S.e=null;qwScn()},i?'':'pri'));else{if(!last)B('とばす',()=>{S.i=S.L.length-1;qwScn()});B(last?'うなずく':'つぎへ',()=>{if(last){if(S.e){S.L=S.e;S.i=0;S.e=null;qwScn();return}qwFin()}else{S.i++;qwScn()}},'pri')}
+ const pc=d.querySelector('canvas'),x=pc.getContext('2d');x.clearRect(0,0,300,200);swapCtx(x,()=>{x.save();x.globalAlpha=nar?.35:1;x.translate(150,194);x.scale(2,2);drawChibi(0,0,1,'stand',0,S.n,1,'npc_'+S.n.id);x.restore()});d.style.display='block'}
+function qwFin(){$('dlg').style.display='none';$('dlg').querySelector('p').style.color='';qSc=null;const l=qsLv(),c=qsS().c;P.gold+=qGold(l);sfx('kira2',.35);qsNext();if(qsS().c===c)gainExp(qXp(l,1));const b=qsB();if(b&&!b.t&&!b.end&&P.lv>=qsLv())toast('つぎ：'+b.n);hud()}
+/* 大きなお知らせ */
+function qBan(a,b,c){let e=$('qban');if(!e){e=document.createElement('div');e.id='qban';document.getElementById('stage')?.append(e)||document.body.append(e)}e.innerHTML=`<b>${a}</b><span>${b}</span><i>${c||''}</i>`;e.className='';void e.offsetWidth;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',5200);addLog('',a+'　'+b,1)}
+/* ---- 道しるべ：いちばん近い道を、出口から出口へさがす ---- */
+function qPin(k,q){P.qs._g=k;if(!q){sfx('btn');renderQuest()}}
+function qTgt(){const g=P.qs._g||'s',b=qsB();if(g==='s'){if(!b||b.end||P.lv<qsLv())return null;if(b.t){const id=qsN(b);return{m:b.at?[b.at]:Object.keys(MAPS).filter(m=>(MAPS[m].npcs||[]).some(n=>n[0]===id)),npc:id}}const G=qsGoals();if(b.find&&(qsS().f||[]).length<b.find[1])return{m:[b.find[0]],p:'s'};for(const[t,n]of Object.entries(b.kill||{}))if(((qsS().k||{})[t]||0)<n)return qMobT(t);for(const t of Object.keys(b.get||{}))if(countEtc(t)<b.get[t])return qMobT(t);if(b.elite&&!qsS().e)return{m:[b.elite[0]],el:1};return null}
+ if(g[0]==='d'){const q=qDly().L[+g[1]];if(!q||q.d)return null;return q.k==='boss'?qMobT(q.t):q.k==='find'?{m:[q.m],p:g}:{m:[q.m],el:q.k==='elite'}}if(g[0]==='v')return{m:[g.slice(1)||mapId],p:'v'};const q=QB[g];if(q){const st=qState(q);if(!st)return{m:[qNpcMap(q.npc)],npc:q.npc};if(st.st==='on')return qMobT(Object.keys(q.kill||q.get)[0])}return null}
+function qMobT(t){const r=Object.keys(BROOMS).find(k=>BROOMS[k].boss===t);if(r)return{m:mapId===r?[r]:[BROOMS[r].exit[0]],npc:BROOMS[r].gate};return{m:Object.keys(MAPS).filter(m=>(MAPS[m].spawns||[]).some(s=>s[0]===t)&&m!=='trial')}}
+let qRC={};function qRoute(ms){const k=mapId+'>'+ms.join();if(qRC.k===k)return qRC.v;let v=null;if(!ms.includes(mapId)){const Q=[[mapId,null,0]],S=new Set([mapId]);while(Q.length){const[m,f,n]=Q.shift();if(ms.includes(m)){v={p:f,n,to:m};break}for(const p of MAPS[m].portals||[])if(MAPS[p.to]&&!S.has(p.to)){S.add(p.to);Q.push([p.to,f||p,n+1])}}}qRC={k,v};return v}
+function qDraw(){if(TRIAL||!playing)return;const T=performance.now()/1000,D=DT;
+ for(const[x,y,k]of qwPts()){if(x<cam.x-80||x>cam.x+VW+80)continue;const c=k==='s'?['#c8881a','#ffd76a','#fff6d8']:k==='v'?['#2a8a4a','#9af0a0','#f0fff0']:['#2a6ab8','#9fe0ff','#f0faff'],b=Math.sin(T*2.4+x)*4,Y=y-34+b;cx.save();const G=cx.createLinearGradient(0,y-120,0,y);G.addColorStop(0,'rgba(255,255,255,0)');G.addColorStop(1,c[1]);cx.globalAlpha=.32+.1*Math.sin(T*3+x);cx.fillStyle=G;cx.beginPath();cx.moveTo(x-9,y-120);cx.lineTo(x+9,y-120);cx.lineTo(x+22,y);cx.lineTo(x-22,y);cx.fill();cx.globalAlpha=1;for(let i=0;i<2;i++){const u=(T*.7+i*.5)%1;cx.globalAlpha=(1-u)*.8;cx.beginPath();cx.ellipse(x,y-1,8+26*u,2+6*u,0,0,7);cx.strokeStyle=i?'#fff':c[1];cx.lineWidth=1.8;cx.stroke()}cx.globalAlpha=1;
+  D.loc(x,Y,Math.sin(T*1.6+x)*.14,()=>{if(k==='s'){D.pg(D.O,[[-11,-13],[8,-13],[12,-9],[12,14],[-11,14]],3,D.O);D.pg('#fff8e4',[[-11,-13],[8,-13],[12,-9],[12,14],[-11,14]]);D.pg('#e8d0a0',[[8,-13],[12,-9],[8,-9]]);for(let i=0;i<5;i++)D.ln([[-7,-7+i*4.4],[6-(i%2)*3,-7+i*4.4]],i===1?'#d83a4a':'#a88a5a',1.3)}else if(k==='v'){D.el(D.O,0,-2,12,12);D.el('#e8fff0',0,-2,10,10);D.el('#7ad8a0',0,-2,7.6,7.6);D.el('#fff',-3,-5,2.6,2);D.ln([[8,7],[15,15]],D.O,6);D.ln([[8,7],[15,15]],'#a8743a',3)}else{D.pg(D.O,[[-13,-9],[13,-9],[13,10],[-13,10]],3,D.O);D.pg('#fff',[[-13,-9],[13,-9],[13,10],[-13,10]]);D.pg('#cfe6ff',[[-13,-9],[13,-9],[0,3]]);D.ln([[-13,-9],[0,3],[13,-9]],'#5a8ac8',1.4);D.el('#e04a5a',0,2,3.4,3.4)}});for(let i=0;i<4;i++){const a=T*1.8+i*1.57;D.star(x+Math.cos(a)*22,Y+Math.sin(a)*13,3+Math.sin(T*6+i)*1.4,i%2?'#fff':c[1],a,4,.28)}cx.restore()}
+ for(const m of mobs)if(m.d.qe&&!m.dead&&!m.dying){for(let i=0;i<3;i++){const u=(T*.8+i/3)%1;cx.save();cx.globalAlpha=(1-u)*.9;cx.beginPath();cx.ellipse(m.x,m.y,m.d.w*(.4+u*.5),m.d.w*(.08+u*.1),0,0,7);cx.strokeStyle=i%2?'#ffd76a':'#ff6a4a';cx.lineWidth=2.4;cx.stroke();cx.restore()}label(m.d.name,m.x,m.y-m.d.h-24,'#ffd76a')}
+ if(OPT.qgd===0||M.bossRoom)return;const t=qTgt();if(!t)return;let x,y,s='';const r=qRoute(t.m);if(r&&r.p){x=r.p.x;y=(r.p.y||M.ground)-150;s=MAPS[r.to].name+'へ'}else if(!r){if(t.npc){const n=npcs.find(n=>n.id===t.npc);if(n){x=n.x;y=n.y-(SIGN8[n.id]?205:168)}}else if(t.p){const L=qwPts().filter(p=>p[2]===t.p);if(L.length){const p=L.sort((a,b)=>Math.hypot(a[0]-P.x,a[1]-P.y)-Math.hypot(b[0]-P.x,b[1]-P.y))[0];x=p[0];y=p[1]-90}}else if(t.el){const m=mobs.find(m=>m.d.qe&&!m.dead);if(m){x=m.x;y=m.y-m.d.h-60}}}
+ if(x===undefined)return;const bb=Math.sin(T*5)*6;D.loc(x,y+bb,0,()=>{const Q=[[-13,-12],[13,-12],[13,-2],[22,-2],[0,20],[-22,-2],[-13,-2]];D.pg(D.O,Q,5,D.O);D.pg('#e8a01a',Q);D.pg('#ffd76a',[[-11,-10],[11,-10],[11,-4],[-11,-4]]);D.ln([[-15,0],[0,15],[15,0]],'#fff6d8',2)});if(s)label(s,x,y-24,'#ffe9a8');const dx=x-P.x,dy=y+60-P.y;if(Math.abs(dx)>330||Math.abs(dy)>300){const a=Math.atan2(dy*.6,dx),X=P.x+Math.cos(a)*86,Y=P.y-46+Math.sin(a)*62;D.loc(X,Y,a,()=>{const Q=[[-8,-9],[13+bb*.4,0],[-8,9],[-3,0]];D.pg(D.O,Q,4,D.O);D.pg('#ffd76a',Q);D.pg('#fff6d8',[[-6,-6],[9+bb*.4,0],[-3,0]])})}}
+const qTgtS=()=>{const g=P.qs._g;P.qs._g='s';const t=qTgt();P.qs._g=g;return t};
+/* 物語の印：金色の手帳 */
+function qMk(x,y){const T=performance.now()/1000,D=DT;D.loc(x,y+Math.sin(T*3)*3,Math.sin(T*2)*.06,()=>{cx.save();cx.globalAlpha=.35+.12*Math.sin(T*4);D.el('#ffe9a0',0,0,25,25);cx.restore();for(let i=0;i<8;i++){const a=i*.785+T;D.ln([[Math.cos(a)*22,Math.sin(a)*22],[Math.cos(a)*(27+i%2*4),Math.sin(a)*(27+i%2*4)]],i%2?'#fff':'#ffd76a',2)}for(const s of[-1,1]){const Q=[[0,-9],[s*15,-13],[s*16,9],[0,13]];D.pg(D.O,Q,4,D.O);D.pg(s<0?'#fffaf0':'#f4e6c8',Q);for(let i=0;i<3;i++)D.ln([[s*3.5,-4+i*5],[s*12.500,-7+i*5]],'#b8935a',1.200)}D.ln([[0,-9],[0,13]],'#c8901e',2.400);D.star(0,-17,5,'#ffd76a',T,5,.45)})}
+/* ===== v285 クエストの窓と、画面のすみの表 ===== */
+{const s=document.createElement('style');s.textContent=`
+.qw{width:min(560px,92vw);font-size:13.5px}.qw .tabs button i{font-style:normal;font-size:11px;margin-left:5px;padding:1px 6px;border-radius:9px;background:#0005;color:#ffe08a}
+.qwb{max-height:min(58vh,480px);overflow:auto;padding:2px 4px 6px 0;overscroll-behavior:contain}
+.qh1{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:8px 12px;border-radius:9px;background:linear-gradient(100deg,#0c3a44,#123048 60%,#2a2450);border:1px solid #ffffff22}.qh1 b{font-family:"Shippori Mincho B1",serif;font-size:17px;color:#ffe9b0}.qh1 small{display:block;color:#bfe0e4;margin-top:2px;line-height:1.5}
+.qc{position:relative;margin:7px 0;padding:9px 12px;border-radius:9px;background:#0b2630cc;border:1px solid #ffffff1c}.qc.now{border-color:#ffd76a88;background:#1a2f34}.qc.ok{opacity:.62}.qc h4{margin:0 0 3px;font-size:14.5px;color:#f4ecd4;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.qc h4 em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:9px;background:#2a5a78;color:#dff4ff;flex:none}.qc h4 em.boss{background:#8a2f3a}.qc h4 em.elite{background:#8a5a1a}.qc h4 em.fast{background:#5a3a8a}.qc h4 em.find{background:#2a7a56}.qc p{margin:2px 0 6px;color:#c4d6d8;line-height:1.6}
+.qg{margin:5px 0}.qg div{display:flex;justify-content:space-between;gap:10px}.qg div b{color:#fff;white-space:nowrap}.qg.f div b{color:#9fe8b0}.qg u{display:block;height:5px;border-radius:3px;background:#0007;overflow:hidden;margin-top:3px;text-decoration:none}.qg u i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#d89a2a,#ffe08a)}.qg.f u i{background:linear-gradient(90deg,#2f9a60,#9fe8b0)}
+.qr{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:7px;color:#d8e4e0;font-size:12.5px}.qr span{display:inline-flex;align-items:center;gap:4px}.qr span .ic,.qr span svg,.qr span img,.qr span canvas{width:22px!important;height:22px!important}.qr em{display:none}
+.qb{margin-left:auto;display:flex;gap:6px}.qw .qb button,.qh1 button,.qv button{padding:5px 13px;border-radius:8px;border:1px solid #ffffff33;background:#1d4a58;color:#eafcff;font-weight:700;font-size:12.5px;white-space:nowrap}.qw button.on2{background:#c8901e;border-color:#ffe08a;color:#fff}.qw button:disabled{opacity:.45}
+.qch{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 2px}.qch span{flex:1 1 130px;padding:5px 9px;border-radius:7px;background:#0b2630;border:1px solid #ffffff14;font-size:12px;color:#7f979c}.qch span.d{color:#ffe9b0;border-color:#ffd76a44}.qch span.n{color:#fff;border-color:#ffd76a;background:#2a3830}
+.qv{margin:10px 0 4px;color:#ffe08a;font-weight:800;display:flex;justify-content:space-between;border-bottom:1px solid #ffffff22;padding-bottom:3px}.qvr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:6px 8px;border-radius:7px}.qvr:nth-child(even){background:#ffffff08}.qvr.now{background:#2a5a3a66}.qvr small{color:#9ab4b8}.qvr q{grid-column:1/-1;quotes:none;color:#d8ccb0;font-family:"Shippori Mincho B1",serif;line-height:1.7;font-size:13px;padding:0 4px 2px}.pip{display:flex;gap:4px}.pip i{width:11px;height:11px;border-radius:50%;background:#0008;border:1px solid #ffffff44}.pip i.y{background:#8ae0a0;border-color:#dfffe8}
+#qban{position:fixed;left:50%;top:21%;transform:translateX(-50%);z-index:14;display:flex;flex-direction:column;align-items:center;gap:5px;width:min(620px,92vw);padding:15px 26px 17px;box-sizing:border-box;text-align:center;pointer-events:none;opacity:0;color:#fff;background:linear-gradient(90deg,transparent,#0a1c2cee 18%,#0a1c2cee 82%,transparent);border-top:1px solid #ffe08a88;border-bottom:1px solid #ffe08a88}#qban b{font:800 24px "Shippori Mincho B1",serif;color:#ffe9b0}#qban span{font-size:14px;line-height:1.6}#qban i{font-style:normal;font-size:13px;color:#bfe0e4;line-height:1.7}#qban.on{animation:qban 5.2s ease both}@keyframes qban{0%{opacity:0;top:19%}8%{opacity:1;top:21%}86%{opacity:1}100%{opacity:0}}
+#qalb .qq b.p::before{content:'';display:inline-block;width:0;height:0;border:5px solid transparent;border-top:7px solid #ffd76a;margin-right:4px;vertical-align:-3px}#qalb .qq{cursor:pointer}
+@media(max-width:560px){.qw{font-size:13px}.qw .tabs button{padding:6px 7px;font-size:12px}#qban b{font-size:19px}.qh1 b{font-size:15px}}`;document.head.append(s)}
+const qGo=g=>g.map(x=>`<div class="qg ${x.c>=x.n?'f':''}"><div><span>${x.t}</span><b>${x.n===1?(x.c?'できた':'まだ'):x.c.toLocaleString()+' / '+x.n.toLocaleString()}</b></div><u><i style="width:${Math.min(100,x.c/x.n*100)}%"></i></u></div>`).join('');
+const qIc=(c,id,n)=>`<span title="${c==='etc'?ETCN[id]:USE[id].name}">${icon({cat:c,id,n:1})}×${n.toLocaleString()}</span>`,qGd=(k,t='案内')=>`<button data-qg="${k}" class="${(P.qs._g||'s')===k?'on2':''}">${(P.qs._g||'s')===k?'案内中':t}</button>`;
+function qwWin(){const w=WIN.questw.body,Z={s:1,d:1,v:1,h:1};if(!Z[w.dataset.tab])w.dataset.tab='s';const tab=w.dataset.tab,D=qDly(),dn=D.L.filter(q=>q.d).length,help=QUESTS.filter(q=>{const s=qState(q);return s?s.st==='on':P.lv>=q.lv});let h='';
+ if(tab==='s'){const S=qsS(),C=qsC(),b=qsB(),l=qsLv();if(C){h+=`<div class="qh1"><div><b>第${S.c+1}章　${C.c}</b><small>${P.lv<l?`Lv.${l} になると、つづきが始まります。`:b.t?'話をしに行こう。':b.n}</small></div>${P.lv<l?'':qGd('s')}</div><div class="qc now">${P.lv<l?qGo([{t:'レベル',c:P.lv,n:l}]):qGo(qsGoals())}<div class="qr"><span>${qGold(l).toLocaleString()} G</span>${b.t?'':qIc('etc','estone',qSt(l))}<span>経験値 ${qXp(l,b.t?1:2.5).toLocaleString()}</span></div></div>`}else h+=`<div class="qh1"><div><b>白い手帳　おわり</b><small>最後の一ページは、まだ、まっ白。つづきは、あなたの旅の中に。</small></div></div>`;
+  h+=`<div class="qch">${QST.map((c,i)=>`<span class="${i<S.c?'d':i===S.c?'n':''}">第${i+1}章　${i<=S.c?c.c:'？？？'}${i>S.c?`<br>Lv.${c.lv}〜`:i<S.c?'　✓':''}</span>`).join('')}</div>`}
+ if(tab==='d'){const m=qLeft(),r=qBoxRw(),k=qRank(),nx=QRK[k+1],t=P.qs._r||0;h+=`<div class="qh1"><div><b>今日の依頼　${dn} / 5</b><small>あと ${Math.floor(m/36e5)}時間${Math.floor(m/6e4)%60}分で新しくなります。受けなくても、数えています。<br>依頼ランク「${QRK[k][1]}」${nx?`（あと ${nx[0]-t} 回で「${nx[1]}」）`:''}　お礼 +${k*8}%</small></div></div>`;
+  if(!D.L.length)h+='<div class="qc"><p>Lv.10 になると、毎日5つの依頼がとどきます。</p></div>';for(const q of D.L){const R=qdRw(q);h+=`<div class="qc ${q.d?'ok':q.m===mapId?'now':''}"><h4><em class="${q.k}">${QDK[q.k]}</em>${qdName(q)}${q.d?'　✓':''}</h4>${q.d?'':`<p>${NPCL[q.w].name}「${qdSay(q)}」<br>場所：${q.k==='boss'?MAPS[q.m].name+'（'+NPCL[BROOMS[q.m].gate].name+'に話す）':MAPS[q.m].name}</p>${qGo([{t:q.k==='fast'?'60秒の、いちばん多い記録':'進み具合',c:qdC(q),n:q.n}])}<div class="qr"><span>${R.g.toLocaleString()} G</span>${qIc('etc','estone',R.e)}${qIc('etc','fdice',R.d)}<span>経験値 ${R.x.toLocaleString()}</span><div class="qb"><button data-qr="${q.i}" ${D.re<1?'disabled':''}>取りかえる（${D.re}）</button>${qGd('d'+q.i)}</div></div>`}</div>`}
+  h+=`<div class="qc ${dn===5&&!D.box?'now':''}"><h4>今日の宝箱</h4><p>${D.box?'今日は、もう開けました。また明日。':'5つ全部できたら、開けられます。'}</p><div class="qr">${qIc('etc','lstone',r.l)}${qIc('etc','estone',r.e)}${qIc('use','opot',r.o)}<span>エピックの装備</span><div class="qb"><button data-qx class="${dn===5&&!D.box?'on2':''}" ${dn===5&&!D.box?'':'disabled'}>開ける</button></div></div></div>`}
+ if(tab==='v'){const n=QHM.filter(m=>qvS(m)[0]===3).length;h+=`<div class="qh1"><div><b>手帳の記録　${n} / ${QHM.length}</b><small>地図ごとに、①どの敵も決まった数だけ倒す　②気になる場所を3つ見つける　③あらわれた「はぐれ」を倒す。</small></div></div>`;
+  for(const R of WORLD){const ms=R.maps.filter(m=>QHM.includes(m));if(!ms.length)continue;const a=ms.filter(m=>qvS(m)[0]===3).length;h+=`<div class="qv"><span>${R.name}</span><span>${a} / ${ms.length}${a===ms.length?'　✓':''}</span></div>`;for(const m of ms){const[c]=qvS(m),v=(P.qs._v||{})[m]||{};h+=`<div class="qvr ${m===mapId?'now':''}"><span class="pip"><i class="${c===3||v.k&&qvK(m,v)?'y':''}"></i><i class="${c===3||(v.f||[]).length>2?'y':''}"></i><i class="${c===3||v.e?'y':''}"></i></span><span>${MAPS[m].name} <small>Lv.${qLv(m)}</small></span>${c===3?'<small>しらべた</small>':`<span class="qb">${qGd('v'+m)}</span>`}${c===3?`<q>${QSV[m]}</q>`:m===mapId?`<div style="grid-column:1/-1">${qGo([...qKinds(m).map(t=>({t:MOBS[t].name,c:Math.min(qvN(m),(v.k||{})[t]||0),n:qvN(m)})),{t:'気になる場所',c:(v.f||[]).length,n:3},{t:'はぐれ'+MOBS[qvE(m)].name+(qvK(m,{k:v.k||{}})?'':'（敵を全部倒すと、あらわれる）'),c:v.e?1:0,n:1}])}</div>`:''}</div>`}}}
+ if(tab==='h'){const L=[...help].sort((a,b)=>(qState(b)?1:0)-(qState(a)?1:0)||b.lv-a.lv),dd=QUESTS.filter(q=>(qState(q)||{}).st==='done').length;h+=`<div class="qh1"><div><b>町の人の頼みごと</b><small>頭の上に「！」が出ている人に話すと、受けられます。1回だけですが、お礼は多めです。　おわった数 ${dd} / ${QUESTS.length}</small></div></div>`+(L.map(q=>{const on=qState(q);return`<div class="qc ${on?'now':''}"><h4>${q.name}<em>${NPCL[q.npc].name}　Lv.${q.lv}</em>${on?'':'<em class="find">まだ受けていない</em>'}</h4>${qGo(qGoals(q))}<div class="qr"><span>${rwText(q.rw)}</span><div class="qb">${qGd(q.id)}</div></div></div>`}).join('')||'<p style="padding:10px">いまは、頼みごとがありません。レベルが上がると、ふえます。</p>')}
+ const y=w.querySelector('.qwb')?.scrollTop||0,ot=w._t;w.innerHTML=`<div class="qw"><div class="tabs">${[['s','物語',''],['d','今日の依頼',dn+'/5'],['v','調べもの',''],['h','頼みごと',help.length||'']].map(([k,n,i])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}${i!==''?`<i>${i}</i>`:''}</button>`).join('')}</div><div class="qwb">${h}</div><label style="display:flex;align-items:center;gap:7px;margin-top:7px;font-size:12.5px"><input type="checkbox" data-qd ${OPT.qgd===0?'':'checked'}>行き先を矢印で案内する</label></div>`;w._t=tab;if(ot===tab)w.querySelector('.qwb').scrollTop=y;
+ w.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{w.dataset.tab=b.dataset.tab;qwWin()}));w.querySelectorAll('[data-qg]').forEach(b=>b.addEventListener('click',()=>{OPT.qgd=1;qPin(b.dataset.qg);hud()}));w.querySelectorAll('[data-qr]').forEach(b=>b.addEventListener('click',()=>qdRe(+b.dataset.qr)));const x=w.querySelector('[data-qx]');if(x)x.addEventListener('click',qdBox);w.querySelector('[data-qd]').addEventListener('change',e=>{OPT.qgd=e.target.checked?1:0;saveOpt()})}
+/* 画面のすみの表。押すと、クエストの窓が開く */
+function qwAl(){const el=$('qal');if(!el||!P||TRIAL){if(el)el.style.display='none';return}const on=QUESTS.filter(q=>(qState(q)||{}).st==='on'),tc=document.body.classList.contains('tch'),pin=P.qs._g||'s';let A=qwTrack();for(const q of on.slice(0,3))A.push({k:q.id,n:q.name,c:'#fff',g:qGoals(q)});A.sort((a,b)=>(b.k===pin)-(a.k===pin));A=A.slice(0,tc?2:6);const s=(OPT.qal!==0)+'|'+pin+'|'+A.map(a=>a.k+a.n+a.g.map(g=>g.t+g.c+'/'+g.n)).join('|');if(el.dataset.sig===s)return;el.dataset.sig=s;el.style.display=OPT.qal!==0&&A.length?'block':'none';$('qalb').innerHTML=A.map(a=>`<div class="qq" data-qt="${a.k[0]==='s'?'s':a.k[0]==='d'||a.k==='box'?'d':a.k[0]==='v'?'v':'h'}"><b class="${a.k===pin?'p':''}" style="color:${a.c}">${a.n}</b>${a.g.map(g=>`<div><span>${g.t}</span><span style="${g.c>=g.n?'color:#9fe0b0':''}">${g.n===1?(g.c?'✓':''):g.c+' / '+g.n}</span></div>`).join('')}</div>`).join('')}
+$('qalb').addEventListener('click',e=>{const q=e.target.closest('[data-qt]');if(!q)return;WIN.questw.body.dataset.tab=q.dataset.qt;if(isOpen('questw'))qwWin();else openWin('questw')});
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

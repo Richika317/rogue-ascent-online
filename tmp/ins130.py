@@ -1597,7 +1597,7 @@ R("q=/^x[hm]\\d/.test(n)&&s<.5?","q=/^x[hml]\\d/.test(n)&&s<.5?")
 R("p[i+j]=/^x(h|m\\d)/.test(n)?","p[i+j]=/^x(h|[ml]\\d)/.test(n)?");R("&&!/^x(h|m\\d)/.test(n)&&s>1.75)","&&!/^x(h|[ml]\\d)/.test(n)&&s>1.75)")
 R("ins2:{cd:1.6,mv:.95,","""tom2:{cd:1.2,mv:1,dr:-.03,hu:1,bo:1,st:[5,3,4,3,4,2],g:'横にどこまでもとどく光。遠くはなれた敵にも、うしろの敵にも当たる',b:'遠い敵ほど、光は少し弱くなる。光は横にまっすぐなので、上や下の足場にいる敵には当たりにくい。打たれ弱い',s:['焦点','同じ向きにうちつづけると、焦点が5つまでたまる。1つにつき、光が9%太くなり、威力が5%上がる。ふり向くか、3.5秒うたないと消える。']},
 ins2:{cd:1.6,mv:.95,""")
-R("case'ins2':v*=","case'tom2':v*=(1+.05*(LTK[sk.id]?ltN():0))*(m.d.boss?[1,1,1,1,.95,.84,.8,.76,.74,.73,.72][JOBS[p.job].tier]:[1,1,.85,.88,.98,1.05,1,.98,.93,.84,.68][JOBS[p.job].tier]*Math.max(.5,1.1-Math.abs(m.x-p.x)/1600));break;\n case'ins2':v*=")
+R("case'ins2':v*=","case'tom2':v*=(1+.05*(LTK[sk.id]?ltN():0))*(m.d.boss?[1,1,1,1,.95,.84,.8,.76,.74,.73,.72][JOBS[p.job].tier]:[1,1,.85,.88,.98,1.05,1,.95,.82,.48,.48][JOBS[p.job].tier]*Math.max(.5,1.1-Math.abs(m.x-p.x)/1600));break;\n case'ins2':v*=")
 R("/* 隕星師：隕石に乗って突っこむ。4次からは隕石に立って飛ぶ */","""/* 遠灯師：光になって、押している方向へ。長さは全職業でいちばん */
 mvAs('tom2f','leafwarp',{dist:270,cd:.62,tip:'光になって、押している方向へ一瞬で移る。上や下の足場へも行ける。'});mvAs('tom4d','moonroad',{dist:350,r:130,h:140,cd:.55,tip:'鏡から鏡へうつり、もっと遠くへ一瞬で移る。上や下の足場へも行ける。'});mvAs('tom5d','moonwarp',{dist:410,r:140,h:150,cd:.5,tip:'虹をわたって、とても遠くへ一瞬で移る。上や下の足場へも行ける。'});
 /* 隕星師：隕石に乗って突っこむ。4次からは隕石に立って飛ぶ */""")
@@ -2079,3 +2079,7 @@ R("mobs.forEach(drawMob);\n  let cnt=1;","mobs.forEach(drawMob);qDraw();\n  let 
 R("cx.scale(sc,sc);\n cx.scale(m.dir>0?-1:1,1);","cx.scale(sc,sc);if(d.qe)cx.scale(1.65,1.65);\n cx.scale(m.dir>0?-1:1,1);")
 R("<b>クエストアラーム</b>","<b>クエスト</b>")
 R("function wmQuest(){const q={};","function wmQuest(){const q={};{const b=qsB();if(b&&!b.end&&P.lv>=qsLv()){const t=qTgtS();if(t)for(const m of t.m)if(WMN[m])(q[m]=q[m]||[]).push('物語')}for(const x of qDly().L)if(!x.d){const m=x.k==='boss'?BROOMS[x.m].exit[0]:x.m;if(WMN[m])(q[m]=q[m]||[]).push('依頼：'+qdName(x))}}")
+
+# ===== v286 ボス戦の強さをそろえる・遠灯師の移動を短く =====
+R("let selSlot=0;",F('bal286.js')+"let selSlot=0;")
+R("let v=m.d.boss?T.bo:T.hu;","let v=(m.d.boss?T.bo:T.hu)*bsX(k,m);")

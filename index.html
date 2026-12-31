@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v280</div>
+<div id="ver">v281</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v280';
+const VER='v281';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -1674,7 +1674,7 @@ const room=(id,name,b,x)=>MAPS[id]={name,w:1700,h:900,ground:820,sky:['#446','#1
 room('seahall','蒼海の神殿','melvia',1250);room('queenhall','女王の間','fiore',1420);room('voidthrone','虚無の玉座','vaisu',1590);
 Object.assign(NPCL,{
  asutera:{name:'アステラ',role:'魔法少女の師',hair:'#ff8ab8',hs:4,fc:7,col:'#2e2436',cape:'#1e1826',hat:null,glove:'#ffffff',leg:'#fff4f8',shoe:'#e0609a',wpn:'staff',wl:7,bow:1,hi:'あ、あのっ、アステラです！ 剣士になりたかったんですけど……魔法なら、ちょっとだけ教えられます！',low:'ええと、転職のレベルになったら、また来てくださいね。わたしも、がんばって待ってます！',ok:'やったぁ！ いっしょにがんばりましょうね。お姉ちゃんにも、負けないんだから！'},
- summoner:{name:'召喚士',role:'召喚士の師',hair:'#5ac8b8',hs:2,fc:4,col:'#2e6a70',cape:'#1e3a4a',wpn:'staff',wl:5,hi:'この子たちの声が、聞こえる？ ……聞こえるなら、きっと契約できるよ。',low:'もう少し強くなったら、またおいで。獣たちは、強い人が好きなんだ。',ok:'契約、成立だね。大事にしてあげて。'},
+ summoner:{name:'モルヴェン',role:'召喚士の師',hair:'#5ac8b8',hs:2,fc:4,col:'#2e6a70',cape:'#1e3a4a',wpn:'staff',wl:5,hi:'この子たちの声が、聞こえる？ ……聞こえるなら、きっと契約できるよ。',low:'もう少し強くなったら、またおいで。獣たちは、強い人が好きなんだ。',ok:'契約、成立だね。大事にしてあげて。'},
  neji:{name:'カナメ',role:'からくり弓士の師',hair:'#c8784a',hs:5,fc:6,col:'#6a5a3a',cape:'#3a3428',wpn:'bow',wl:4,hi:'おっ、いい目をしてるな。弓ってのはな、仕掛けひとつで化けるんだ。',low:'まだ工具を持つには早いな。レベルを上げたら、また来な。',ok:'よし、今日から弟子だ！ 爆発しても泣くなよ？'},
  misty:{name:'ミスティ',role:'怪盗の師',hair:'#e8e0ff',hs:1,fc:5,col:'#2a2a5a',cape:'#c83a5a',wpn:'dagger',wl:6,hi:'こんばんは。今夜盗むのは……そうね、あなたの心かしら。なんてね。',low:'予告状を出すには、まだ早いわ。もう少し腕をみがいてらっしゃい。',ok:'合格よ。さあ、いっしょに夜をにぎわせましょう。'},
  liefe:{name:'リーフェ',role:'エルフの魔弓士の師',hair:'#d8f0c0',hs:2,fc:4,col:'#5a9a8a',cape:'#e8f4ff',ear:1,wpn:'bow',wl:7,hi:'森の古い弓は、力では引けません。月と話すように、引くのです。',low:'急がないで。わたしたちにとって、百年なんてほんのひと眠りですから。',ok:'月が、あなたを認めました。その弓を、どうか優しい人のために。'},
@@ -5031,7 +5031,8 @@ Object.assign(MOBD,{"drageia":[0,0,315,319,9],"eterna":[316,0,279,319,9],"ordia"
 Object.assign(MOBD,{"arche":[0,0,493,332,10],"authorx":[494,0,285,325,10],"alva":[0,333,293,312,10],"retake":[294,333,298,312,10],"zengyo":[593,333,391,298,10],"basecolossus":[0,646,160,171,10],"eraserguard":[161,646,195,165,10],"scrolltree":[357,646,175,163,10],"letterdeer":[533,646,158,157,10],"marginknight":[692,646,123,157,10],"quillsage":[816,646,118,152,10],"dawnmaiden":[0,818,151,152,10],"morninglion":[152,818,160,146,10],"brushghost":[313,818,129,135,10],"inkslime":[443,818,156,129,10],"blurjelly":[600,818,120,129,10],"penfish":[721,818,131,121,10],"papercrane":[853,818,137,110,10],"doodlewolf":[0,971,124,110,10],"bookmoth":[125,971,138,107,10],"palettecrab":[264,971,133,99,10],"arche@0":[0,0,493,332,11],"arche@1":[494,0,494,332,11],"ordia@1":[0,333,477,319,11],"grimdo@0":[478,333,346,317,11],"grimdo@1":[0,653,304,317,11],"glaciera@0":[305,653,302,317,11],"glaciera@1":[608,653,259,317,11],"velgr@0":[0,971,345,316,11],"velgr@1":[346,971,307,316,11],"ordia@0":[0,1288,470,314,11],"retake@0":[471,1288,298,312,11],"retake@1":[770,1288,254,312,11],"alva@0":[0,1603,293,312,11],"alva@1":[294,1603,291,312,11],"selenea@0":[586,1603,228,306,11],"selenea@1":[0,1916,453,306,11],"noxlia@0":[454,1916,456,306,11],"noxlia@1":[0,2223,455,306,11],"noxlia@2":[456,2223,456,306,11],"azrei@0":[0,2530,454,305,11],"azrei@1":[455,2530,455,305,11],"azrei@2":[0,2836,454,305,11],"ragnos@0":[455,2836,383,304,11],"ragnos@1":[0,3142,390,304,11],"shadowking@1":[391,3142,445,300,11],"ende@1":[0,3447,449,300,11],"fiore@1":[450,3447,243,300,11],"vaisu@0":[694,3447,281,300,11],"lucied@1":[0,3748,447,300,11],"lucied@2":[448,3748,447,300,11],"zephard@1":[0,4049,383,300,11],"xenovia@0":[384,4049,448,300,11],"xenovia@1":[0,4350,449,300,11],"vaisu@1":[450,4350,274,290,11],"xenovia@2":[0,4651,571,287,11],"lucied@0":[572,4651,416,277,11],"fiore@0":[0,4939,260,272,11],"arche@2":[261,4939,526,266,11],"shadowking@0":[788,4939,200,264,11],"zephard@0":[0,5212,304,252,11],"ende@2":[305,5212,470,235,11],"ordia@2":[0,5465,470,235,11],"ende@0":[471,5465,325,217,11]});
 /* ===== v077 敵・背景・地面のドット化 ===== */
 const MIM=new Image();MIM.src='images/dot/mobs5.webp';
-const MIMX={6:'images/dot/mobs6.webp',7:'images/dot/mobs7.webp',8:'images/dot/mobs8.webp',9:'images/dot/mobs9.webp',10:'images/dot/mobs10.webp',11:'images/dot/forms.webp'};for(const k in MIMX){const i=new Image();i.src=MIMX[k];MIMX[k]=i}const mimOf=q=>q&&q[4]?MIMX[q[4]]:MIM;
+const MIMX={6:'images/dot/mobs6.webp',7:'images/dot/mobs7.webp',8:'images/dot/mobs8.webp',9:'images/dot/mobs9.webp',10:'images/dot/mobs10.webp',11:'images/dot/forms.webp',12:'images/dot/mobs12.webp'};for(const k in MIMX){const i=new Image();i.src=MIMX[k];MIMX[k]=i}const mimOf=q=>q&&q[4]?MIMX[q[4]]:MIM;
+Object.assign(MOBD,{"scorpion": [0, 0, 107, 83, 12], "mooncat": [108, 0, 94, 88, 12], "rat": [203, 0, 96, 65, 12], "cutthroat": [300, 0, 87, 109, 12], "blackcat": [388, 0, 108, 86, 12], "moonrabbit": [497, 0, 89, 99, 12], "clockowl": [587, 0, 132, 99, 12]});
 /* どんな絵でも1単位=1ドット（kで粗さ）にして、色の段階をそろえる */
 function dotify(c,k=1,ol=0,st=15){const w=Math.ceil(c.lw*k),h=Math.ceil(c.lh*k),a=document.createElement('canvas');a.width=w;a.height=h;const x=a.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(c,0,0,c.width,c.height,0,0,c.lw*k,c.lh*k);
  const d=x.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){if(p[i+3]<(ol?110:70)){p[i+3]=0;continue}p[i+3]=ol||p[i+3]>200?255:Math.round(p[i+3]/40)*40;const L=p[i]*.3+p[i+1]*.59+p[i+2]*.11,q=Math.round(L/st)*st-L;for(let j=0;j<3;j++)p[i+j]=Math.max(0,Math.min(255,Math.round((p[i+j]+q)/8)*8))}
@@ -10141,6 +10142,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v281','12/31','敵7体の絵を描き直し・召喚士の先生の名前',['砂サソリ・月見ネコ・ドブネズミ・路地の悪漢・闇市の黒猫・月ウサギ・時計フクロウの絵を、ほかの敵と同じ細かさで描き直しました。','召喚士の先生に名前がつきました。「モルヴェン」です。']],
 ['v280','12/31','スマホのたて画面で、足元が見えるように',['スマホをたてに持って遊ぶ時、HPの枠が下にあって、自分の足元や地面の敵がかくれていたのを直しました。HPの枠は右上に動きました。']],
 ['v279','12/31','スマホで、いっぱいの持ち物を動かせるように',['スマホで、持ち物や倉庫に品がたくさんあると、指でなぞっても上下に動かせなかったのを直しました。']],
 ['v278','12/31','スマホのボス戦が見やすくなりました',['スマホで、ボスのHPと残り時間が、自分のHPや地図のうしろにかくれていたのを、あいている所に出すようにしました。','「全体攻撃がくる！」のお知らせと、残り秒数の文字が重なっていたのを直しました（パソコンも）。長いお知らせが、画面の横にはみ出すのも直しました。','炎の技の一部で、音が1つ鳴っていなかったのを直しました。','セーブに読めない装備やペットが入っていても、ゲームが止まらないようにしました。']],

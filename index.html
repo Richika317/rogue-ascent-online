@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v285</div>
+<div id="ver">v286</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v285';
+const VER='v286';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -10385,6 +10385,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v286','12/31','職業の強さをそろえました',['ボス戦で弱かった職業の威力を上げました。精霊弓士・司教・大魔術師・アミューズメントスタッフなどです。','強すぎた所（エルフの魔弓士の8次と9次、星詠みの9次のボス戦）は、少しだけ下げました。どの職業でも、ボス戦の強さは平均の0.9〜1.2倍くらいになります。','遠灯師の8次から10次は、ふつうの敵への威力を少し下げました。ボスへの威力は変わりません。']],
 ['v285','12/31','クエストを、まるごと作り直しました',['物語：全12章の「白い手帳」が始まりました。ルミナの町のルルに話しかけてください。Lv1からLv990まで続きます。頭の上に金色の手帳が出ている人が、つぎの相手です。','今日の依頼：Lv10から、毎日5つの依頼がとどきます（朝5時に新しくなります）。討伐・集める・早わざ・さがし物・はぐれた強敵・グループボスがあります。5つ全部できると、宝箱が開きます。','調べもの：49か所の地図で、敵を倒し、気になる場所を見つけ、はぐれた強敵を倒すと、手帳に記録がふえます。','道しるべ：行き先を矢印で案内します。クエストの窓から、案内するものをえらべます。いらない時は消せます。','これまでの頼みごと46個も、そのまま受けられます。']],
 ['v284','12/31','新しい職業「重力の魔女」（魔法使いの2次職〜10次職）',['魔法使いから転職できる新しい職業「重力の魔女」ができました。重さをあやつる傘で戦います。星見の塔の「フワリ」に話しかけてください。','まわりの物と敵を引きよせて、まとめて落として押しつぶします。ボスは動きません。','当てるたびに敵に「重さ」がたまり、1つにつき威力が3%上がります（10まで）。そのかわり、落ちるまでに少し時間がかかります。','いつも少しだけ浮いています。4次からは傘をひらいて空にうかべます。','専用の傘・びんづめの重さ・装備の絵、9つの次それぞれの傘と技の絵があります。']],
 ['v283','12/31','魔銃士の移動の調整・モルヴェンの話し方',['魔銃士の4次からの移動技を、少し短くしました。狩りが速すぎたのを、ほかの職業に近づけるためです。','召喚士の先生「モルヴェン」の話し方を、ひかえめでおどおどした感じに変えました。']],
@@ -11347,7 +11348,7 @@ TRAIT.nin2.fast=1;
 const trLn=j=>{const l=lineage(j||P.job);return l[2]||''},trOf=j=>TRAIT[trLn(j)];
 let trB=0,trR=0;
 /* ダメージにかける倍率 */
-function trMul(m,sk,cr){const T=trOf();if(!T)return 1;const p=P,k=trLn(),n=performance.now();let v=m.d.boss?T.bo:T.hu;
+function trMul(m,sk,cr){const T=trOf();if(!T)return 1;const p=P,k=trLn(),n=performance.now();let v=(m.d.boss?T.bo:T.hu)*bsX(k,m);
  switch(k){
  case'valkyrie':{const c=n-(m._cT||0)<1600&&n>=(m._cT||0)?Math.min(50,(m._cN||0)+1):0;m._cT=n;m._cN=c;v*=1+c*.003;break}
  case'kensei':if(cr)v*=1.15;break;
@@ -11373,7 +11374,7 @@ function trMul(m,sk,cr){const T=trOf();if(!T)return 1;const p=P,k=trLn(),n=perfo
  case'kob2':v*=(m.d.boss?[1,1,.9,.87,.87,.84,.88,.9,.93,.92,.89]:[1,1,1.12,1.18,1.18,1.08,1.14,1.18,1.22,1.27,1.35])[JOBS[p.job].tier];break;
  case'sbe2':v*=(m.d.boss?[1,1,1,1,1,1,1,1,1,1.04,1.04]:[1,1,.9,.74,.86,.8,.88,.92,.96,1,1.08])[JOBS[p.job].tier];break;
  case'kam2':v*=(m.d.boss?[1,1,1,1,1,.95,1,1,1,1.03,1]:[1,1,1.08,1.12,1.14,1.12,1.12,1.12,1.14,1.16,1.22])[JOBS[p.job].tier];break;
- case'tom2':v*=(1+.05*(LTK[sk.id]?ltN():0))*(m.d.boss?[1,1,1,1,.95,.84,.8,.76,.74,.73,.72][JOBS[p.job].tier]:[1,1,.85,.88,.98,1.05,1,.98,.93,.84,.68][JOBS[p.job].tier]*Math.max(.5,1.1-Math.abs(m.x-p.x)/1600));break;
+ case'tom2':v*=(1+.05*(LTK[sk.id]?ltN():0))*(m.d.boss?[1,1,1,1,.95,.84,.8,.76,.74,.73,.72][JOBS[p.job].tier]:[1,1,.85,.88,.98,1.05,1,.95,.82,.48,.48][JOBS[p.job].tier]*Math.max(.5,1.1-Math.abs(m.x-p.x)/1600));break;
  case'ins2':v*=(m.d.boss?[1,1,1,.95,.96,1,1,1,1,.98,1.07]:[1,1,.92,.92,.95,.92,.94,.94,.94,.94,.96])[JOBS[p.job].tier];break;
  case'sen2':v*=(1+krSt()*.01)*(m.d.boss?[1,1,1.24,1.26,1.27,1.27,1.34,1.73,2.05,2.38,2.32]:[1,1,.85,.85,.88,1.05,.85,.8,.8,.8,.85])[JOBS[p.job].tier];break;
  case'hou2':v*=(m.d.boss?[1,1,.9,.9,.87,1,2.5,2.8,3.4,3.75,4.15]:[1,1,.95,1.05,1.1,1,.75,.78,.72,.75,.68])[JOBS[p.job].tier];break;
@@ -15216,6 +15217,8 @@ function qwWin(){const w=WIN.questw.body,Z={s:1,d:1,v:1,h:1};if(!Z[w.dataset.tab
 /* 画面のすみの表。押すと、クエストの窓が開く */
 function qwAl(){const el=$('qal');if(!el||!P||TRIAL){if(el)el.style.display='none';return}const on=QUESTS.filter(q=>(qState(q)||{}).st==='on'),tc=document.body.classList.contains('tch'),pin=P.qs._g||'s';let A=qwTrack();for(const q of on.slice(0,3))A.push({k:q.id,n:q.name,c:'#fff',g:qGoals(q)});A.sort((a,b)=>(b.k===pin)-(a.k===pin));A=A.slice(0,tc?2:6);const s=(OPT.qal!==0)+'|'+pin+'|'+A.map(a=>a.k+a.n+a.g.map(g=>g.t+g.c+'/'+g.n)).join('|');if(el.dataset.sig===s)return;el.dataset.sig=s;el.style.display=OPT.qal!==0&&A.length?'block':'none';$('qalb').innerHTML=A.map(a=>`<div class="qq" data-qt="${a.k[0]==='s'?'s':a.k[0]==='d'||a.k==='box'?'d':a.k[0]==='v'?'v':'h'}"><b class="${a.k===pin?'p':''}" style="color:${a.c}">${a.n}</b>${a.g.map(g=>`<div><span>${g.t}</span><span style="${g.c>=g.n?'color:#9fe0b0':''}">${g.n===1?(g.c?'✓':''):g.c+' / '+g.n}</span></div>`).join('')}</div>`).join('')}
 $('qalb').addEventListener('click',e=>{const q=e.target.closest('[data-qt]');if(!q)return;WIN.questw.body.dataset.tab=q.dataset.qt;if(isOpen('questw'))qwWin();else openWin('questw')});
+/* ===== v286 ボス戦の強さをそろえる：全職業を8つのレベルで測り、平均の0.95倍より弱い所だけ上げ、1.2倍をこえる所だけ下げる。中身は3次〜10次の順 ===== */
+const BSX={"kensei":[1.051,1,1,1,1,1,1,1],"makyu":[1,1,1,1,1,0.947,0.884,1],"sen2":[1,1.049,1,1,1,1,1,1],"ank2":[1.051,1.06,1,1,1,1,1,1],"kyo2":[1,1,1,1,1,1,1.091,1],"mas2":[1,1,1,1,1,1.089,1.142,1.093],"tsu2":[1,1,1,1,1,1,1.045,1],"nui2":[1.086,1.06,1,1,1,1,1.045,1],"hou2":[1,1,1,1,1,1,1.068,1],"paladin":[1.086,1.121,1,1,1,1,1,1],"hei2":[1.051,1.06,1,1,1.044,1,1.068,1],"kaitou":[1,1,1,1,1.055,1.077,1,1],"valkyrie":[1,1,1,1,1,1,1.068,1],"ryu2":[1.051,1,1,1,1,1,1,1],"uta2":[1,1,1,1,1,1,1.045,1],"hoshiyomi":[1,1,1,1,1,1,0.941,1],"karakuri":[1.051,1,1.051,1,1,1,1,1],"ins2":[1,1,1,1.069,1,1,1,1.046],"majokko":[1,1,1.062,1.093,1,1,1,1],"entertainer":[1,1,1.062,1.093,1.09,1.065,1.198,1.158],"mec2":[1,1,1,1.105,1,1.043,1,1.046],"spiritarcher":[1.051,1.06,1.11,1.144,1.168,1.195,1.276,1.231],"sage":[1.074,1.108,1.163,1.157,1.067,1,1,1],"shoukan":[1,1,1.098,1.157,1.09,1.101,1,1],"bishop":[1.051,1.219,1.269,1.199,1.103,1.089,1,1]},bsX=(k,m)=>{const a=m.d.boss&&BSX[k];return a?a[Math.max(0,Math.min(7,(JOBS[P.job].tier||0)-3))]:1};
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

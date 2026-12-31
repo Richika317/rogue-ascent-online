@@ -2083,3 +2083,6 @@ R("function wmQuest(){const q={};","function wmQuest(){const q={};{const b=qsB()
 # ===== v286 ボス戦の強さをそろえる・遠灯師の移動を短く =====
 R("let selSlot=0;",F('bal286.js')+"let selSlot=0;")
 R("let v=m.d.boss?T.bo:T.hu;","let v=(m.d.boss?T.bo:T.hu)*bsX(k,m);")
+
+# ===== v288 狩りが遅い4職業の範囲を少し広げる =====
+R("let selSlot=0;",F('rng288.js')+"let selSlot=0;")

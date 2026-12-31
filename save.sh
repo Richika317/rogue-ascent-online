@@ -9,4 +9,5 @@ cp /tmp/{p129.py,ins130.py,mk130.sh,base.py,srv.sh,er.py,tb.py,bugs.py,kpm.py,ba
 find /home/claude/audit -maxdepth 1 \( -name '*.py' -o -name '*.sh' \) -exec cp {} tools/ \;
 cp /home/claude/audit/bal10v.json tools/; rm -f tools/ins130*.py tools/p129.py tools/mk130*.sh
 cp /home/claude/gh/{build.py,deploy.sh,files.json,README.md,config.js,database.rules.json,net.js} gh/; cp -r /home/claude/gh/vendor gh/vendor
+mkdir -p src/mobart; cp /home/claude/ra-online/mobart/*.{py,json,webp} src/mobart/ 2>/dev/null || true
 git add -A; git commit -qm "${1:-開発ファイルを保存}" || echo 変更なし; git push origin handover 2>&1 | tail -1

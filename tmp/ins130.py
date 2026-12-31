@@ -1943,7 +1943,7 @@ R("let selSlot=0;",F('ui272.js')+"let selSlot=0;")
 R("Escape:'閉じる・戻る',ArrowLeft","Escape:'閉じる',ArrowLeft")
 R("{cls='a';inner=ACTS[a]}\n const lab","{cls='a'+(ACTS[a].length>5?' lg':'');inner={wmapw:'地図',qalw:'クエスト通知',mmap:'ミニ<br>マップ',optw:'設定'}[a]||ACTS[a]}\n const lab")
 R("""const sw=(k,lab,arr)=>`<div class="sw" style="flex-wrap:wrap;max-width:330px">""","""const sw=(k,lab,arr)=>`<div class="sw${lab.length>5?' wd':''}" style="flex-wrap:wrap;max-width:330px">""")
-R("name:'召喚士（名前は準備中）'","name:'召喚士'")
+#R("name:'召喚士（名前は準備中）'","name:'召喚士'")
 R("コアで強化中：威力 +","「強化」の技で、威力 +")
 R("let selSlot=0;","/* v272 10次の奥義の説明：同じ文が2回出ていたのを1回に */for(const k in SK)if(SK[k].uk&&SK[k].tip.includes('攻撃しつづけ'))SK[k].tip=SK[k].tip.replace('まわり全部の敵に当たり、出している間は攻撃を受けない。','');\nlet selSlot=0;")
 # v272 刃の先の1点が消えていた（ごく小さいマイナスの累乗）
@@ -1980,3 +1980,6 @@ R("cx.textAlign='center';cx.font='800 24px \"M PLUS Rounded 1c\"';cx.lineWidth=6
 R("cx.font='800 15px \"M PLUS Rounded 1c\"';cx.lineWidth=4;const q=safe?","cx.font=`800 ${Math.min(15,VW/21)}px \"M PLUS Rounded 1c\"`;cx.lineWidth=4;const q=safe?")
 R("let selSlot=0;",F('touch279.js')+"let selSlot=0;")
 R("let selSlot=0;",F('tate280.js')+"let selSlot=0;")
+# v281 絵が古いままだった敵7体（mobart/ で作る）
+R("11:'images/dot/forms.webp'}","11:'images/dot/forms.webp',12:'images/dot/mobs12.webp'}")
+R("/* どんな絵でも1単位=1ドット（kで粗さ）にして、色の段階をそろえる */","Object.assign(MOBD,"+open('/home/claude/ra-online/mobart/mobs12.json').read()+");\n/* どんな絵でも1単位=1ドット（kで粗さ）にして、色の段階をそろえる */")

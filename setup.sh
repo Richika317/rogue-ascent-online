@@ -5,7 +5,7 @@ set -eo pipefail
 H=/home/claude/handover; M=/home/claude/rogue-ascent-online; S=/home/claude/ra-online; G=/home/claude/gh; A=/home/claude/audit
 [ -d $M ] || git clone -b main "$(git -C $H remote get-url origin)" $M
 mkdir -p $S $G/audio $A /home/claude/out
-cp $H/src/* $S/; cp -r $M/images $M/app $M/audio $S/
+cp -r $H/src/* $S/; cp -r $M/images $M/app $M/audio $S/
 cp -r $H/gh/. $G/; cp $M/audio/*.mp3 $G/audio/; chmod +x $G/deploy.sh
 cp $H/tools/* $A/; cp $H/tmp/* /tmp/
 python3 -c 'import playwright' 2>/dev/null || pip install --break-system-packages -q playwright pillow

@@ -2,7 +2,7 @@
 import sys,json,collections;sys.path.insert(0,'/tmp')
 from base import *
 j=sys.argv[1]
-src=open('fps.py').read();js=src[src.index('E("(()=>{P.job=')+3:src.index('"%j)')]
+src=open('fps.py').read();js=src[src.index('E("(()=>{P.job=')+3:src.rindex('"%j)')]
 with sync_playwright() as pw:
  b,pg=start(pw,1280,720);enter(pg);E=lambda c:pg.evaluate("c=>__e(c)",c)
  E(js%j);pg.wait_for_timeout(1500);c=pg.context.new_cdp_session(pg);c.send('Profiler.enable');c.send('Profiler.setSamplingInterval',{'interval':500});c.send('Profiler.start');pg.wait_for_timeout(8000);p=c.send('Profiler.stop')['profile']

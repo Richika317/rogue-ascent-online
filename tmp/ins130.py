@@ -1983,3 +1983,43 @@ R("let selSlot=0;",F('tate280.js')+"let selSlot=0;")
 # v281 絵が古いままだった敵7体（mobart/ で作る）
 R("11:'images/dot/forms.webp'}","11:'images/dot/forms.webp',12:'images/dot/mobs12.webp'}")
 R("/* どんな絵でも1単位=1ドット（kで粗さ）にして、色の段階をそろえる */","Object.assign(MOBD,"+open('/home/claude/ra-online/mobart/mobs12.json').read()+");\n/* どんな絵でも1単位=1ドット（kで粗さ）にして、色の段階をそろえる */")
+
+# ===== v282 魔銃士（弓使いの新しい2次職・二丁の魔法の銃。六発目は魔弾） =====
+R("/* ===== v241 幻獣化身：けもの ===== */","/* ===== v282 魔銃士：二丁の魔法の銃 ===== */\nObject.assign(N8,{"+F('maj282.js').strip()+"});\n/* ===== v241 幻獣化身：けもの ===== */")
+R("/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */",F('gn282.js')+F('motif282.js')+"/* ===== v166 10次の奥義の絵：5秒間、画面いっぱい ===== */")
+R("const PXN={","const PXN={"+''.join('xq%s%d:1,'%(a,t) for a in 'abcweu' for t in range(2,11))+"xqeye:1,xqcar:1,xqsig:1,xqgo:1,")
+R(" hakuro:{name:'ハクロ',"," rutica:{name:'ルティカ',role:'魔銃士の師',hair:'#d8683a',hs:3,fc:2,col:'#6a3a2a',cape:'#f0b05a',wpn:'majuu',wl:8,hi:'いらっしゃい。あ、右の銃にはさわらないでね。今、すねてるから。',low:'この二丁は、まだきみの言うことを聞かないと思う。レベルが上がったら、またおいで。',ok:'六発目だけは、よく考えてから撃つこと。……いちばん、いい弾だからね。'},\n hakuro:{name:'ハクロ',")
+R("MAPS.archer_town.npcs.push(['akari',1300]);","MAPS.archer_town.npcs.push(['akari',1300]);MAPS.archer_town.npcs.push(['rutica',445]);")
+R("juu2:'kemo'}","juu2:'kemo',maj2:'juushi'}")
+R("juu2:'幻獣'}","juu2:'幻獣',maj2:'魔銃'}")
+R("const CPT2={","const CPT2={maj2:{head:'羽根つき帽',body:'銃士の長衣',bottom:'弾帯ズボン',shoes:'拍車の長靴',glove:'早撃ち手袋',sub:'替えの弾倉',cape:'旅の外とう',shoulder:'弾入り肩当て',belt:'六連の弾帯'},")
+RA("juuso:'獣爪'}","juuso:'獣爪',majuu:'魔銃'}")
+R("juuso:[-25,48]}[w]","juuso:[-25,48],majuu:[-15,42]}[w]")
+R("soujuu|juuso/","soujuu|juuso|majuu/")
+R("w==='soujuu'||w==='juuso';","w==='soujuu'||w==='juuso'||w==='majuu';")
+R("/* 持ち物の絵：同じ絵を切り抜いて正方形に */",F('gear282.js')+"/* 持ち物の絵：同じ絵を切り抜いて正方形に */")
+R(" else if(b==='wa'){pleat(-17,-4.500",F('wear282.js').strip('\n')+"\n else if(b==='wa'){pleat(-17,-4.500")
+R("kemo:['pants','boot2'],","kemo:['pants','boot2'],juushi:['tight','boot2'],")
+R("tom|kam|sbe|kob|mec|juu)2$/","tom|kam|sbe|kob|mec|juu|maj)2$/")
+R("'mec2','juu2'].includes(E.hj)","'mec2','juu2','maj2'].includes(E.hj)")
+R("juuso(t,n){return W.fist(t,n)},","juuso(t,n){return W.fist(t,n)},majuu(t,n){return W.sword(t,n)},")
+R("mec:'star',juu:'slash',","mec:'star',juu:'slash',maj:'lance',")
+R("tom|kam|sbe|kob|mec|juu)\\d/","tom|kam|sbe|kob|mec|juu|maj)\\d/")
+R("juu2:{cd:.92,mv:1.18,","""maj2:{cd:1,mv:1.08,dr:-.05,hu:1,bo:1,st:[4,4,4,4,5,1],g:'二丁の銃を休まず撃つ。前へ長くとどき、六発ごとに強い魔弾が出る',b:'とても打たれ弱い。魔弾を撃ったあと、弾をこめる間だけ、すきができる',s:['六連弾倉','技を出すたびに弾倉が1つ回り、六発目は威力が75%高い「魔弾」になる。のこりの弾は、体のうしろの弾倉で分かる。9秒撃たないと、弾倉ははじめにもどる。']},
+juu2:{cd:.92,mv:1.18,""")
+R("case'juu2':v*=","case'maj2':v*=mjP()*(m.d.boss?[1,1,.84,.81,.78,.8,.78,.74,.73,.74,.735]:[1,1,1,1.08,1.05,1,1.02,1,.95,.88,.76])[JOBS[p.job].tier];break;\n case'juu2':v*=")
+R("/* 幻獣化身：四つ足で駆けぬける。4次からは空も駆ける */","""/* 魔銃士：うしろへ撃って、その反動でとぶ */
+mvAs('maj2f','leafwarp',{dist:255,cd:.6,tip:'うしろへ撃って、その反動で、押している方向へとぶ。上や下の足場へも行ける。'});mvAs('maj4d','moonroad',{dist:338,r:130,h:140,cd:.55,tip:'魔法陣から魔法陣へ、一瞬で移る。上や下の足場へも行ける。'});mvAs('maj5d','moonwarp',{dist:398,r:140,h:150,cd:.5,tip:'虹色の風にのって、とても遠くへ一瞬で移る。上や下の足場へも行ける。'});
+/* 幻獣化身：四つ足で駆けぬける。4次からは空も駆ける */""")
+R("let selSlot=0;","""/* v282 魔銃士：前へ長い弾と、まわりへの弾幕 */
+{const UR={maj2a:[300,40],maj2b:[225,40],maj3a:[345,45],maj3b:[255,255],maj3c:[268,268],maj4a:[392,50],maj4b:[300,300],maj4c:[372,60],maj5a:[405,0],maj5b:[440,70],maj5c:[335,335],maj6a:[435,0],maj6b:[380,380],maj7a:[465,0],maj7b:[505,430],maj8a:[495,0],maj8b:[610,90],maj9a:[525,0],maj9b:[530,530],maj10a:[555,0],maj10b:[600,600]},UH={2:180,3:205,4:232,5:258,6:286,7:314,8:342,9:372,10:408},TM={mjs:.08,mjb:.1,mjc:.13,mjw:.12,mjt:.1};
+ for(const k in UR){const s=SK[k],T=+k.match(/\\d+/)[0],an=SK7[k].an;s.r=UR[k][0];s.bk=UR[k][1];if(!s.bk)delete s.bk;s.h=UH[T];s.t='zone';for(const q of['fz','shake','spd','pierce','wide','dist','chain'])delete s[q];if(s.mh){s.hits=(s.hits||1)*s.mh;delete s.mh}if(!s.hits||s.hits<5){s.m=+(s.m*(s.hits||1)/5).toFixed(5);s.hits=5}if(an==='mjt'){const c=1;s.m=+(s.m*c/s.cd).toFixed(5);s.cd=c;s.n=1}else if(s.n<8||!s.n)s.n=8+T;KYD[k]=TM[an]-.06}
+ for(const[k,h]of Object.entries({maj2a:112,maj2b:128,maj3a:128,maj3b:136,maj4a:146,maj4c:165,maj5b:200,maj8b:285}))SK[k].h=h;
+ for(const[k,c]of Object.entries({maj6b:.76,maj7b:.88,maj8b:.98,maj9b:1.07,maj10b:1.16})){SK[k].cd=c;SK[k].n=12+ +k.match(/\\d+/)[0]}
+ for(const[k,r]of[['maj4e',565],['maj5e',585],['maj6c',605],['maj7c',625],['maj8c',645],['maj9c',665],['maj10c',720]]){const s=SK[k];s.r=r;if(s.bk||s.t==='zone')s.bk=r;s.h=Math.max(s.h,440)}
+ const done=new Set();for(const j of lineage('maj10').slice(2)){const b=JOBS[j].basic;if(done.has(b))continue;done.add(b);b.t='melee';b.r=290;b.h=100;b.n=2;b.hits=(b.hits||1)*(b.mh||1);for(const q of['mh','spd','pierce','wide'])delete b[q];b.id=b.fxid='b_maj'}}
+let selSlot=0;""")
+R("kbSet(id,s);mcAct(id);btAct(id);\n","kbSet(id,s);mcAct(id);btAct(id);mjAct(id);\n")
+R("/* ===== v240 操機士：大きなロボに乗る ===== */",F('blade282.js')+"/* ===== v240 操機士：大きなロボに乗る ===== */")
+R("btDraw(P),btSv||mcDraw(P),btSv||mcSv||swTilt(","mjDraw(),btDraw(P),btSv||mcDraw(P),btSv||mcSv||swTilt(")
+R("let selSlot=0;",F('majfx282.js')+"let selSlot=0;")

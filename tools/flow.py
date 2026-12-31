@@ -9,7 +9,7 @@ with sync_playwright() as pw:
   print('■',n,'→',r if isinstance(r,str) else json.dumps(r,ensure_ascii=False))
  T('クエスト全部',"""const b=[];let ok=0;P.lv=MAX_LV-1;P.pouch.eq.fill(null);
  const ids={};for(const q of QUESTS){if(ids[q.id])b.push('id重複 '+q.id);ids[q.id]=1;if(!NPCL[q.npc]){b.push(q.id+' 人なし '+q.npc);continue}
-  if(!Object.values(MAPS).some(m=>(m.npcs||[]).some(n=>n.id===q.npc)))b.push(q.id+' '+q.name+' の人 '+q.npc+' が地図にいない');
+  if(!Object.values(MAPS).some(m=>(m.npcs||[]).some(n=>(n.id||n[0])===q.npc)))b.push(q.id+' '+q.name+' の人 '+q.npc+' が地図にいない');
   for(const m in q.kill||{}){if(!MOBS[m])b.push(q.id+' 敵なし '+m);else if(!Object.values(MAPS).some(M=>JSON.stringify(M.spawns||[]).includes('"'+m+'"')))b.push(q.id+' 敵が出ない '+m)}
   for(const m in q.get||{}){if(!ETCN[m])b.push(q.id+' 名前なし '+m);if(!MOBS[m]||!Object.values(MAPS).some(M=>JSON.stringify(M.spawns||[]).includes('"'+m+'"')))b.push(q.id+' 出ない '+m)}
   delete P.qs[q.id];if(!qAvail(q))b.push(q.id+' 受けられない');offerQuest(NPCL[q.npc],q);const t=$('dlg').innerText;if(/undefined|NaN/.test(t))b.push(q.id+' 字 '+t);$('dlg').querySelector('.pri').click();

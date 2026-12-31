@@ -420,7 +420,7 @@ div.trw .trr{row-gap:3px}
 .jbk{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12.5px;font-weight:800}.jbk canvas{width:50px;height:55px;flex:none}.jbk span{flex:1;line-height:1.25}.jbk button{padding:4px 10px}
 </style>
 <div id="dead"><h2>力尽きた…</h2><small>目を覚ますと、経験値を少し失います。60秒たつと自動で近くの村で目を覚まします。<b id="deadB" style="color:#ffd0a0"></b><br>近くの仲間がお墓の上で↓を10秒長押しすると、この場で蘇生できます（経験値は減りません）。</small><b id="deadT" style="font-size:20px;color:#ffe08a"></b><button id="rev">町で目を覚ます</button></div>
-<div id="ver">v289</div>
+<div id="ver">v290</div>
 
 <style>
 /* ===== メイプル風の配置（見た目はこのゲームのもの） ===== */
@@ -715,7 +715,7 @@ div.trw .trr{row-gap:3px}
 </style>
 <script>
 {
-const VER='v289';
+const VER='v290';
 const MAX_LV=1000;      // いま遊べる上限（10次職まで）
 const LV_CAP_FINAL=1000;
 const $=id=>document.getElementById(id);
@@ -10385,6 +10385,7 @@ Object.assign(GT,{retake:['#ff6a90','light'],arche:['#ffc84a','light']});
 Object.assign(BSET,{zengyo:['charge','beam','sweep','rain','high','wave'],authorx:['blink','orbs','beam','ring','rain','high'],alva:['combo','charge','sweep','wave','beam','high'],
  retake:['rewind','rewind','timestop','timestop','tiles','curtain','feathers','crush','hop','floorlaser','cover','verdict'],arche:['collapse','collapse','gaze','gaze','pinwheel','moonlit','rollstar','verdict','curtain','cross','halves','feathers','highlaser','floorlaser','hop']});
 const PNOTE=[
+['v290','12/31','お金・強化・狩場ボスのバランス調整',['Lv260より下の装備を強化するお金と、上限解放のお金を安くしました（低いほど安く、最大で10分の1）','Lv210より下の装備の強化に使う強化石をへらしました（最大で4分の1）','Lv45〜195の狩場のボスのHPをふやしました。数秒で倒れていたのが、10〜20秒くらいになります']],
 ['v289','12/31','パラディン・忍者・暗殺者の狩りを少し調整',['パラディンの2次、忍者と暗殺者の10次で、ふつうの敵への威力を上げました','ボスへの威力は変わりません']],
 ['v288','12/31','剣聖・パラディン・忍者・暗殺者の狩りを速く',['4つの職業の技の範囲を、横にも縦にも広げました（とくに2〜4次）','パラディンと暗殺者は、2〜3次の技が一度に当たる敵の数もふえました','エフェクトも、広がった範囲に合わせて大きくなりました','技の威力と、ボス用の技は変わりません']],
 ['v287','12/31','狩りの速さをそろえました',['ふつうの敵を倒す速さが目立って速かった職業を、ほかの職業に近づけました。ボスへの威力は変わりません。','操機士（2次・3次）、大魔術師（魔法使いの2次・3次）、衛砲士（2次）、からくり弓士（4次）、遠灯師（6次から8次）、閃駆士（7次）です。']],
@@ -15229,6 +15230,13 @@ const BSH={paladin:[1.45],nin2:[1,1,1,1,1,1,1,1,1.4],assassin:[1,1,1,1,1,1,1,1,1
 for(const j in JOBS){const L=lineage(j),a=RX[L[2]],t=JOBS[j].tier,f=a&&a[t-2];if(!f)continue;for(const k of JOBS[j].skills){const s=SK[k];if(!s||!s.m||!s.r||s.ult||s.bs||s.uk||s.t==='mv'||s.t==='tele'||!(s.n>1))continue;s.r=Math.round(s.r*f);if(s.bk)s.bk=Math.round(s.bk*f);s.h=Math.max(Math.round(s.h*(1+(f-1)*.7)),(s.t==='zone'?HZ:HX)[t-2]);if(s.fz)s.fz*=f}}
 /* 一度に当たる数（2〜3次だけ） */
 for(const[k,n]of[['pbrush',12],['gbash',12],['aegisrush',14],['judgehammer',14],['shadowclone',12],['assassinate',6]])SK[k].n=Math.max(SK[k].n,n);SK.gbash.fz*=1.15}
+/* ===== v290 お金・強化石・狩場ボスのバランス ===== */
+/* 低い装備の強化は、その帯で入るお金・石にくらべて高すぎた（お金6〜18倍）ので下げる。Lv260より上のお金・Lv210より上の石はそのまま */
+{const gk=l=>Math.max(.1,Math.min(1,(l/260)**2)),sk=l=>Math.max(.25,Math.min(1,l/210)),e0=enhCost,l0=limCost;
+enhCost=it=>{const c=e0(it);return{st:Math.max(1,Math.ceil(c.st*sk(it.lv))),g:Math.max(10,Math.round(c.g*gk(it.lv)/10)*10)}};
+limCost=it=>{const c=l0(it);return{st:c.st,g:Math.max(10,Math.round(c.g*gk(it.lv)/10)*10)}};
+/* 狩場ボス：Lv195までは数秒で倒れていたので、その先（約20秒）になめらかにつなげる */
+for(const k in MOBS){const d=MOBS[k];if(!d.boss||d.room||!(d.exp>1)||d.lv>200)continue;d.hp=Math.round(d.hp*(d.lv<100?5:d.lv<150?2.2:1.5))}}
 let selSlot=0;
 /* ===== v141 ログイン画面：Googleでログインしていない人にはログインのボタン、している人には「はじめる」のボタン ===== */
 const SLOT_N=24,SLOT_P=12;let slPg=0,slLast=-1; /* 1ページ12人・2ページ */

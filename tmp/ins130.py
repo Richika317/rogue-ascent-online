@@ -2086,3 +2086,6 @@ R("let v=m.d.boss?T.bo:T.hu;","let v=(m.d.boss?T.bo:T.hu)*bsX(k,m);")
 
 # ===== v288 狩りが遅い4職業の範囲を少し広げる =====
 R("let selSlot=0;",F('rng288.js')+"let selSlot=0;")
+
+# ===== v290 お金・強化石・狩場ボスのバランス =====
+R("let selSlot=0;",F('bal290.js')+"let selSlot=0;")
